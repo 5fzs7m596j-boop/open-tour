@@ -1,4 +1,4 @@
-import {adminAllowed} from './auth.js'
+import {adminAllowed, openContact, sealContact} from './auth.js'
 import {loadCityCatalog} from './catalog.js'
 import {fail, json, nowIso, readJson} from './http.js'
 
@@ -14,6 +14,9 @@ export async function handleAdmin(env, request, path) {
   if (path === '/api/v1/admin/cities' && request.method === 'GET') {
     const rows = await env.DB.prepare('SELECT id, name, status, revision, updated_at FROM cities ORDER BY name').all()
     return json({cities: rows.results || []}, 200, {'Cache-Control': 'no-store'})
+  }
+  if (path === '/api/v1/admin/waitlist' && request.method === 'GET') {
+    return json({requests: await readWaitlist(env)}, 200, {'Cache-Control': 'no-store'})
   }
   const cityGet = path.match(/^\/api\/v1\/admin\/cities\/([a-z0-9-]+)$/)
   if (cityGet && request.method === 'GET') {
@@ -123,6 +126,24 @@ export async function handleAdmin(env, request, path) {
   }
 
   return fail('No encontrado', 404)
+}
+
+async function readWaitlist(env) {
+  // Rows written before addresses were encrypted still hold them in the clear. A migration cannot
+  // encrypt, so they are sealed here.
+  const plain = await env.DB.prepare(`SELECT id, contact_hash, contact_encrypted FROM waitlist_requests WHERE contact_encrypted LIKE '%@%'`).all()
+  for (const row of plain.results || []) {
+    await env.DB.prepare('UPDATE waitlist_requests SET contact_encrypted = ? WHERE id = ?')
+      .bind(await sealContact(env, row.contact_encrypted, row.contact_hash), row.id).run()
+  }
+  const rows = await env.DB.prepare('SELECT * FROM waitlist_requests ORDER BY created_at DESC').all()
+  return Promise.all((rows.results || []).map(async r => ({
+    id: r.id,
+    email: await openContact(env, r.contact_encrypted, r.contact_hash),
+    status: r.status,
+    consentVersion: r.consent_version,
+    createdAt: r.created_at
+  })))
 }
 
 async function log(env, type, id, action, before, after) {

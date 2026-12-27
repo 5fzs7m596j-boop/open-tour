@@ -1,5 +1,5 @@
 import {siteConfig} from './config.js'
-import {createSession, currentUser, destroySession, hashPassword, normalizeEmail, sessionSecret, validEmail, validPassword, verifyPassword} from './auth.js'
+import {createSession, currentUser, destroySession, hashPassword, normalizeEmail, sealContact, sessionSecret, validEmail, validPassword, verifyPassword} from './auth.js'
 import {fail, hmacHex, json, nowIso, readJson, sha256Hex} from './http.js'
 import {countAttempt} from './limits.js'
 
@@ -65,13 +65,12 @@ export async function handleAccounts(env, request, path) {
     const email = normalizeEmail(body.email)
     if (!validEmail(email) || body.consent !== true) return fail('Falta el correo o el consentimiento')
     const hash = await hmacHex(sessionSecret(env), email)
-    const existing = await env.DB.prepare('SELECT id, status FROM waitlist_requests WHERE contact_hash = ?').bind(hash).first()
-    if (existing) return json({ok: true, status: existing.status}, 200, {'Cache-Control': 'no-store'})
-    const id = crypto.randomUUID()
+    // Same answer for a new and a repeated address, so nobody can ask who is on the list.
     await env.DB.prepare(
-      `INSERT INTO waitlist_requests (id, contact_hash, contact_encrypted, consent_version, status) VALUES (?,?,?,?, 'pending')`
-    ).bind(id, hash, email, String(body.consentVersion || '1')).run()
-    return json({ok: true, status: 'pending'}, 201, {'Cache-Control': 'no-store'})
+      `INSERT INTO waitlist_requests (id, contact_hash, contact_encrypted, consent_version, status) VALUES (?,?,?,?, 'pending')
+       ON CONFLICT(contact_hash) DO UPDATE SET contact_encrypted = excluded.contact_encrypted`
+    ).bind(crypto.randomUUID(), hash, await sealContact(env, email, hash), String(body.consentVersion || '1')).run()
+    return json({ok: true}, 200, {'Cache-Control': 'no-store'})
   }
 
   const user = await currentUser(env, request)

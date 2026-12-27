@@ -50,6 +50,34 @@ export function sessionSecret(env) {
   return env.OT_SESSION_SECRET
 }
 
+// Waitlist addresses are encrypted with their own key, derived from the session secret. The row's hash
+// is authenticated too, so a ciphertext cannot be moved to another row.
+async function contactCipher(env, hash) {
+  const base = await crypto.subtle.importKey('raw', encoder.encode(sessionSecret(env)), 'HKDF', false, ['deriveKey'])
+  const key = await crypto.subtle.deriveKey(
+    {name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(), info: encoder.encode('open-tour/waitlist-contact/v1')},
+    base, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt'])
+  return {key, params: iv => ({name: 'AES-GCM', iv, additionalData: encoder.encode(hash)})}
+}
+
+export async function sealContact(env, email, hash) {
+  const {key, params} = await contactCipher(env, hash)
+  const iv = crypto.getRandomValues(new Uint8Array(12))
+  const sealed = await crypto.subtle.encrypt(params(iv), key, encoder.encode(email))
+  return `v1.${b64(iv)}.${b64(new Uint8Array(sealed))}`
+}
+
+export async function openContact(env, stored, hash) {
+  const [version, iv, sealed] = String(stored || '').split('.')
+  if (version !== 'v1' || !iv || !sealed) return null
+  const {key, params} = await contactCipher(env, hash)
+  try {
+    return new TextDecoder().decode(await crypto.subtle.decrypt(params(fromB64(iv)), key, fromB64(sealed)))
+  } catch {
+    return null
+  }
+}
+
 async function signSession(secret, token) {
   return `${token}.${await hmacHex(secret, token)}`
 }
