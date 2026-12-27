@@ -1,3 +1,4 @@
+import {t,tn,LANG,setI18n} from '../../../packages/core/i18n.mjs'
 import {syncWants,releaseWants,wantSender} from '../../../packages/io/favorites.mjs'
 const $=id=>document.getElementById(id)
 const storage=()=>localStorage
@@ -10,7 +11,7 @@ const busy=on=>{for(const id of ['login','register','logout'])$(id).disabled=on}
 
 function show(next){
   user=next
-  $('state').textContent=user?'Sesión iniciada como '+user.email:'No has iniciado sesión.'
+  $('state').textContent=user?t('Sesión iniciada como {0}',user.email):t('No has iniciado sesión.')
   $('signed').hidden=!user
   $('access').hidden=!!user
 }
@@ -26,11 +27,12 @@ async function loadFavorites(){
     const {places}=await reply.json()
     for(const place of places){
       const item=document.createElement('li'),link=document.createElement('a'),city=document.createElement('small')
-      link.href=place.path;link.textContent=place.name;city.textContent=place.city
+      // The id answers under every language prefix; the listed path is the Spanish one.
+      link.href=LANG==='es'?place.path:'/'+LANG+'/'+place.id.replace(':','/')+'/';link.textContent=place.name;city.textContent=place.city
       item.append(link,city);list.append(item)
     }
     $('noFavorites').hidden=places.length>0
-  }catch{say('No se han podido cargar tus favoritos. Recarga para probar otra vez.')}
+  }catch{say(t('No se han podido cargar tus favoritos. Recarga para probar otra vez.'))}
 }
 
 function invalid(register){
@@ -44,21 +46,21 @@ function invalid(register){
 
 async function enter(path){
   const problem=invalid(path==='register')
-  if(problem)return say(problem)
+  if(problem)return say(t(problem))
   say('');busy(true)
   try{
     const reply=await fetch('/api/v1/auth/'+path,{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('email').value.trim(),password:$('pass').value,invite:$('invite').value.trim()})})
     const body=await reply.json().catch(()=>({}))
     if(reply.status===429){
       const minutes=Math.ceil(Number(reply.headers.get('Retry-After')||60)/60)
-      say('Demasiados intentos. Prueba de nuevo en '+minutes+(minutes===1?' minuto.':' minutos.'))
-    }else if(!reply.ok)say(body.error||'No se ha podido completar (error '+reply.status+').')
+      say(tn(minutes,'Demasiados intentos. Prueba de nuevo en {0} minuto.','Demasiados intentos. Prueba de nuevo en {0} minutos.'))
+    }else if(!reply.ok)say(body.error?t(body.error):t('No se ha podido completar (error {0}).',String(reply.status)))
     else{
       $('pass').value='';$('invite').value=''
       show(body.user)
       await loadFavorites()
     }
-  }catch{say(OFFLINE)}
+  }catch{say(t(OFFLINE))}
   busy(false)
 }
 
@@ -72,11 +74,18 @@ $('logout').onclick=async()=>{
     if(!reply.ok)throw Error(reply.status)
     releaseWants(storage,user.id)
     show(null)
-  }catch{say(OFFLINE)}
+  }catch{say(t(OFFLINE))}
   busy(false)
 }
 
+// The Spanish page needs no dictionary. Without one, the others fall back to Spanish.
+async function loadWords(){
+  if(LANG==='es')return
+  try{setI18n({dict:(await (await fetch('/api/v1/i18n?locale='+LANG)).json()).strings})}catch{}
+}
+
 async function open(){
+  await loadWords()
   try{
     const [config,session]=await Promise.all([
       fetch('/api/v1/config').then(r=>r.json()),
@@ -85,6 +94,6 @@ async function open(){
     $('inviteBox').hidden=!config.inviteOnly
     show(session.user||null)
     if(user)await loadFavorites()
-  }catch{$('state').textContent=OFFLINE}
+  }catch{$('state').textContent=t(OFFLINE)}
 }
 open()

@@ -1,6 +1,6 @@
 // The Spanish text is the key. A missing translation shows Spanish, never a blank or a code.
 let words={}
-export let LANG=typeof document!=='undefined'?(document.documentElement.lang||'es'):'es'
+export let LANG=typeof document!=='undefined'?(document.documentElement?.lang||'es'):'es'
 export let BASE='/'
 export let languages=[]
 let numbers=new Intl.NumberFormat(LANG,{maximumFractionDigits:1})
