@@ -202,7 +202,7 @@ async function sendFeedback(op){
 function privacy(){
  const part=(head,body)=>`<p><strong>${t(head)}</strong> ${t(body)}</p>`
  dialog(t('Privacidad y aviso'),`<p><strong>${t('Quién responde.')}</strong> ${esc(contact.name||brandName())}${contact.mail?', '+esc(contact.mail):''}. ${t('Es un proyecto personal, sin publicidad ni ventas.')}</p>
- ${part('Qué guardamos.','Las paradas que marcas se quedan en esta pestaña y se borran al cerrarla. No hay cuentas, cookies ni analítica.')}
+ ${part('Qué guardamos.','Pasear es gratis y sin cuenta, y las paradas que marcas se borran al cerrar la pestaña. Tus favoritos y los planes que guardes quedan en este navegador (localStorage). Si creas una cuenta opcional para personalizar, guardamos tu correo y el hash de tu contraseña, copiamos tus favoritos en ella y usamos una cookie técnica de sesión (ot_session, HttpOnly, 30 días). En aportaciones públicas y en intentos de entrar o registrarse guardamos un hash de tu IP (y del correo al entrar), solo contra spam y abusos. Sin analítica de terceros ni publicidad.')}
  ${part('Si aportas algo.','Guardamos el texto, el idioma, la fuente y la firma que escribas, para revisarlo y publicarlo. Tu dirección IP solo se usa, transformada, para limitar el abuso durante un día. Puedes pedir que lo borremos.')}
  ${part('Quién recibe datos técnicos.','El alojamiento recibe tu dirección IP, como cualquier web. Si activas las calles, OpenStreetMap recibe tu IP y la zona del mapa que miras.')}
  ${part('Tu ubicación.','Solo se usa si pulsas ◎. No se guarda y desaparece al cerrar. Si pides una ruta a pie, tu posición y el destino se envían a routing.openstreetmap.de, de la asociación FOSSGIS, que los registra.')}
