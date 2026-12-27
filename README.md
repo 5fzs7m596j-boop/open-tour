@@ -89,7 +89,7 @@ npx wrangler d1 migrations apply open-tour --remote
 npm run deploy
 ```
 
-Las migraciones `0003` (fotos de Múnich a 960 px) y `0004` (textos nuevos de la interfaz y aviso de privacidad) solo tocan datos ya sembrados y se pueden repetir.
+Las migraciones `0003` (fotos de Múnich a 960 px), `0004` (textos nuevos de la interfaz y aviso de privacidad) y `0005` (resto de textos de la interfaz en los cinco idiomas, sin pisar lo editado en D1) solo tocan datos ya sembrados y se pueden repetir.
 
 Después, si la lista de espera ya tenía correos de antes del cifrado, ábrela una vez en `/admin`: al leerla se cifran.
 
@@ -103,6 +103,13 @@ Después, si la lista de espera ya tenía correos de antes del cifrado, ábrela 
 - Las fotos de Wikimedia Commons se piden a 500 px en móvil y 960 px en pantallas anchas.
 - `/moderar/` revisa historias y traducciones enviadas por cualquiera.
 - `/admin` crea, edita, publica, archiva, consulta el historial y muestra la lista de espera.
+- La guía, `/cuenta/`, `/traducir/` y las páginas para buscadores responden en el idioma de la dirección (`/de/cuenta/`, por ejemplo). `/admin` y `/moderar/` están en español.
+- `/llms.txt` y `/sitemap.xml` usan `OT_SITE` y, si está vacío, la dirección desde la que se piden.
+- `/favicon.ico`, `/apple-touch-icon.png`, `/manifest.webmanifest` y las etiquetas OpenGraph sirven para pestañas, pantalla de inicio y enlaces compartidos.
+
+## Sin conexión
+
+`/sw.js` (desde `apps/walk/site-sw.js`) guarda las portadas, los textos de interfaz y las ciudades que se han abierto. Pide primero a la red y usa la copia si falla, responde con error del servidor o tarda más de 4 segundos. Las fuentes y las imágenes salen de la copia y se refrescan por detrás. Nunca intercepta cuentas, favoritos, planes, `/admin`, `/moderar/` ni las calles del mapa.
 
 ## API
 
@@ -123,7 +130,7 @@ Administración, con `Authorization: Bearer` y `OT_ADMIN_TOKEN`: `/api/v1/admin/
 npm test
 ```
 
-Las pruebas cubren el hash de contraseñas, el esquema y el seed de las 4 ciudades, la API pública, las cuentas, los tours personales, `/admin`, el buzón, las rutas y la seguridad (cabeceras, CORS, 404, redirección a HTTPS, límites de acceso, herramientas sin HTML interpretado y cifrado de la lista de espera). `tests/ux.test.mjs` cubre la preferencia de calles, `/cuenta/`, la sincronización de favoritos y planes, las fuentes en las páginas de lugar y las fotos. `tests/routes.test.mjs` recorre los enlaces, el sitemap y los `hreflang` de las 4 ciudades en los 6 idiomas, y las direcciones de `content/urls.json`.
+Las pruebas cubren el hash de contraseñas, el esquema y el seed de las 4 ciudades, la API pública, las cuentas, los tours personales, `/admin`, el buzón, las rutas y la seguridad (cabeceras, CORS, 404, redirección a HTTPS, límites de acceso, herramientas sin HTML interpretado y cifrado de la lista de espera). `tests/ux.test.mjs` cubre la preferencia de calles, `/cuenta/`, la sincronización de favoritos y planes, las fuentes en las páginas de lugar y las fotos. `tests/idiomas.test.mjs` cubre los textos traducidos, `/llms.txt`, el sitemap sin `OT_SITE`, los iconos, el manifiesto y el service worker. `tests/routes.test.mjs` recorre los enlaces, el sitemap y los `hreflang` de las 4 ciudades en los 6 idiomas, y las direcciones de `content/urls.json`.
 
 ## Derechos
 
