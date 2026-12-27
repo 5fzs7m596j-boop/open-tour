@@ -15,11 +15,63 @@ function isAssetPath(path) {
   return /\.(?:js|mjs|css|png|jpe?g|webp|svg|ico|woff2|webmanifest|txt|json|map)$/i.test(path)
 }
 
+const ASSET_TYPES = new Map(Object.entries({
+  html: 'text/html; charset=utf-8',
+  js: 'application/javascript; charset=utf-8',
+  mjs: 'application/javascript; charset=utf-8',
+  css: 'text/css; charset=utf-8',
+  json: 'application/json; charset=utf-8',
+  webmanifest: 'application/manifest+json; charset=utf-8',
+  ico: 'image/x-icon',
+  svg: 'image/svg+xml',
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  webp: 'image/webp',
+  xml: 'application/xml; charset=utf-8',
+  txt: 'text/plain; charset=utf-8',
+  woff2: 'font/woff2'
+}))
+
+// Browsers keep the stored Content-Type through a 304, so a copy cached with a wrong one only heals
+// if its ETag stops matching. Pages and the files nosniff blocks carry this mark on theirs.
+const ETAG_MARK = '-t1'
+const MARKED = new Set(['html', 'js', 'mjs', 'css', 'ico'])
+
+// ASSETS only knows its own ETags: it gets back the marked ones, without the mark.
+function unmarked(request) {
+  const sent = request.headers.get('If-None-Match')
+  if (sent === null) return request
+  const ours = sent.split(',').filter(tag => tag.includes(`${ETAG_MARK}"`)).map(tag => tag.replace(`${ETAG_MARK}"`, '"'))
+  const headers = new Headers(request.headers)
+  if (ours.length) headers.set('If-None-Match', ours.join(','))
+  else headers.delete('If-None-Match')
+  return new Request(request, {headers})
+}
+
+// Assets uploaded through the API without a MIME part arrive untyped or as text/plain, and nosniff
+// stops the browser from guessing. The type comes from the path asked for; extensionless ones are pages.
+async function fetchAsset(env, request, input) {
+  const name = new URL(request.url).pathname.split('/').pop()
+  const extension = name.includes('.') ? name.split('.').pop().toLowerCase() : 'html'
+  const marked = MARKED.has(extension)
+  const asset = await env.ASSETS.fetch(marked && input === request ? unmarked(request) : input)
+  if (!asset.ok && asset.status !== 304) return asset
+  const headers = new Headers(asset.headers)
+  const etag = headers.get('ETag')
+  if (marked && etag) headers.set('ETag', etag.replace(/"$/, `${ETAG_MARK}"`))
+  const type = ASSET_TYPES.get(extension)
+  const current = headers.get('Content-Type')?.split(';')[0].trim().toLowerCase()
+  const usable = current && current !== 'application/octet-stream' && (current !== 'text/plain' || extension === 'txt')
+  if (asset.ok && type && !usable) headers.set('Content-Type', type)
+  return new Response(asset.body, {status: asset.status, statusText: asset.statusText, headers})
+}
+
 async function spa(env, request, lang = 'es') {
   const url = new URL(request.url)
-  const asset = await env.ASSETS.fetch(new URL(lang === 'es' ? '/index.html' : `/${lang}/index.html`, url.origin))
+  const asset = await fetchAsset(env, request, new URL(lang === 'es' ? '/index.html' : `/${lang}/index.html`, url.origin))
   if (asset.ok) return withHomeMeta(env, request, asset, lang)
-  return withHomeMeta(env, request, await env.ASSETS.fetch(new URL('/index.html', url.origin)), 'es')
+  return withHomeMeta(env, request, await fetchAsset(env, request, new URL('/index.html', url.origin)), 'es')
 }
 
 // The built page does not know its domain or brand: the sharing tags are written as it is served.
@@ -119,14 +171,14 @@ export default {
       }
 
       if (path === '/admin' || path === '/admin/') {
-        return applySiteHeaders(await env.ASSETS.fetch(new URL('/admin/index.html', url.origin)), env, request)
+        return applySiteHeaders(await fetchAsset(env, request, new URL('/admin/index.html', url.origin)), env, request)
       }
       if (path === '/moderar' || path === '/moderar/') {
-        return applySiteHeaders(await env.ASSETS.fetch(new URL('/moderar/index.html', url.origin)), env, request)
+        return applySiteHeaders(await fetchAsset(env, request, new URL('/moderar/index.html', url.origin)), env, request)
       }
       // The account and translation pages also answer under each language prefix.
       if (/^(\/(en|fr|de|it|pt))?\/(cuenta|traducir)$/.test(path)) {
-        return publicPage(await env.ASSETS.fetch(new URL(path + '/index.html', url.origin)))
+        return publicPage(await fetchAsset(env, request, new URL(path + '/index.html', url.origin)))
       }
 
       if (path === '/' || path === '/index.html') return publicPage(await spa(env, request, 'es'))
@@ -138,7 +190,7 @@ export default {
         if (seo) return publicPage(seo)
       }
 
-      const asset = cacheAsset(path, await env.ASSETS.fetch(request))
+      const asset = cacheAsset(path, await fetchAsset(env, request, request))
       if (asset.status === 404 && request.headers.get('Accept')?.includes('text/html')) return publicPage(notFound(env, path))
       return applySiteHeaders(asset, env, request)
     } catch (err) {
