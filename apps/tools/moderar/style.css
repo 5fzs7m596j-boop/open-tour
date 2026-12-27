@@ -1,0 +1,4 @@
+body{font:16px/1.45 Barlow,system-ui,sans-serif;max-width:820px;margin:auto;padding:20px;color:#17211e}
+article{border:1px solid #d5dbd8;border-radius:10px;padding:12px;margin:12px 0}
+textarea,input,select,button{font:inherit}
+button{background:#1d4e9e;color:#fff;border:0;border-radius:8px;padding:8px 12px;margin-right:6px}
