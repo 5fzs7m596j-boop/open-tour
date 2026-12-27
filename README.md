@@ -4,7 +4,7 @@ Paseos a pie gratuitos por ciudades, con historias, leyendas y sus fuentes. Se a
 
 La aplicación corre en **Cloudflare Workers** con **Static Assets** y **D1**. El contenido editorial (ciudades, lugares, tours, relatos, traducciones, fuentes, fotos y el buzón) vive en D1. No hace falta un pull request para corregir un texto: se edita en `/admin`.
 
-El paseo preparado, el mapa, las visitas de la sesión y la lista local **Quiero ir** funcionan sin registro. Quien quiera personalizar o sincronizar un itinerario puede crear una cuenta.
+El paseo preparado, el mapa, las visitas de la sesión y la lista local **Quiero ir** funcionan sin registro. Quien quiera personalizar un itinerario, o tener sus favoritos y planes en varios dispositivos, puede crear una cuenta.
 
 ## Verlo en local
 
@@ -89,13 +89,18 @@ npx wrangler d1 migrations apply open-tour --remote
 npm run deploy
 ```
 
+Las migraciones `0003` (fotos de Múnich a 960 px) y `0004` (textos nuevos de la interfaz y aviso de privacidad) solo tocan datos ya sembrados y se pueden repetir.
+
 Después, si la lista de espera ya tenía correos de antes del cifrado, ábrela una vez en `/admin`: al leerla se cifran.
 
 ## Uso público
 
 - `/` elige ciudad y paseo.
-- El mapa carga calles de OpenStreetMap solo si la persona lo acepta, y solo bajo HTTP local o HTTPS.
+- El mapa carga calles de OpenStreetMap solo si la persona lo acepta, y solo bajo HTTP local o HTTPS. La elección (sí o no) se guarda en el navegador y se cambia en el menú •••.
 - Las visitas se marcan en la pestaña. **Quiero ir** se guarda en el navegador por identificador estable (`segovia:azoguejo`) y no se mezcla con lo ya visto.
+- `/cuenta/` crea la cuenta, entra, sale y lista los favoritos. Con sesión, los favoritos se fusionan una vez con los del navegador y después solo viajan los cambios; los planes personalizados se guardan en la cuenta. Sin conexión o con la sesión caducada quedan en `localStorage` y suben al volver.
+- Cada relato de las páginas de lugar muestra sus fuentes.
+- Las fotos de Wikimedia Commons se piden a 500 px en móvil y 960 px en pantallas anchas.
 - `/moderar/` revisa historias y traducciones enviadas por cualquiera.
 - `/admin` crea, edita, publica, archiva, consulta el historial y muestra la lista de espera.
 
@@ -108,7 +113,7 @@ Lectura pública, cacheable, solo contenido `published`:
 - `GET /api/v1/tours/:id`
 - `GET /api/v1/export/:city`
 
-Cuentas: `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `POST /api/v1/auth/logout`, `GET /api/v1/auth/session`, `GET|POST /api/v1/me/tours`, `GET|PUT /api/v1/me/favorites`, `POST /api/v1/beta/waitlist`.
+Cuentas: `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `POST /api/v1/auth/logout`, `GET /api/v1/auth/session`, `GET|POST /api/v1/me/tours`, `GET /api/v1/me/tours/:id`, `GET|POST|PUT /api/v1/me/favorites` (`POST` envía `{add, remove}`; `PUT` sustituye la lista), `POST /api/v1/beta/waitlist`.
 
 Administración, con `Authorization: Bearer` y `OT_ADMIN_TOKEN`: `/api/v1/admin/*`. `GET /api/v1/admin/waitlist` devuelve la lista de espera con los correos descifrados.
 
@@ -118,7 +123,7 @@ Administración, con `Authorization: Bearer` y `OT_ADMIN_TOKEN`: `/api/v1/admin/
 npm test
 ```
 
-Las pruebas cubren el hash de contraseñas, el esquema y el seed de las 4 ciudades, la API pública, las cuentas, los tours personales, `/admin`, el buzón, las rutas y la seguridad (cabeceras, CORS, 404, redirección a HTTPS, límites de acceso, herramientas sin HTML interpretado y cifrado de la lista de espera). `tests/routes.test.mjs` recorre los enlaces, el sitemap y los `hreflang` de las 4 ciudades en los 6 idiomas, y las direcciones de `content/urls.json`.
+Las pruebas cubren el hash de contraseñas, el esquema y el seed de las 4 ciudades, la API pública, las cuentas, los tours personales, `/admin`, el buzón, las rutas y la seguridad (cabeceras, CORS, 404, redirección a HTTPS, límites de acceso, herramientas sin HTML interpretado y cifrado de la lista de espera). `tests/ux.test.mjs` cubre la preferencia de calles, `/cuenta/`, la sincronización de favoritos y planes, las fuentes en las páginas de lugar y las fotos. `tests/routes.test.mjs` recorre los enlaces, el sitemap y los `hreflang` de las 4 ciudades en los 6 idiomas, y las direcciones de `content/urls.json`.
 
 ## Derechos
 

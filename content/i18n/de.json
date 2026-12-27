@@ -62,7 +62,7 @@
   "Acceso.": "Zugang.",
   "Fuente": "Quelle",
   "Qué guardamos.": "Was wir speichern.",
-  "Pasear es gratis y sin cuenta, y las paradas que marcas se borran al cerrar la pestaña. Tus favoritos y los planes que guardes quedan en este navegador (localStorage). Si creas una cuenta opcional para personalizar, guardamos tu correo y el hash de tu contraseña, copiamos tus favoritos en ella y usamos una cookie técnica de sesión (ot_session, HttpOnly, 30 días). En aportaciones públicas y en intentos de entrar o registrarse guardamos un hash de tu IP (y del correo al entrar), solo contra spam y abusos. Sin analítica de terceros ni publicidad.": "Spazieren ist kostenlos und ohne Konto, und die markierten Halte verschwinden, wenn du den Tab schließt. Deine Favoriten und gespeicherten Pläne bleiben in diesem Browser (localStorage). Wenn du zum Anpassen ein freiwilliges Konto anlegst, speichern wir deine E-Mail-Adresse und einen Hash deines Passworts, übernehmen deine Favoriten in das Konto und setzen ein technisches Sitzungs-Cookie (ot_session, HttpOnly, 30 Tage). Bei öffentlichen Beiträgen und bei Anmelde- oder Registrierungsversuchen speichern wir einen Hash deiner IP-Adresse (beim Anmelden auch der E-Mail-Adresse), nur gegen Spam und Missbrauch. Keine Analyse durch Dritte und keine Werbung.",
+  "Pasear es gratis y sin cuenta, y las paradas que marcas se borran al cerrar la pestaña. Tus favoritos, los planes que guardes y si quieres ver las calles quedan en este navegador (localStorage). Si creas una cuenta opcional para personalizar, guardamos tu correo y el hash de tu contraseña, copiamos en ella tus favoritos y tus planes y usamos una cookie técnica de sesión (ot_session, HttpOnly, 30 días). En aportaciones públicas y en intentos de entrar o registrarse guardamos un hash de tu IP (y del correo al entrar), solo contra spam y abusos. Sin analítica de terceros ni publicidad.": "Spazieren ist kostenlos und ohne Konto, und die markierten Halte verschwinden, wenn du den Tab schließt. Deine Favoriten, gespeicherten Pläne und ob du die Straßen sehen willst, bleiben in diesem Browser (localStorage). Wenn du zum Anpassen ein freiwilliges Konto anlegst, speichern wir deine E-Mail-Adresse und einen Hash deines Passworts, übernehmen deine Favoriten und Pläne in das Konto und setzen ein technisches Sitzungs-Cookie (ot_session, HttpOnly, 30 Tage). Bei öffentlichen Beiträgen und bei Anmelde- oder Registrierungsversuchen speichern wir einen Hash deiner IP-Adresse (beim Anmelden auch der E-Mail-Adresse), nur gegen Spam und Missbrauch. Keine Analyse durch Dritte und keine Werbung.",
   "Si aportas algo.": "Wenn du etwas beiträgst.",
   "Guardamos el texto, el idioma, la fuente y la firma que escribas, para revisarlo y publicarlo. Tu dirección IP solo se usa, transformada, para limitar el abuso durante un día. Puedes pedir que lo borremos.": "Wir speichern Text, Sprache, Quelle und Namen, wie du sie eingibst, um sie zu prüfen und zu veröffentlichen. Deine IP-Adresse dient nur in umgewandelter Form einen Tag lang zum Schutz vor Missbrauch. Du kannst die Löschung verlangen.",
   "Quién recibe datos técnicos.": "Wer technische Daten erhält.",
@@ -102,7 +102,6 @@
   "Ver calles": "Straßen zeigen",
   "Posiciones aproximadas": "Ungefähre Positionen",
   "¿Cargar calles de OpenStreetMap?": "Straßen von OpenStreetMap laden?",
-  "El servicio recibe tu IP y la zona visible, no tu ubicación. Tu elección vale hasta que cierres o recargues la guía.": "Der Dienst erhält deine IP und den sichtbaren Ausschnitt, nicht deinen Standort. Die Wahl gilt, bis du den Stadtführer schließt oder neu lädst.",
   "Activar calles": "Straßen einschalten",
   "Seguir sin calles": "Ohne Straßen weiter",
   "Visitada": "Besucht",
@@ -278,6 +277,13 @@
   "Siglos XIX a XXI": "19. bis 21. Jahrhundert",
   "Tradición oral": "Mündliche Überlieferung",
   "Transformación urbana": "Stadt im Wandel",
-  "Época romana": "Römerzeit"
+  "Época romana": "Römerzeit",
+  "El servicio recibe tu IP y la zona visible, no tu ubicación. Tu elección se guarda en este navegador y puedes cambiarla en el menú.": "Der Dienst erhält deine IP und den sichtbaren Ausschnitt, nicht deinen Standort. Deine Wahl wird in diesem Browser gespeichert, und du kannst sie im Menü ändern.",
+  "Calles de OpenStreetMap": "Straßen von OpenStreetMap",
+  "Preguntar antes de cargarlas": "Vor dem Laden fragen",
+  "Cargarlas siempre": "Immer laden",
+  "No cargarlas": "Nicht laden",
+  "Mi cuenta y favoritos": "Mein Konto und Favoriten",
+  "Sesión cerrada. Estás en el tour libre.": "Abgemeldet. Du bist auf dem freien Spaziergang."
  }
 }

@@ -19,7 +19,8 @@ test('a database seeded with the old privacy notice gets the new one', () => {
   for (const code of ['en', 'fr', 'de', 'it', 'pt']) {
     const {strings} = JSON.parse(readFileSync(new URL(`../content/i18n/${code}.json`, import.meta.url), 'utf8'))
     const found = rows.filter(r => r.locale === code)
-    assert.equal(found.length, 2)
+    assert.equal(found.length, 9, code)
+    assert.equal(found.filter(r => r.key.startsWith('Pasear es gratis')).length, 1, code)
     for (const row of found) assert.equal(row.value, strings[row.key], code)
   }
 })

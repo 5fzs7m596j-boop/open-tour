@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto'
 import {readdirSync, readFileSync, writeFileSync, mkdirSync} from 'node:fs'
 import {dirname, join} from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {photoLarge} from '../packages/core/photos.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const pilots = join(root, 'content/pilots')
@@ -117,7 +118,7 @@ for (const [origin, shots] of Object.entries(photos.photos || {})) {
   const local = PHOTO_MAP[origin]
   if (!local) continue
   shots.forEach((shot, i) => {
-    const file = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(shot.title) + '?width=1200'
+    const file = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(shot.title) + '?width=' + photoLarge
     lines.push(`INSERT INTO photos (id,city_id,poi_id,origin_id,title,author,license,license_url,source_url,file_url,label,caption,position,consulted_on,status) VALUES (${[
       `munich:foto:${local}:${i + 1}`, 'munich', sid('munich', local), origin, shot.title, shot.author, shot.license,
       shot.url, shot.source, file, shot.label, shot.caption, i + 1, photos.consulted, 'published'

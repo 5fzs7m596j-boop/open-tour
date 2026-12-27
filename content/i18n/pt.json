@@ -62,7 +62,7 @@
   "Acceso.": "Acesso.",
   "Fuente": "Fonte",
   "Qué guardamos.": "O que guardamos.",
-  "Pasear es gratis y sin cuenta, y las paradas que marcas se borran al cerrar la pestaña. Tus favoritos y los planes que guardes quedan en este navegador (localStorage). Si creas una cuenta opcional para personalizar, guardamos tu correo y el hash de tu contraseña, copiamos tus favoritos en ella y usamos una cookie técnica de sesión (ot_session, HttpOnly, 30 días). En aportaciones públicas y en intentos de entrar o registrarse guardamos un hash de tu IP (y del correo al entrar), solo contra spam y abusos. Sin analítica de terceros ni publicidad.": "Passear é grátis e sem conta, e as paragens que marca apagam-se ao fechar o separador. Os favoritos e os planos que guardar ficam neste navegador (localStorage). Se criar uma conta opcional para personalizar, guardamos o seu e-mail e o hash da palavra-passe, copiamos os favoritos para a conta e usamos um cookie técnico de sessão (ot_session, HttpOnly, 30 dias). Nas contribuições públicas e nas tentativas de entrar ou criar conta guardamos um hash do seu IP (e do e-mail ao entrar), apenas contra spam e abusos. Sem estatísticas de terceiros nem publicidade.",
+  "Pasear es gratis y sin cuenta, y las paradas que marcas se borran al cerrar la pestaña. Tus favoritos, los planes que guardes y si quieres ver las calles quedan en este navegador (localStorage). Si creas una cuenta opcional para personalizar, guardamos tu correo y el hash de tu contraseña, copiamos en ella tus favoritos y tus planes y usamos una cookie técnica de sesión (ot_session, HttpOnly, 30 días). En aportaciones públicas y en intentos de entrar o registrarse guardamos un hash de tu IP (y del correo al entrar), solo contra spam y abusos. Sin analítica de terceros ni publicidad.": "Passear é grátis e sem conta, e as paragens que marca apagam-se ao fechar o separador. Os favoritos, os planos que guardar e se quer ver as ruas ficam neste navegador (localStorage). Se criar uma conta opcional para personalizar, guardamos o seu e-mail e o hash da palavra-passe, copiamos os favoritos e os planos para a conta e usamos um cookie técnico de sessão (ot_session, HttpOnly, 30 dias). Nas contribuições públicas e nas tentativas de entrar ou criar conta guardamos um hash do seu IP (e do e-mail ao entrar), apenas contra spam e abusos. Sem estatísticas de terceiros nem publicidade.",
   "Si aportas algo.": "Se contribuir.",
   "Guardamos el texto, el idioma, la fuente y la firma que escribas, para revisarlo y publicarlo. Tu dirección IP solo se usa, transformada, para limitar el abuso durante un día. Puedes pedir que lo borremos.": "Guardamos o texto, a língua, a fonte e a assinatura que escrever, para rever e publicar. O seu endereço IP só é usado, transformado, para limitar abusos durante um dia. Pode pedir que apaguemos tudo.",
   "Quién recibe datos técnicos.": "Quem recebe dados técnicos.",
@@ -102,7 +102,6 @@
   "Ver calles": "Ver ruas",
   "Posiciones aproximadas": "Posições aproximadas",
   "¿Cargar calles de OpenStreetMap?": "Carregar as ruas do OpenStreetMap?",
-  "El servicio recibe tu IP y la zona visible, no tu ubicación. Tu elección vale hasta que cierres o recargues la guía.": "O serviço recebe o seu IP e a zona visível, não a sua localização. A escolha vale até fechar ou recarregar o guia.",
   "Activar calles": "Ativar ruas",
   "Seguir sin calles": "Continuar sem ruas",
   "Visitada": "Visitada",
@@ -278,6 +277,13 @@
   "Siglos XIX a XXI": "Séculos XIX a XXI",
   "Tradición oral": "Tradição oral",
   "Transformación urbana": "Transformação urbana",
-  "Época romana": "Época romana"
+  "Época romana": "Época romana",
+  "El servicio recibe tu IP y la zona visible, no tu ubicación. Tu elección se guarda en este navegador y puedes cambiarla en el menú.": "O serviço recebe o seu IP e a zona visível, não a sua localização. A sua escolha fica guardada neste navegador e pode mudá-la no menu.",
+  "Calles de OpenStreetMap": "Ruas do OpenStreetMap",
+  "Preguntar antes de cargarlas": "Perguntar antes de as carregar",
+  "Cargarlas siempre": "Carregar sempre",
+  "No cargarlas": "Não carregar",
+  "Mi cuenta y favoritos": "A minha conta e favoritos",
+  "Sesión cerrada. Estás en el tour libre.": "Sessão terminada. Está no passeio livre."
  }
 }

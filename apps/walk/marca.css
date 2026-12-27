@@ -19,5 +19,5 @@ button,select,input,.primary,textarea{border-radius:9px}nav,nav button{border-ra
 .want.on{border-color:#1d4e9e;color:#1d4e9e}
 .photos{display:grid;gap:10px;margin:0 0 12px}.photos img{width:100%;border-radius:10px;display:block}.photos figcaption{font-size:13px;color:#566560}
 .people{border-top:1px solid #d5dbd8;margin-top:18px}.people article{border-left:4px solid #1d4e9e;padding:2px 0 2px 12px;margin:14px 0}.people h3{font:600 21px/1.1 "Barlow Condensed",Barlow,sans-serif;margin:0}
-dialog input.full,#stWhere,#langHere{border:1px solid #76847e;margin:4px 0 12px;width:100%;font-weight:400}dialog label{font-weight:600}dialog .consent{font-weight:400}.consent input{width:24px;height:24px;min-height:24px;flex:none}
+dialog input.full,#stWhere,#langHere,#streetsPref{border:1px solid #76847e;margin:4px 0 12px;width:100%;font-weight:400}dialog label{font-weight:600}dialog .consent{font-weight:400}.consent input{width:24px;height:24px;min-height:24px;flex:none}
 [dir=rtl] #walk,[dir=rtl] .info,[dir=rtl] dialog,[dir=rtl] .intro,[dir=rtl] .tour{text-align:right}

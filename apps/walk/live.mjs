@@ -1,20 +1,45 @@
-// Arranque contra la API, favoritos «Quiero ir» y cuentas reales.
-const WANT_KEY='ot-quiero-ir-v1'
+// Arranque contra la API, favoritos «Quiero ir», planes y cuentas reales.
+import {start,reconcile} from '../../packages/core/walk.mjs'
+import {readWants,toggleWantStored,syncWants,releaseWants,wantSender} from '../../packages/io/favorites.mjs'
+import {planStops,planState,findPlan,keepPlanStored,pushPlans,syncPlans,planSender} from '../../packages/io/plans.mjs'
+import {photoAt,photoSmall,photoLarge} from '../../packages/core/photos.mjs'
 const brandName=()=>window.OT_BRAND||'Freeselftour'
-function wantList(){try{return JSON.parse(localStorage.getItem(WANT_KEY)||'[]')}catch{return []}}
-function saveWant(ids){try{localStorage.setItem(WANT_KEY,JSON.stringify([...new Set(ids)]))}catch{}}
+const webFetch=(...args)=>fetch(...args)
+const wantsOut=wantSender(webFetch),plansOut=planSender(webFetch)
 function stablePoi(id){return data?.meta?.key&&id?data.meta.key+':'+id:id}
-function wants(id){return wantList().includes(stablePoi(id))}
+function wants(id){return readWants(storage).includes(stablePoi(id))}
 function toggleWant(id){
-  const key=stablePoi(id), ids=wantList()
-  saveWant(ids.includes(key)?ids.filter(x=>x!==key):ids.concat(key))
-  if(account) syncFavorites()
+  toggleWantStored(storage,stablePoi(id))
+  if(account)syncWants(storage,account,wantsOut)
 }
-async function syncFavorites(){
-  try{
-    await fetch('/api/v1/me/favorites',{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({favorites:wantList()})})
-  }catch{}
+function paintWants(){for(const b of document.querySelectorAll('[data-want]'))b.outerHTML=wantButton(b.dataset.want)}
+// The plan of the open walk as the reader state, or null if this account has none.
+function planRow(model){
+  if(!account||model.owner!==account)return null
+  const plan=findPlan(storage,account,data.meta.key,data.meta.key+':'+model.route.id)
+  const fitted=plan&&reconcile(model,planState(plan.stops))
+  if(!fitted)return null
+  const last=memory.get(model.key)?.state.selected
+  if(fitted.state.order.includes(last))fitted.state.selected=last
+  return {state:fitted.state,saved:false,plan:true}
 }
+function keepPlan(model,now){
+  if(!account||model.owner!==account)return
+  const plan={user:account,cityId:data.meta.key,baseTourId:data.meta.key+':'+model.route.id,locale:data.locale,title:model.route.title,stops:planStops(data.meta.key,now)}
+  if(keepPlanStored(storage,plan,planStops(data.meta.key,start(model)),Date.now()))pushPlans(storage,account,plansOut)
+}
+async function syncAccount(){
+  if(!account)return
+  const user=account
+  await Promise.all([syncWants(storage,user,wantsOut).then(paintWants),syncPlans(storage,user,plansOut)])
+}
+// Sends what is still pending while the session cookie is valid, then closes it.
+async function signOut(){
+  if(account){await Promise.all([syncWants(storage,account,wantsOut),pushPlans(storage,account,plansOut)]);releaseWants(storage,account)}
+  await fetch('/api/v1/auth/logout',{method:'POST',credentials:'include'}).catch(()=>{})
+}
+window.addEventListener('online',()=>syncAccount())
+window.addEventListener('pageshow',e=>{if(e.persisted)refreshSession().then(syncAccount)})
 function wantButton(id){
   const on=wants(id)
   return `<button type="button" class="want ${on?'on':''}" data-want="${esc(id)}" aria-pressed="${on}">${on?'♥ Quiero ir':'♡ Quiero ir'}</button>`
@@ -22,7 +47,7 @@ function wantButton(id){
 function photoBox(id){
   const photos=place(id)?.photos||[]
   if(!photos.length)return ''
-  return `<div class="photos">${photos.map(ph=>`<figure><img src="${esc(ph.file)}" alt="${esc(ph.caption||ph.title||'')}" loading="lazy"><figcaption>${esc(ph.caption||'')} · ${esc(ph.author||'')} · <a href="${esc(ph.licenseUrl||ph.source)}" target="_blank" rel="noreferrer noopener">${esc(ph.license||'')}</a></figcaption></figure>`).join('')}</div>`
+  return `<div class="photos">${photos.map(ph=>`<figure><picture><source media="(max-width: 600px)" srcset="${esc(photoAt(ph.file,photoSmall))}"><img src="${esc(photoAt(ph.file,photoLarge))}" alt="${esc(ph.caption||ph.title||'')}" loading="lazy" decoding="async"></picture><figcaption>${esc(ph.caption||'')} · ${esc(ph.author||'')} · <a href="${esc(ph.licenseUrl||ph.source)}" target="_blank" rel="noreferrer noopener">${esc(ph.license||'')}</a></figcaption></figure>`).join('')}</div>`
 }
 
 document.addEventListener('click',e=>{
@@ -52,7 +77,8 @@ function accountForm(mode){
   dialog(mode==='register'?'Crear cuenta':'Entrar',`
     <p>El paseo preparado sigue siendo libre. La cuenta sirve para personalizar y sincronizar tu plan.</p>
     <label>Correo<input id="accEmail" class="full" type="email" autocomplete="username"></label>
-    <label>Contraseña<input id="accPass" class="full" type="password" autocomplete="${mode==='register'?'new-password':'current-password'}"></label>
+    <label>Contraseña<input id="accPass" class="full" type="password" minlength="10" autocomplete="${mode==='register'?'new-password':'current-password'}"></label>
+    ${mode==='register'?'<small>Mínimo 10 caracteres.</small>':''}
     ${mode==='register'&&invite?'<label>Invitación<input id="accInvite" class="full"></label>':''}
     <p id="accStatus" role="status"></p>
     ${btn(mode==='register'?'doregister':'dologin',mode==='register'?'Crear cuenta':'Entrar','','primary full')}
@@ -67,11 +93,16 @@ async function submitAuth(mode){
     const j=await r.json().catch(()=>({}))
     if(!r.ok){out.textContent=j.error||'No se pudo entrar';return}
     await refreshSession()
+    await syncAccount()
     const intent=pendingIntent
+    // Cleared first: closing the window with a pending intent means the reader gave it up.
+    pendingIntent=null
     closeModal()
-    if(intent){
-      bindProfile(account.id||'user',true)
-      if(intent.op)perform(intent.op,intent.id)
+    if(intent&&account){
+      bindProfile(account,true)
+      const changed=['toggle','add'].includes(intent.op)&&state.order.includes(intent.id)!==intent.had
+      if(changed)plan()
+      else if(intent.op)perform(intent.op,intent.id)
     }
     message('Sesión abierta')
   }catch{out.textContent='No se pudo entrar'}
@@ -108,6 +139,8 @@ async function bootLive(){
     people:[]
   }))
   await refreshSession()
+  // Before the first walk opens, so a plan made on another device is already there. A slow network does not hold the guide.
+  await Promise.race([syncAccount(),new Promise(done=>setTimeout(done,4000))])
   if(pub){$('langBox').innerHTML=languageMenu('lang');bindLanguage('lang')}
   openAddress();opened=true
 }

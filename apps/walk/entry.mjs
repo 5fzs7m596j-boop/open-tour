@@ -132,19 +132,20 @@ function bindProfile(profile,resuming=false){
  memory.set(w.key,{state,saved})
  account=profile
  const model=scopeWalk(catalog(data,w.route.id),profile)
- const row=memory.get(model.key)||loadState(model,storage,Date.now())
+ const row=planRow(model)||memory.get(model.key)||loadState(model,storage,Date.now())
  if(expired.delete(model.key))row.warning='El progreso guardado caducó.'
- w=model;state=row.saved||memory.has(w.key)?row.state:before
+ w=model;state=row.saved||row.plan||memory.has(w.key)?row.state:before
  if(!resuming&&state.order.includes(before.selected))state={...state,selected:before.selected}
  previous=null;saved=row.saved;render(true)
  if(row.warning)message(row.warning)
- else if(!row.saved&&!memory.has(w.key)&&(older=findOlder(w,storage,Date.now()))){offerOlder();return 'older'}
+ else if(!row.saved&&!row.plan&&!memory.has(w.key)&&(older=findOlder(w,storage,Date.now()))){offerOlder();return 'older'}
  return row.warning
 }
 function leaveProfile(){
- memory.set(w.key,{state,saved})
+ if(w)memory.set(w.key,{state,saved})
  account=null;pendingIntent=null;previous=null;closeModal()
- choose(w.route.id);$('profileExit').hidden=true;message('Sesión ficticia cerrada. Estás en el tour libre.')
+ if(w&&!document.body.classList.contains('landing'))choose(w.route.id)
+ $('profileExit').hidden=true;message(t('Sesión cerrada. Estás en el tour libre.'))
 }
 function resumeIntent(profile){
  const t=pendingIntent;pendingIntent=null
@@ -202,7 +203,7 @@ async function sendFeedback(op){
 function privacy(){
  const part=(head,body)=>`<p><strong>${t(head)}</strong> ${t(body)}</p>`
  dialog(t('Privacidad y aviso'),`<p><strong>${t('Quién responde.')}</strong> ${esc(contact.name||brandName())}${contact.mail?', '+esc(contact.mail):''}. ${t('Es un proyecto personal, sin publicidad ni ventas.')}</p>
- ${part('Qué guardamos.','Pasear es gratis y sin cuenta, y las paradas que marcas se borran al cerrar la pestaña. Tus favoritos y los planes que guardes quedan en este navegador (localStorage). Si creas una cuenta opcional para personalizar, guardamos tu correo y el hash de tu contraseña, copiamos tus favoritos en ella y usamos una cookie técnica de sesión (ot_session, HttpOnly, 30 días). En aportaciones públicas y en intentos de entrar o registrarse guardamos un hash de tu IP (y del correo al entrar), solo contra spam y abusos. Sin analítica de terceros ni publicidad.')}
+ ${part('Qué guardamos.','Pasear es gratis y sin cuenta, y las paradas que marcas se borran al cerrar la pestaña. Tus favoritos, los planes que guardes y si quieres ver las calles quedan en este navegador (localStorage). Si creas una cuenta opcional para personalizar, guardamos tu correo y el hash de tu contraseña, copiamos en ella tus favoritos y tus planes y usamos una cookie técnica de sesión (ot_session, HttpOnly, 30 días). En aportaciones públicas y en intentos de entrar o registrarse guardamos un hash de tu IP (y del correo al entrar), solo contra spam y abusos. Sin analítica de terceros ni publicidad.')}
  ${part('Si aportas algo.','Guardamos el texto, el idioma, la fuente y la firma que escribas, para revisarlo y publicarlo. Tu dirección IP solo se usa, transformada, para limitar el abuso durante un día. Puedes pedir que lo borremos.')}
  ${part('Quién recibe datos técnicos.','El alojamiento recibe tu dirección IP, como cualquier web. Si activas las calles, OpenStreetMap recibe tu IP y la zona del mapa que miras.')}
  ${part('Tu ubicación.','Solo se usa si pulsas ◎. No se guarda y desaparece al cerrar. Si pides una ruta a pie, tu posición y el destino se envían a routing.openstreetmap.de, de la asociación FOSSGIS, que los registra.')}
@@ -213,10 +214,17 @@ function publicOptions(){
  dialog(t('Sobre {0}',brandName()),`<p>${t('Paseos cortos para entender una ciudad por tu cuenta, con relatos breves y sus fuentes.')}</p>
  <p>${t('Tus visitas se conservan hasta que cierres esta pestaña. Los textos siguen si pierdes la cobertura.')}</p>
  <label for="langHere">${t('Idioma')}</label>${languageMenu('langHere')}
+ <label for="streetsPref">${t('Calles de OpenStreetMap')}</label>${streetsMenu()}
+ <a class="way" href="${BASE}cuenta/">${t('Mi cuenta y favoritos')}</a>
  ${btn('contribute',t('Añade una historia'),view==='walk'?state.selected:'','primary full')}<a class="way" href="${BASE+here0}traducir/">${t('Traduce a tu idioma')}</a>
  ${btn('feedback',t('Cuéntanos qué tal'),'','ghost full')}${btn('privacy',t('Privacidad y aviso'),'','ghost full')}
  <h3>${t('Créditos')}</h3><p>Wikidata (CC0), Wikipedia (CC BY-SA 4.0), © OpenStreetMap contributors (ODbL), routing.openstreetmap.de, Leaflet 1.9.4, Barlow (OFL).</p><details><summary>Leaflet</summary><pre style="white-space:pre-wrap">${esc(license)}</pre></details>`)
  bindLanguage('langHere')
+ $('streetsPref').onchange=e=>chooseStreets(e.target.value)
+}
+function streetsMenu(){
+ const now=readStreets(storage)
+ return `<select id="streetsPref" class="full">${[['',t('Preguntar antes de cargarlas')],['si',t('Cargarlas siempre')],['no',t('No cargarlas')]].map(([v,name])=>`<option value="${v}" ${v===now?'selected':''}>${name}</option>`).join('')}</select>`
 }
 // Languages. Each one has its own address, so a shared link always opens in the language it was written in.
 const same=code=>code.split('-')[0]===LANG.split('-')[0]
@@ -282,7 +290,7 @@ function offerOlder(){
 function adoptOlder(){
  if(!older)return
  const from=older;older=null
- previous=null;state=from.state
+ previous=null;state=from.state;keepPlan(w,state)
  saved=writeState(w,state,storage,Date.now(),true)
  if(saved)try{localStorage.removeItem(from.key)}catch{}
  closeModal();tab('walk')

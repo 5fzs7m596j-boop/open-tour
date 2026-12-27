@@ -62,7 +62,7 @@
   "Acceso.": "Accès.",
   "Fuente": "Source",
   "Qué guardamos.": "Ce que nous gardons.",
-  "Pasear es gratis y sin cuenta, y las paradas que marcas se borran al cerrar la pestaña. Tus favoritos y los planes que guardes quedan en este navegador (localStorage). Si creas una cuenta opcional para personalizar, guardamos tu correo y el hash de tu contraseña, copiamos tus favoritos en ella y usamos una cookie técnica de sesión (ot_session, HttpOnly, 30 días). En aportaciones públicas y en intentos de entrar o registrarse guardamos un hash de tu IP (y del correo al entrar), solo contra spam y abusos. Sin analítica de terceros ni publicidad.": "La promenade est gratuite et sans compte, et les étapes cochées disparaissent à la fermeture de l'onglet. Vos favoris et les parcours que vous enregistrez restent dans ce navigateur (localStorage). Si vous créez un compte facultatif pour personnaliser, nous conservons votre e-mail et une empreinte (hash) de votre mot de passe, copions vos favoris dans le compte et utilisons un cookie technique de session (ot_session, HttpOnly, 30 jours). Pour les contributions publiques et les tentatives de connexion ou d'inscription, nous gardons une empreinte de votre adresse IP (et de l'e-mail à la connexion), uniquement contre le spam et les abus. Aucune mesure d'audience tierce ni publicité.",
+  "Pasear es gratis y sin cuenta, y las paradas que marcas se borran al cerrar la pestaña. Tus favoritos, los planes que guardes y si quieres ver las calles quedan en este navegador (localStorage). Si creas una cuenta opcional para personalizar, guardamos tu correo y el hash de tu contraseña, copiamos en ella tus favoritos y tus planes y usamos una cookie técnica de sesión (ot_session, HttpOnly, 30 días). En aportaciones públicas y en intentos de entrar o registrarse guardamos un hash de tu IP (y del correo al entrar), solo contra spam y abusos. Sin analítica de terceros ni publicidad.": "La promenade est gratuite et sans compte, et les étapes cochées disparaissent à la fermeture de l'onglet. Vos favoris, les parcours que vous enregistrez et votre choix d'afficher les rues restent dans ce navigateur (localStorage). Si vous créez un compte facultatif pour personnaliser, nous conservons votre e-mail et une empreinte (hash) de votre mot de passe, copions vos favoris et vos parcours dans le compte et utilisons un cookie technique de session (ot_session, HttpOnly, 30 jours). Pour les contributions publiques et les tentatives de connexion ou d'inscription, nous gardons une empreinte de votre adresse IP (et de l'e-mail à la connexion), uniquement contre le spam et les abus. Aucune mesure d'audience tierce ni publicité.",
   "Si aportas algo.": "Si vous contribuez.",
   "Guardamos el texto, el idioma, la fuente y la firma que escribas, para revisarlo y publicarlo. Tu dirección IP solo se usa, transformada, para limitar el abuso durante un día. Puedes pedir que lo borremos.": "Nous gardons le texte, la langue, la source et le nom que vous écrivez, pour les relire et les publier. Votre adresse IP ne sert, sous forme transformée, qu'à limiter les abus pendant un jour. Vous pouvez demander la suppression.",
   "Quién recibe datos técnicos.": "Qui reçoit des données techniques.",
@@ -102,7 +102,6 @@
   "Ver calles": "Voir les rues",
   "Posiciones aproximadas": "Positions approximatives",
   "¿Cargar calles de OpenStreetMap?": "Charger les rues d'OpenStreetMap ?",
-  "El servicio recibe tu IP y la zona visible, no tu ubicación. Tu elección vale hasta que cierres o recargues la guía.": "Le service reçoit votre IP et la zone visible, pas votre position. Votre choix vaut jusqu'à la fermeture ou au rechargement du guide.",
   "Activar calles": "Activer les rues",
   "Seguir sin calles": "Continuer sans les rues",
   "Visitada": "Visité",
@@ -278,6 +277,13 @@
   "Siglos XIX a XXI": "XIXe au XXIe siècle",
   "Tradición oral": "Tradition orale",
   "Transformación urbana": "Transformation urbaine",
-  "Época romana": "Époque romaine"
+  "Época romana": "Époque romaine",
+  "El servicio recibe tu IP y la zona visible, no tu ubicación. Tu elección se guarda en este navegador y puedes cambiarla en el menú.": "Le service reçoit votre adresse IP et la zone visible, pas votre position. Votre choix est enregistré dans ce navigateur et vous pouvez le changer dans le menu.",
+  "Calles de OpenStreetMap": "Rues d’OpenStreetMap",
+  "Preguntar antes de cargarlas": "Demander avant de les charger",
+  "Cargarlas siempre": "Toujours les charger",
+  "No cargarlas": "Ne pas les charger",
+  "Mi cuenta y favoritos": "Mon compte et mes favoris",
+  "Sesión cerrada. Estás en el tour libre.": "Déconnecté. Vous êtes sur le parcours libre."
  }
 }
