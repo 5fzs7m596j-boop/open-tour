@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {spawn} from 'node:child_process'
+import {writeFileSync} from 'node:fs'
 import {setTimeout as sleep} from 'node:timers/promises'
 
 const root = new URL('..', import.meta.url).pathname
@@ -34,6 +35,13 @@ test('public API, auth, personal tours, admin and moderation', async t => {
   await run('rm', ['-rf', '.wrangler/state'])
   await run('npx', ['wrangler', 'd1', 'migrations', 'apply', 'open-tour', '--local'])
   await run('npx', ['wrangler', 'd1', 'execute', 'open-tour', '--local', '--file', 'seed/seed.sql'])
+  // Wrangler lee los secretos locales desde .dev.vars, no desde el entorno del proceso.
+  writeFileSync(root + '.dev.vars', [
+    `OT_ADMIN_TOKEN=${admin}`,
+    `OT_SESSION_SECRET=${session}`,
+    'OT_MODERAR=moderation-key-32chars!!!!',
+    ''
+  ].join('\n'))
   const dev = spawn('npx', ['wrangler', 'dev', '--local', '--port', String(port), '--ip', '127.0.0.1'], {
     cwd: root,
     env: {
