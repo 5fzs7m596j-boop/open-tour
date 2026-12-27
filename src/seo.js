@@ -1,5 +1,6 @@
 import {loadCityCatalog, listPublishedCities, localeCode, translatedText, LOCALES} from './catalog.js'
 import {siteConfig} from './config.js'
+import {photoAt, photoLarge, photoSmall} from '../packages/core/photos.mjs'
 import {escapeHtml, html} from './http.js'
 
 // Published addresses. They are fixed here so that editing a translation in D1 cannot move them.
@@ -13,11 +14,36 @@ function slug(s) {
 const homePath = lang => lang === 'es' ? '/' : `/${lang}/`
 const aboutPath = lang => `${homePath(lang)}${ABOUT[lang]}/`
 const cityPath = (lang, cityId) => `${homePath(lang)}${cityId}/`
-const placePath = (lang, cityId, id, name) => `${cityPath(lang, cityId)}${slug(name) || id}/`
+export const placePath = (lang, cityId, id, name) => `${cityPath(lang, cityId)}${slug(name) || id}/`
 const walkPath = (lang, cityId, id, title) => `${cityPath(lang, cityId)}${WALKS[lang]}/${slug(title) || id}/`
 
 const findBySlug = (list, key, field) => list.find(x => slug(x[field]) === key)
 const findById = (list, key) => list.find(x => x.id === key)
+
+const SOURCES = {es: 'Fuentes', en: 'Sources', fr: 'Sources', de: 'Quellen', it: 'Fonti', pt: 'Fontes'}
+
+function webUrl(url) {
+  try {
+    const parsed = new URL(url)
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.href : null
+  } catch {
+    return null
+  }
+}
+
+function sourceList(story, sources, lang) {
+  const items = story.sourceIds.map(id => findById(sources, id)).filter(Boolean).map(source => {
+    const url = webUrl(source.url)
+    const title = escapeHtml(source.title || source.url)
+    return url ? `<li><a href="${escapeHtml(url)}" rel="noopener noreferrer">${title}</a></li>` : `<li>${title}</li>`
+  })
+  return items.length ? `<div class="sources"><h3>${SOURCES[lang]}</h3><ul>${items.join('')}</ul></div>` : ''
+}
+
+function photoFigure(photo) {
+  const caption = [photo.caption || '', photo.author || '', photo.license || ''].map(escapeHtml).join(' · ')
+  return `<figure><picture><source media="(max-width: 600px)" srcset="${escapeHtml(photoAt(photo.file, photoSmall))}"><img src="${escapeHtml(photoAt(photo.file, photoLarge))}" alt="${escapeHtml(photo.caption || photo.title)}" loading="lazy" decoding="async"></picture><figcaption>${caption}</figcaption></figure>`
+}
 
 function alternateLinks(site, alternates) {
   if (!site || !alternates) return ''
@@ -42,6 +68,7 @@ h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif}
 .plate{display:inline-block;background:#1d4e9e;color:#fff;border-radius:9px;padding:.3em .55em}
 img{max-width:100%;height:auto;display:block;border-radius:10px}figure{margin:1em 0}figcaption{font-size:14px;color:#566560}
 a{color:#1d4e9e}.legend{color:#9b2c4a}.observation{color:#1e6b52}
+article{margin:2em 0}.sources{border-top:1px solid #d5dbd8;font-size:15px;color:#566560;overflow-wrap:anywhere}.sources h3{margin:.6em 0 .2em;font:600 15px/1.4 Barlow,system-ui,sans-serif}.sources ul{margin:0;padding-left:1.2em}
 </style></head><body>
 <header><a href="${homePath(lang)}">${escapeHtml(cfg.brand)}</a></header>
 <main>${body}</main>
@@ -157,8 +184,8 @@ export async function handleSeo(env, request, path) {
 
   if (place) {
     const stories = catalog.contexts.filter(s => s.placeIds.includes(place.id))
-    const photos = (place.photos || []).map(ph => `<figure><img src="${escapeHtml(ph.file)}" alt="${escapeHtml(ph.caption || ph.title)}" loading="lazy"><figcaption>${escapeHtml(ph.caption || '')} · ${escapeHtml(ph.author || '')} · ${escapeHtml(ph.license || '')}</figcaption></figure>`).join('')
-    const blocks = stories.map(s => `<article><p class="${s.kind}">${s.kind === 'legend' ? 'Leyenda' : s.kind === 'observation' ? 'Para mirar' : 'Historia'}</p><h2>${escapeHtml(s.title)}</h2><p>${escapeHtml(s.short)}</p><p>${escapeHtml(s.long)}</p></article>`).join('')
+    const photos = (place.photos || []).map(photoFigure).join('')
+    const blocks = stories.map(s => `<article><p class="${s.kind}">${s.kind === 'legend' ? 'Leyenda' : s.kind === 'observation' ? 'Para mirar' : 'Historia'}</p><h2>${escapeHtml(s.title)}</h2><p>${escapeHtml(s.short)}</p><p>${escapeHtml(s.long)}</p>${sourceList(s, catalog.sources, lang)}</article>`).join('')
     return page({
       cfg, lang, path: toPlace(place),
       alternates: await alternatesFor(env, cfg, city.id, 'place', place),
