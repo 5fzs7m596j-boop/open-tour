@@ -13,6 +13,378 @@
   "city.country": {
    "t": "Spanien",
    "o": "f85c9fe3"
+  },
+  "place.alcala.name": {
+   "t": "Puerta de Alcalá",
+   "o": "eccf86f5"
+  },
+  "place.cibeles.name": {
+   "t": "Cibeles-Brunnen",
+   "o": "ed94a3fd"
+  },
+  "place.sol.name": {
+   "t": "Puerta del Sol",
+   "o": "4b85f530"
+  },
+  "place.mayor.name": {
+   "t": "Plaza Mayor",
+   "o": "e4a23cb0"
+  },
+  "place.villa.name": {
+   "t": "Plaza de la Villa",
+   "o": "4c28ff03"
+  },
+  "place.oriente.name": {
+   "t": "Plaza de Oriente",
+   "o": "92a2fe67"
+  },
+  "place.palacio.name": {
+   "t": "Königspalast",
+   "o": "1b27b2d5"
+  },
+  "place.debod.name": {
+   "t": "Tempel von Debod",
+   "o": "72c82c3c"
+  },
+  "place.debod.access": {
+   "t": "Das Innere ist nicht barrierefrei zugänglich. Der Eintritt ist von Dienstag bis Sonntag kostenlos. Informiere dich vor deinem Besuch über die Öffnungszeiten des Tages: Die Besucherzahl ist begrenzt.",
+   "o": "50118076"
+  },
+  "walk.austrias.title": {
+   "t": "Das älteste Madrid",
+   "o": "731aa0ca"
+  },
+  "walk.austrias.focus": {
+   "t": "Geschichte und Alltag",
+   "o": "edf739ac"
+  },
+  "walk.austrias.tip": {
+   "t": "Drei Plätze dicht beieinander und drei Möglichkeiten, einen Platz zu nutzen.",
+   "o": "f72eb109"
+  },
+  "walk.reyes.title": {
+   "t": "Könige, Feuer und ein Tempel",
+   "o": "7725c04b"
+  },
+  "walk.reyes.focus": {
+   "t": "Geschichte und Legende",
+   "o": "31a53a75"
+  },
+  "walk.reyes.tip": {
+   "t": "Ein Palast, der aus einem Brand hervorging, und ein Bauwerk, das vom Nil hierherkam.",
+   "o": "fead457e"
+  },
+  "walk.de-puerta-a-templo.title": {
+   "t": "Vom Stadttor zum Tempel",
+   "o": "3644f821"
+  },
+  "walk.de-puerta-a-templo.focus": {
+   "t": "Geschichte, Architektur und Legenden",
+   "o": "eded5924"
+  },
+  "walk.de-puerta-a-templo.tip": {
+   "t": "Acht Stationen von Ost nach West. Das ist der längste Spaziergang: Du kannst ihn an der Puerta del Sol in zwei Etappen aufteilen.",
+   "o": "c9f1e8f7"
+  },
+  "story.dos-caras.title": {
+   "t": "Ein Tor mit zwei Gesichtern",
+   "o": "70f18927"
+  },
+  "story.dos-caras.short": {
+   "t": "Geh einmal um das Tor herum, bevor du weitergehst. Die Ostseite und die dem Stadtzentrum zugewandte Seite sehen unterschiedlich aus.",
+   "o": "102d69b6"
+  },
+  "story.dos-caras.long": {
+   "t": "Francesco Sabatini legte zwei Entwürfe vor: einen mit Säulen und einen mit Pilastern. Am Ende wurden beide miteinander kombiniert. Auf der Außenseite stehen zehn Granitsäulen. Auf der Innenseite sind es fast ausschließlich flachere Pilaster. Die prächtige Fassade sahen diejenigen, die über die Straße von Alcalá nach Madrid kamen.",
+   "o": "aaf067d0"
+  },
+  "story.marcas.title": {
+   "t": "Die Löcher im Stein",
+   "o": "9ef47020"
+  },
+  "story.marcas.short": {
+   "t": "Suche nach den Einschuss- und Einschlagspuren. An der Ostseite gibt es viel mehr davon.",
+   "o": "2ddabc1a"
+  },
+  "story.marcas.long": {
+   "t": "Unklar ist, aus welcher Zeit sie stammen. Manche Autoren führen sie auf die Franzosen im Jahr 1808 zurück, andere auf die Truppen, die 1823 einmarschierten. Auch das Attentat auf Eduardo Dato von 1921 und die Kämpfe von 1939 werden genannt. Bei den Restaurierungen hat man die Spuren sichtbar gelassen. So ist die Debatte noch immer im Stein festgehalten.",
+   "o": "b108650d"
+  },
+  "story.entrada.title": {
+   "t": "Als Madrid hier endete",
+   "o": "74c65fb1"
+  },
+  "story.entrada.short": {
+   "t": "Karl III. zog 1759 in Madrid ein. Das Tor, das er dort vorfand, gefiel ihm nicht.",
+   "o": "9dbbffeb"
+  },
+  "story.entrada.long": {
+   "t": "Er gab ein neues in Auftrag, das 1778 fertiggestellt wurde. Über dem mittleren Bogen steht das Datum in römischen Zahlen: MDCCLXXVIII. Das Tor ist älter als das Brandenburger Tor und der Arc de Triomphe in Paris. Heute ist es vom Verkehr umgeben, und man kann sich kaum vorstellen, dass hier einst der Stadtrand lag.",
+   "o": "c1128448"
+  },
+  "story.oso-dragon.title": {
+   "t": "Ein Bär und ein Drache, die nicht mehr da sind",
+   "o": "cbde6fb8"
+  },
+  "story.oso-dragon.short": {
+   "t": "Die Göttin hatte einst Gesellschaft. Neben ihr standen ein Bär und ein Drache, aus denen Wasser für die Anwohner floss.",
+   "o": "96f44c5f"
+  },
+  "story.oso-dragon.long": {
+   "t": "Der Brunnen wurde 1781 fertiggestellt, war aber erst ab 1791 in Betrieb. Beide Tiere waren Wahrzeichen Madrids, und aus ihren Mäulern füllte man die Wasserkrüge. 1860 wurden sie entfernt. Seither ist der Brunnen zum Anschauen da, nicht zum Trinken.",
+   "o": "574ced9b"
+  },
+  "story.leones.title": {
+   "t": "Eine Göttin in ihrem Wagen",
+   "o": "55084f4e"
+  },
+  "story.leones.short": {
+   "t": "Betrachte die Figurengruppe von der Seite, damit du den Wagen und die Löwen gut sehen kannst.",
+   "o": "628dad6e"
+  },
+  "story.leones.long": {
+   "t": "Ventura Rodríguez entwarf die Anlage 1777. Francisco Gutiérrez schuf die Göttin und den Wagen, Roberto Michel die Löwen. Der Marmor kam aus Montesclaros in der Provinz Toledo. Der übrige Stein stammt aus Redueña, einem Dorf nördlich von Madrid.",
+   "o": "ba64bfcc"
+  },
+  "story.mudanza.title": {
+   "t": "Der Brunnen, der umzog",
+   "o": "3583f5f1"
+  },
+  "story.mudanza.short": {
+   "t": "Cibeles stand nicht immer in der Mitte des Platzes, der ihren Namen trägt.",
+   "o": "0c087937"
+  },
+  "story.mudanza.long": {
+   "t": "Anfangs stand der Brunnen seitlich neben dem Palacio de Buenavista und war auf einen anderen Brunnen desselben Architekten ausgerichtet, den Neptunbrunnen. Stell dir vor, wie sich beide gegenüberstanden, mit der Promenade dazwischen.",
+   "o": "69c1bbe2"
+  },
+  "story.km-cero.title": {
+   "t": "Alles beginnt an dieser Bodenplatte",
+   "o": "6a29a4f8"
+  },
+  "story.km-cero.short": {
+   "t": "Suche die Platte des Kilometers null im Boden vor der Casa de Correos.",
+   "o": "9ba91401"
+  },
+  "story.km-cero.long": {
+   "t": "Sie befindet sich seit 1950 hier, auch wenn die heutige Platte eine spätere Ausführung ist. Sie markiert den Ausgangspunkt der sechs radial von Madrid wegführenden Straßen. Fast immer fotografiert hier jemand seine Schuhe.",
+   "o": "81dc0a17"
+  },
+  "story.correos.title": {
+   "t": "Vor der Uhr kamen die Briefe",
+   "o": "ab9ffe97"
+  },
+  "story.correos.short": {
+   "t": "Das Gebäude mit der Uhr wurde für die Post errichtet.",
+   "o": "12ef2379"
+  },
+  "story.correos.long": {
+   "t": "Der Franzose Jaime Marquet stellte es 1768 fertig, nachdem der Auftrag zuvor bei Ventura Rodríguez gelegen hatte. 1847 wurde es zum Ministerium. Aus Sicherheitsgründen beschloss man, die umliegenden Häuser abzureißen. So entstand der große Platz, den du heute siehst.",
+   "o": "c253d61c"
+  },
+  "story.oso-madrono.title": {
+   "t": "Wir treffen uns beim Bären",
+   "o": "24baeff3"
+  },
+  "story.oso-madrono.short": {
+   "t": "Der Bär und der Erdbeerbaum stammen aus dem Stadtwappen. Die Statue ist von 1967.",
+   "o": "625e2ff8"
+  },
+  "story.oso-madrono.long": {
+   "t": "Hier verabreden sich besonders viele Menschen. Bleib eine Minute stehen und achte darauf, wie viele beim Warten aufs Handy schauen. Der Platz selbst ist viel älter: Er liegt dort, wo einst eines der Stadttore stand.",
+   "o": "be1f62d2"
+  },
+  "story.caballo.title": {
+   "t": "Das Pferd, das Vögel verschluckte",
+   "o": "d9ee8070"
+  },
+  "story.caballo.short": {
+   "t": "Geh zur Statue Philipps III. und schau dir das Maul des Pferdes an. Es ist geschlossen, und das hat einen Grund.",
+   "o": "33a5d75b"
+  },
+  "story.caballo.long": {
+   "t": "Im April 1931 steckte jemand Sprengstoff durch das Maul, und das Pferd zerbarst. Im Inneren fand man jede Menge kleiner Knochen. Sie stammten von Vögeln, die im Laufe der Jahrhunderte durch das Maul hineingelangt waren und nicht mehr hinausgefunden hatten. Bei der Restaurierung wurde das Maul verschlossen.",
+   "o": "0f96fcf9"
+  },
+  "story.tres-fuegos.title": {
+   "t": "Drei Brände und ein Platz wie aus einem Guss",
+   "o": "78f22bbf"
+  },
+  "story.tres-fuegos.short": {
+   "t": "Die Fassaden sehen aus, als wären sie alle auf einmal entstanden. Das waren sie nicht.",
+   "o": "c72aeb9b"
+  },
+  "story.tres-fuegos.long": {
+   "t": "Juan Gómez de Mora errichtete den Platz zwischen 1617 und 1619. Er brannte 1631, 1672 und 1790, und beim letzten Brand wurde ein Drittel zerstört. Juan de Villanueva baute ihn mit zwei Stockwerken weniger wieder auf. Der Wiederaufbau war erst 1854 abgeschlossen.",
+   "o": "fe8b17f3"
+  },
+  "story.arrabal.title": {
+   "t": "Früher war hier ein Markt",
+   "o": "14990e06"
+  },
+  "story.arrabal.short": {
+   "t": "Hier lag einst die Plaza del Arrabal mit dem beliebtesten Markt der Stadt.",
+   "o": "89426b8c"
+  },
+  "story.arrabal.long": {
+   "t": "Später fanden hier Feste, Stierkämpfe, Krönungen und das eine oder andere Autodafé statt. 1848 stellte man die Statue in die Mitte und legte einen Garten an. Für die Stiere blieb kein Platz mehr. Heute ist der Platz wieder vor allem ein Ort zum Sitzen.",
+   "o": "57236ea5"
+  },
+  "story.tres-siglos.title": {
+   "t": "Ein kleiner Platz, auf dem es viel zu entdecken gibt",
+   "o": "82901271"
+  },
+  "story.tres-siglos.short": {
+   "t": "Dreh dich einmal um deine eigene Achse. Die wichtigsten Gebäude stammen aus verschiedenen Jahrhunderten.",
+   "o": "1bb42da5"
+  },
+  "story.tres-siglos.long": {
+   "t": "Das Haus und der Turm der Familie Lujanes stammen aus dem 15. Jahrhundert und stehen an der Ostseite. Die Casa de la Villa, das ehemalige Rathaus, wurde im 17. Jahrhundert entworfen und liegt gegenüber. Die drei kleinen Gassen, die von hier abgehen, haben ihren mittelalterlichen Verlauf bewahrt.",
+   "o": "87ee3ff3"
+  },
+  "story.rey-preso.title": {
+   "t": "Ein französischer König im Turm",
+   "o": "613cfde3"
+  },
+  "story.rey-preso.short": {
+   "t": "LEGENDE. Man erzählt, dass Franz I. von Frankreich im Turm der Lujanes gefangen gehalten wurde.",
+   "o": "3e3ba218"
+  },
+  "story.rey-preso.long": {
+   "t": "Der König wurde 1525 in der Schlacht bei Pavia gefangen genommen, und das ist historisch belegt. Die Geschichte mit dem Turm ist zweifelhafter. Das Tourismusbüro bezeichnet sie als Legende und nennt eine andere Version: Der König sei dort lediglich untergebracht gewesen.",
+   "o": "72b2ea50"
+  },
+  "story.codo.title": {
+   "t": "Straßen, die nach Formen benannt sind",
+   "o": "db4a3538"
+  },
+  "story.codo.short": {
+   "t": "Suche die Calle del Codo (Ellenbogengasse) neben dem Turm. Wenn du hindurchgehst, verstehst du den Namen.",
+   "o": "5024eddf"
+  },
+  "story.codo.long": {
+   "t": "Vom Platz gehen auch die Calle del Cordón und die Calle de Madrid ab. Sie sind so kurz, dass man leicht an ihnen vorbeiläuft. Wenn du fünf Minuten Zeit hast, geh durch die Calle del Codo und wieder zurück.",
+   "o": "d33c5aa7"
+  },
+  "story.dos-patas.title": {
+   "t": "Ein unmögliches Pferd",
+   "o": "78d8bafb"
+  },
+  "story.dos-patas.short": {
+   "t": "Die Statue Philipps IV. ruht auf den Hinterbeinen des Pferdes. Und, ganz unauffällig, auf dem Schweif.",
+   "o": "5ef16fcc"
+  },
+  "story.dos-patas.long": {
+   "t": "Der König wollte eine bessere Skulptur als die seines Vaters. Pietro Tacca schuf sie nach einem Entwurf von Velázquez und holte sich bei Galileo Rat, damit sie nicht umstürzte. Sie gilt als das weltweit erste Reiterstandbild in dieser Haltung.",
+   "o": "25d0d46d"
+  },
+  "story.reyes-piedra.title": {
+   "t": "Die Könige, die vom Dach herunterkamen",
+   "o": "ffe8d92d"
+  },
+  "story.reyes-piedra.short": {
+   "t": "Die steinernen Könige in den Gärten wurden für den oberen Bereich des Königspalastes geschaffen.",
+   "o": "0083866c"
+  },
+  "story.reyes-piedra.long": {
+   "t": "Zwanzig von ihnen stehen auf dem Platz. Im Volksmund heißen sie die Gotenkönige, obwohl nicht alle Goten waren. Schau, ob sie dir aus der Nähe etwas grob vorkommen: Sie waren dafür gedacht, von weit unten betrachtet zu werden.",
+   "o": "8d9f6557"
+  },
+  "story.plaza-napoleon.title": {
+   "t": "Eine Idee von Joseph Bonaparte",
+   "o": "5025fe65"
+  },
+  "story.plaza-napoleon.short": {
+   "t": "Der Platz entstand, damit der Palast gut zur Geltung kam.",
+   "o": "7bd794b5"
+  },
+  "story.plaza-napoleon.long": {
+   "t": "Die Idee stammte von Joseph Bonaparte, dem Bruder Napoleons. Er erlebte die Fertigstellung nicht: Über Jahrzehnte folgte ein Entwurf auf den anderen, und das Theater am Ende des Platzes wurde erst 1850 eröffnet. Die heutige Anordnung der Beete stammt aus dem Jahr 1941.",
+   "o": "71757994"
+  },
+  "story.nochebuena.title": {
+   "t": "Der Palast, der aus einem Brand hervorging",
+   "o": "f74813ea"
+  },
+  "story.nochebuena.short": {
+   "t": "Hier stand der Alcázar der Habsburger. Er brannte am Heiligabend 1734 nieder.",
+   "o": "1f25ccbf"
+  },
+  "story.nochebuena.long": {
+   "t": "Philipp V. ließ an derselben Stelle einen neuen Palast errichten. Filippo Juvara begann mit dem Entwurf, starb jedoch, und sein Schüler Sachetti passte ihn an. 1738 wurde der Grundstein gelegt, und die Bauarbeiten dauerten siebzehn Jahre.",
+   "o": "d80ba7ac"
+  },
+  "story.fuego-provocado.title": {
+   "t": "Wer steckte den Alcázar in Brand?",
+   "o": "26388e06"
+  },
+  "story.fuego-provocado.short": {
+   "t": "LEGENDE. Es heißt, dass Leute vom Hof Philipps V. den Brand gelegt hätten.",
+   "o": "53775c7f"
+  },
+  "story.fuego-provocado.long": {
+   "t": "Das Motiv passt fast zu gut: Der König kam aus Frankreich und konnte so einen Palast ganz nach seinem Geschmack bauen lassen. Patrimonio Nacional, die Einrichtung, die den Palast betreut, erzählt die Geschichte und weist anschließend darauf hin, dass es sich nur um eine Legende handelt.",
+   "o": "34f853d6"
+  },
+  "story.magerit.title": {
+   "t": "Vor den Königen kam ein Emir",
+   "o": "35c0ed38"
+  },
+  "story.magerit.short": {
+   "t": "Das erste Bauwerk auf dieser Anhöhe war eine arabische Festung.",
+   "o": "acfa2f15"
+  },
+  "story.magerit.long": {
+   "t": "Emir Muhammad I. ließ sie zum Schutz Toledos an einem Ort namens Magerit errichten. Später wurde daraus ein Alcázar und eine königliche Residenz. Der heutige Palast hat 3.418 Zimmer, und die Königsfamilie wohnt nicht darin.",
+   "o": "88930291"
+  },
+  "story.regalo.title": {
+   "t": "Ein Tempel als Geschenk",
+   "o": "24bc702e"
+  },
+  "story.regalo.short": {
+   "t": "Dieser Tempel ist tatsächlich ägyptisch. Er kam Stein für Stein nach Madrid.",
+   "o": "b19d6f2d"
+  },
+  "story.regalo.long": {
+   "t": "Durch den Assuan-Staudamm drohten die Tempel Nubiens überflutet zu werden. Spanien half bei der Rettung der Tempel von Abu Simbel, und Ägypten bedankte sich 1968 mit diesem Bauwerk. Im Juli 1972 wurde es der Öffentlichkeit zugänglich gemacht, von Ost nach West ausgerichtet wie an seinem ursprünglichen Standort.",
+   "o": "cdcde282"
+  },
+  "story.meroe.title": {
+   "t": "Der König, der ihn bauen ließ",
+   "o": "535c705b"
+  },
+  "story.meroe.short": {
+   "t": "Adijalamani, König von Meroë im heutigen Sudan, gab den Tempel in Auftrag.",
+   "o": "644677bb"
+  },
+  "story.meroe.long": {
+   "t": "Das war zwischen 195 und 185 v. Chr., und ursprünglich bestand er aus einer einzigen Kapelle, die Amun geweiht war. Später erweiterten ihn andere Könige und römische Kaiser. Im 6. Jahrhundert wurde der Tempel geschlossen, als Nubien christlich wurde.",
+   "o": "97bc8c66"
+  },
+  "story.atardecer.title": {
+   "t": "Bleib bis zum Sonnenuntergang",
+   "o": "fae50cbb"
+  },
+  "story.atardecer.short": {
+   "t": "Von den Gärten aus siehst du auf der einen Seite den Königspalast und gegenüber die Casa de Campo.",
+   "o": "acd1b0da"
+  },
+  "story.atardecer.long": {
+   "t": "Dies ist einer der Orte in Madrid, an denen sich die Menschen den Sonnenuntergang ansehen. Früher stand hier die Kaserne Cuartel de la Montaña. Wenn du tagsüber ankommst, suche den Palast, den du gerade hinter dir gelassen hast, und schätze mit den Augen ab, wie weit du gegangen bist.",
+   "o": "076e8ac1"
+  },
+  "story.ciudad.title": {
+   "t": "Eine Stadt, die ihre Dinge umstellt",
+   "o": "780ed7c7"
+  },
+  "story.ciudad.short": {
+   "t": "Auf diesem Spaziergang hat fast alles seinen Standort gewechselt: ein Brunnen, zwei Pferde, einige Könige und sogar ein Tempel.",
+   "o": "77c29582"
+  },
+  "story.ciudad.long": {
+   "t": "Achte beim Gehen darauf. Das Tor ist kein Tor mehr, aus dem Markt ist ein Platz geworden, und am Postgebäude erklingen die Glockenschläge der Silvesternacht. Madrid bewahrt seine Dinge, stellt sie aber woanders hin.",
+   "o": "ff2a0716"
   }
  }
 }

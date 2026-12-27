@@ -13,6 +13,378 @@
   "city.country": {
    "t": "Espagne",
    "o": "f85c9fe3"
+  },
+  "place.alcala.name": {
+   "t": "Puerta de Alcalá",
+   "o": "eccf86f5"
+  },
+  "place.cibeles.name": {
+   "t": "Fontaine de Cybèle",
+   "o": "ed94a3fd"
+  },
+  "place.sol.name": {
+   "t": "Puerta del Sol",
+   "o": "4b85f530"
+  },
+  "place.mayor.name": {
+   "t": "Plaza Mayor",
+   "o": "e4a23cb0"
+  },
+  "place.villa.name": {
+   "t": "Plaza de la Villa",
+   "o": "4c28ff03"
+  },
+  "place.oriente.name": {
+   "t": "Plaza de Oriente",
+   "o": "92a2fe67"
+  },
+  "place.palacio.name": {
+   "t": "Palais royal",
+   "o": "1b27b2d5"
+  },
+  "place.debod.name": {
+   "t": "Temple de Debod",
+   "o": "72c82c3c"
+  },
+  "place.debod.access": {
+   "t": "L’intérieur ne dispose pas d’accès adaptés. L’entrée est gratuite du mardi au dimanche. Consulte les horaires du jour avant de t’y rendre : le nombre de visiteurs est limité.",
+   "o": "50118076"
+  },
+  "walk.austrias.title": {
+   "t": "Le plus vieux Madrid",
+   "o": "731aa0ca"
+  },
+  "walk.austrias.focus": {
+   "t": "Histoire et vie quotidienne",
+   "o": "edf739ac"
+  },
+  "walk.austrias.tip": {
+   "t": "Trois places toutes proches et trois façons d’utiliser une place.",
+   "o": "f72eb109"
+  },
+  "walk.reyes.title": {
+   "t": "Des rois, du feu et un temple",
+   "o": "7725c04b"
+  },
+  "walk.reyes.focus": {
+   "t": "Histoire et légende",
+   "o": "31a53a75"
+  },
+  "walk.reyes.tip": {
+   "t": "Un palais né d’un incendie et un édifice venu des bords du Nil.",
+   "o": "fead457e"
+  },
+  "walk.de-puerta-a-templo.title": {
+   "t": "De la porte au temple",
+   "o": "3644f821"
+  },
+  "walk.de-puerta-a-templo.focus": {
+   "t": "Histoire, architecture et légendes",
+   "o": "eded5924"
+  },
+  "walk.de-puerta-a-templo.tip": {
+   "t": "Huit étapes d’est en ouest. C’est la promenade la plus longue : tu peux la couper en deux à la Puerta del Sol.",
+   "o": "c9f1e8f7"
+  },
+  "story.dos-caras.title": {
+   "t": "Une porte à deux visages",
+   "o": "70f18927"
+  },
+  "story.dos-caras.short": {
+   "t": "Fais le tour de la porte avant de poursuivre. La façade qui regarde vers l’est et celle qui donne sur le centre-ville sont différentes.",
+   "o": "102d69b6"
+  },
+  "story.dos-caras.long": {
+   "t": "Francesco Sabatini a présenté deux projets, l’un avec des colonnes et l’autre avec des pilastres. L’édifice final mêle les deux. À l’extérieur, on compte dix colonnes de granit. À l’intérieur, ce sont presque exclusivement des pilastres, plus plats. La façade la plus richement ornée était celle que découvraient les voyageurs arrivant à Madrid par la route d’Alcalá.",
+   "o": "aaf067d0"
+  },
+  "story.marcas.title": {
+   "t": "Les trous dans la pierre",
+   "o": "9ef47020"
+  },
+  "story.marcas.short": {
+   "t": "Repère les impacts de projectiles. Ils sont bien plus nombreux sur la façade est.",
+   "o": "2ddabc1a"
+  },
+  "story.marcas.long": {
+   "t": "Ce qui reste incertain, c’est leur date. Certains auteurs les attribuent aux Français en 1808, d’autres aux troupes entrées en 1823. L’attentat contre Eduardo Dato, en 1921, et les combats de 1939 sont également évoqués. Les restaurations ont laissé ces traces visibles : le débat reste donc inscrit dans la pierre.",
+   "o": "b108650d"
+  },
+  "story.entrada.title": {
+   "t": "Quand Madrid s’arrêtait ici",
+   "o": "74c65fb1"
+  },
+  "story.entrada.short": {
+   "t": "Charles III est entré dans Madrid en 1759 et la porte qu’il y a découverte ne lui a pas plu.",
+   "o": "9dbbffeb"
+  },
+  "story.entrada.long": {
+   "t": "Il en a commandé une autre, achevée en 1778. Au-dessus de l’arche centrale, on lit la date en chiffres romains : MDCCLXXVIII. Elle est plus ancienne que la porte de Brandebourg et que l’Arc de triomphe de Paris. Aujourd’hui, la circulation l’entoure et il est difficile d’imaginer qu’ici se trouvait autrefois la limite de la ville.",
+   "o": "c1128448"
+  },
+  "story.oso-dragon.title": {
+   "t": "Un ours et un dragon qui ne sont plus là",
+   "o": "cbde6fb8"
+  },
+  "story.oso-dragon.short": {
+   "t": "La déesse avait de la compagnie. À ses côtés se trouvaient un ours et un dragon qui crachaient de l’eau pour les habitants.",
+   "o": "96f44c5f"
+  },
+  "story.oso-dragon.long": {
+   "t": "La fontaine a été achevée en 1781, mais elle n’a fonctionné qu’à partir de 1791. Les deux animaux étaient des symboles de Madrid, et l’on remplissait les cruches à leur gueule. Ils ont été retirés en 1860. Depuis, c’est une fontaine que l’on regarde, mais où l’on ne boit plus.",
+   "o": "574ced9b"
+  },
+  "story.leones.title": {
+   "t": "Une déesse sur son char",
+   "o": "55084f4e"
+  },
+  "story.leones.short": {
+   "t": "Observe l’ensemble de côté pour bien voir le char et les lions.",
+   "o": "628dad6e"
+  },
+  "story.leones.long": {
+   "t": "Ventura Rodríguez en a réalisé le dessin en 1777. Francisco Gutiérrez a sculpté la déesse et le char, Roberto Michel les lions. Le marbre venait de Montesclaros, dans la province de Tolède. Le reste est en pierre de Redueña, un village au nord de Madrid.",
+   "o": "ba64bfcc"
+  },
+  "story.mudanza.title": {
+   "t": "La fontaine qui a déménagé",
+   "o": "3583f5f1"
+  },
+  "story.mudanza.short": {
+   "t": "Cybèle n’a pas toujours occupé le centre de la place qui porte son nom.",
+   "o": "0c087937"
+  },
+  "story.mudanza.long": {
+   "t": "Au départ, la fontaine se trouvait sur un côté, près du palais de Buenavista, et faisait face à une autre fontaine du même architecte, celle de Neptune. Essaie de les imaginer face à face, séparées par la promenade.",
+   "o": "69c1bbe2"
+  },
+  "story.km-cero.title": {
+   "t": "Tout commence à cette dalle",
+   "o": "6a29a4f8"
+  },
+  "story.km-cero.short": {
+   "t": "Cherche la plaque du kilomètre zéro au sol, devant la Casa de Correos.",
+   "o": "9ba91401"
+  },
+  "story.km-cero.long": {
+   "t": "Elle se trouve ici depuis 1950, même si la plaque actuelle est une version plus récente. Elle marque le point de départ des six routes radiales qui partent de Madrid. Il y a presque toujours quelqu’un qui prend ses chaussures en photo.",
+   "o": "81dc0a17"
+  },
+  "story.correos.title": {
+   "t": "Avant l’horloge, les lettres",
+   "o": "ab9ffe97"
+  },
+  "story.correos.short": {
+   "t": "Le bâtiment à l’horloge a été construit pour la poste.",
+   "o": "12ef2379"
+  },
+  "story.correos.long": {
+   "t": "Le Français Jaime Marquet l’a achevé en 1768, après que le projet a d’abord été confié à Ventura Rodríguez. En 1847, le bâtiment est devenu un ministère. Pour en assurer la sécurité, on a alors décidé de démolir les maisons environnantes. C’est ainsi qu’est née la grande place que tu vois aujourd’hui.",
+   "o": "c253d61c"
+  },
+  "story.oso-madrono.title": {
+   "t": "Rendez-vous à l’ours",
+   "o": "24baeff3"
+  },
+  "story.oso-madrono.short": {
+   "t": "L’ours et l’arbousier sont ceux du blason de la ville. La statue date de 1967.",
+   "o": "625e2ff8"
+  },
+  "story.oso-madrono.long": {
+   "t": "C’est l’un des lieux de rendez-vous les plus populaires. Reste une minute et remarque combien de personnes attendent en regardant leur téléphone. La place, en revanche, est bien plus ancienne : elle occupe l’emplacement de l’une des portes de la ville.",
+   "o": "be1f62d2"
+  },
+  "story.caballo.title": {
+   "t": "Le cheval qui avalait des oiseaux",
+   "o": "d9ee8070"
+  },
+  "story.caballo.short": {
+   "t": "Approche-toi de la statue de Philippe III et regarde la bouche du cheval. Elle est fermée, et ce n’est pas un hasard.",
+   "o": "33a5d75b"
+  },
+  "story.caballo.long": {
+   "t": "En avril 1931, quelqu’un y a introduit des explosifs et le cheval a éclaté. On a découvert à l’intérieur des tas de petits os. Ils appartenaient à des oiseaux qui s’étaient introduits par la bouche au fil des siècles et n’avaient pas réussi à en ressortir. Lors de la restauration de la statue, on a scellé l’ouverture.",
+   "o": "0f96fcf9"
+  },
+  "story.tres-fuegos.title": {
+   "t": "Trois incendies et une place tout en harmonie",
+   "o": "78f22bbf"
+  },
+  "story.tres-fuegos.short": {
+   "t": "Les façades semblent avoir été construites d’un seul coup. Ce n’est pas le cas.",
+   "o": "c72aeb9b"
+  },
+  "story.tres-fuegos.long": {
+   "t": "Juan Gómez de Mora a construit la place entre 1617 et 1619. Elle a brûlé en 1631, en 1672 et en 1790, et le dernier incendie en a détruit un tiers. Juan de Villanueva l’a reconstruite avec deux étages de moins. La reconstruction ne s’est achevée qu’en 1854.",
+   "o": "fe8b17f3"
+  },
+  "story.arrabal.title": {
+   "t": "Autrefois, c’était un marché",
+   "o": "14990e06"
+  },
+  "story.arrabal.short": {
+   "t": "À cet emplacement se trouvait la Plaza del Arrabal, où se tenait le marché le plus populaire de la ville.",
+   "o": "89426b8c"
+  },
+  "story.arrabal.long": {
+   "t": "Puis sont venus les fêtes, les corridas, les couronnements et quelques autodafés. En 1848, on a installé la statue au centre et aménagé un jardin. Il n’y avait plus de place pour les taureaux. Aujourd’hui, c’est de nouveau avant tout un endroit où s’asseoir.",
+   "o": "57236ea5"
+  },
+  "story.tres-siglos.title": {
+   "t": "Une petite place pleine de choses à découvrir",
+   "o": "82901271"
+  },
+  "story.tres-siglos.short": {
+   "t": "Fais un tour sur toi-même. Les principaux bâtiments datent de siècles différents.",
+   "o": "1bb42da5"
+  },
+  "story.tres-siglos.long": {
+   "t": "La maison et la tour des Lujanes datent du XVe siècle et se trouvent sur le côté est. La Casa de la Villa, l’ancien hôtel de ville, a été conçue au XVIIe siècle et occupe le côté opposé. Les trois ruelles qui partent d’ici ont conservé leur tracé médiéval.",
+   "o": "87ee3ff3"
+  },
+  "story.rey-preso.title": {
+   "t": "Un roi de France dans la tour",
+   "o": "613cfde3"
+  },
+  "story.rey-preso.short": {
+   "t": "LÉGENDE. On raconte que François Ier de France a été détenu dans la tour des Lujanes.",
+   "o": "3e3ba218"
+  },
+  "story.rey-preso.long": {
+   "t": "Le roi a été capturé à la bataille de Pavie, en 1525, et cela est un fait historique. L’histoire de la tour est plus incertaine. L’office de tourisme la présente comme une légende et rapporte une autre version : il y aurait simplement séjourné.",
+   "o": "72b2ea50"
+  },
+  "story.codo.title": {
+   "t": "Des rues qui portent le nom de leur forme",
+   "o": "db4a3538"
+  },
+  "story.codo.short": {
+   "t": "Cherche la Calle del Codo (rue du Coude), sur un côté de la tour. Son nom devient évident quand on la parcourt.",
+   "o": "5024eddf"
+  },
+  "story.codo.long": {
+   "t": "La Calle del Cordón et la Calle de Madrid partent également de la place. Elles sont si courtes qu’on passe facilement devant sans les remarquer. Si tu as cinq minutes, emprunte la Calle del Codo et reviens.",
+   "o": "d33c5aa7"
+  },
+  "story.dos-patas.title": {
+   "t": "Un cheval impossible",
+   "o": "78d8bafb"
+  },
+  "story.dos-patas.short": {
+   "t": "La statue de Philippe IV repose sur les pattes arrière du cheval. Et, en toute discrétion, sur sa queue.",
+   "o": "5ef16fcc"
+  },
+  "story.dos-patas.long": {
+   "t": "Le roi voulait une sculpture plus remarquable que celle de son père. Pietro Tacca l’a réalisée à partir d’un dessin de Velázquez et a demandé conseil à Galilée pour qu’elle ne tombe pas. Elle est considérée comme la première statue équestre au monde dans cette posture.",
+   "o": "25d0d46d"
+  },
+  "story.reyes-piedra.title": {
+   "t": "Les rois descendus du toit",
+   "o": "ffe8d92d"
+  },
+  "story.reyes-piedra.short": {
+   "t": "Les rois de pierre des jardins avaient été réalisés pour orner le sommet du Palais royal.",
+   "o": "0083866c"
+  },
+  "story.reyes-piedra.long": {
+   "t": "Il y en a vingt sur la place. On les appelle les rois goths, même s’ils ne le sont pas tous. Regarde s’ils te semblent grossièrement sculptés de près : ils étaient conçus pour être vus de très loin en contrebas.",
+   "o": "8d9f6557"
+  },
+  "story.plaza-napoleon.title": {
+   "t": "Une idée de Joseph Bonaparte",
+   "o": "5025fe65"
+  },
+  "story.plaza-napoleon.short": {
+   "t": "La place a été créée pour mettre le palais en valeur.",
+   "o": "7bd794b5"
+  },
+  "story.plaza-napoleon.long": {
+   "t": "L’idée venait de Joseph Bonaparte, le frère de Napoléon. Il ne l’a pas vue achevée : les projets se sont succédé pendant des décennies et le théâtre au fond n’a été inauguré qu’en 1850. Le dessin actuel des parterres date de 1941.",
+   "o": "71757994"
+  },
+  "story.nochebuena.title": {
+   "t": "Le palais né d’un incendie",
+   "o": "f74813ea"
+  },
+  "story.nochebuena.short": {
+   "t": "Ici se dressait l’Alcázar des Habsbourg. Il a brûlé la veille de Noël 1734.",
+   "o": "1f25ccbf"
+  },
+  "story.nochebuena.long": {
+   "t": "Philippe V a ordonné la construction d’un nouveau palais au même endroit. Filippo Juvara a lancé le projet, puis il est mort et son élève Sachetti l’a adapté. La première pierre a été posée en 1738 et les travaux ont duré dix-sept ans.",
+   "o": "d80ba7ac"
+  },
+  "story.fuego-provocado.title": {
+   "t": "Qui a incendié l’Alcázar ?",
+   "o": "26388e06"
+  },
+  "story.fuego-provocado.short": {
+   "t": "LÉGENDE. On dit que l’incendie a été provoqué par des membres de la cour de Philippe V.",
+   "o": "53775c7f"
+  },
+  "story.fuego-provocado.long": {
+   "t": "Le mobile semble presque trop convaincant : le roi venait de France et pouvait ainsi faire construire un palais à son goût. Patrimonio Nacional, l’organisme qui veille sur le bâtiment, raconte cette histoire avant de préciser qu’il ne s’agit que d’une légende.",
+   "o": "34f853d6"
+  },
+  "story.magerit.title": {
+   "t": "Avant les rois, un émir",
+   "o": "35c0ed38"
+  },
+  "story.magerit.short": {
+   "t": "Le premier édifice sur cette hauteur était une forteresse arabe.",
+   "o": "acfa2f15"
+  },
+  "story.magerit.long": {
+   "t": "L’émir Mohammed Ier l’a fait construire pour défendre Tolède, dans un lieu appelé Magerit. Elle est ensuite devenue un alcázar, puis une résidence royale. Le palais actuel compte 3 418 pièces, et la famille royale n’y vit pas.",
+   "o": "88930291"
+  },
+  "story.regalo.title": {
+   "t": "Un temple en cadeau",
+   "o": "24bc702e"
+  },
+  "story.regalo.short": {
+   "t": "Ce temple est vraiment égyptien. Il est arrivé à Madrid pierre par pierre.",
+   "o": "b19d6f2d"
+  },
+  "story.regalo.long": {
+   "t": "Le barrage d’Assouan allait engloutir les temples de Nubie. L’Espagne a contribué à sauver ceux d’Abou Simbel et l’Égypte l’en a remerciée en 1968 en lui offrant cet édifice. Il a ouvert au public en juillet 1972, orienté d’est en ouest comme à son emplacement d’origine.",
+   "o": "cdcde282"
+  },
+  "story.meroe.title": {
+   "t": "Le roi qui l’a fait construire",
+   "o": "535c705b"
+  },
+  "story.meroe.short": {
+   "t": "C’est Adijalamani, roi de Méroé, dans l’actuel Soudan, qui en a ordonné la construction.",
+   "o": "644677bb"
+  },
+  "story.meroe.long": {
+   "t": "C’était entre 195 et 185 avant J.-C. Au départ, il ne s’agissait que d’une chapelle consacrée à Amon. D’autres rois et des empereurs romains l’ont ensuite agrandie. Le temple a été fermé au VIe siècle, lorsque la Nubie est devenue chrétienne.",
+   "o": "97bc8c66"
+  },
+  "story.atardecer.title": {
+   "t": "Reste jusqu’au coucher du soleil",
+   "o": "fae50cbb"
+  },
+  "story.atardecer.short": {
+   "t": "Depuis les jardins, on voit le Palais royal d’un côté et la Casa de Campo en face.",
+   "o": "acd1b0da"
+  },
+  "story.atardecer.long": {
+   "t": "C’est l’un des endroits de Madrid où l’on vient admirer le coucher du soleil. Autrefois se trouvait ici la caserne de la Montaña. Si tu arrives en journée, cherche du regard le palais que tu viens de quitter et mesure à l’œil la distance parcourue.",
+   "o": "076e8ac1"
+  },
+  "story.ciudad.title": {
+   "t": "Une ville qui change les choses de place",
+   "o": "780ed7c7"
+  },
+  "story.ciudad.short": {
+   "t": "Au fil de cette promenade, presque tout a changé de place : une fontaine, deux chevaux, des rois et même un temple.",
+   "o": "77c29582"
+  },
+  "story.ciudad.long": {
+   "t": "Penses-y en marchant. La porte n’est plus une porte, le marché est devenu une place et l’ancien bureau de poste sonne les douze coups de la Saint-Sylvestre. Madrid garde les choses, mais les change de place.",
+   "o": "ff2a0716"
   }
  }
 }
