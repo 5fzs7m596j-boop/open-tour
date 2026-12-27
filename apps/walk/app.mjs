@@ -55,7 +55,7 @@ $('home').onclick=homePage
 $('base').onclick=()=>{
  if(map?.online()){streets=false;writeStreets(storage,'no');map.enableTiles();return}
  if(!streetsAllowed(location)){
- dialog('Calles no disponibles aquí','<p>Has abierto la guía como un archivo suelto. Las calles solo se cargan desde una dirección web segura. Los puntos y los textos funcionan igual.</p>')
+ dialog(t('Calles no disponibles aquí'),'<p>'+t('Has abierto la guía como un archivo suelto. Las calles solo se cargan desde una dirección web segura. Los puntos y los textos funcionan igual.')+'</p>')
  return
  }
  if(readStreets(storage)==='si'){streets=true;map?.enableTiles();return}
@@ -100,13 +100,13 @@ function choose(id){
  const row=planRow(w)||memory.get(w.key)||{state:loadVisit(w,session)||start(w),saved:false}
  state=row.state;saved=row.saved;previous=null
  tab('walk')
- if(row.warning)message(row.warning)
+ if(row.warning)message(t(row.warning))
 }
 function persist(){
  if(w.owner==='visitor')writeVisit(w,state,session)
  else keepPlan(w,state)
  if(saved&&!writeState(w,state,storage,Date.now(),true)){
-   saved=false;message('No se pudo actualizar el guardado. Puede quedar una copia anterior. Seguimos en memoria.')
+   saved=false;message(t('No se pudo actualizar el guardado. Puede quedar una copia anterior. Seguimos en memoria.'))
  }
 }
 function action(type,id,order){
@@ -170,7 +170,7 @@ function render(reset=false){
  $('live').textContent=count
  $('results').innerHTML=`<div class="line">${count}${btn('clear',t('Limpiar'),'','link')}</div>`+
   (found.map(x=>general?btn('piece',`<small><span class="kind ${x.kind}">${esc(certainty(x))}</span>, ${esc(t(x.period))}</small><strong>${esc(x.title)}</strong><p dir="auto" lang="${esc(x.locale)}">${esc(x.short)}</p>`,x.id,'card'):
- `<div class="item ${selected===x.id?'chosen':''}"><div class="thumb">${artwork(x.id)}</div>${btn('poi',nameOf(x.id)+'<small>'+x.dwellMin+' min · '+(order.includes(x.id)?(w.owner==='visitor'?t('En el paseo'):'En mi plan'):t('Fuera del paseo'))+'</small>',x.id,'description')}${wantButton(x.id)}${togglePlace(x.id)}</div>`).join('')||'<p>'+t('No hay coincidencias. Prueba otro tema o periodo.')+'</p>')
+ `<div class="item ${selected===x.id?'chosen':''}"><div class="thumb">${artwork(x.id)}</div>${btn('poi',nameOf(x.id)+'<small>'+x.dwellMin+' min · '+(order.includes(x.id)?(w.owner==='visitor'?t('En el paseo'):t('En mi plan')):t('Fuera del paseo'))+'</small>',x.id,'description')}${wantButton(x.id)}${togglePlace(x.id)}</div>`).join('')||'<p>'+t('No hay coincidencias. Prueba otro tema o periodo.')+'</p>')
  }
  if(view!=='context'){
     if(map)map.draw(markers,view==='walk'?id:selected,state,reset)
@@ -182,14 +182,14 @@ function render(reset=false){
 function togglePlace(id){
  if(!account)return ''
  const has=state.order.includes(id)
- return small('toggle',has?'−':'+',id,(has?'Quitar ':'Añadir ')+place(id).name,has&&state.order.length===1)
+ return small('toggle',has?'−':'+',id,t(has?'Quitar {0}':'Añadir {0}',place(id).name),has&&state.order.length===1)
 }
 
 function plan(){
  const o=state.order
- dialog('Mi plan',`<p>${esc(w.route.title)} · ${o.length} paradas</p><small>Orden de visita sugerido. Sin tramos verificados. Al quitar un lugar conservas su progreso.</small>`+o.map((k,i)=>
- `<div class="item">${btn('select',(i+1)+'. '+nameOf(k)+'<small>'+label(k)+'</small>',k,'description')}${small('up','↑',k,'Subir '+place(k).name,!i)}${small('down','↓',k,'Bajar '+place(k).name,i===o.length-1)}${togglePlace(k)}</div>`).join('')+
- `<div class="actions">${btn('browse','Añadir lugares','','primary')}${btn('original','Orden original')}</div><p>El orden original recupera la selección del preset sin borrar visitas.</p>${btn('reset','Reiniciar progreso','','link')}`)
+ dialog(t('Mi plan'),`<p>${esc(w.route.title)} · ${tn(o.length,'{0} parada','{0} paradas')}</p><small>${t('Orden de visita sugerido. Sin tramos verificados. Al quitar un lugar conservas su progreso.')}</small>`+o.map((k,i)=>
+ `<div class="item">${btn('select',(i+1)+'. '+nameOf(k)+'<small>'+label(k)+'</small>',k,'description')}${small('up','↑',k,t('Subir {0}',place(k).name),!i)}${small('down','↓',k,t('Bajar {0}',place(k).name),i===o.length-1)}${togglePlace(k)}</div>`).join('')+
+ `<div class="actions">${btn('browse',t('Añadir lugares'),'','primary')}${btn('original',t('Orden original'))}</div><p>${t('El orden original recupera la selección del preset sin borrar visitas.')}</p>${btn('reset',t('Reiniciar progreso'),'','link')}`)
 }
 function piece(x){
  dialog(x.title,`<div class="guest">${artwork(x.id.replace('c-',''))}</div><div class="eyebrow"><span class="kind ${x.kind}">${esc(certainty(x))}</span>, ${esc(t(x.period))}</div><p dir="auto" lang="${esc(x.locale)}">${esc(x.short)}</p><p dir="auto" lang="${esc(x.locale)}">${esc(x.long)}</p>${sourceBox(x)}${x.placeIds.length?'<h2>'+t('Lugares')+'</h2>':''}${x.placeIds.map(k=>btn('poi',nameOf(k),k,'link full')).join('')}`)
@@ -198,7 +198,7 @@ function detail(id){
  const x=readingFor(id)
  dialog(place(id).name,`${photoBox(id)}${wantButton(id)}<div class="guest">${artwork(id)}</div>${lensOptions(id,x)}<div class="eyebrow"><span class="kind ${x.kind}">${esc(certainty(x))}</span>, ${esc(t(x.period))}</div>
  <p dir="auto" lang="${esc(x.locale)}">${esc(x.short)}</p><p dir="auto" lang="${esc(x.locale)}">${esc(x.long)}</p>${accessNote(id,true)}${sourceBox(x,id)}${peopleBox(id)}
- <div class="actions">${state.order.includes(id)?btn('select',t('Ver en mi paseo'),id,'primary'):account?btn('add','Añadir al plan',id,'primary'):wayTo(id)}</div>`)
+ <div class="actions">${state.order.includes(id)?btn('select',t('Ver en mi paseo'),id,'primary'):account?btn('add',t('Añadir al plan'),id,'primary'):wayTo(id)}</div>`)
 }
 function options(){
  if(pub)return publicOptions()
@@ -264,6 +264,13 @@ document.addEventListener('click',e=>{
  if(!op)return
  perform(op,id,b)
 })
+// The real waiting list of the public edition. The private lab simulates its own.
+function waitlistForm(){
+ dialog(t('Lista de espera'),`<p>${t('Déjanos tu correo. Te avisaremos si se abre el alta por invitación.')}</p><label>${t('Correo')}<input id="waitMail" class="full" type="email"></label><label class="consent"><input type="checkbox" id="waitOk"> ${t('Quiero apuntarme.')}</label>${btn('queue',t('Enviar'),'','primary full')}`)
+}
+function joinWaitlist(){
+ fetch('/api/v1/beta/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('waitMail').value,consent:$('waitOk').checked})}).then(r=>r.json()).then(j=>message(j.ok?t('Estás en la lista.'):t('No se pudo apuntar'))).catch(()=>message(t('No se pudo apuntar')))
+}
 function perform(op,id,b){
  if(needsProfile(op)&&!authorizeChange(w.owner,account,op)){
    if(!account)return profileGate(op,id)
@@ -293,10 +300,11 @@ function perform(op,id,b){
  case 'access':if(pendingIntent)accessChoices();break
  case 'invitation':if(pendingIntent)invitationForm();break
  case 'redeem':redeemInvite();break
- case 'waitlist':if(pendingIntent)waitlist();break
+ case 'waitlist':if(pub)waitlistForm();else if(pendingIntent)waitlist();break
  case 'withdraw':beta.wait(false);waitlist();break
  case 'queue':
-   if(beta.wait($('consent').checked))waitlist()
+   if(pub)joinWaitlist()
+   else if(beta.wait($('consent').checked))waitlist()
    else $('waitStatus').textContent='Confirma la simulación antes de continuar.'
    break
  case 'free':pendingIntent=null;closeModal();tab('walk');break
@@ -305,9 +313,7 @@ function perform(op,id,b){
  case 'dologin':submitAuth('login');break
  case 'doregister':submitAuth('register');break
  case 'goregister':accountForm('register');break
- case 'waitlist':dialog('Lista de espera','<p>Déjanos tu correo. Te avisaremos si se abre el alta por invitación.</p><label>Correo<input id="waitMail" class="full" type="email"></label><label class="consent"><input type="checkbox" id="waitOk"> Quiero apuntarme.</label>'+btn('queue','Enviar','','primary full'));break
- case 'queue':fetch('/api/v1/beta/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('waitMail').value,consent:$('waitOk').checked})}).then(r=>r.json()).then(j=>message(j.ok?'Estás en la lista.':'No se pudo apuntar')).catch(()=>message('No se pudo apuntar'));break
- case 'logout':signOut().finally(()=>leaveProfile());break
+  case 'logout':signOut().finally(()=>leaveProfile());break
  case 'resume':closeModal();message('Copia abierta');break
  case 'download':{
    const url=URL.createObjectURL(new Blob([JSON.stringify({version:1,namespace:data.meta.namespace,revision:data.revision,locale:data.locale,preset:w.route.id,state},null,2)],{type:'application/json'}))
@@ -334,10 +340,10 @@ function perform(op,id,b){
  const list=data.contexts.filter(x=>x.collectionIds.includes(w.route.id)&&x.kind==='history')
  const periods=[...new Set(list.map(x=>x.period))]
  if(data.meta.periodOrder)periods.sort((a,b)=>data.meta.periodOrder.indexOf(a)-data.meta.periodOrder.indexOf(b))
- dialog(t('Cronología'),periods.map(period=>'<h3>'+esc(t(period))+'</h3>'+list.filter(x=>x.period===period).sort((x,y)=>x.year-y.year).map(x=>btn('piece',esc(x.title),x.id,'card')).join('')).join('')||'Sin hitos');break
+ dialog(t('Cronología'),periods.map(period=>'<h3>'+esc(t(period))+'</h3>'+list.filter(x=>x.period===period).sort((x,y)=>x.year-y.year).map(x=>btn('piece',esc(x.title),x.id,'card')).join('')).join('')||t('Sin hitos'));break
  }
  dialog('Cronología',data.contexts.filter(x=>Number.isInteger(x.year)&&x.collectionIds.includes(w.route.id)).sort((a,b)=>a.year-b.year).map(x=>btn('select',esc(x.period)+' · '+esc(x.title),x.placeIds.find(k=>state.order.includes(k))||'','card')).join('')||'Sin hitos');break
- case 'select':if(!id){dialog('Fuera de tu plan',btn('browse','Explorar todos los lugares'));break}closeModal();action('select',id);if(view!=='walk')tab('walk');break
+ case 'select':if(!id){dialog(t('Fuera de tu plan'),btn('browse',t('Explorar todos los lugares')));break}closeModal();action('select',id);if(view!=='walk')tab('walk');break
  case 'visit':case 'skip':case 'restore':case 'undo':action(op,id||undefined);break
  case 'plan':plan();break
  case 'detail':detail(id);break
@@ -348,7 +354,7 @@ function perform(op,id,b){
    const had=state.order.includes(id)
    action('edit',undefined,had?state.order.filter(x=>x!==id):[...state.order,id])
    if(op==='add'){closeModal();action('select',id);tab('walk')}
-   else if(dlg.open)plan();else message(had?'Quitado del plan':'Añadido al plan')
+   else if(dlg.open)plan();else message(had?t('Quitado del plan'):t('Añadido al plan'))
    break}
  case 'up':case 'down':{
    const o=[...state.order],i=o.indexOf(id),j=i+(op==='up'?-1:1)

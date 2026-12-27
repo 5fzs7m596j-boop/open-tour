@@ -29,7 +29,7 @@ function homePage(){
  navigate('')
  document.body.classList.add('landing')
  $('profileExit').hidden=!account
- $('profileExit').textContent=account?('Salir · '+(window.OT_USER?.displayName||window.OT_USER?.email||'cuenta')):''
+ $('profileExit').textContent=account?signedAs(window.OT_USER):''
  document.title=brandName()
  $('startPage').innerHTML=`<div class="intro"><h1>${t('¿Dónde te apetece pasear?')}</h1><p>${t('La letra pequeña de la ciudad: historias, leyendas y sus fuentes, para leer delante del sitio.')} ${pub?t('Gratis y sin registro.'):'Edición privada.'}</p>${otherLanguage()}</div>
  ${atlas.filter(x=>!x.meta.fictional).length>6?`<input type="search" id="findCity" class="full" placeholder="${t('Buscar ciudad o país')}" aria-label="${t('Buscar ciudad o país')}"><p id="noCity" role="status"></p>`:''}
@@ -37,7 +37,7 @@ function homePage(){
  const m=e.meta
  return btn('destination',`<div class="print">${postcard(m.art)}</div><div class="info"><h2 class="plate">${esc(cityFor(e))}</h2><p>${esc(brief(e).description)}</p><small>${t('{0} paseos en {1}',brief(e).tours,esc(brief(e).country))}${foreign(e)?'<br>'+t('Textos en español por ahora'):''}</small></div>`,m.key,'dest')
  }).join('')}</div>
- <div class="foot">${pub?`<span>${t('Gratis, sin registro y sin anuncios. Los textos citan sus fuentes, pero el recorrido no se ha comprobado en la calle.')}</span><div class="line">${btn('contribute',t('Añade una historia'),'','link')}<a class="way" href="${BASE+here0}traducir/">${t('Traduce a tu idioma')}</a>${btn('feedback',t('Cuéntanos qué tal'),'','link')}${btn('privacy',t('Privacidad'),'','link')}</div>`:`<span>Ilustraciones originales · Accesos y recorridos pendientes de comprobar en calle.</span>
+ <div class="foot">${pub?`<span>${t('Gratis, sin registro y sin anuncios. Los textos citan sus fuentes, pero el recorrido no se ha comprobado en la calle.')}</span><div class="line">${btn('contribute',t('Añade una historia'),'','link')}<a class="way" href="${BASE+langPath()}traducir/">${t('Traduce a tu idioma')}</a>${btn('feedback',t('Cuéntanos qué tal'),'','link')}${btn('privacy',t('Privacidad'),'','link')}</div>`:`<span>Ilustraciones originales · Accesos y recorridos pendientes de comprobar en calle.</span>
  <details><summary>Laboratorio de destinos ficticios</summary>${atlas.filter(x=>x.meta.fictional).map(e=>btn('destination',esc(cityFor(e)),e.meta.key)).join(' ')}</details>`}</div>`
  if($('findCity'))$('findCity').oninput=findCity
  window.scrollTo(0,0);land()
@@ -67,14 +67,14 @@ function tours(key){
  const m=d.meta,cityName=d.destinations.find(x=>x.id===key).name
  document.body.classList.add('landing')
  $('profileExit').hidden=!account
- $('profileExit').textContent=account?('Salir · '+(window.OT_USER?.displayName||window.OT_USER?.email||'cuenta')):''
+ $('profileExit').textContent=account?signedAs(window.OT_USER):''
  document.title=brandName()+' · '+cityName
  $('startPage').innerHTML=`<div class="toursTop">${btn('home',t('← Ciudades'),'','link')}<span class="tag">${m.fictional?'Ficción':t('Sin comprobar en la calle')}</span></div>
- <div class="tourhead"><div><div class="eyebrow">${esc(brief(chosen).country||m.country)}</div><h1 class="plate">${esc(cityName)}</h1><p>${pub?t('Elige un paseo y empieza cuando quieras.'):'Elige un tour o adapta una copia a tu ritmo.'}</p>${pub&&foreign(chosen)?`<p>${t('Textos en español por ahora')}. <a class="way" href="${BASE+here0}traducir/">${t('Traduce a tu idioma')}</a></p>`:''}</div>${m.art?postcard(m.art):''}</div>
+ <div class="tourhead"><div><div class="eyebrow">${esc(brief(chosen).country||m.country)}</div><h1 class="plate">${esc(cityName)}</h1><p>${pub?t('Elige un paseo y empieza cuando quieras.'):'Elige un tour o adapta una copia a tu ritmo.'}</p>${pub&&foreign(chosen)?`<p>${t('Textos en español por ahora')}. <a class="way" href="${BASE+langPath()}traducir/">${t('Traduce a tu idioma')}</a></p>`:''}</div>${m.art?postcard(m.art):''}</div>
  <div class="destinations">${d.collections.map(r=>{
  const stops=r.placeIds.map(k=>d.places.find(p=>p.id===k))
- return `<article class="tour"><div class="eyebrow">${esc(r.focus||'Paseo')}</div><h2>${esc(r.title)}</h2>
- <div class="duration">${t('{0} lugares, unos {1} min de visita',stops.length,stops.reduce((n,x)=>n+x.dwellMin,0))}${walkingMinutes(d,r.placeIds)===null?'':' + '+walkingMinutes(d,r.placeIds)+' a pie'}</div>
+ return `<article class="tour"><div class="eyebrow">${esc(r.focus||t('Paseo'))}</div><h2>${esc(r.title)}</h2>
+ <div class="duration">${t('{0} lugares, unos {1} min de visita',stops.length,stops.reduce((n,x)=>n+x.dwellMin,0))}${walkingMinutes(d,r.placeIds)===null?'':' + '+t('{0} min a pie',walkingMinutes(d,r.placeIds))}</div>
  <p>${esc(r.tip)}</p>${stops.filter(x=>x.access).map(x=>`<p class="access"><strong>${esc(x.name)}.</strong> ${esc(x.access.note)}</p>`).join('')}<small>${stops.map(x=>esc(x.name)).join(' · ')}</small>
  <div class="actions">${btn('begin',t('Empezar'),r.id,'primary')}${btn('custom',t('Personalizar'),r.id)}</div></article>`
  }).join('')}</div>
@@ -133,11 +133,11 @@ function bindProfile(profile,resuming=false){
  account=profile
  const model=scopeWalk(catalog(data,w.route.id),profile)
  const row=planRow(model)||memory.get(model.key)||loadState(model,storage,Date.now())
- if(expired.delete(model.key))row.warning='El progreso guardado caducó.'
+ if(expired.delete(model.key))row.warning=t('El progreso guardado caducó.')
  w=model;state=row.saved||row.plan||memory.has(w.key)?row.state:before
  if(!resuming&&state.order.includes(before.selected))state={...state,selected:before.selected}
  previous=null;saved=row.saved;render(true)
- if(row.warning)message(row.warning)
+ if(row.warning)message(t(row.warning))
  else if(!row.saved&&!row.plan&&!memory.has(w.key)&&(older=findOlder(w,storage,Date.now()))){offerOlder();return 'older'}
  return row.warning
 }
@@ -191,10 +191,10 @@ function feedback(){
  ${contact.mail?btn('sendmail',t('Enviar por correo'),'','primary full'):''}${btn('sendshare',navigator.share?t('Compartir mi respuesta'):t('Copiar mi respuesta'),'',contact.mail?'ghost full':'primary full')}
  <p id="fbStatus" role="status"></p><small>${t('Esta página no guarda ni envía nada por su cuenta. No incluyas datos personales de otras personas.')}</small>`)
 }
-const feedbackText=()=>[brandName()+', beta'+(data?' · '+city:''),'1. Empezar: '+$('fb1').value,'2. Errores: '+$('fb2').value,'3. Repetir: '+$('fb3').value].join('\n')
+const feedbackText=()=>[brandName()+', beta'+(data?' · '+city:''),'1. '+t('Empezar')+': '+$('fb1').value,'2. '+t('Errores')+': '+$('fb2').value,'3. '+t('Repetir')+': '+$('fb3').value].join('\n')
 async function sendFeedback(op){
  const text=feedbackText(),out=$('fbStatus')
- if(op==='sendmail'){location.href='mailto:'+contact.mail+'?subject='+encodeURIComponent(brandName()+', mi opinión')+'&body='+encodeURIComponent(text);return}
+ if(op==='sendmail'){location.href='mailto:'+contact.mail+'?subject='+encodeURIComponent(brandName()+': '+t('Cuéntanos qué tal'))+'&body='+encodeURIComponent(text);return}
  try{
    if(navigator.share)await navigator.share({title:brandName(),text})
    else{await navigator.clipboard.writeText(text);out.textContent=t('Copiado. Pégalo en un mensaje a quien te pasó el enlace.')}
@@ -215,8 +215,8 @@ function publicOptions(){
  <p>${t('Tus visitas se conservan hasta que cierres esta pestaña. Los textos siguen si pierdes la cobertura.')}</p>
  <label for="langHere">${t('Idioma')}</label>${languageMenu('langHere')}
  <label for="streetsPref">${t('Calles de OpenStreetMap')}</label>${streetsMenu()}
- <a class="way" href="${BASE}cuenta/">${t('Mi cuenta y favoritos')}</a>
- ${btn('contribute',t('Añade una historia'),view==='walk'?state.selected:'','primary full')}<a class="way" href="${BASE+here0}traducir/">${t('Traduce a tu idioma')}</a>
+ <a class="way" href="${BASE+langPath()}cuenta/">${t('Mi cuenta y favoritos')}</a>
+ ${btn('contribute',t('Añade una historia'),view==='walk'?state.selected:'','primary full')}<a class="way" href="${BASE+langPath()}traducir/">${t('Traduce a tu idioma')}</a>
  ${btn('feedback',t('Cuéntanos qué tal'),'','ghost full')}${btn('privacy',t('Privacidad y aviso'),'','ghost full')}
  <h3>${t('Créditos')}</h3><p>Wikidata (CC0), Wikipedia (CC BY-SA 4.0), © OpenStreetMap contributors (ODbL), routing.openstreetmap.de, Leaflet 1.9.4, Barlow (OFL).</p><details><summary>Leaflet</summary><pre style="white-space:pre-wrap">${esc(license)}</pre></details>`)
  bindLanguage('langHere')
@@ -229,7 +229,9 @@ function streetsMenu(){
 // Languages. Each one has its own address, so a shared link always opens in the language it was written in.
 const same=code=>code.split('-')[0]===LANG.split('-')[0]
 const foreign=entry=>!same(resolveLocale(entry.meta,LANG))||brief(entry).partial
-const here0=languages.find(x=>x.code===LANG)?.path||''
+// The guide's own pages live under the language prefix of the address.
+const langPath=()=>LANG==='es'?'':LANG+'/'
+const signedAs=user=>t('Salir · {0}',user?.displayName||user?.email||t('cuenta'))
 function languageName(code){try{return new Intl.DisplayNames([LANG],{type:'language'}).of(code)}catch{return code}}
 const languageMenu=id=>`<select id="${id}" class="langs" aria-label="${t('Idioma')}">${languages.map(x=>`<option value="${esc(x.path)}" lang="${esc(x.code)}" ${x.code===LANG?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`
 function bindLanguage(id){const s=$(id);if(s)s.onchange=()=>{location.href=(BASE||'./')+s.value+location.hash}}
@@ -281,11 +283,12 @@ function bringPlan(){
 }
 let older=null
 function offerOlder(){
- dialog('Tu copia es de una edición anterior',`<p>El contenido de ${esc(city)} se ha actualizado desde que guardaste este plan.</p>
- <p>Puedes recuperar ${older.state.order.length===1?'tu parada':'tus '+older.state.order.length+' paradas'}, su orden y ${older.state.visited.length===1?'1 visita':older.state.visited.length+' visitas'}.${older.dropped?' '+older.dropped+(older.dropped===1?' lugar ya no está disponible.':' lugares ya no están disponibles.'):''}</p>
- ${btn('adopt','Recuperar mi plan','','primary full')}
- ${btn('cancel','Ahora no','','ghost full')}
- <small>Si no la recuperas, la copia anterior se conserva hasta que caduque.</small>`)
+ const {order,visited}=older.state
+ dialog(t('Tu copia es de una edición anterior'),`<p>${t('El contenido de {0} se ha actualizado desde que guardaste este plan.',esc(city))}</p>
+ <p>${t('Puedes recuperar tu plan: {0} y {1}, en su orden.',tn(order.length,'{0} parada','{0} paradas'),tn(visited.length,'{0} visita','{0} visitas'))}${older.dropped?' '+tn(older.dropped,'{0} lugar ya no está disponible.','{0} lugares ya no están disponibles.'):''}</p>
+ ${btn('adopt',t('Recuperar mi plan'),'','primary full')}
+ ${btn('cancel',t('Ahora no'),'','ghost full')}
+ <small>${t('Si no la recuperas, la copia anterior se conserva hasta que caduque.')}</small>`)
 }
 function adoptOlder(){
  if(!older)return
@@ -294,7 +297,7 @@ function adoptOlder(){
  saved=writeState(w,state,storage,Date.now(),true)
  if(saved)try{localStorage.removeItem(from.key)}catch{}
  closeModal();tab('walk')
- message(saved?'Plan recuperado y guardado.':'Plan recuperado solo en memoria. No se pudo guardar.')
+ message(saved?t('Plan recuperado y guardado.'):t('Plan recuperado solo en memoria. No se pudo guardar.'))
 }
 function accessNote(id,withSource=false){
  const a=place(id).access

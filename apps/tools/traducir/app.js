@@ -1,4 +1,10 @@
+import {t,LANG,setI18n} from '../../../packages/core/i18n.mjs'
 const $=id=>document.getElementById(id)
+async function loadWords(){
+  if(LANG==='es')return
+  try{setI18n({dict:(await (await fetch('/api/v1/i18n?locale='+LANG)).json()).strings})}catch{}
+}
+const ready=loadWords()
 $('start').onclick=async()=>{
   const city=$('pack').value
   const cat=city==='interfaz'?null:await (await fetch('/api/v1/cities/'+city)).json()
@@ -10,8 +16,9 @@ $('start').onclick=async()=>{
   }))
 }
 $('go').onclick=async()=>{
-  if(!$('ok').checked){$('status').textContent='Falta marcar la casilla.';return}
+  await ready
+  if(!$('ok').checked){$('status').textContent=t('Falta marcar la casilla.');return}
   const textos={}; for(const a of document.querySelectorAll('textarea[data-key]')) if(a.value.trim()) textos[a.dataset.key]=a.value.trim()
   const r=await fetch('/api/aportar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:'traduccion',ciudad:$('pack').value,idioma:$('lang').value,idiomaEscrito:$('lang').value,firma:'',textos,acepta:true,web:''})})
-  $('status').textContent=r.ok?'Gracias. Lo leeremos.':'No se pudo enviar'
+  $('status').textContent=r.ok?t('Gracias. Lo leeremos.'):t('No se pudo enviar')
 }

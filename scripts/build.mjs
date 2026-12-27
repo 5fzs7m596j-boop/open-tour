@@ -52,10 +52,52 @@ const css = read('vendor/leaflet.css').replace(/url\(images\/.*?\)/g, 'none')
 const leaflet = read('vendor/leaflet.js').split('//# sourceMappingURL')[0]
 const license = read('vendor/Leaflet-LICENSE.txt')
 
+const LANGS = ['en', 'fr', 'de', 'it', 'pt']
+const words = Object.fromEntries(LANGS.map(lang => [lang, JSON.parse(read(`content/i18n/${lang}.json`)).strings]))
+const escape = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]))
+
+// Translates the fixed texts of a static page. A text that is no longer there stops the build.
+// An entry is a text between tags or in an attribute, or [surrounding literal, text] for anything else.
+function localize(html, lang, entries) {
+  for (const entry of entries) {
+    const [literal, key] = Array.isArray(entry) ? entry : [null, entry]
+    const found = lang === 'es' ? key : words[lang][key]
+    if (found === undefined) throw new Error(`content/i18n/${lang}.json: falta «${key}»`)
+    const to = escape(found)
+    const swaps = literal ? [[literal, literal.replace(key, () => to)]] : [[`>${key}<`, `>${to}<`], [`="${key}"`, `="${to}"`]]
+    if (!swaps.some(([from]) => html.includes(from))) throw new Error('La plantilla ha cambiado: ' + key)
+    for (const [from, into] of swaps) html = html.replaceAll(from, () => into)
+  }
+  return html.replace('<html lang="es"', `<html lang="${lang}"`)
+}
+
+const SHELL = [
+  'Vistas', 'Paseo', 'Explorar', 'Contexto', 'Modo guía', 'Opciones', 'Selección de destino', 'Plano ilustrado',
+  'Mapa. Muévelo con las flechas', 'Ver todo el mapa', 'Acercar', 'Alejar', 'Mostrar mi posición', ['☰　Mi plan', 'Mi plan'],
+  'Navegación', 'Plano ficticio · Sin navegación', 'Cuaderno de viaje', 'Buscar lugares', 'Tema', 'Periodo', 'Cerrar',
+  'Hay una edición corregida de esta guía.', 'Actualizar', 'Activa JavaScript para abrir la guía interactiva.',
+  'No se ha podido abrir la guía', 'Comprueba la conexión y recarga.'
+]
+const TOOLS = {
+  cuenta: [
+    ['· Cuenta<', 'Cuenta'], '← Volver a la guía', 'Cuenta',
+    'El paseo libre no necesita cuenta. Entra para tener tus favoritos y planes en todos tus dispositivos.',
+    'Comprobando la sesión…', 'Salir', 'Quiero ir', 'Todavía no has guardado ningún lugar. Pulsa «♡ Quiero ir» en la guía.',
+    'Correo', 'Contraseña', 'Mínimo 10 caracteres.', 'Invitación (solo para crear la cuenta)', 'Entrar', 'Crear cuenta'
+  ],
+  traducir: [
+    ['· Traducir<', 'Traducir'], 'Traduce a tu idioma', 'El borrador se queda en este navegador. Al enviarlo entra en el buzón para revisión.',
+    ['>Ciudad <', 'Ciudad'], 'Interfaz', ['>Idioma <', 'Idioma'], 'Cargar',
+    ['> El texto es mío y permito que se revise.<', 'El texto es mío y permito que se revise.'], 'Enviar'
+  ]
+}
+
 function page(lang) {
   const dir = ['ar', 'he', 'fa', 'ur'].includes(lang) ? 'rtl' : 'ltr'
-  const html = read('apps/walk/shell.html')
-    .replace('<html lang="es"', `<html lang="${lang}" dir="${dir}"`)
+  const shell = localize(read('apps/walk/shell.html'), lang, SHELL)
+  const html = shell
+    .replace(`<html lang="${lang}"`, `<html lang="${lang}" dir="${dir}"`)
+    .replace('href="/manifest.webmanifest"', `href="/manifest.webmanifest${lang === 'es' ? '' : '?lang=' + lang}"`)
     .replace('/*CSS*/', fonts + css + read('apps/walk/style.css') + read('apps/walk/landing.css') + read('apps/walk/marca.css'))
     .replace('/*LEAFLET*/', leaflet)
     .replace('/*APP*/', `'use strict';\n(()=>{\nconst license=${JSON.stringify(license)}\n${source}\n})();`)
@@ -63,7 +105,7 @@ function page(lang) {
 }
 
 writeFileSync(join(out, 'index.html'), page('es'))
-for (const lang of ['en', 'fr', 'de', 'it', 'pt']) {
+for (const lang of LANGS) {
   mkdirSync(join(out, lang), {recursive: true})
   writeFileSync(join(out, lang, 'index.html'), page(lang))
 }
@@ -71,6 +113,33 @@ for (const lang of ['en', 'fr', 'de', 'it', 'pt']) {
 // Tool pages keep script and style in their own files so their CSP can forbid anything inline.
 cpSync(join(root, 'apps/tools'), out, {recursive: true})
 // The account page shares the favourites logic with the guide, still as one external file.
-writeFileSync(join(out, 'cuenta/app.js'), `'use strict';\n(()=>{\n${joinModules(['packages/io/favorites.mjs', 'apps/tools/cuenta/app.js'])}\n})();\n`)
+const bundle = paths => `'use strict';\n(()=>{\n${joinModules(paths)}\n})();\n`
+writeFileSync(join(out, 'cuenta/app.js'), bundle(['packages/core/i18n.mjs', 'packages/io/favorites.mjs', 'apps/tools/cuenta/app.js']))
+writeFileSync(join(out, 'traducir/app.js'), bundle(['packages/core/i18n.mjs', 'apps/tools/traducir/app.js']))
+for (const [tool, entries] of Object.entries(TOOLS)) {
+  const source = read(`apps/tools/${tool}/index.html`)
+  for (const lang of LANGS) {
+    mkdirSync(join(out, lang, tool), {recursive: true})
+    writeFileSync(join(out, lang, tool, 'index.html'), localize(source, lang, entries).replace('<a href="/">', `<a href="/${lang}/">`))
+  }
+}
+
+// An .ico may wrap a PNG: 6 bytes of header and 16 of directory in front of it.
+const png = readFileSync(join(root, 'apps/site/img/icono-192.png'))
+const ico = Buffer.alloc(22)
+ico.writeUInt16LE(1, 2)
+ico.writeUInt16LE(1, 4)
+ico.set([192, 192], 6)
+ico.writeUInt16LE(1, 10)
+ico.writeUInt16LE(32, 12)
+ico.writeUInt32LE(png.length, 14)
+ico.writeUInt32LE(ico.length, 18)
+writeFileSync(join(out, 'favicon.ico'), Buffer.concat([ico, png]))
+cpSync(join(root, 'apps/site/img/icono-180.png'), join(out, 'apple-touch-icon.png'))
+
+// The cache is named after the pages it keeps, so a new build drops the old copies.
+const shells = createHash('sha256')
+for (const lang of ['', ...LANGS]) shells.update(readFileSync(join(out, lang, 'index.html')))
+writeFileSync(join(out, 'sw.js'), read('apps/walk/site-sw.js').replace('BUILD', shells.digest('hex').slice(0, 12)))
 writeFileSync(join(out, 'robots.txt'), 'User-agent: *\nAllow: /\n')
 console.log('public listo', createHash('sha256').update(readFileSync(join(out, 'index.html'))).digest('hex').slice(0, 12))

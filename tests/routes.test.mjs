@@ -96,15 +96,16 @@ test('rutas públicas de las 4 ciudades en los 6 idiomas', async t => {
   await t.test('destinos de los enlaces que la app genera en la portada', async () => {
     const app = readFileSync(join(root, 'public/index.html'), 'utf8')
     const templates = new Set([...app.matchAll(/href="(\$\{(?:esc\()?\(?BASE[^"]*)"/g)].map(m => m[1]))
-    assert.deepEqual([...templates].sort(), ["${BASE+here0}traducir/", "${BASE}cuenta/", "${esc((BASE||'./')+mine.path)}"],
+    assert.deepEqual([...templates].sort(), ["${BASE+langPath()}cuenta/", "${BASE+langPath()}traducir/", "${esc((BASE||'./')+mine.path)}"],
       'La app tiene un enlace interno nuevo: añade aquí cómo comprobarlo')
     const {languages} = JSON.parse(await ok('/api/v1/config', 'la app'))
     assert.equal(languages.length, 6)
-    assert.match(await ok('/cuenta/', 'el menú de la app'), /<h1>Cuenta<\/h1>/)
+    const word = (lang, key) => lang === 'es' ? key : JSON.parse(readFileSync(join(root, `content/i18n/${lang}.json`), 'utf8')).strings[key]
     for (const {locale} of languages) {
       const home = homeOf(locale)
       assert.match(await ok(home, 'el selector de idioma'), new RegExp(`<html lang="${locale}"`))
-      assert.match(await ok(`${home}traducir/`, home), /<h1>Traduce a tu idioma<\/h1>/)
+      assert.equal(h1(await ok(`${home}cuenta/`, home)), word(locale, 'Cuenta'))
+      assert.equal(h1(await ok(`${home}traducir/`, home)), word(locale, 'Traduce a tu idioma'))
     }
   })
 
@@ -153,6 +154,15 @@ test('rutas públicas de las 4 ciudades en los 6 idiomas', async t => {
         assert.ok(listed.has(other), `${path}: hreflang ${lang} ${other} no está en el sitemap`)
         assert.deepEqual(hreflang(await ok(other.slice(site.length), path)), alternates, `${path}: hreflang sin vuelta`)
       }
+    }
+  })
+
+  await t.test('con dominio definitivo la portada se puede indexar y se comparte con él', async () => {
+    for (const lang of langs) {
+      const body = await ok(homeOf(lang), 'el sitemap')
+      assert.match(body, /<meta name="robots" content="index, follow">/)
+      assert.ok(body.includes(`<meta property="og:url" content="${site}${homeOf(lang)}">`), lang)
+      assert.ok(body.includes(`<meta property="og:site_name" content="${brand}">`), lang)
     }
   })
 

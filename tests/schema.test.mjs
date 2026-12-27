@@ -19,10 +19,36 @@ test('a database seeded with the old privacy notice gets the new one', () => {
   for (const code of ['en', 'fr', 'de', 'it', 'pt']) {
     const {strings} = JSON.parse(readFileSync(new URL(`../content/i18n/${code}.json`, import.meta.url), 'utf8'))
     const found = rows.filter(r => r.locale === code)
-    assert.equal(found.length, 9, code)
+    assert.equal(found.length, 117, code)
     assert.equal(found.filter(r => r.key.startsWith('Pasear es gratis')).length, 1, code)
     for (const row of found) assert.equal(row.value, strings[row.key], code)
   }
+})
+
+test('0005 fills a database seeded before it, runs twice and keeps what was edited in D1', () => {
+  const db = join(mkdtempSync(join(tmpdir(), 'ot-d1-')), 'seeded.sqlite')
+  const all = migrations()
+  const added = all[4]
+  const locales = ['en', 'fr', 'de', 'it', 'pt']
+  const before = locales.map(code => `INSERT INTO i18n_meta (locale,name) VALUES ('${code}','${code}');`).join('')
+    + `INSERT INTO i18n_ui VALUES ('en','Quiero ir','Edited in admin');`
+  execFileSync('sqlite3', ['-bail', db], {input: [...all.slice(0, 4), before].join('\n')})
+  const rows = () => JSON.parse(execFileSync('sqlite3', ['-json', db, 'SELECT locale, key, value FROM i18n_ui ORDER BY locale, key'], {encoding: 'utf8'}))
+  const old = new Set(rows().map(r => r.locale + r.key))
+  execFileSync('sqlite3', ['-bail', db], {input: added})
+  const once = rows()
+  execFileSync('sqlite3', ['-bail', db], {input: added})
+  assert.deepEqual(rows(), once)
+  assert.equal(once.find(r => r.locale === 'en' && r.key === 'Quiero ir').value, 'Edited in admin')
+  for (const code of locales) {
+    const {strings} = JSON.parse(readFileSync(new URL(`../content/i18n/${code}.json`, import.meta.url), 'utf8'))
+    const fresh = once.filter(r => r.locale === code && !old.has(r.locale + r.key) && !(code === 'en' && r.key === 'Quiero ir'))
+    assert.ok(fresh.length >= 107, code)
+    for (const row of fresh) assert.equal(row.value, strings[row.key], `${code}: ${row.key}`)
+  }
+  const empty = join(mkdtempSync(join(tmpdir(), 'ot-d1-')), 'empty.sqlite')
+  execFileSync('sqlite3', ['-bail', empty], {input: all.join('\n')})
+  assert.equal(execFileSync('sqlite3', [empty, "SELECT COUNT(*) FROM i18n_ui WHERE key = 'Seguir sin personalizar'"], {encoding: 'utf8'}).trim(), '0')
 })
 
 test('migrations and seed load into SQLite without foreign key errors', () => {

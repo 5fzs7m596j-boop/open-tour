@@ -380,6 +380,7 @@
             "enum": [
               "draft",
               "review",
+              "published",
               "approved",
               "withdrawn"
             ]

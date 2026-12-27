@@ -42,7 +42,7 @@ window.addEventListener('online',()=>syncAccount())
 window.addEventListener('pageshow',e=>{if(e.persisted)refreshSession().then(syncAccount)})
 function wantButton(id){
   const on=wants(id)
-  return `<button type="button" class="want ${on?'on':''}" data-want="${esc(id)}" aria-pressed="${on}">${on?'♥ Quiero ir':'♡ Quiero ir'}</button>`
+  return `<button type="button" class="want ${on?'on':''}" data-want="${esc(id)}" aria-pressed="${on}">${on?'♥':'♡'} ${t('Quiero ir')}</button>`
 }
 function photoBox(id){
   const photos=place(id)?.photos||[]
@@ -67,23 +67,24 @@ async function refreshSession(){
     window.OT_INVITE_ONLY=!!j.inviteOnly
     if($('profileExit')){
       $('profileExit').hidden=!account
-      $('profileExit').textContent=account?('Salir · '+(j.user.displayName||j.user.email)):' '
+      $('profileExit').textContent=account?signedAs(j.user):' '
     }
   }catch{account=null}
 }
 
 function accountForm(mode){
   const invite=window.OT_INVITE_ONLY
-  dialog(mode==='register'?'Crear cuenta':'Entrar',`
-    <p>El paseo preparado sigue siendo libre. La cuenta sirve para personalizar y sincronizar tu plan.</p>
-    <label>Correo<input id="accEmail" class="full" type="email" autocomplete="username"></label>
-    <label>Contraseña<input id="accPass" class="full" type="password" minlength="10" autocomplete="${mode==='register'?'new-password':'current-password'}"></label>
-    ${mode==='register'?'<small>Mínimo 10 caracteres.</small>':''}
-    ${mode==='register'&&invite?'<label>Invitación<input id="accInvite" class="full"></label>':''}
+  const title=mode==='register'?t('Crear cuenta'):t('Entrar')
+  dialog(title,`
+    <p>${t('El paseo preparado sigue siendo libre. La cuenta sirve para personalizar y sincronizar tu plan.')}</p>
+    <label>${t('Correo')}<input id="accEmail" class="full" type="email" autocomplete="username"></label>
+    <label>${t('Contraseña')}<input id="accPass" class="full" type="password" minlength="10" autocomplete="${mode==='register'?'new-password':'current-password'}"></label>
+    ${mode==='register'?`<small>${t('Mínimo 10 caracteres.')}</small>`:''}
+    ${mode==='register'&&invite?`<label>${t('Invitación')}<input id="accInvite" class="full"></label>`:''}
     <p id="accStatus" role="status"></p>
-    ${btn(mode==='register'?'doregister':'dologin',mode==='register'?'Crear cuenta':'Entrar','','primary full')}
-    ${mode==='register'?(invite?btn('waitlist','Lista de espera','','ghost full'):''):btn('goregister',invite?'Tengo invitación':'Crear cuenta','','ghost full')}
-    ${btn('cancel','Seguir sin personalizar','','link full')}`)
+    ${btn(mode==='register'?'doregister':'dologin',title,'','primary full')}
+    ${mode==='register'?(invite?btn('waitlist',t('Lista de espera'),'','ghost full'):''):btn('goregister',invite?t('Tengo invitación'):t('Crear cuenta'),'','ghost full')}
+    ${btn('cancel',t('Seguir sin personalizar'),'','link full')}`)
 }
 async function submitAuth(mode){
   const out=$('accStatus')
@@ -91,7 +92,7 @@ async function submitAuth(mode){
   try{
     const r=await fetch('/api/v1/auth/'+mode,{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
     const j=await r.json().catch(()=>({}))
-    if(!r.ok){out.textContent=j.error||'No se pudo entrar';return}
+    if(!r.ok){out.textContent=t(j.error||'No se pudo entrar');return}
     await refreshSession()
     await syncAccount()
     const intent=pendingIntent
@@ -104,8 +105,8 @@ async function submitAuth(mode){
       if(changed)plan()
       else if(intent.op)perform(intent.op,intent.id)
     }
-    message('Sesión abierta')
-  }catch{out.textContent='No se pudo entrar'}
+    message(t('Sesión abierta'))
+  }catch{out.textContent=t('No se pudo entrar')}
 }
 
 async function bootLive(){
@@ -145,6 +146,16 @@ async function bootLive(){
   openAddress();opened=true
 }
 
+// The service worker takes over after the first visit, so it is told what this page has already loaded.
+function keepOffline(){
+  const workers=navigator.serviceWorker
+  if(!workers)return
+  const keep=worker=>worker?.postMessage({type:'keep',urls:[location.pathname,...performance.getEntriesByType('resource').map(x=>x.name)]})
+  workers.addEventListener('controllerchange',()=>keep(workers.controller))
+  workers.register('/sw.js').then(()=>workers.ready).then(reg=>keep(reg.active)).catch(()=>{})
+}
+
+// The message comes translated in the page itself: the dictionary may be what failed to load.
 bootLive().catch(()=>{
-  $('startPage').innerHTML='<div class="intro"><h1>No se ha podido abrir la guía</h1><p>Comprueba la conexión y recarga.</p></div>'
-})
+  $('startPage').innerHTML='<div class="intro">'+$('bootError').innerHTML+'</div>'
+}).finally(keepOffline)

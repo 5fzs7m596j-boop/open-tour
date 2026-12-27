@@ -1,0 +1,314 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {spawn} from 'node:child_process'
+import {mkdtempSync, readFileSync, rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {setTimeout as sleep} from 'node:timers/promises'
+import vm from 'node:vm'
+import {setI18n, t as translate} from '../packages/core/i18n.mjs'
+
+const root = new URL('..', import.meta.url).pathname
+const port = 8795
+const base = `http://127.0.0.1:${port}`
+const foreign = ['en', 'de', 'fr', 'it', 'pt']
+const read = path => readFileSync(join(root, path), 'utf8')
+const dict = lang => JSON.parse(read(`content/i18n/${lang}.json`)).strings
+const escape = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+// The text of one function of the built app, from its header to the next top-level one.
+function built(name) {
+  const app = read('public/index.html')
+  const from = app.indexOf(`function ${name}(`)
+  assert.ok(from >= 0, name)
+  const next = app.slice(from + 1).search(/\n(async )?(function|const|let|class) /)
+  return app.slice(from, from + 1 + next)
+}
+
+test('el diálogo de cuenta sale traducido en los 6 idiomas', () => {
+  const form = built('accountForm')
+  const render = (lang, mode, invite) => {
+    setI18n({lang, dict: lang === 'es' ? {} : dict(lang)})
+    let shown = ''
+    const btn = (op, title) => `<button data-op="${op}">${title}</button>`
+    const dialog = (title, body) => { shown = `<h2>${title}</h2>${body}` }
+    new Function('t', 'btn', 'dialog', 'window', `${form}; accountForm('${mode}')`)(translate, btn, dialog, {OT_INVITE_ONLY: invite})
+    return shown
+  }
+  const keys = ['Entrar', 'Crear cuenta', 'Correo', 'Contraseña', 'Seguir sin personalizar', 'Tengo invitación', 'Lista de espera', 'Invitación', 'Mínimo 10 caracteres.']
+  for (const lang of foreign) {
+    const words = dict(lang)
+    const screens = render(lang, 'login', false) + render(lang, 'register', false) + render(lang, 'login', true) + render(lang, 'register', true)
+    for (const key of keys) assert.ok(screens.includes(words[key]), `${lang}: ${key}`)
+    assert.doesNotMatch(screens, /Seguir sin personalizar|Crear cuenta<|>Contraseña|El paseo preparado/, lang)
+  }
+  assert.match(render('es', 'login', false), /Seguir sin personalizar/)
+})
+
+test('los enlaces a traducir y a la cuenta conservan el idioma', () => {
+  const app = read('public/index.html')
+  const langPath = app.match(/^const langPath=.*$/m)?.[0]
+  assert.ok(langPath)
+  for (const lang of ['es', ...foreign]) {
+    const got = new Function('LANG', `${langPath}; return langPath()`)(lang)
+    assert.equal(got, lang === 'es' ? '' : lang + '/')
+  }
+  assert.doesNotMatch(app, /here0/)
+})
+
+test('la lista de espera tiene un solo case por orden', () => {
+  const source = read('apps/walk/app.mjs')
+  for (const op of ['waitlist', 'queue']) assert.equal(source.split(`case '${op}':`).length - 1, 1, op)
+})
+
+function serviceWorker() {
+  const stores = new Map(), listeners = {}, calls = []
+  const net = {answer: url => new Response('red ' + url)}
+  const open = async name => {
+    if (!stores.has(name)) stores.set(name, new Map())
+    const store = stores.get(name)
+    return {put: async (key, res) => store.set(key, res)}
+  }
+  const caches = {
+    open,
+    match: async (key, {cacheName}) => stores.get(cacheName)?.get(key)?.clone(),
+    keys: async () => [...stores.keys()],
+    delete: async name => stores.delete(name)
+  }
+  const self = {location: new URL('https://guia.test/sw.js'), addEventListener: (type, fn) => listeners[type] = fn, skipWaiting: async () => {}, clients: {claim: async () => {}}}
+  const fetch = async request => {
+    const url = typeof request === 'string' ? request : request.url
+    calls.push(url)
+    return net.answer(url)
+  }
+  vm.runInNewContext(read('public/sw.js'), {self, caches, fetch, URL, Promise, clearTimeout, setTimeout: (fn, ms, value) => setTimeout(fn, 5, value)})
+  async function get(path, method = 'GET') {
+    let answer, pending
+    listeners.fetch({request: {method, url: new URL(path, 'https://guia.test').href}, respondWith: p => answer = p, waitUntil: p => pending = p})
+    if (!answer) return null
+    const res = await answer
+    const body = await res.text()
+    await Promise.race([pending, sleep(20)])
+    return {status: res.status, body}
+  }
+  const send = async (type, event = {}) => {
+    let pending
+    listeners[type]({...event, waitUntil: p => pending = p})
+    await pending
+  }
+  return {get, send, net, stores, calls}
+}
+
+test('el service worker no toca cuentas, edición ni otros orígenes', async () => {
+  const sw = serviceWorker()
+  for (const path of ['/api/v1/auth/me', '/api/v1/auth/login', '/api/v1/me/favorites', '/api/v1/me/tours', '/admin/', '/admin/app.js',
+    '/moderar/', '/cuenta/', '/en/cuenta/', '/traducir/', '/api/v1/admin/cities', '/api/v1/media/x', '/api/v1/beta/waitlist',
+    'https://tile.openstreetmap.org/1/1/1.png', '/segovia/', '/sw.js']) {
+    assert.equal(await sw.get(path), null, path)
+  }
+  assert.equal(await sw.get('/api/v1/config', 'POST'), null)
+  assert.equal(sw.calls.length, 0)
+})
+
+test('el service worker pide primero a la red y usa la copia cuando falla', async () => {
+  const sw = serviceWorker()
+  for (const path of ['/', '/en/', '/api/v1/config', '/api/v1/i18n?locale=en', '/api/v1/cities/segovia?locale=en']) {
+    sw.net.answer = () => new Response('uno')
+    assert.equal((await sw.get(path)).body, 'uno', path)
+    sw.net.answer = () => new Response('dos')
+    assert.equal((await sw.get(path)).body, 'dos', path + ' no debe quedarse con la versión vieja')
+    sw.net.answer = () => { throw new TypeError('sin red') }
+    assert.equal((await sw.get(path)).body, 'dos', path)
+    sw.net.answer = () => new Response('caído', {status: 503})
+    assert.equal((await sw.get(path)).body, 'dos', path)
+    sw.net.answer = () => new Promise(() => {})
+    assert.equal((await sw.get(path)).body, 'dos', path + ' con red muy lenta')
+  }
+  sw.net.answer = () => { throw new TypeError('sin red') }
+  assert.equal((await sw.get('/en')).body, 'dos')
+  sw.net.answer = () => new Response('privado', {headers: {'Cache-Control': 'no-store'}})
+  await sw.get('/api/v1/cities/madrid')
+  sw.net.answer = () => { throw new TypeError('sin red') }
+  await assert.rejects(sw.get('/api/v1/cities/madrid'))
+})
+
+test('el service worker guarda lo ya cargado y retira las copias de otras versiones', async () => {
+  const sw = serviceWorker()
+  sw.stores.set('ot-site-viejo', new Map())
+  sw.stores.set('ot-v7', new Map())
+  await sw.send('message', {data: {type: 'keep', urls: ['/de/', 'https://guia.test/api/v1/config', 'https://guia.test/api/v1/auth/me', 'https://otro.test/x.png']}})
+  assert.equal(sw.calls.length, 2)
+  await sw.send('activate')
+  const names = [...sw.stores.keys()]
+  assert.ok(!names.includes('ot-site-viejo'))
+  assert.ok(names.includes('ot-v7'))
+  sw.net.answer = () => { throw new TypeError('sin red') }
+  assert.match((await sw.get('/de/')).body, /^red /)
+})
+
+function run(args) {
+  return new Promise((resolve, reject) => {
+    const child = spawn('npx', args, {cwd: root, stdio: ['ignore', 'pipe', 'pipe']})
+    let out = ''
+    child.stdout.on('data', d => out += d)
+    child.stderr.on('data', d => out += d)
+    child.on('exit', code => code === 0 ? resolve(out) : reject(new Error(out)))
+  })
+}
+
+test('el Worker sin OT_SITE: idiomas, llms.txt, sitemap, iconos y sin conexión', async t => {
+  const state = mkdtempSync(join(tmpdir(), 'ot-idiomas-'))
+  await run(['wrangler', 'd1', 'migrations', 'apply', 'open-tour', '--local', '--persist-to', state])
+  await run(['wrangler', 'd1', 'execute', 'open-tour', '--local', '--persist-to', state, '--file', 'seed/seed.sql'])
+  const dev = spawn('npx', ['wrangler', 'dev', '--local', '--port', String(port), '--ip', '127.0.0.1', '--inspector-port', '9235',
+    '--persist-to', state], {cwd: root, stdio: 'ignore', detached: true})
+  t.after(() => {
+    try { process.kill(-dev.pid, 'SIGTERM') } catch {}
+    rmSync(state, {recursive: true, force: true, maxRetries: 5, retryDelay: 200})
+  })
+  let ready = false
+  for (let i = 0; i < 60 && !ready; i++) {
+    ready = await fetch(base + '/api/v1/config').then(r => r.ok, () => false)
+    if (!ready) await sleep(500)
+  }
+  assert.ok(ready, 'wrangler dev no arrancó')
+
+  const get = async (path, headers = {Accept: 'text/html'}) => {
+    const res = await fetch(base + path, {headers})
+    return {status: res.status, headers: res.headers, body: await res.text()}
+  }
+  const page = async path => {
+    const res = await get(path)
+    assert.equal(res.status, 200, path)
+    return res.body
+  }
+
+  await t.test('pestañas, rótulos y aria-label del shell', async () => {
+    const tabs = body => [...body.matchAll(/<button data-tab="[a-z]+">([^<]*)<\/button>/g)].map(m => m[1])
+    for (const lang of foreign) {
+      const body = (await page(`/${lang}/`)).replace(/<script>[\s\S]*?<\/script>/g, '')
+      const words = dict(lang)
+      assert.deepEqual(tabs(body), ['Paseo', 'Explorar', 'Contexto'].map(key => escape(words[key])), lang)
+      for (const key of ['Opciones', 'Cerrar', 'Acercar', 'Alejar', 'Ver todo el mapa', 'Mostrar mi posición', 'Buscar lugares', 'Selección de destino']) {
+        assert.ok(body.includes(`aria-label="${escape(words[key])}"`), `${lang}: ${key}`)
+      }
+      assert.ok(body.includes(`>${escape(words['Mi plan'])}<`) || body.includes(`　${escape(words['Mi plan'])}<`), lang)
+      assert.doesNotMatch(body, /aria-label="(Opciones|Cerrar|Acercar|Buscar lugares)"|>Cuaderno de viaje<|Activa JavaScript/, lang)
+    }
+    assert.deepEqual(tabs(await page('/en/')), ['Walk', 'Explore', 'Stories'])
+    assert.deepEqual(tabs(await page('/')), ['Paseo', 'Explorar', 'Contexto'])
+  })
+
+  await t.test('el JavaScript de cada idioma se puede analizar', async () => {
+    for (const path of ['/', ...foreign.map(l => `/${l}/`)]) {
+      for (const [, code] of (await page(path)).matchAll(/<script>([\s\S]*?)<\/script>/g)) new vm.Script(code)
+    }
+    for (const path of ['/cuenta/app.js', '/traducir/app.js', '/sw.js']) new vm.Script(await page(path))
+  })
+
+  await t.test('páginas SEO en su idioma', async () => {
+    const spanish = /Qué ver en|Gratis y sin registro|>Paseos<|>Lugares<|Abrir el mapa|>Fuentes<|Ver en el mapa|Cómo se hace|Los textos citan/
+    const expected = {
+      '/en/segovia/': ['<title>What to see in Segovia on foot | Freeselftour</title>', 'Free, no sign-up.', '<h2>Walks</h2>', '<h2>Places</h2>', '>Open the map</a>'],
+      '/de/segovia/': ['Segovia zu Fuß', '<h2>Spaziergänge</h2>', '>Karte öffnen</a>'],
+      '/en/about/': ['<h1>How this guide is made</h1>', 'The texts cite their sources.'],
+      '/de/ueber/': ['<h1>So entsteht dieser Stadtführer</h1>'],
+      '/fr/a-propos/': ['<h1>Comment ce guide est fait</h1>'],
+      '/it/informazioni/': ['<h1>Come nasce questa guida</h1>'],
+      '/pt/sobre/': ['<h1>Como é feito este guia</h1>']
+    }
+    for (const [path, texts] of Object.entries(expected)) {
+      const body = await page(path)
+      for (const text of texts) assert.ok(body.includes(text), `${path}: ${text}`)
+      assert.doesNotMatch(body, spanish, path)
+    }
+    const city = await page('/de/segovia/')
+    for (const [, href] of city.matchAll(/<li><a href="(\/de\/segovia\/[^"]+)">/g)) {
+      const body = await page(href)
+      assert.doesNotMatch(body, spanish, href)
+      assert.doesNotMatch(body, />(Leyenda|Para mirar|Historia)</, href)
+    }
+  })
+
+  await t.test('llms.txt resume la guía y sus direcciones responden', async () => {
+    const res = await get('/llms.txt', {})
+    assert.equal(res.status, 200)
+    assert.equal(res.headers.get('Content-Type'), 'text/plain; charset=utf-8')
+    assert.match(res.body, /^# Freeselftour\n/)
+    for (const city of ['segovia', 'salzburgo', 'madrid', 'munich']) assert.ok(res.body.includes(`](${base}/${city}/)`), city)
+    const urls = [...res.body.matchAll(/\]\(([^)]+)\)/g)].map(m => m[1])
+    assert.ok(urls.filter(u => u.includes('/paseos/')).length >= 12)
+    assert.ok(urls.some(u => u.endsWith('/en/segovia/')))
+    for (const url of urls) {
+      assert.ok(url.startsWith(base + '/'), url)
+      assert.equal((await fetch(url, {headers: {Accept: 'text/html'}})).status, 200, url)
+    }
+  })
+
+  await t.test('sitemap XML con el origen de la petición y noindex', async () => {
+    const res = await get('/sitemap.xml', {})
+    assert.equal(res.status, 200)
+    assert.equal(res.headers.get('Content-Type'), 'application/xml; charset=utf-8')
+    assert.match(res.headers.get('X-Robots-Tag'), /noindex/)
+    assert.match(res.body, /^<\?xml version="1\.0" encoding="UTF-8"\?><urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">(<url><loc>[^<]+<\/loc><\/url>)+<\/urlset>$/)
+    const urls = [...res.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
+    assert.equal(urls.length, 306)
+    assert.equal(new Set(urls).size, 306)
+    assert.ok(urls.every(u => u.startsWith(base + '/')))
+    assert.match(await page('/'), /<meta name="robots" content="noindex, nofollow">/)
+  })
+
+  await t.test('iconos, manifiesto y metadatos para compartir, sin enlaces rotos', async () => {
+    const pages = ['/', '/en/', '/segovia/', '/en/segovia/', '/de/ueber/', '/en/about/', '/cuenta/', '/de/traducir/', '/admin/', '/moderar/']
+    const linked = new Set(['/favicon.ico', '/apple-touch-icon.png'])
+    for (const path of pages) {
+      const body = (await page(path)).replace(/<script>[\s\S]*?<\/script>/g, '')
+      assert.ok(body.includes('<link rel="icon" href="/favicon.ico"'), path)
+      for (const [, href] of body.matchAll(/<(?:link|script)[^>]*?(?:href|src)="(\/[^"]*)"/g)) linked.add(href)
+      if (/cuenta|traducir|admin|moderar/.test(path)) continue
+      assert.ok(body.includes('<link rel="manifest"'), path)
+      for (const tag of ['property="og:title"', 'property="og:description"', 'property="og:type"', 'name="twitter:card"']) assert.ok(body.includes(tag), `${path}: ${tag}`)
+      assert.ok(body.includes(`property="og:url" content="${base}${path}"`), path)
+      linked.add(body.match(/property="og:image" content="([^"]+)"/)[1].slice(base.length))
+    }
+    for (const path of linked) assert.equal((await fetch(base + path)).status, 200, path)
+    const ico = new Uint8Array(await (await fetch(base + '/favicon.ico')).arrayBuffer())
+    assert.deepEqual([...ico.slice(0, 4)], [0, 0, 1, 0])
+    for (const [path, lang, start] of [['/manifest.webmanifest', 'es', '/'], ['/manifest.webmanifest?lang=de', 'de', '/de/']]) {
+      const res = await get(path, {})
+      assert.equal(res.headers.get('Content-Type'), 'application/manifest+json; charset=utf-8')
+      const manifest = JSON.parse(res.body)
+      assert.equal(manifest.lang, lang)
+      assert.equal(manifest.start_url, start)
+      for (const icon of manifest.icons) assert.equal((await fetch(base + icon.src)).status, 200, icon.src)
+    }
+  })
+
+  await t.test('service worker y caché de los ficheros', async () => {
+    const sw = await get('/sw.js', {})
+    assert.equal(sw.status, 200)
+    assert.match(sw.headers.get('Content-Type'), /^application\/javascript/)
+    assert.equal(sw.headers.get('Cache-Control'), 'no-cache')
+    assert.match(sw.body, /const CACHE='ot-site-[0-9a-f]{12}'/)
+    const font = (await page('/')).match(/\/fonts\/[^")']+\.woff2/)[0]
+    for (const [path, policy] of [[font, /max-age=2592000/], ['/img/og.jpg', /max-age=86400/], ['/favicon.ico', /max-age=86400/],
+      ['/cuenta/app.js', /max-age=300/], ['/admin/style.css', /max-age=300/], ['/', /max-age=0|no-cache/], ['/en/', /max-age=0|no-cache/]]) {
+      const res = await get(path, {})
+      assert.equal(res.status, 200, path)
+      assert.match(res.headers.get('Cache-Control'), policy, path)
+    }
+    const home = await get('/en/')
+    const etag = home.headers.get('ETag')
+    assert.ok(etag)
+    assert.equal((await get('/en/', {Accept: 'text/html', 'If-None-Match': etag})).status, 304)
+  })
+
+  await t.test('la API llama publicado a lo publicado', async () => {
+    for (const lang of ['es', 'en']) {
+      const {contexts} = JSON.parse(await page(`/api/v1/cities/segovia?locale=${lang}`))
+      assert.ok(contexts.length > 0)
+      assert.deepEqual([...new Set(contexts.map(s => s.status))], ['published'], lang)
+    }
+    assert.ok(read('contracts/catalog.schema.json').includes('"published",'))
+  })
+})
