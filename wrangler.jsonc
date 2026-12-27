@@ -30,5 +30,10 @@
     "OT_MAIL": "jorge.martin.llorente@gmail.com",
     "OT_SITE": "",
     "OT_BETA_INVITE_ONLY": "false"
+    // Analítica opcional, vacía por defecto: sin valor no se inyecta nada. No escribas aquí valores reales
+    // (el repositorio es público). Fíjalos con `npx wrangler secret put <NOMBRE>`. Declararlas en este
+    // bloque, aunque sea vacías, impediría ese comando y borraría en cada despliegue lo puesto en el panel.
+    // "OT_CF_BEACON_TOKEN": "",  token de Cloudflare Web Analytics
+    // "OT_CLARITY_ID": ""        Project ID de Microsoft Clarity
   }
 }

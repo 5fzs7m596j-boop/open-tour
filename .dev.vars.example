@@ -1,3 +1,6 @@
 OT_ADMIN_TOKEN=cambia-esta-clave-de-admin
 OT_SESSION_SECRET=cambia-este-secreto-de-sesion-largo
 OT_MODERAR=cambia-esta-clave-de-moderacion
+# Analítica opcional. Vacías, no se inyecta nada.
+OT_CF_BEACON_TOKEN=
+OT_CLARITY_ID=
