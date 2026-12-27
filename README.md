@@ -107,7 +107,7 @@ Administración, con `Authorization: Bearer` y `OT_ADMIN_TOKEN`: `/api/v1/admin/
 npm test
 ```
 
-Las pruebas cubren el hash de contraseñas, el esquema y el seed de las 4 ciudades, la API pública, las cuentas, los tours personales, `/admin` y el buzón.
+Las pruebas cubren el hash de contraseñas, el esquema y el seed de las 4 ciudades, la API pública, las cuentas, los tours personales, `/admin` y el buzón. `tests/routes.test.mjs` recorre los enlaces, el sitemap y los `hreflang` de las 4 ciudades en los 6 idiomas, y las direcciones de `content/urls.json`.
 
 ## Derechos
 

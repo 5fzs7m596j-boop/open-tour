@@ -11,6 +11,13 @@ async function sha8(text) {
   return [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 8)
 }
 
+// A translation counts only while the Spanish text it was made from is unchanged.
+export async function translatedText(row, spanish, fallback) {
+  if (!row) return fallback
+  if (row.origin_hash && row.origin_hash !== await sha8(spanish || '')) return fallback
+  return row.text
+}
+
 export async function listPublishedCities(env, locale) {
   const lang = localeCode(locale)
   const cities = await env.DB.prepare(
@@ -88,13 +95,7 @@ export async function loadCityCatalog(env, cityId, locale, {includeDrafts = fals
 
   const fields = new Map(fieldRows.map(r => [r.key, r]))
   const originOf = id => String(id).includes(':') ? String(id).slice(String(id).indexOf(':') + 1) : id
-  const translated = async (key, spanish) => {
-    if (lang === 'es') return spanish
-    const row = fields.get(key)
-    if (!row) return spanish
-    if (row.origin_hash && row.origin_hash !== await sha8(spanish || '')) return spanish
-    return row.text
-  }
+  const translated = (key, spanish) => lang === 'es' ? spanish : translatedText(fields.get(key), spanish, spanish)
 
   const cityName = await translated('city.name', city.name)
   const places = []

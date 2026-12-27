@@ -64,7 +64,8 @@ export default {
       if (path === '/moderar' || path === '/moderar/') {
         return applySiteHeaders(await env.ASSETS.fetch(new URL('/moderar/index.html', url.origin)), env)
       }
-      if (path === '/traducir' || path === '/traducir/') {
+      // The translation tool also answers under each language prefix, as in the earlier static site.
+      if (/^(\/(en|fr|de|it|pt))?\/traducir$/.test(path)) {
         return applySiteHeaders(await env.ASSETS.fetch(new URL('/traducir/index.html', url.origin)), env)
       }
       if (path === '/cuenta' || path === '/cuenta/') {
