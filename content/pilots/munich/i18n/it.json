@@ -13,6 +13,398 @@
   "city.country": {
    "t": "Germania",
    "o": "7630decd"
+  },
+  "place.asamkirche.name": {
+   "t": "Asamkirche",
+   "o": "e037ac2f"
+  },
+  "place.asamkirche.access": {
+   "t": "Si celebrano regolarmente messe. Non visitare la chiesa durante le funzioni.",
+   "o": "04b138e7"
+  },
+  "place.viktualienmarkt.name": {
+   "t": "Viktualienmarkt",
+   "o": "584b752a"
+  },
+  "place.viktualienmarkt.access": {
+   "t": "Le bancarelle sono aperte dal lunedì al sabato, dalle 8 alle 20. Alcune sono chiuse il lunedì.",
+   "o": "29e5a5f6"
+  },
+  "place.alter-peter.name": {
+   "t": "Alter Peter",
+   "o": "6878c57a"
+  },
+  "place.alter-peter.access": {
+   "t": "Per raggiungere la terrazza panoramica occorre salire 306 gradini. Per questa passeggiata non serve salire.",
+   "o": "6b3cb499"
+  },
+  "place.marienplatz.name": {
+   "t": "Marienplatz",
+   "o": "fc00f05a"
+  },
+  "place.marienplatz.access": {
+   "t": "Il carillon suona alle 11:00 e alle 12:00. Da marzo a ottobre, anche alle 17:00. Il Venerdì Santo non suona.",
+   "o": "0e91e7f9"
+  },
+  "place.frauenkirche.name": {
+   "t": "Frauenkirche",
+   "o": "b7c19b0a"
+  },
+  "place.frauenkirche.access": {
+   "t": "Per salire sulla torre sud si percorrono 89 gradini e poi si prende l'ascensore. L'ingresso è a pagamento.",
+   "o": "c05fe3c1"
+  },
+  "place.residenz.name": {
+   "t": "Residenza di Monaco",
+   "o": "797bb216"
+  },
+  "place.residenz.access": {
+   "t": "Qui è prevista solo la visita all'esterno. Il museo è a pagamento e richiede almeno due ore.",
+   "o": "0ea56071"
+  },
+  "place.odeonsplatz.name": {
+   "t": "Odeonsplatz",
+   "o": "eca5242c"
+  },
+  "place.hofgarten.name": {
+   "t": "Hofgarten",
+   "o": "ba97de70"
+  },
+  "walk.mercado.title": {
+   "t": "Fede, mercato e campane",
+   "o": "691f383d"
+  },
+  "walk.mercado.focus": {
+   "t": "Storia e vita quotidiana",
+   "o": "edf739ac"
+  },
+  "walk.mercado.tip": {
+   "t": "Quattro tappe molto vicine fra loro nella parte più antica del centro.",
+   "o": "c1b966cb"
+  },
+  "walk.wittelsbach.title": {
+   "t": "La città dei duchi",
+   "o": "b3fed6ab"
+  },
+  "walk.wittelsbach.focus": {
+   "t": "Architettura e storia",
+   "o": "97d8cdad"
+  },
+  "walk.wittelsbach.tip": {
+   "t": "Un palazzo, una piazza e un giardino per capire chi comandava.",
+   "o": "73e9ba2c"
+  },
+  "walk.capilla-jardin.title": {
+   "t": "Dalla cappella al giardino",
+   "o": "07090358"
+  },
+  "walk.capilla-jardin.focus": {
+   "t": "Storia, architettura e leggende",
+   "o": "eded5924"
+  },
+  "walk.capilla-jardin.tip": {
+   "t": "Otto tappe da sud a nord attraverso il centro, senza tornare indietro.",
+   "o": "0bae1498"
+  },
+  "story.vecinos.title": {
+   "t": "La cappella aperta grazie ai vicini",
+   "o": "a450cdc9"
+  },
+  "story.vecinos.short": {
+   "t": "Due fratelli artisti si costruirono una cappella privata accanto alla propria casa. I vicini insistettero finché i due non la aprirono.",
+   "o": "6d935b3b"
+  },
+  "story.vecinos.long": {
+   "t": "Cosmas Damian ed Egid Quirin Asam la costruirono tra il 1733 e il 1746. Si chiama San Giovanni Nepomuceno, ma quasi nessuno la chiama così. Egid Quirin voleva essere sepolto nella cripta e finì invece a Mannheim.",
+   "o": "5dfcb986"
+  },
+  "story.tres-luces.title": {
+   "t": "Dall'ombra alla luce",
+   "o": "b2c0df90"
+  },
+  "story.tres-luces.short": {
+   "t": "Dall'ingresso, solleva lentamente lo sguardo. In basso è buio, mentre dall'alto entra la luce.",
+   "o": "8a961c0e"
+  },
+  "story.tres-luces.long": {
+   "t": "È voluto. La parte inferiore rappresenta le sofferenze della vita, quella centrale era riservata al sovrano e quella superiore rappresenta l'eternità. Tutto sta in un edificio largo appena 8 metri e lungo 22.",
+   "o": "83e9933b"
+  },
+  "story.tacui.title": {
+   "t": "Cinque stelle per un silenzio",
+   "o": "c278a3ec"
+  },
+  "story.tacui.short": {
+   "t": "Sull'altare ci sono una lingua e cinque stelle. Ogni stella corrisponde a una lettera.",
+   "o": "7b5a4145"
+  },
+  "story.tacui.long": {
+   "t": "Formano la parola TACUI, che in latino significa «ho taciuto». È un omaggio al santo patrono della chiesa. Gli intagli in legno della porta raccontano il suo martirio, quindi puoi cominciare a scoprire la sua storia senza entrare.",
+   "o": "9d7b9fe0"
+  },
+  "story.vituallas.title": {
+   "t": "Un mercato che non ci stava più",
+   "o": "dc4bb7da"
+  },
+  "story.vituallas.short": {
+   "t": "Il mercato si teneva in Marienplatz finché non ci fu più spazio.",
+   "o": "b7bd55e4"
+  },
+  "story.vituallas.long": {
+   "t": "Nel 1807 il re Massimiliano I Giuseppe ordinò di trasferirlo qui. All'inizio si chiamava semplicemente piazza del mercato. «Viktualien» viene dal latino, da cui deriva anche il termine italiano «vettovaglie». Il mercato raggiunse le dimensioni attuali nel 1890.",
+   "o": "cb92bd31"
+  },
+  "story.mayo.title": {
+   "t": "L'albero che non è un albero",
+   "o": "de9cc4aa"
+  },
+  "story.mayo.short": {
+   "t": "Cerca l'alto palo ornato di figure. È un albero di maggio, tipico dei paesi della Baviera.",
+   "o": "fda0e5df"
+  },
+  "story.mayo.long": {
+   "t": "Un sindaco sosteneva che Monaco fosse un paese di un milione di abitanti e che quindi ne meritasse uno. I birrifici donarono il primo nel 1962. Tra le figure ci sono carri della birra, bottai e musicisti.",
+   "o": "cd50b294"
+  },
+  "story.comicos.title": {
+   "t": "Fontane dedicate ai comici",
+   "o": "81725f72"
+  },
+  "story.comicos.short": {
+   "t": "Tra le bancarelle ci sono fontane dedicate a comici e cantanti popolari.",
+   "o": "b49453fb"
+  },
+  "story.comicos.long": {
+   "t": "Una è dedicata a Karl Valentin, un'altra a Liesl Karlstadt. Tieni a mente il nome di Valentin, perché lo ritroverai alla prossima tappa. Ci sono circa cento bancarelle, quindi la cosa più semplice è perdersi un po'.",
+   "o": "4622bc60"
+  },
+  "story.ocho-relojes.title": {
+   "t": "Perché ha otto orologi?",
+   "o": "75fbd174"
+  },
+  "story.ocho-relojes.short": {
+   "t": "Conta gli orologi della torre. Sono otto.",
+   "o": "c98d1979"
+  },
+  "story.ocho-relojes.long": {
+   "t": "Il comico Karl Valentin aveva una spiegazione: così otto persone possono guardare l'ora contemporaneamente. L'altra versione è più seria. Le case circostanti divennero più alte, nascosero gli orologi in basso e fu necessario metterne altri più in alto. Nessuna delle due spiegazioni è confermata.",
+   "o": "d295c6c6"
+  },
+  "story.campana.title": {
+   "t": "La campana dei condannati",
+   "o": "1b9522bb"
+  },
+  "story.campana.short": {
+   "t": "Al piano terra della torre, dietro un'inferriata, pende una campana dal nome terribile.",
+   "o": "5871508b"
+  },
+  "story.campana.long": {
+   "t": "È la campana del Povero Peccatore. Fu realizzata dopo l'incendio del 1327 e suonava quando avveniva un'esecuzione in Marienplatz, a due passi da qui. Anche la chiesa che vedi risale, per l'essenziale, a quella ricostruzione.",
+   "o": "aff2546c"
+  },
+  "story.tiara.title": {
+   "t": "San Pietro si toglie la corona",
+   "o": "4bb9d6ab"
+  },
+  "story.tiara.short": {
+   "t": "TRADIZIONE. La statua dorata di san Pietro porta una tiara che si può togliere.",
+   "o": "64c259ba"
+  },
+  "story.tiara.long": {
+   "t": "Si racconta che gliela tolgano quando muore un papa e che gliela rimettano solo quando ce n'è un altro. La statua fu scolpita da Erasmus Grasser e si trova all'interno, sull'altare maggiore. Se entri e la vedi a capo scoperto, sai già che cosa è successo.",
+   "o": "d1b7f3d9"
+  },
+  "story.boda.title": {
+   "t": "Un matrimonio che si ripete ogni giorno",
+   "o": "f8dae4dd"
+  },
+  "story.boda.short": {
+   "t": "Sulla torre del municipio c'è un balcone con delle figure. In alto si svolge un torneo.",
+   "o": "c6057915"
+  },
+  "story.boda.long": {
+   "t": "È il torneo che si disputò in questa piazza nel 1568 per le nozze di Guglielmo V e Renata di Lorena. Il carillon suona dal 1908 e ha 43 campane. Il cavaliere della Lorena perde sempre e, se si blocca mentre cade, qualcuno lo rialza a mano alla fine dello spettacolo.",
+   "o": "6b2010d1"
+  },
+  "story.toneleros.title": {
+   "t": "Il ballo dopo la peste",
+   "o": "44831f06"
+  },
+  "story.toneleros.short": {
+   "t": "TRADIZIONE. Le figure che ballano al livello inferiore sono i bottai.",
+   "o": "a4121cb8"
+  },
+  "story.toneleros.long": {
+   "t": "Si dice che, dopo la peste del 1517, scesero in strada a ballare perché la gente non avesse più paura di uscire di casa. Il vero ballo si svolge ancora ogni sette anni. Quello delle figure, tutti i giorni.",
+   "o": "64700718"
+  },
+  "story.falso-medieval.title": {
+   "t": "Sembra più vecchio di quanto sia",
+   "o": "b49c4ec1"
+  },
+  "story.falso-medieval.short": {
+   "t": "Il Municipio Nuovo sembra medievale. Non lo è.",
+   "o": "bdb0b78e"
+  },
+  "story.falso-medieval.long": {
+   "t": "L'ufficio turistico scherza dicendo che forse è il più bel finto edificio medievale a nord delle Alpi. Confrontalo con la torre dell'Alter Peter, che hai appena visto, e cerca di capire da che cosa si nota la differenza di età.",
+   "o": "0c0a3fb1"
+  },
+  "story.huella.title": {
+   "t": "L'impronta del diavolo",
+   "o": "5b8ccec7"
+  },
+  "story.huella.short": {
+   "t": "LEGGENDA. Vicino all'ingresso c'è un'impronta sul pavimento. Dicono che sia del diavolo.",
+   "o": "1e7e5377"
+  },
+  "story.huella.long": {
+   "t": "Entrò a vedere la chiesa appena terminata e, da quel punto, non vide nemmeno una finestra. La svista del costruttore lo divertì così tanto che fece un salto di gioia. Un passo più in là e le finestre apparvero tutte. Dalla rabbia scatenò una tempesta, e si racconta che quel vento soffi ancora per le strade circostanti.",
+   "o": "1e0eb6d2"
+  },
+  "story.nada-mas-alto.title": {
+   "t": "Niente di più alto",
+   "o": "167e1130"
+  },
+  "story.nada-mas-alto.short": {
+   "t": "Le torri misurano poco più di 98 metri. Una è più alta dell'altra di 12 centimetri.",
+   "o": "29aace01"
+  },
+  "story.nada-mas-alto.long": {
+   "t": "Nel 2004 gli abitanti di Monaco votarono affinché nessun nuovo edificio della città le superasse. Hanno persino un soprannome: la torre sud è Stasi e quella nord Blasi. I nomi nacquero da una proposta dei lettori di un giornale negli anni Cinquanta.",
+   "o": "cc2a6295"
+  },
+  "story.cupulas.title": {
+   "t": "Due cupole da Gerusalemme",
+   "o": "b2b6f9cd"
+  },
+  "story.cupulas.short": {
+   "t": "Le torri rimasero per anni senza coronamento. Le cupole risalgono al 1525.",
+   "o": "a7010590"
+  },
+  "story.cupulas.long": {
+   "t": "La chiesa è del XV secolo e fu costruita in mattoni perché non c'erano cave nelle vicinanze. Le cupole si ispirano alla Cupola della Roccia, a Gerusalemme, che all'epoca si riteneva fosse il Tempio di Salomone. Finché rimasero aperte, le torri arrivarono persino a ospitare dei cannoni.",
+   "o": "07fecd06"
+  },
+  "story.tesoro.title": {
+   "t": "Vietato vendere",
+   "o": "5a6dca7a"
+  },
+  "story.tesoro.short": {
+   "t": "Nel 1565 il duca Alberto V ordinò che il tesoro della famiglia non fosse mai venduto.",
+   "o": "b243cfa7"
+  },
+  "story.tesoro.long": {
+   "t": "Ecco perché è ancora qui: circa 1.500 pezzi in dieci sale. I Wittelsbach governarono da questo palazzo tra il 1508 e il 1918. È il più grande palazzo urbano della Germania, anche se dalla strada non sembra.",
+   "o": "f30484f1"
+  },
+  "story.florencia.title": {
+   "t": "Un pezzo di Firenze",
+   "o": "fdb0f333"
+  },
+  "story.florencia.short": {
+   "t": "Guarda la facciata che dà sulla piazza del teatro. Riprende il modello dei palazzi italiani.",
+   "o": "c151bd46"
+  },
+  "story.florencia.long": {
+   "t": "Ludovico I salì al trono nel 1825, già innamorato dell'Italia. Il suo architetto, Leo von Klenze, prese spunto da Palazzo Pitti e Palazzo Rucellai. Alla prossima tappa vedrai un'altra copia di un edificio fiorentino, e quella si riconosce ancora meglio.",
+   "o": "2f16f33d"
+  },
+  "story.reconstruida.title": {
+   "t": "Quello che fu ricostruito",
+   "o": "81778689"
+  },
+  "story.reconstruida.short": {
+   "t": "Le stanze furono distrutte nel 1944 e poi ricostruite.",
+   "o": "54ad3910"
+  },
+  "story.reconstruida.long": {
+   "t": "Oggi se ne visitano più di 150. Buona parte degli arredi si rifà a quelli originali. Prima della guerra, la chiesa di corte era riccamente decorata. Ora è una sala da concerti.",
+   "o": "dca73b8b"
+  },
+  "story.putsch.title": {
+   "t": "Il 9 novembre 1923",
+   "o": "d8922db7"
+  },
+  "story.putsch.short": {
+   "t": "Davanti a questi tre archi la polizia fermò il colpo di Stato di Hitler.",
+   "o": "65364d48"
+  },
+  "story.putsch.long": {
+   "t": "La marcia era diretta verso la Feldherrnhalle e la polizia di Stato la fermò qui. L'edificio risaliva al 1844 ed era stato eretto in onore delle truppe bavaresi. La piazza è bella e tranquilla, e conviene sapere entrambe le cose.",
+   "o": "612e29d4"
+  },
+  "story.loggia.title": {
+   "t": "L'altra copia di Firenze",
+   "o": "df9449cf"
+  },
+  "story.loggia.short": {
+   "t": "La Feldherrnhalle imita la Loggia dei Lanzi, in Piazza della Signoria.",
+   "o": "90262852"
+  },
+  "story.loggia.long": {
+   "t": "La progettò Friedrich von Gärtner. In questa piazza quasi tutto guarda all'Italia: il Palazzo Leuchtenberg, a ovest, si ispira a un palazzo di Roma. La colpa è di Ludovico I, che dai suoi viaggi tornava con la voglia di portarsi a casa tutto.",
+   "o": "0d12caee"
+  },
+  "story.promesa.title": {
+   "t": "Una chiesa per un figlio",
+   "o": "1609b52c"
+  },
+  "story.promesa.short": {
+   "t": "La chiesa gialla è un segno di gratitudine.",
+   "o": "ec01833b"
+  },
+  "story.promesa.long": {
+   "t": "Enrichetta Adelaide di Savoia la fece costruire quando nacque l'erede. La affidò ai teatini, da cui il nome: Theatinerkirche. Fu la prima chiesa in stile tardobarocco italiano a nord delle Alpi.",
+   "o": "ce061d90"
+  },
+  "story.templete.title": {
+   "t": "Un tempio con otto porte",
+   "o": "f85dae22"
+  },
+  "story.templete.short": {
+   "t": "Entra nel tempietto al centro. Ogni arco ti mostra un angolo diverso del giardino.",
+   "o": "64fc79f5"
+  },
+  "story.templete.long": {
+   "t": "È il Tempio di Diana, del 1615. Ha dodici lati e otto archi aperti. La figura in bronzo sul tetto rappresenta la Baviera, con l'acqua, il grano, il sale e la caccia. È una copia; l'originale è nella Residenza.",
+   "o": "6762fcbe"
+  },
+  "story.publico-1780.title": {
+   "t": "Quando non si poteva entrare",
+   "o": "bacfdfd8"
+  },
+  "story.publico-1780.short": {
+   "t": "Per più di un secolo e mezzo questo giardino fu riservato soltanto a chi governava.",
+   "o": "20ee0430"
+  },
+  "story.publico-1780.long": {
+   "t": "Massimiliano I lo fece realizzare tra il 1613 e il 1617, sul modello dei giardini italiani. Carlo Teodoro lo aprì al pubblico nel 1780. Dal XVII secolo conserva le stesse dimensioni.",
+   "o": "f930b07d"
+  },
+  "story.petanca.title": {
+   "t": "Pétanque e tango",
+   "o": "58c16a01"
+  },
+  "story.petanca.short": {
+   "t": "Sui vialetti sabbiosi ai lati si gioca a pétanque.",
+   "o": "5e285adc"
+  },
+  "story.petanca.long": {
+   "t": "Nei pomeriggi estivi c'è chi balla il tango, e a volte nel tempietto risuona musica classica senza preavviso. È un bel posto per concludere: siediti e guarda come la città usa oggi il giardino dei duchi.",
+   "o": "6ddea6d3"
+  },
+  "story.ciudad.title": {
+   "t": "Due città in una passeggiata",
+   "o": "e327a4ce"
+  },
+  "story.ciudad.short": {
+   "t": "Prima attraversi la città degli abitanti. Poi quella dei duchi.",
+   "o": "72e0a804"
+  },
+  "story.ciudad.long": {
+   "t": "Vicino al mercato la fanno da padrone le campane, le bancarelle e le battute. A partire dalla Residenza tutto si allarga e comincia ad assomigliare all'Italia. Cerca di cogliere il momento in cui la strada cambia.",
+   "o": "7df0912d"
   }
  }
 }

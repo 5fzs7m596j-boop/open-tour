@@ -13,6 +13,398 @@
   "city.country": {
    "t": "Allemagne",
    "o": "7630decd"
+  },
+  "place.asamkirche.name": {
+   "t": "Asamkirche",
+   "o": "e037ac2f"
+  },
+  "place.asamkirche.access": {
+   "t": "Des messes y sont célébrées régulièrement. Ne visite pas l'église pendant les offices.",
+   "o": "04b138e7"
+  },
+  "place.viktualienmarkt.name": {
+   "t": "Viktualienmarkt",
+   "o": "584b752a"
+  },
+  "place.viktualienmarkt.access": {
+   "t": "Les stands sont ouverts du lundi au samedi, de 8 h à 20 h. Certains sont fermés le lundi.",
+   "o": "29e5a5f6"
+  },
+  "place.alter-peter.name": {
+   "t": "Alter Peter",
+   "o": "6878c57a"
+  },
+  "place.alter-peter.access": {
+   "t": "Il faut gravir 306 marches pour atteindre le belvédère. Cette promenade ne nécessite pas de monter.",
+   "o": "6b3cb499"
+  },
+  "place.marienplatz.name": {
+   "t": "Marienplatz",
+   "o": "fc00f05a"
+  },
+  "place.marienplatz.access": {
+   "t": "Le carillon sonne à 11 h et à midi. De mars à octobre, il sonne aussi à 17 h. Il ne sonne pas le Vendredi saint.",
+   "o": "0e91e7f9"
+  },
+  "place.frauenkirche.name": {
+   "t": "Frauenkirche",
+   "o": "b7c19b0a"
+  },
+  "place.frauenkirche.access": {
+   "t": "Pour monter dans la tour sud, il faut gravir 89 marches, puis prendre l'ascenseur. L'accès est payant.",
+   "o": "c05fe3c1"
+  },
+  "place.residenz.name": {
+   "t": "Résidence de Munich",
+   "o": "797bb216"
+  },
+  "place.residenz.access": {
+   "t": "Cette promenade ne te propose que de découvrir l'extérieur. Le musée est payant et demande au moins deux heures de visite.",
+   "o": "0ea56071"
+  },
+  "place.odeonsplatz.name": {
+   "t": "Odeonsplatz",
+   "o": "eca5242c"
+  },
+  "place.hofgarten.name": {
+   "t": "Hofgarten",
+   "o": "ba97de70"
+  },
+  "walk.mercado.title": {
+   "t": "Foi, marché et cloches",
+   "o": "691f383d"
+  },
+  "walk.mercado.focus": {
+   "t": "Histoire et vie quotidienne",
+   "o": "edf739ac"
+  },
+  "walk.mercado.tip": {
+   "t": "Quatre étapes très proches les unes des autres dans la partie la plus ancienne du centre-ville.",
+   "o": "c1b966cb"
+  },
+  "walk.wittelsbach.title": {
+   "t": "La ville des ducs",
+   "o": "b3fed6ab"
+  },
+  "walk.wittelsbach.focus": {
+   "t": "Architecture et histoire",
+   "o": "97d8cdad"
+  },
+  "walk.wittelsbach.tip": {
+   "t": "Un palais, une place et un jardin pour comprendre qui était au pouvoir.",
+   "o": "73e9ba2c"
+  },
+  "walk.capilla-jardin.title": {
+   "t": "De la chapelle au jardin",
+   "o": "07090358"
+  },
+  "walk.capilla-jardin.focus": {
+   "t": "Histoire, architecture et légendes",
+   "o": "eded5924"
+  },
+  "walk.capilla-jardin.tip": {
+   "t": "Huit étapes du sud au nord dans le centre, sans revenir sur tes pas.",
+   "o": "0bae1498"
+  },
+  "story.vecinos.title": {
+   "t": "La chapelle ouverte grâce aux voisins",
+   "o": "a450cdc9"
+  },
+  "story.vecinos.short": {
+   "t": "Deux frères artistes se sont construit une chapelle privée à côté de leur maison. Les voisins ont insisté jusqu'à ce qu'ils l'ouvrent.",
+   "o": "6d935b3b"
+  },
+  "story.vecinos.long": {
+   "t": "Cosmas Damian et Egid Quirin Asam l'ont construite entre 1733 et 1746. Elle porte le nom de Saint-Jean-Népomucène, mais presque personne ne l'appelle ainsi. Egid Quirin voulait être enterré dans la crypte, mais c'est à Mannheim qu'il repose finalement.",
+   "o": "5dfcb986"
+  },
+  "story.tres-luces.title": {
+   "t": "De l'ombre à la lumière",
+   "o": "b2c0df90"
+  },
+  "story.tres-luces.short": {
+   "t": "Depuis l'entrée, lève lentement les yeux. En bas règne l'obscurité, et en haut la lumière pénètre.",
+   "o": "8a961c0e"
+  },
+  "story.tres-luces.long": {
+   "t": "C'est voulu. La partie inférieure représente les souffrances de la vie, celle du milieu était réservée au souverain et celle du haut symbolise l'éternité. Tout tient dans un édifice de seulement 8 mètres de large et 22 mètres de long.",
+   "o": "83e9933b"
+  },
+  "story.tacui.title": {
+   "t": "Cinq étoiles pour un silence",
+   "o": "c278a3ec"
+  },
+  "story.tacui.short": {
+   "t": "Sur l'autel se trouvent une langue et cinq étoiles. Chaque étoile représente une lettre.",
+   "o": "7b5a4145"
+  },
+  "story.tacui.long": {
+   "t": "Elles forment TACUI, qui signifie en latin « j'ai gardé le silence ». C'est un hommage au saint patron de l'église. Les sculptures en bois de la porte racontent son martyre : tu peux donc commencer à découvrir son histoire sans entrer.",
+   "o": "9d7b9fe0"
+  },
+  "story.vituallas.title": {
+   "t": "Un marché devenu trop à l'étroit",
+   "o": "dc4bb7da"
+  },
+  "story.vituallas.short": {
+   "t": "Le marché se tenait sur la Marienplatz jusqu'à ce qu'il n'y ait plus assez de place.",
+   "o": "b7bd55e4"
+  },
+  "story.vituallas.long": {
+   "t": "En 1807, le roi Maximilien Ier Joseph a ordonné de le transférer ici. À l'origine, on l'appelait tout simplement la place du marché. « Viktualien » vient du latin, tout comme notre mot « victuailles ». Le marché a atteint sa taille actuelle en 1890.",
+   "o": "cb92bd31"
+  },
+  "story.mayo.title": {
+   "t": "L'arbre qui n'est pas un arbre",
+   "o": "de9cc4aa"
+  },
+  "story.mayo.short": {
+   "t": "Cherche le grand mât orné de personnages. C'est un arbre de mai, typique des villages de Bavière.",
+   "o": "fda0e5df"
+  },
+  "story.mayo.long": {
+   "t": "Un maire soutenait que Munich était un village d'un million d'habitants et avait donc droit, lui aussi, à son arbre de mai. Les brasseries ont offert le premier en 1962. Parmi les figures, on trouve des charrettes à bière, des tonneliers et des musiciens.",
+   "o": "cd50b294"
+  },
+  "story.comicos.title": {
+   "t": "Des fontaines au nom de comiques",
+   "o": "81725f72"
+  },
+  "story.comicos.short": {
+   "t": "Entre les stands, des fontaines rendent hommage à des humoristes et à des chanteurs populaires.",
+   "o": "b49453fb"
+  },
+  "story.comicos.long": {
+   "t": "Il y a notamment Karl Valentin et Liesl Karlstadt. Retiens le nom de Valentin, car tu le retrouveras à la prochaine étape. Il y a une centaine de stands : le plus simple, c'est de s'y perdre un peu.",
+   "o": "4622bc60"
+  },
+  "story.ocho-relojes.title": {
+   "t": "Pourquoi huit horloges ?",
+   "o": "75fbd174"
+  },
+  "story.ocho-relojes.short": {
+   "t": "Compte les horloges de la tour. Il y en a huit.",
+   "o": "c98d1979"
+  },
+  "story.ocho-relojes.long": {
+   "t": "L'humoriste Karl Valentin avait une explication : ainsi, huit personnes peuvent lire l'heure en même temps. L'autre version est plus sérieuse. Les maisons alentour ont grandi, masquant les horloges du bas, et il a fallu en installer d'autres plus haut. Aucune des deux explications n'est confirmée.",
+   "o": "d295c6c6"
+  },
+  "story.campana.title": {
+   "t": "La cloche des condamnés",
+   "o": "1b9522bb"
+  },
+  "story.campana.short": {
+   "t": "Au rez-de-chaussée de la tour, derrière une grille, pend une cloche au nom terrible.",
+   "o": "5871508b"
+  },
+  "story.campana.long": {
+   "t": "C'est la cloche du Pauvre Pécheur. Elle a été fabriquée après l'incendie de 1327 et sonnait lorsqu'une exécution avait lieu sur la Marienplatz, à deux pas d'ici. L'église que tu vois date aussi, pour l'essentiel, de cette reconstruction.",
+   "o": "aff2546c"
+  },
+  "story.tiara.title": {
+   "t": "Saint Pierre retire sa couronne",
+   "o": "4bb9d6ab"
+  },
+  "story.tiara.short": {
+   "t": "TRADITION. La statue dorée de saint Pierre porte une tiare amovible.",
+   "o": "64c259ba"
+  },
+  "story.tiara.long": {
+   "t": "On raconte qu'on la lui retire à la mort d'un pape et qu'on ne la lui rend qu'une fois le nouveau pape élu. La statue a été sculptée par Erasmus Grasser et se trouve à l'intérieur, sur le maître-autel. Si tu entres et que tu la vois tête nue, tu sauras ce qui s'est passé.",
+   "o": "d1b7f3d9"
+  },
+  "story.boda.title": {
+   "t": "Un mariage qui se répète chaque jour",
+   "o": "f8dae4dd"
+  },
+  "story.boda.short": {
+   "t": "Sur la tour de l'hôtel de ville se trouve un balcon orné de personnages. En haut, un tournoi a lieu.",
+   "o": "c6057915"
+  },
+  "story.boda.long": {
+   "t": "C'est le tournoi organisé sur cette place en 1568 pour le mariage de Guillaume V et de Renée de Lorraine. Le carillon fonctionne depuis 1908 et compte 43 cloches. Le chevalier lorrain perd à chaque fois et, s'il reste bloqué en tombant, quelqu'un le redresse à la main à la fin du spectacle.",
+   "o": "6b2010d1"
+  },
+  "story.toneleros.title": {
+   "t": "La danse après la peste",
+   "o": "44831f06"
+  },
+  "story.toneleros.short": {
+   "t": "TRADITION. Les personnages qui dansent au niveau inférieur sont les tonneliers.",
+   "o": "a4121cb8"
+  },
+  "story.toneleros.long": {
+   "t": "On raconte qu'après la peste de 1517, ils sont sortis danser dans les rues pour que les habitants n'aient plus peur de sortir de chez eux. La véritable danse a encore lieu tous les sept ans. Celle des personnages, tous les jours.",
+   "o": "64700718"
+  },
+  "story.falso-medieval.title": {
+   "t": "Il paraît plus vieux qu'il ne l'est",
+   "o": "b49c4ec1"
+  },
+  "story.falso-medieval.short": {
+   "t": "Le Nouvel Hôtel de ville paraît médiéval. Il ne l'est pas.",
+   "o": "bdb0b78e"
+  },
+  "story.falso-medieval.long": {
+   "t": "L'office de tourisme plaisante en disant que c'est peut-être le plus beau faux bâtiment médiéval au nord des Alpes. Compare-le à la tour de l'Alter Peter, que tu viens de voir, et cherche ce qui trahit la différence d'âge.",
+   "o": "0c0a3fb1"
+  },
+  "story.huella.title": {
+   "t": "L'empreinte du diable",
+   "o": "5b8ccec7"
+  },
+  "story.huella.short": {
+   "t": "LÉGENDE. Près de l'entrée, une empreinte de pied marque le sol. On dit que c'est celle du diable.",
+   "o": "1e7e5377"
+  },
+  "story.huella.long": {
+   "t": "Il est entré pour voir l'église qui venait d'être achevée et, de cet endroit, n'a aperçu aucune fenêtre. L'étourderie du bâtisseur l'a tellement amusé qu'il a sauté de joie. Un pas de plus, et toutes les fenêtres sont apparues. Furieux, il a déclenché une tempête, et on raconte que ce vent souffle encore dans les rues alentour.",
+   "o": "1e0eb6d2"
+  },
+  "story.nada-mas-alto.title": {
+   "t": "Rien de plus haut",
+   "o": "167e1130"
+  },
+  "story.nada-mas-alto.short": {
+   "t": "Les tours mesurent un peu plus de 98 mètres. L'une dépasse l'autre de 12 centimètres.",
+   "o": "29aace01"
+  },
+  "story.nada-mas-alto.long": {
+   "t": "En 2004, les Munichois ont voté pour qu'aucun nouvel édifice de la ville ne les dépasse. Elles ont même des surnoms : la tour sud s'appelle Stasi et celle du nord, Blasi. Ces noms viennent d'une suggestion de lecteurs de journal dans les années cinquante.",
+   "o": "cc2a6295"
+  },
+  "story.cupulas.title": {
+   "t": "Deux coupoles de Jérusalem",
+   "o": "b2b6f9cd"
+  },
+  "story.cupulas.short": {
+   "t": "Pendant des années, les tours sont restées sans couronnement. Les coupoles datent de 1525.",
+   "o": "a7010590"
+  },
+  "story.cupulas.long": {
+   "t": "L'église date du XVe siècle et a été construite en brique, faute de carrière à proximité. Les coupoles imitent le Dôme du Rocher, à Jérusalem, que l'on prenait alors pour le temple de Salomon. Tant que les tours sont restées ouvertes, elles ont même abrité des canons.",
+   "o": "07fecd06"
+  },
+  "story.tesoro.title": {
+   "t": "Interdiction de vendre",
+   "o": "5a6dca7a"
+  },
+  "story.tesoro.short": {
+   "t": "En 1565, le duc Albert V a décrété que le trésor de la famille ne devait jamais être vendu.",
+   "o": "b243cfa7"
+  },
+  "story.tesoro.long": {
+   "t": "C'est pour cela qu'il est toujours là : quelque 1 500 pièces réparties dans dix salles. Les Wittelsbach ont gouverné depuis ce palais entre 1508 et 1918. C'est le plus grand palais urbain d'Allemagne, même si cela ne saute pas aux yeux depuis la rue.",
+   "o": "f30484f1"
+  },
+  "story.florencia.title": {
+   "t": "Un petit morceau de Florence",
+   "o": "fdb0f333"
+  },
+  "story.florencia.short": {
+   "t": "Regarde la façade qui donne sur la place du théâtre. Elle s'inspire de palais italiens.",
+   "o": "c151bd46"
+  },
+  "story.florencia.long": {
+   "t": "Louis Ier est monté sur le trône en 1825, déjà amoureux de l'Italie. Son architecte, Leo von Klenze, s'est inspiré des palais Pitti et Rucellai. À la prochaine étape, tu verras une autre copie d'un édifice florentin, encore plus facile à reconnaître.",
+   "o": "2f16f33d"
+  },
+  "story.reconstruida.title": {
+   "t": "Ce qui a été reconstruit",
+   "o": "81778689"
+  },
+  "story.reconstruida.short": {
+   "t": "Les pièces ont été détruites en 1944, puis reconstruites.",
+   "o": "54ad3910"
+  },
+  "story.reconstruida.long": {
+   "t": "Aujourd'hui, on peut en visiter plus de 150. Une bonne partie du mobilier s'inspire des modèles d'origine. Avant la guerre, l'église de la cour était très ornée. C'est désormais une salle de concerts.",
+   "o": "dca73b8b"
+  },
+  "story.putsch.title": {
+   "t": "Le 9 novembre 1923",
+   "o": "d8922db7"
+  },
+  "story.putsch.short": {
+   "t": "Devant ces trois arches, la police a arrêté le putsch de Hitler.",
+   "o": "65364d48"
+  },
+  "story.putsch.long": {
+   "t": "La marche se dirigeait vers la Feldherrnhalle, et la police de l'État l'a arrêtée ici. L'édifice datait de 1844 et avait été construit en l'honneur des troupes bavaroises. La place est belle et paisible, et il est bon de connaître les deux choses.",
+   "o": "612e29d4"
+  },
+  "story.loggia.title": {
+   "t": "L'autre copie de Florence",
+   "o": "df9449cf"
+  },
+  "story.loggia.short": {
+   "t": "La Feldherrnhalle imite la Loggia dei Lanzi, sur la Piazza della Signoria.",
+   "o": "90262852"
+  },
+  "story.loggia.long": {
+   "t": "Elle a été dessinée par Friedrich von Gärtner. Sur cette place, presque tout évoque l'Italie : le palais Leuchtenberg, à l'ouest, s'inspire d'un palais de Rome. La faute à Louis Ier, qui revenait de ses voyages avec l'envie de tout rapporter.",
+   "o": "0d12caee"
+  },
+  "story.promesa.title": {
+   "t": "Une église pour un fils",
+   "o": "1609b52c"
+  },
+  "story.promesa.short": {
+   "t": "L'église jaune est un témoignage de gratitude.",
+   "o": "ec01833b"
+  },
+  "story.promesa.long": {
+   "t": "Henriette-Adélaïde de Savoie l'a fait construire à la naissance de l'héritier. Elle l'a confiée aux théatins, d'où son nom : Theatinerkirche. C'est la première église de style baroque italien tardif au nord des Alpes.",
+   "o": "ce061d90"
+  },
+  "story.templete.title": {
+   "t": "Un temple aux huit portes",
+   "o": "f85dae22"
+  },
+  "story.templete.short": {
+   "t": "Entre dans le petit temple au centre. Chaque arche te dévoile une partie différente du jardin.",
+   "o": "64fc79f5"
+  },
+  "story.templete.long": {
+   "t": "C'est le temple de Diane, qui date de 1615. Il compte douze côtés et huit arches ouvertes. La figure en bronze sur le toit représente la Bavière, avec l'eau, le grain, le sel et la chasse. C'est une copie ; l'original se trouve dans la Résidence.",
+   "o": "6762fcbe"
+  },
+  "story.publico-1780.title": {
+   "t": "Quand on ne pouvait pas entrer",
+   "o": "bacfdfd8"
+  },
+  "story.publico-1780.short": {
+   "t": "Pendant plus d'un siècle et demi, ce jardin était réservé à ceux qui gouvernaient.",
+   "o": "20ee0430"
+  },
+  "story.publico-1780.long": {
+   "t": "Maximilien Ier l'a fait aménager entre 1613 et 1617, dans le style des jardins italiens. Charles-Théodore l'a ouvert au public en 1780. Il a gardé la même taille depuis le XVIIe siècle.",
+   "o": "f930b07d"
+  },
+  "story.petanca.title": {
+   "t": "Pétanque et tango",
+   "o": "58c16a01"
+  },
+  "story.petanca.short": {
+   "t": "On joue à la pétanque sur les allées sablées des côtés.",
+   "o": "5e285adc"
+  },
+  "story.petanca.long": {
+   "t": "Les après-midi d'été, on voit des gens danser le tango, et parfois de la musique classique résonne dans le petit temple sans que cela ait été annoncé. C'est un bon endroit pour terminer : assieds-toi et regarde comment la ville utilise aujourd'hui le jardin des ducs.",
+   "o": "6ddea6d3"
+  },
+  "story.ciudad.title": {
+   "t": "Deux villes en une promenade",
+   "o": "e327a4ce"
+  },
+  "story.ciudad.short": {
+   "t": "Tu traverses d'abord la ville des habitants. Puis celle des ducs.",
+   "o": "72e0a804"
+  },
+  "story.ciudad.long": {
+   "t": "Près du marché, les cloches, les étals et les plaisanteries donnent le ton. À partir de la Résidence, tout s'élargit et commence à ressembler à l'Italie. Repère le moment où la rue change.",
+   "o": "7df0912d"
   }
  }
 }

@@ -13,6 +13,398 @@
   "city.country": {
    "t": "Germany",
    "o": "7630decd"
+  },
+  "place.asamkirche.name": {
+   "t": "Asamkirche",
+   "o": "e037ac2f"
+  },
+  "place.asamkirche.access": {
+   "t": "Mass is held regularly. Please do not visit during services.",
+   "o": "04b138e7"
+  },
+  "place.viktualienmarkt.name": {
+   "t": "Viktualienmarkt",
+   "o": "584b752a"
+  },
+  "place.viktualienmarkt.access": {
+   "t": "Stalls are open Monday to Saturday, from 8 am to 8 pm. Some close on Mondays.",
+   "o": "29e5a5f6"
+  },
+  "place.alter-peter.name": {
+   "t": "Alter Peter",
+   "o": "6878c57a"
+  },
+  "place.alter-peter.access": {
+   "t": "The viewing platform requires climbing 306 steps. You don't need to climb them for this walk.",
+   "o": "6b3cb499"
+  },
+  "place.marienplatz.name": {
+   "t": "Marienplatz",
+   "o": "fc00f05a"
+  },
+  "place.marienplatz.access": {
+   "t": "The Glockenspiel plays at 11 am and noon. From March to October, it also plays at 5 pm. It does not play on Good Friday.",
+   "o": "0e91e7f9"
+  },
+  "place.frauenkirche.name": {
+   "t": "Frauenkirche",
+   "o": "b7c19b0a"
+  },
+  "place.frauenkirche.access": {
+   "t": "To reach the south tower, climb 89 steps and then take the lift. Admission is charged.",
+   "o": "c05fe3c1"
+  },
+  "place.residenz.name": {
+   "t": "Munich Residenz",
+   "o": "797bb216"
+  },
+  "place.residenz.access": {
+   "t": "This walk takes in the exterior only. The museum charges admission and takes at least two hours to visit.",
+   "o": "0ea56071"
+  },
+  "place.odeonsplatz.name": {
+   "t": "Odeonsplatz",
+   "o": "eca5242c"
+  },
+  "place.hofgarten.name": {
+   "t": "Hofgarten",
+   "o": "ba97de70"
+  },
+  "walk.mercado.title": {
+   "t": "Faith, market stalls and bells",
+   "o": "691f383d"
+  },
+  "walk.mercado.focus": {
+   "t": "History and everyday life",
+   "o": "edf739ac"
+  },
+  "walk.mercado.tip": {
+   "t": "Four stops very close together in the oldest part of the city centre.",
+   "o": "c1b966cb"
+  },
+  "walk.wittelsbach.title": {
+   "t": "The city of the dukes",
+   "o": "b3fed6ab"
+  },
+  "walk.wittelsbach.focus": {
+   "t": "Architecture and history",
+   "o": "97d8cdad"
+  },
+  "walk.wittelsbach.tip": {
+   "t": "A palace, a square and a garden to help you understand who was in charge.",
+   "o": "73e9ba2c"
+  },
+  "walk.capilla-jardin.title": {
+   "t": "From chapel to garden",
+   "o": "07090358"
+  },
+  "walk.capilla-jardin.focus": {
+   "t": "History, architecture and legend",
+   "o": "eded5924"
+  },
+  "walk.capilla-jardin.tip": {
+   "t": "Eight stops from south to north through the city centre, without doubling back.",
+   "o": "0bae1498"
+  },
+  "story.vecinos.title": {
+   "t": "The chapel the neighbours opened up",
+   "o": "a450cdc9"
+  },
+  "story.vecinos.short": {
+   "t": "Two brothers, both artists, built a chapel for themselves next to their home. The neighbours insisted until they opened it up.",
+   "o": "6d935b3b"
+  },
+  "story.vecinos.long": {
+   "t": "Cosmas Damian and Egid Quirin Asam built it between 1733 and 1746. Its name is St John of Nepomuk, but hardly anyone calls it that. Egid Quirin wanted to be buried in the crypt, but ended up in Mannheim.",
+   "o": "5dfcb986"
+  },
+  "story.tres-luces.title": {
+   "t": "From shadow to light",
+   "o": "b2c0df90"
+  },
+  "story.tres-luces.short": {
+   "t": "From the entrance, slowly raise your eyes. It is dark at the bottom, and light pours in above.",
+   "o": "8a961c0e"
+  },
+  "story.tres-luces.long": {
+   "t": "This is deliberate. The lower part represents the suffering of earthly life, the middle was reserved for the sovereign, and the upper part represents eternity. It all fits into a building just 8 metres wide and 22 metres long.",
+   "o": "83e9933b"
+  },
+  "story.tacui.title": {
+   "t": "Five stars for silence",
+   "o": "c278a3ec"
+  },
+  "story.tacui.short": {
+   "t": "On the altar are a tongue and five stars. Each star stands for a letter.",
+   "o": "7b5a4145"
+  },
+  "story.tacui.long": {
+   "t": "Together they spell TACUI, Latin for ‘I have kept silent’. It is a tribute to the church's patron saint. The wooden carvings on the door tell the story of his martyrdom, so you can begin the story without going inside.",
+   "o": "9d7b9fe0"
+  },
+  "story.vituallas.title": {
+   "t": "A market that outgrew its square",
+   "o": "dc4bb7da"
+  },
+  "story.vituallas.short": {
+   "t": "The market was in Marienplatz until it ran out of room.",
+   "o": "b7bd55e4"
+  },
+  "story.vituallas.long": {
+   "t": "In 1807, King Maximilian I Joseph ordered it to be moved here. At first it was simply called the market square. ‘Viktualien’ comes from Latin, just like the English word ‘victuals’. It reached its present size in 1890.",
+   "o": "cb92bd31"
+  },
+  "story.mayo.title": {
+   "t": "The tree that isn't a tree",
+   "o": "de9cc4aa"
+  },
+  "story.mayo.short": {
+   "t": "Look for the tall pole with figures on it. It is a maypole, typical of Bavarian villages.",
+   "o": "fda0e5df"
+  },
+  "story.mayo.long": {
+   "t": "A mayor argued that Munich was a village of a million inhabitants and deserved one too. The breweries donated the first one in 1962. Among the figures are beer wagons, coopers and musicians.",
+   "o": "cd50b294"
+  },
+  "story.comicos.title": {
+   "t": "Fountains named after comedians",
+   "o": "81725f72"
+  },
+  "story.comicos.short": {
+   "t": "Among the stalls are fountains dedicated to popular comedians and singers.",
+   "o": "b49453fb"
+  },
+  "story.comicos.long": {
+   "t": "One is Karl Valentin, another is Liesl Karlstadt. Remember Valentin's name, because he comes up again at the next stop. There are around a hundred stalls, so the easiest thing to do is get a little lost.",
+   "o": "4622bc60"
+  },
+  "story.ocho-relojes.title": {
+   "t": "Why does it have eight clocks?",
+   "o": "75fbd174"
+  },
+  "story.ocho-relojes.short": {
+   "t": "Count the clocks on the tower. There are eight.",
+   "o": "c98d1979"
+  },
+  "story.ocho-relojes.long": {
+   "t": "The comedian Karl Valentin had an explanation: that way eight people can tell the time at once. The other version is more serious. The surrounding houses grew taller, obscuring the lower clocks, so more had to be installed higher up. Neither explanation has been confirmed.",
+   "o": "d295c6c6"
+  },
+  "story.campana.title": {
+   "t": "The bell of the condemned",
+   "o": "1b9522bb"
+  },
+  "story.campana.short": {
+   "t": "On the ground floor of the tower, behind a grille, hangs a bell with a terrible name.",
+   "o": "5871508b"
+  },
+  "story.campana.long": {
+   "t": "It is the Poor Sinner's Bell. It was made after the fire of 1327 and was rung whenever an execution took place in Marienplatz, just a short walk away. The church you see also dates, in essence, from that reconstruction.",
+   "o": "aff2546c"
+  },
+  "story.tiara.title": {
+   "t": "St Peter takes off his crown",
+   "o": "4bb9d6ab"
+  },
+  "story.tiara.short": {
+   "t": "TRADITION. The gilded statue of St Peter wears a removable tiara.",
+   "o": "64c259ba"
+  },
+  "story.tiara.long": {
+   "t": "They say it is removed when a pope dies and only put back when a new one is chosen. Erasmus Grasser carved the statue, which stands inside on the high altar. If you go in and see him bareheaded, you know what has happened.",
+   "o": "d1b7f3d9"
+  },
+  "story.boda.title": {
+   "t": "A wedding repeated every day",
+   "o": "f8dae4dd"
+  },
+  "story.boda.short": {
+   "t": "On the town hall tower is a balcony with figures. On the upper level, a tournament is taking place.",
+   "o": "c6057915"
+  },
+  "story.boda.long": {
+   "t": "It is the tournament held in this square in 1568 for the wedding of Wilhelm V and Renata of Lorraine. The Glockenspiel has been playing since 1908 and has 43 bells. The knight from Lorraine always loses, and if he gets stuck as he falls, someone sets him upright by hand after the show.",
+   "o": "6b2010d1"
+  },
+  "story.toneleros.title": {
+   "t": "The dance after the plague",
+   "o": "44831f06"
+  },
+  "story.toneleros.short": {
+   "t": "TRADITION. The figures dancing on the lower level are coopers.",
+   "o": "a4121cb8"
+  },
+  "story.toneleros.long": {
+   "t": "It is said that after the plague of 1517 they took to the streets to dance, so people would no longer be afraid to leave their homes. The real dance is still performed every seven years. The figures dance every day.",
+   "o": "64700718"
+  },
+  "story.falso-medieval.title": {
+   "t": "It looks older than it is",
+   "o": "b49c4ec1"
+  },
+  "story.falso-medieval.short": {
+   "t": "The New Town Hall looks medieval. It isn't.",
+   "o": "bdb0b78e"
+  },
+  "story.falso-medieval.long": {
+   "t": "The tourist office jokes that it might be the prettiest faux-medieval building north of the Alps. Compare it with the tower of Alter Peter, which you have just seen, and look for signs of the difference in age.",
+   "o": "0c0a3fb1"
+  },
+  "story.huella.title": {
+   "t": "The devil's footprint",
+   "o": "5b8ccec7"
+  },
+  "story.huella.short": {
+   "t": "LEGEND. Near the entrance there is a footprint in the floor. They say it belongs to the devil.",
+   "o": "1e7e5377"
+  },
+  "story.huella.long": {
+   "t": "He came to see the newly completed church and, from that spot, could not see a single window. He was so amused by the builder's oversight that he jumped for joy. One step further on, all the windows came into view. In his anger he raised a storm, and they say that wind still blows along the surrounding streets.",
+   "o": "1e0eb6d2"
+  },
+  "story.nada-mas-alto.title": {
+   "t": "Nothing taller than this",
+   "o": "167e1130"
+  },
+  "story.nada-mas-alto.short": {
+   "t": "The towers are just over 98 metres high. One is 12 centimetres taller than the other.",
+   "o": "29aace01"
+  },
+  "story.nada-mas-alto.long": {
+   "t": "In 2004, Munich residents voted that no new building in the city should rise above them. They even have nicknames: the south tower is Stasi and the north tower is Blasi. The names came from a suggestion by newspaper readers in the 1950s.",
+   "o": "cc2a6295"
+  },
+  "story.cupulas.title": {
+   "t": "Two domes from Jerusalem",
+   "o": "b2b6f9cd"
+  },
+  "story.cupulas.short": {
+   "t": "For years the towers had no tops. The domes date from 1525.",
+   "o": "a7010590"
+  },
+  "story.cupulas.long": {
+   "t": "The church dates from the 15th century and was built of brick because there was no quarry nearby. The domes are modelled on the Dome of the Rock in Jerusalem, which was then thought to be Solomon's Temple. While the towers stood open, they even housed cannons at one point.",
+   "o": "07fecd06"
+  },
+  "story.tesoro.title": {
+   "t": "Not for sale",
+   "o": "5a6dca7a"
+  },
+  "story.tesoro.short": {
+   "t": "In 1565, Duke Albrecht V decreed that the family treasure must never be sold.",
+   "o": "b243cfa7"
+  },
+  "story.tesoro.long": {
+   "t": "That is why it is still here: around 1,500 pieces in ten rooms. The Wittelsbachs ruled from this palace between 1508 and 1918. It is Germany's largest city palace, even if it does not look that way from the street.",
+   "o": "f30484f1"
+  },
+  "story.florencia.title": {
+   "t": "A little piece of Florence",
+   "o": "fdb0f333"
+  },
+  "story.florencia.short": {
+   "t": "Look at the façade facing the theatre square. It is modelled on Italian palaces.",
+   "o": "c151bd46"
+  },
+  "story.florencia.long": {
+   "t": "Ludwig I came to the throne in 1825 already in love with Italy. His architect, Leo von Klenze, drew inspiration from the Pitti and Rucellai palaces. At the next stop you will see another copy of a Florentine building, and that one is even easier to recognise.",
+   "o": "2f16f33d"
+  },
+  "story.reconstruida.title": {
+   "t": "What was rebuilt",
+   "o": "81778689"
+  },
+  "story.reconstruida.short": {
+   "t": "The rooms were destroyed in 1944 and rebuilt.",
+   "o": "54ad3910"
+  },
+  "story.reconstruida.long": {
+   "t": "Today you can visit more than 150 of them. Much of the furniture follows the original designs. Before the war, the court church was richly decorated. Now it is a concert hall.",
+   "o": "dca73b8b"
+  },
+  "story.putsch.title": {
+   "t": "9 November 1923",
+   "o": "d8922db7"
+  },
+  "story.putsch.short": {
+   "t": "In front of these three arches, the police stopped Hitler's coup.",
+   "o": "65364d48"
+  },
+  "story.putsch.long": {
+   "t": "The march was heading towards the Feldherrnhalle, and the state police stopped it here. The building dated from 1844 and had been built in honour of the Bavarian troops. The square is beautiful and peaceful, and it is worth knowing both things.",
+   "o": "612e29d4"
+  },
+  "story.loggia.title": {
+   "t": "The other copy of Florence",
+   "o": "df9449cf"
+  },
+  "story.loggia.short": {
+   "t": "The Feldherrnhalle is modelled on the Loggia dei Lanzi in Piazza della Signoria.",
+   "o": "90262852"
+  },
+  "story.loggia.long": {
+   "t": "Friedrich von Gärtner designed it. Almost everything in this square looks to Italy: Leuchtenberg Palace, to the west, was inspired by a palace in Rome. It is all down to Ludwig I, who returned from his travels wanting to bring it all home.",
+   "o": "0d12caee"
+  },
+  "story.promesa.title": {
+   "t": "A church for a son",
+   "o": "1609b52c"
+  },
+  "story.promesa.short": {
+   "t": "The yellow church is an expression of gratitude.",
+   "o": "ec01833b"
+  },
+  "story.promesa.long": {
+   "t": "Henriette Adelaide of Savoy commissioned it when the heir was born. She entrusted it to the Theatines, hence the name: Theatinerkirche. It was the first church in the late Italian Baroque style north of the Alps.",
+   "o": "ce061d90"
+  },
+  "story.templete.title": {
+   "t": "A temple with eight doorways",
+   "o": "f85dae22"
+  },
+  "story.templete.short": {
+   "t": "Step into the pavilion in the centre. Each arch frames a different part of the garden.",
+   "o": "64fc79f5"
+  },
+  "story.templete.long": {
+   "t": "It is the Temple of Diana, dating from 1615. It has twelve sides and eight open arches. The bronze figure on the roof represents Bavaria, with water, grain, salt and hunting. It is a copy; the original is in the Residenz.",
+   "o": "6762fcbe"
+  },
+  "story.publico-1780.title": {
+   "t": "When you couldn't go in",
+   "o": "bacfdfd8"
+  },
+  "story.publico-1780.short": {
+   "t": "For more than a century and a half, this garden was reserved for those who ruled.",
+   "o": "20ee0430"
+  },
+  "story.publico-1780.long": {
+   "t": "Maximilian I commissioned it between 1613 and 1617, in the style of Italian gardens. Charles Theodore opened it to the public in 1780. It has kept the same size since the 17th century.",
+   "o": "f930b07d"
+  },
+  "story.petanca.title": {
+   "t": "Pétanque and tango",
+   "o": "58c16a01"
+  },
+  "story.petanca.short": {
+   "t": "People play pétanque on the gravel paths along the sides.",
+   "o": "5e285adc"
+  },
+  "story.petanca.long": {
+   "t": "On summer afternoons people dance the tango, and sometimes classical music can be heard inside the pavilion without any advance notice. It is a good place to finish: sit down and see how the city uses the dukes' garden today.",
+   "o": "6ddea6d3"
+  },
+  "story.ciudad.title": {
+   "t": "Two cities in one walk",
+   "o": "e327a4ce"
+  },
+  "story.ciudad.short": {
+   "t": "First you walk through the city of ordinary residents. Then through the city of the dukes.",
+   "o": "72e0a804"
+  },
+  "story.ciudad.long": {
+   "t": "Near the market, bells, stalls and jokes rule the day. From the Residenz onwards, everything opens up and starts to look like Italy. Look for the moment when the street changes.",
+   "o": "7df0912d"
   }
  }
 }
