@@ -59,7 +59,7 @@ npx wrangler secret put OT_SESSION_SECRET
 npx wrangler secret put OT_MODERAR
 ```
 
-`OT_ADMIN_TOKEN` abre `/admin`. `OT_MODERAR` abre `/moderar/`. `OT_SESSION_SECRET` firma las cookies de sesión.
+`OT_ADMIN_TOKEN` abre `/admin`. `OT_MODERAR` abre `/moderar/`. `OT_SESSION_SECRET` firma las cookies de sesión y es obligatorio: sin él, registro, acceso y lista de espera responden 503.
 
 6. Marca y contacto, sin tocar código. En `wrangler.jsonc`, `vars`, o en el panel del Worker:
 
@@ -78,7 +78,14 @@ npm run build
 npx wrangler deploy
 ```
 
-La capa gratuita de Workers y D1 basta para empezar. No hace falta KV: el buzón también está en D1.
+La capa gratuita de Workers y D1 basta para empezar. No hace falta KV: el buzón también está en D1. El plan gratuito limita cada petición a 10 ms de CPU y las contraseñas usan PBKDF2 con 100000 iteraciones: comprueba el registro y el acceso tras desplegar y, si fallan con el error 1102, hace falta Workers Paid.
+
+Para actualizar un despliegue que ya existe, aplica las migraciones nuevas antes de desplegar:
+
+```sh
+npx wrangler d1 migrations apply open-tour --remote
+npm run deploy
+```
 
 ## Uso público
 
@@ -107,7 +114,7 @@ Administración, con `Authorization: Bearer` y `OT_ADMIN_TOKEN`: `/api/v1/admin/
 npm test
 ```
 
-Las pruebas cubren el hash de contraseñas, el esquema y el seed de las 4 ciudades, la API pública, las cuentas, los tours personales, `/admin` y el buzón. `tests/routes.test.mjs` recorre los enlaces, el sitemap y los `hreflang` de las 4 ciudades en los 6 idiomas, y las direcciones de `content/urls.json`.
+Las pruebas cubren el hash de contraseñas, el esquema y el seed de las 4 ciudades, la API pública, las cuentas, los tours personales, `/admin`, el buzón, las rutas y la seguridad (cabeceras, CORS, 404, redirección a HTTPS y límites de acceso). `tests/routes.test.mjs` recorre los enlaces, el sitemap y los `hreflang` de las 4 ciudades en los 6 idiomas, y las direcciones de `content/urls.json`.
 
 ## Derechos
 
