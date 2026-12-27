@@ -26,9 +26,9 @@ function alternateLinks(site, alternates) {
     + link('x-default', alternates.en || alternates.es)
 }
 
-function page({cfg, lang, title, description, body, path, alternates}) {
-  const robots = cfg.indexable ? 'index,follow' : 'noindex,nofollow'
-  const canonical = cfg.site ? `<link rel="canonical" href="${escapeHtml(cfg.site + path)}">` : ''
+function page({cfg, lang, title, description, body, path, alternates, status = 200}) {
+  const robots = cfg.indexable && status === 200 ? 'index,follow' : 'noindex,nofollow'
+  const canonical = cfg.site && path ? `<link rel="canonical" href="${escapeHtml(cfg.site + path)}">` : ''
   return html(`<!doctype html><html lang="${escapeHtml(lang)}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeHtml(title)}</title>
@@ -40,12 +40,35 @@ body{margin:0;background:#fff;color:#17211e;font:18px/1.55 Barlow,system-ui,sans
 header,main,footer{max-width:760px;margin:auto;padding:16px 20px}
 h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif}
 .plate{display:inline-block;background:#1d4e9e;color:#fff;border-radius:9px;padding:.3em .55em}
+img{max-width:100%;height:auto;display:block;border-radius:10px}figure{margin:1em 0}figcaption{font-size:14px;color:#566560}
 a{color:#1d4e9e}.legend{color:#9b2c4a}.observation{color:#1e6b52}
 </style></head><body>
 <header><a href="${homePath(lang)}">${escapeHtml(cfg.brand)}</a></header>
 <main>${body}</main>
 <footer><p>${escapeHtml(cfg.name || cfg.brand)}${cfg.mail ? ' · ' + escapeHtml(cfg.mail) : ''}</p></footer>
-</body></html>`, 200, {'Cache-Control': 'public, max-age=300'})
+</body></html>`, status, {'Cache-Control': status === 200 ? 'public, max-age=300' : 'no-store'})
+}
+
+const NOT_FOUND = {
+  es: ['Página no encontrada', 'Aquí no hay nada. Puede que el enlace esté mal escrito o que la página ya no exista.', 'Ir a la portada'],
+  en: ['Page not found', 'There is nothing here. The link may be mistyped or the page may no longer exist.', 'Go to the home page'],
+  de: ['Seite nicht gefunden', 'Hier gibt es nichts. Vielleicht ist der Link falsch geschrieben oder die Seite existiert nicht mehr.', 'Zur Startseite'],
+  fr: ['Page introuvable', 'Il n’y a rien ici. Le lien est peut-être mal écrit ou la page n’existe plus.', 'Aller à l’accueil'],
+  it: ['Pagina non trovata', 'Qui non c’è niente. Forse il link è scritto male o la pagina non esiste più.', 'Vai alla pagina iniziale'],
+  pt: ['Página não encontrada', 'Aqui não há nada. A ligação pode estar mal escrita ou a página já não existe.', 'Ir para a página inicial']
+}
+
+export function notFound(env, path) {
+  const cfg = siteConfig(env)
+  const first = path.split('/')[1]
+  const lang = LOCALES.includes(first) ? first : 'es'
+  const [title, text, home] = NOT_FOUND[lang]
+  return page({
+    cfg, lang, status: 404,
+    title: `${title} | ${cfg.brand}`,
+    description: text,
+    body: `<h1>${title}</h1><p>${text}</p><p><a href="${homePath(lang)}">${home}</a></p>`
+  })
 }
 
 // Languages in which a city is translated, with the name of one of its places or walks in each.
@@ -134,7 +157,7 @@ export async function handleSeo(env, request, path) {
 
   if (place) {
     const stories = catalog.contexts.filter(s => s.placeIds.includes(place.id))
-    const photos = (place.photos || []).map(ph => `<figure><img src="${escapeHtml(ph.file)}" alt="${escapeHtml(ph.caption || ph.title)}"><figcaption>${escapeHtml(ph.caption || '')} · ${escapeHtml(ph.author || '')} · ${escapeHtml(ph.license || '')}</figcaption></figure>`).join('')
+    const photos = (place.photos || []).map(ph => `<figure><img src="${escapeHtml(ph.file)}" alt="${escapeHtml(ph.caption || ph.title)}" loading="lazy"><figcaption>${escapeHtml(ph.caption || '')} · ${escapeHtml(ph.author || '')} · ${escapeHtml(ph.license || '')}</figcaption></figure>`).join('')
     const blocks = stories.map(s => `<article><p class="${s.kind}">${s.kind === 'legend' ? 'Leyenda' : s.kind === 'observation' ? 'Para mirar' : 'Historia'}</p><h2>${escapeHtml(s.title)}</h2><p>${escapeHtml(s.short)}</p><p>${escapeHtml(s.long)}</p></article>`).join('')
     return page({
       cfg, lang, path: toPlace(place),
