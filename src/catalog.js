@@ -165,7 +165,7 @@ export async function loadCityCatalog(env, cityId, locale, {includeDrafts = fals
       collectionIds: storyTours.filter(s => s.story_id === x.id).map(s => originOf(s.tour_id)),
       destinationIds: [cityId],
       locale: fully && lang !== 'es' ? lang : 'es-ES',
-      status: x.status === 'published' ? 'draft' : x.status,
+      status: x.status,
       updatedOn: x.updated_on,
       verifiedOn: x.verified_on,
       license: x.license
@@ -209,7 +209,8 @@ export async function loadCityCatalog(env, cityId, locale, {includeDrafts = fals
 export async function cityEtag(env, cityId, locale) {
   const city = await env.DB.prepare('SELECT revision, updated_at FROM cities WHERE id = ?').bind(cityId).first()
   if (!city) return null
-  return `"${cityId}-${localeCode(locale)}-${city.revision}-${city.updated_at}"`
+  // The last figure is the shape of the answer: raise it when the same data is served differently.
+  return `"${cityId}-${localeCode(locale)}-${city.revision}-${city.updated_at}-2"`
 }
 
 export {LOCALES}

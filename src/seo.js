@@ -2,6 +2,7 @@ import {loadCityCatalog, listPublishedCities, localeCode, translatedText, LOCALE
 import {siteConfig} from './config.js'
 import {photoAt, photoLarge, photoSmall} from '../packages/core/photos.mjs'
 import {escapeHtml, html} from './http.js'
+import {iconLinks, shareImage, socialTags, TEXT} from './meta.js'
 
 // Published addresses. They are fixed here so that editing a translation in D1 cannot move them.
 const WALKS = {es: 'paseos', en: 'walks', fr: 'promenades', de: 'spaziergaenge', it: 'passeggiate', pt: 'passeios'}
@@ -20,8 +21,6 @@ const walkPath = (lang, cityId, id, title) => `${cityPath(lang, cityId)}${WALKS[
 const findBySlug = (list, key, field) => list.find(x => slug(x[field]) === key)
 const findById = (list, key) => list.find(x => x.id === key)
 
-const SOURCES = {es: 'Fuentes', en: 'Sources', fr: 'Sources', de: 'Quellen', it: 'Fonti', pt: 'Fontes'}
-
 function webUrl(url) {
   try {
     const parsed = new URL(url)
@@ -37,7 +36,7 @@ function sourceList(story, sources, lang) {
     const title = escapeHtml(source.title || source.url)
     return url ? `<li><a href="${escapeHtml(url)}" rel="noopener noreferrer">${title}</a></li>` : `<li>${title}</li>`
   })
-  return items.length ? `<div class="sources"><h3>${SOURCES[lang]}</h3><ul>${items.join('')}</ul></div>` : ''
+  return items.length ? `<div class="sources"><h3>${TEXT[lang].sources}</h3><ul>${items.join('')}</ul></div>` : ''
 }
 
 function photoFigure(photo) {
@@ -52,7 +51,7 @@ function alternateLinks(site, alternates) {
     + link('x-default', alternates.en || alternates.es)
 }
 
-function page({cfg, lang, title, description, body, path, alternates, status = 200}) {
+function page({cfg, lang, title, description, body, path, alternates, base, image, status = 200}) {
   const robots = cfg.indexable && status === 200 ? 'index,follow' : 'noindex,nofollow'
   const canonical = cfg.site && path ? `<link rel="canonical" href="${escapeHtml(cfg.site + path)}">` : ''
   return html(`<!doctype html><html lang="${escapeHtml(lang)}"><head>
@@ -60,6 +59,8 @@ function page({cfg, lang, title, description, body, path, alternates, status = 2
 <title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeHtml(description)}">
 <meta name="robots" content="${robots}">
+${iconLinks(lang)}
+${base ? socialTags({brand: cfg.brand, lang, title, description, base, path, image}) : ''}
 ${canonical}${alternateLinks(cfg.site, alternates)}
 <style>
 body{margin:0;background:#fff;color:#17211e;font:18px/1.55 Barlow,system-ui,sans-serif}
@@ -129,18 +130,20 @@ async function alternatesFor(env, cfg, cityId, kind, entity) {
 
 export async function handleSeo(env, request, path) {
   const cfg = siteConfig(env)
+  const base = cfg.site || new URL(request.url).origin
   const parts = path.replace(/\/$/, '').split('/').filter(Boolean)
   let lang = 'es'
   if (parts[0] && parts[0] !== 'es' && LOCALES.includes(parts[0])) lang = parts.shift()
   if (!parts.length) return null
+  const text = TEXT[lang]
 
   if (parts.length === 1 && Object.values(ABOUT).includes(parts[0])) {
     return page({
-      cfg, lang, path: aboutPath(lang),
+      cfg, lang, base, path: aboutPath(lang),
       alternates: Object.fromEntries(LOCALES.map(l => [l, aboutPath(l)])),
-      title: `${cfg.brand} · Cómo se hace esta guía`,
-      description: 'Paseos a pie con historias, leyendas y fuentes.',
-      body: `<h1>Cómo se hace esta guía</h1><p>Los textos citan sus fuentes. El recorrido no se ha comprobado todavía en la calle.</p>`
+      title: `${cfg.brand} · ${text.aboutTitle}`,
+      description: text.lead,
+      body: `<h1>${text.aboutTitle}</h1><p>${text.aboutBody}</p>`
     })
   }
 
@@ -157,14 +160,14 @@ export async function handleSeo(env, request, path) {
     const items = catalog.collections.map(t => `<li><a href="${toWalk(t)}">${escapeHtml(t.title)}</a>: ${escapeHtml(t.tip || '')}</li>`).join('')
     const places = catalog.places.map(p => `<li><a href="${toPlace(p)}">${escapeHtml(p.name)}</a></li>`).join('')
     return page({
-      cfg, lang, path: cityPath(lang, city.id),
+      cfg, lang, base, image: shareImage(city.id), path: cityPath(lang, city.id),
       alternates: await alternatesFor(env, cfg, city.id),
-      title: `Qué ver en ${city.name} a pie | ${cfg.brand}`,
+      title: `${text.cityTitle(city.name)} | ${cfg.brand}`,
       description: city.description || city.name,
       body: `<h1 class="plate">${escapeHtml(city.name)}</h1><p>${escapeHtml(city.description || '')}</p>
-<p>${catalog.collections.length} paseos, ${catalog.places.length} lugares. Gratis y sin registro.</p>
-<h2>Paseos</h2><ul>${items}</ul><h2>Lugares</h2><ul>${places}</ul>
-<p><a href="${mapLink}">Abrir el mapa</a></p>`
+<p>${text.counts(catalog.collections.length, catalog.places.length)}</p>
+<h2>${text.walks}</h2><ul>${items}</ul><h2>${text.places}</h2><ul>${places}</ul>
+<p><a href="${mapLink}">${text.openMap}</a></p>`
     })
   }
 
@@ -185,20 +188,20 @@ export async function handleSeo(env, request, path) {
   if (place) {
     const stories = catalog.contexts.filter(s => s.placeIds.includes(place.id))
     const photos = (place.photos || []).map(photoFigure).join('')
-    const blocks = stories.map(s => `<article><p class="${s.kind}">${s.kind === 'legend' ? 'Leyenda' : s.kind === 'observation' ? 'Para mirar' : 'Historia'}</p><h2>${escapeHtml(s.title)}</h2><p>${escapeHtml(s.short)}</p><p>${escapeHtml(s.long)}</p>${sourceList(s, catalog.sources, lang)}</article>`).join('')
+    const blocks = stories.map(s => `<article><p class="${s.kind}">${s.kind === 'legend' ? text.legend : s.kind === 'observation' ? text.observation : text.history}</p><h2>${escapeHtml(s.title)}</h2><p>${escapeHtml(s.short)}</p><p>${escapeHtml(s.long)}</p>${sourceList(s, catalog.sources, lang)}</article>`).join('')
     return page({
-      cfg, lang, path: toPlace(place),
+      cfg, lang, base, image: shareImage(city.id), path: toPlace(place),
       alternates: await alternatesFor(env, cfg, city.id, 'place', place),
       title: `${place.name} · ${city.name} | ${cfg.brand}`,
       description: stories[0]?.short || place.name,
-      body: `<h1 class="plate">${escapeHtml(place.name)}</h1>${photos}${blocks}<p><a href="${mapLink}">Ver en el mapa</a></p>`
+      body: `<h1 class="plate">${escapeHtml(place.name)}</h1>${photos}${blocks}<p><a href="${mapLink}">${text.onMap}</a></p>`
     })
   }
 
   if (tour) {
     const stops = tour.placeIds.map(id => findById(catalog.places, id)).filter(Boolean)
     return page({
-      cfg, lang, path: toWalk(tour),
+      cfg, lang, base, image: shareImage(city.id), path: toWalk(tour),
       alternates: await alternatesFor(env, cfg, city.id, 'walk', tour),
       title: `${tour.title} · ${city.name} | ${cfg.brand}`,
       description: tour.tip || tour.title,
@@ -235,12 +238,45 @@ async function sitemapPaths(env) {
   return paths
 }
 
-export async function sitemap(env) {
-  const cfg = siteConfig(env)
-  if (!cfg.site) return new Response('User-agent: *\nAllow: /\n', {headers: {'Content-Type': 'text/plain; charset=utf-8'}})
-  const urls = (await sitemapPaths(env)).map(path => cfg.site + path)
+// OT_SITE decides the canonical domain; without it the addresses of the request are listed (and noindex stays).
+export async function sitemap(env, origin) {
+  const base = siteConfig(env).site || origin
+  const urls = (await sitemapPaths(env)).map(path => base + path)
   const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${escapeHtml(u)}</loc></url>`).join('')}</urlset>`
   return new Response(xml, {headers: {'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=300'}})
+}
+
+// Editorial texts are data: flattened to one line and unable to open a Markdown link of their own.
+const line = s => String(s ?? '').replace(/\s+/g, ' ').replace(/[[\]<>]/g, '').trim()
+
+export async function llmsText(env, origin) {
+  const cfg = siteConfig(env)
+  const base = cfg.site || origin
+  const link = (name, path) => `[${line(name)}](${base}${path})`
+  const cities = await listPublishedCities(env, 'es')
+  const [tours, names] = await env.DB.batch([
+    env.DB.prepare(`SELECT city_id, origin_id, title, tip FROM tours WHERE status = 'published' ORDER BY city_id, origin_id`),
+    env.DB.prepare(`SELECT city_id, locale, text, origin_hash FROM i18n_fields WHERE key = 'city.name'`)
+  ])
+  const out = [`# ${line(cfg.brand)}`, '', `> ${TEXT.es.lead} Gratis y sin registro. El recorrido no se ha comprobado todavía en la calle.`, '', '## Ciudades y paseos']
+  for (const city of cities) {
+    out.push('', `### ${link(city.name, cityPath('es', city.id))}`, '', line(city.description), '')
+    for (const t of (tours.results || []).filter(x => x.city_id === city.id)) {
+      out.push(`- ${link(t.title, walkPath('es', city.id, t.origin_id, t.title))}: ${line(t.tip)}`)
+    }
+  }
+  out.push('', '## Otros idiomas', '')
+  for (const lang of LOCALES.filter(l => l !== 'es')) {
+    const translated = []
+    for (const city of cities) {
+      const row = (names.results || []).find(x => x.city_id === city.id && x.locale === lang)
+      const name = await translatedText(row, city.name, null)
+      if (name !== null) translated.push(link(name, cityPath(lang, city.id)))
+    }
+    out.push(`- ${link(lang, homePath(lang))}: ${translated.join(', ')}`)
+  }
+  out.push('', '## Más', '', `- ${link(TEXT.es.aboutTitle, aboutPath('es'))}`, `- ${link('Sitemap', '/sitemap.xml')}`, `- ${link('API pública', '/api/v1/openapi.json')}`, '')
+  return new Response(out.join('\n'), {headers: {'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300'}})
 }
 
 export {localeCode}

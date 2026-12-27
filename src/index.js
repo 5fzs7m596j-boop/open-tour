@@ -2,22 +2,63 @@ import {handleAccounts} from './accounts.js'
 import {handleAdmin} from './admin.js'
 import {applySiteHeaders, isPrivateApi, siteConfig} from './config.js'
 import {moderate, receiveContribution} from './contributions.js'
-import {fail} from './http.js'
+import {fail, json, sha256Hex} from './http.js'
+import {manifest, socialTags, TEXT} from './meta.js'
 import {handlePublicApi} from './public-api.js'
-import {handleSeo, notFound, sitemap} from './seo.js'
+import {handleSeo, llmsText, notFound, sitemap} from './seo.js'
 
 const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]']
 const PUBLIC_READ = /^\/api\/(v1\/)?(config|i18n|cities|tours|export|aportes|openapi\.json)(\/|$)/
 
 function isAssetPath(path) {
-  return /\.(?:js|mjs|css|png|jpe?g|webp|svg|woff2|webmanifest|txt|json|map)$/i.test(path)
+  return /\.(?:js|mjs|css|png|jpe?g|webp|svg|ico|woff2|webmanifest|txt|json|map)$/i.test(path)
 }
 
 async function spa(env, request, lang = 'es') {
   const url = new URL(request.url)
   const asset = await env.ASSETS.fetch(new URL(lang === 'es' ? '/index.html' : `/${lang}/index.html`, url.origin))
-  if (asset.ok) return asset
-  return env.ASSETS.fetch(new URL('/index.html', url.origin))
+  if (asset.ok) return withHomeMeta(env, request, asset, lang)
+  return withHomeMeta(env, request, await env.ASSETS.fetch(new URL('/index.html', url.origin)), 'es')
+}
+
+// The built page does not know its domain or brand: the sharing tags are written as it is served.
+async function withHomeMeta(env, request, asset, lang) {
+  if (!asset.ok) return asset
+  const url = new URL(request.url)
+  const cfg = siteConfig(env)
+  const description = TEXT[lang].lead
+  const tags = `<meta name="description" content="${description}">` + socialTags({
+    brand: cfg.brand, lang, title: cfg.brand, description, base: cfg.site || url.origin, path: lang === 'es' ? '/' : `/${lang}/`
+  })
+  const headers = new Headers(asset.headers)
+  headers.delete('Content-Length')
+  const version = headers.get('ETag')?.replace(/^W\/|"/g, '')
+  if (version) {
+    const etag = `"${version}-${(await sha256Hex(tags + cfg.indexable)).slice(0, 8)}"`
+    headers.set('ETag', etag)
+    if (request.headers.get('If-None-Match')?.replace(/^W\//, '') === etag) return new Response(null, {status: 304, headers})
+  }
+  let body = (await asset.text()).replace('<!--social-->', () => tags)
+  // With a definitive domain the home is listed in the sitemap, so it must not ask to be left out.
+  if (cfg.indexable) body = body.replace('<meta name="robots" content="noindex, nofollow">', '<meta name="robots" content="index, follow">')
+  return new Response(body, {status: asset.status, headers})
+}
+
+// Files keep their names between builds, so nothing is immutable. HTML always revalidates.
+const ASSET_CACHE = [
+  [/^\/fonts\//, 'public, max-age=2592000, stale-while-revalidate=86400'],
+  [/^\/(img\/|favicon\.ico$|apple-touch-icon\.png$)/, 'public, max-age=86400, stale-while-revalidate=604800'],
+  [/^\/(admin|moderar|cuenta|traducir)\/[^/]+\.(js|css)$/, 'public, max-age=300, must-revalidate'],
+  [/^\/sw\.js$/, 'no-cache']
+]
+
+function cacheAsset(path, asset) {
+  const policy = (asset.ok || asset.status === 304) && ASSET_CACHE.find(([pattern]) => pattern.test(path))?.[1]
+  if (!policy) return asset
+  const headers = new Headers(asset.headers)
+  headers.set('Cache-Control', policy)
+  if (path === '/sw.js') headers.set('Content-Type', 'application/javascript; charset=utf-8')
+  return new Response(asset.body, {status: asset.status, statusText: asset.statusText, headers})
 }
 
 export default {
@@ -48,7 +89,13 @@ export default {
           : 'User-agent: *\nAllow: /\n'
         return applySiteHeaders(new Response(body, {headers: {'Content-Type': 'text/plain; charset=utf-8'}}), env, request)
       }
-      if (path === '/sitemap.xml') return applySiteHeaders(await sitemap(env), env, request)
+      if (path === '/sitemap.xml') return applySiteHeaders(await sitemap(env, url.origin), env, request)
+      if (path === '/llms.txt') return applySiteHeaders(await llmsText(env, url.origin), env, request)
+      if (path === '/manifest.webmanifest') {
+        const lang = url.searchParams.get('lang')
+        const body = manifest(siteConfig(env), Object.hasOwn(TEXT, lang) ? lang : 'es')
+        return applySiteHeaders(json(body, 200, {'Content-Type': 'application/manifest+json; charset=utf-8', 'Cache-Control': 'public, max-age=3600'}), env, request)
+      }
 
       if (path === '/api/aportar' || path === '/api/v1/aportar') {
         if (request.method !== 'POST') return applySiteHeaders(fail('Método no válido', 405), env, request)
@@ -74,12 +121,9 @@ export default {
       if (path === '/moderar' || path === '/moderar/') {
         return applySiteHeaders(await env.ASSETS.fetch(new URL('/moderar/index.html', url.origin)), env, request)
       }
-      // The translation tool also answers under each language prefix, as in the earlier static site.
-      if (/^(\/(en|fr|de|it|pt))?\/traducir$/.test(path)) {
-        return applySiteHeaders(await env.ASSETS.fetch(new URL('/traducir/index.html', url.origin)), env, request)
-      }
-      if (path === '/cuenta' || path === '/cuenta/') {
-        return applySiteHeaders(await env.ASSETS.fetch(new URL('/cuenta/index.html', url.origin)), env, request)
+      // The account and translation pages also answer under each language prefix.
+      if (/^(\/(en|fr|de|it|pt))?\/(cuenta|traducir)$/.test(path)) {
+        return applySiteHeaders(await env.ASSETS.fetch(new URL(path + '/index.html', url.origin)), env, request)
       }
 
       if (path === '/' || path === '/index.html') return applySiteHeaders(await spa(env, request, 'es'), env, request)
@@ -91,7 +135,7 @@ export default {
         if (seo) return applySiteHeaders(seo, env, request)
       }
 
-      const asset = await env.ASSETS.fetch(request)
+      const asset = cacheAsset(path, await env.ASSETS.fetch(request))
       if (asset.status === 404 && request.headers.get('Accept')?.includes('text/html')) return applySiteHeaders(notFound(env, path), env, request)
       return applySiteHeaders(asset, env, request)
     } catch (err) {

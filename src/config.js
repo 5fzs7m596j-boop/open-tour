@@ -29,7 +29,7 @@ const SITE_CSP = [
 
 // Pages where someone types a key or a password run only their own files.
 const TOOL_CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
-const TOOL_PATH = /^\/(admin|moderar|cuenta|((en|fr|de|it|pt)\/)?traducir)(\/|$)/
+const TOOL_PATH = /^\/(admin|moderar|((en|fr|de|it|pt)\/)?(cuenta|traducir))(\/|$)/
 const PRIVATE_API = /^\/api\/(v1\/)?(me|auth|admin|moderar)(\/|$)/
 
 export const isPrivateApi = path => PRIVATE_API.test(path)
