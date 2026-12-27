@@ -59,7 +59,9 @@ npx wrangler secret put OT_SESSION_SECRET
 npx wrangler secret put OT_MODERAR
 ```
 
-`OT_ADMIN_TOKEN` abre `/admin`. `OT_MODERAR` abre `/moderar/`. `OT_SESSION_SECRET` firma las cookies de sesión.
+`OT_ADMIN_TOKEN` abre `/admin`. `OT_MODERAR` abre `/moderar/`. `OT_SESSION_SECRET` firma las cookies de sesión y es obligatorio: sin él, registro, acceso y lista de espera responden 503.
+
+De `OT_SESSION_SECRET` sale también la clave que cifra los correos de la lista de espera. Si lo cambias, los correos ya guardados no se pueden recuperar: cópialos antes desde `/admin`.
 
 6. Marca y contacto, sin tocar código. En `wrangler.jsonc`, `vars`, o en el panel del Worker:
 
@@ -78,7 +80,16 @@ npm run build
 npx wrangler deploy
 ```
 
-La capa gratuita de Workers y D1 basta para empezar. No hace falta KV: el buzón también está en D1.
+La capa gratuita de Workers y D1 basta para empezar. No hace falta KV: el buzón también está en D1. El plan gratuito limita cada petición a 10 ms de CPU y las contraseñas usan PBKDF2 con 100000 iteraciones: comprueba el registro y el acceso tras desplegar y, si fallan con el error 1102, hace falta Workers Paid.
+
+Para actualizar un despliegue que ya existe, aplica las migraciones nuevas antes de desplegar:
+
+```sh
+npx wrangler d1 migrations apply open-tour --remote
+npm run deploy
+```
+
+Después, si la lista de espera ya tenía correos de antes del cifrado, ábrela una vez en `/admin`: al leerla se cifran.
 
 ## Uso público
 
@@ -86,7 +97,7 @@ La capa gratuita de Workers y D1 basta para empezar. No hace falta KV: el buzón
 - El mapa carga calles de OpenStreetMap solo si la persona lo acepta, y solo bajo HTTP local o HTTPS.
 - Las visitas se marcan en la pestaña. **Quiero ir** se guarda en el navegador por identificador estable (`segovia:azoguejo`) y no se mezcla con lo ya visto.
 - `/moderar/` revisa historias y traducciones enviadas por cualquiera.
-- `/admin` crea, edita, publica, archiva y consulta el historial.
+- `/admin` crea, edita, publica, archiva, consulta el historial y muestra la lista de espera.
 
 ## API
 
@@ -99,7 +110,7 @@ Lectura pública, cacheable, solo contenido `published`:
 
 Cuentas: `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `POST /api/v1/auth/logout`, `GET /api/v1/auth/session`, `GET|POST /api/v1/me/tours`, `GET|PUT /api/v1/me/favorites`, `POST /api/v1/beta/waitlist`.
 
-Administración, con `Authorization: Bearer` y `OT_ADMIN_TOKEN`: `/api/v1/admin/*`.
+Administración, con `Authorization: Bearer` y `OT_ADMIN_TOKEN`: `/api/v1/admin/*`. `GET /api/v1/admin/waitlist` devuelve la lista de espera con los correos descifrados.
 
 ## Comprobar
 
@@ -107,7 +118,7 @@ Administración, con `Authorization: Bearer` y `OT_ADMIN_TOKEN`: `/api/v1/admin/
 npm test
 ```
 
-Las pruebas cubren el hash de contraseñas, el esquema y el seed de las 4 ciudades, la API pública, las cuentas, los tours personales, `/admin` y el buzón. `tests/routes.test.mjs` recorre los enlaces, el sitemap y los `hreflang` de las 4 ciudades en los 6 idiomas, y las direcciones de `content/urls.json`.
+Las pruebas cubren el hash de contraseñas, el esquema y el seed de las 4 ciudades, la API pública, las cuentas, los tours personales, `/admin`, el buzón, las rutas y la seguridad (cabeceras, CORS, 404, redirección a HTTPS, límites de acceso, herramientas sin HTML interpretado y cifrado de la lista de espera). `tests/routes.test.mjs` recorre los enlaces, el sitemap y los `hreflang` de las 4 ciudades en los 6 idiomas, y las direcciones de `content/urls.json`.
 
 ## Derechos
 

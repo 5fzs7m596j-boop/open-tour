@@ -26,10 +26,9 @@ function run(args) {
   })
 }
 
-// No Accept header on purpose: for browsers the Worker answers unknown paths with the home page and 200.
 const cache = new Map()
 function get(path) {
-  if (!cache.has(path)) cache.set(path, fetch(base + path).then(async r => ({status: r.status, body: await r.text()})))
+  if (!cache.has(path)) cache.set(path, fetch(base + path, {headers: {Accept: 'text/html'}}).then(async r => ({status: r.status, body: await r.text()})))
   return cache.get(path)
 }
 

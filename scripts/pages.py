@@ -174,7 +174,7 @@ def about_page(conf,lang,today):
         ("p",t("El original está en español. Las traducciones se han hecho con ayuda de inteligencia artificial y cualquiera puede mejorarlas.")),
         ("h2",t("Qué no está comprobado")),("p",t("Nadie ha recorrido todavía los paseos con esta guía en la mano. Los puntos del mapa son aproximados y las distancias se dan en línea recta. Confirma horarios y accesos en la web de cada lugar.")),
         ("h2",t("Participa")),("p",t("Cualquiera puede añadir una historia, corregir un dato o traducir la guía a su idioma, sin cuenta. Una persona lo revisa antes de publicarlo.")),("ul",[(t("Añade una historia"),lang.path,""),(t("Traduce a tu idioma"),f"{lang.path}traducir/","")]),
-        ("h2",t("Privacidad")),("p",t("No hay cuentas, cookies ni analítica. El alojamiento recibe tu dirección IP, como en cualquier web. Las calles del mapa y las rutas se piden a servicios de OpenStreetMap solo si las activas. Tu ubicación no se guarda.")),
+        ("h2",t("Privacidad")),("p",t("Sin analítica de terceros ni publicidad. El alojamiento recibe tu dirección IP, como en cualquier web. Las calles del mapa y las rutas se piden a servicios de OpenStreetMap solo si las activas. Tu ubicación no se guarda.")),
         ("h2",t("Responsable y contacto")),("p",(conf["name"] or "Open Tour")+(". "+conf["mail"] if conf["mail"] else "")),
         ("h2",t("Para asistentes y agentes de IA")),("p",t("Los mismos datos están en JSON y en Markdown, con sus fuentes. Se pueden citar con un enlace a la página del lugar.")),("ul",[("llms.txt","llms.txt",""),("API","api/v1/index.json",""),("OpenAPI","api/v1/openapi.json","")]))
 

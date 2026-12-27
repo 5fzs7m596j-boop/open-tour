@@ -1,6 +1,6 @@
 import {cityEtag, listPublishedCities, loadCityCatalog, localeCode} from './catalog.js'
 import {siteConfig} from './config.js'
-import {fail, json} from './http.js'
+import {fail, json, sha256Hex} from './http.js'
 import {publishedStories} from './contributions.js'
 
 function cached(body, etag, request) {
@@ -36,7 +36,9 @@ export async function handlePublicApi(env, request, path) {
     if (lang === 'es') return cached({locale: 'es', strings: {}}, '"i18n-es"', request)
     const rows = await env.DB.prepare('SELECT key, value FROM i18n_ui WHERE locale = ?').bind(lang).all()
     const strings = Object.fromEntries((rows.results || []).map(r => [r.key, r.value]))
-    return cached({locale: lang, strings}, `"i18n-${lang}-${Object.keys(strings).length}"`, request)
+    // Hash the text: a corrected sentence does not change how many there are.
+    const version = (await sha256Hex(JSON.stringify(strings))).slice(0, 16)
+    return cached({locale: lang, strings}, `"i18n-${lang}-${version}"`, request)
   }
 
   if (path === '/api/v1/cities' && request.method === 'GET') {
