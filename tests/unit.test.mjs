@@ -4,6 +4,20 @@ import {hashPassword, verifyPassword, validPassword, normalizeEmail} from '../sr
 import {checkContribution} from '../src/contributions.js'
 import {localeCode} from '../src/catalog.js'
 import {siteConfig} from '../src/config.js'
+import worker from '../src/index.js'
+
+const HTML = 'text/html; charset=utf-8'
+const JS = 'application/javascript; charset=utf-8'
+const TXT = 'text/plain; charset=utf-8'
+const DB = {prepare: () => ({bind() { return this }, all: async () => ({results: []})}), batch: async () => [{}, {}]}
+
+// An asset as an upload without a MIME part leaves it: no type, or the one given. Bytes set none by themselves.
+const getAsset = (path, type, status = 200) => {
+  const headers = type ? {'Content-Type': type} : {}
+  const ASSETS = {fetch: async () => new Response(new TextEncoder().encode('<!doctype html>'), {status, headers})}
+  return worker.fetch(new Request('https://x.example' + path), {ASSETS, DB})
+}
+const typeOf = async (...args) => (await getAsset(...args)).headers.get('Content-Type')
 
 test('password hash verifies and rejects a wrong password', async () => {
   const stored = await hashPassword('clave-segura-1')
@@ -30,4 +44,50 @@ test('locale and brand defaults', () => {
   assert.equal(siteConfig({}).brand, 'Freeselftour')
   assert.equal(cfg.indexable, false)
   assert.equal(cfg.inviteOnly, true)
+})
+
+test('HTML pages without a usable type are served as HTML', async () => {
+  const paths = ['/', '/index.html', '/en/', '/de/', '/fr/', '/it/', '/pt/', '/cuenta', '/cuenta/', '/en/cuenta/',
+    '/admin', '/admin/', '/moderar/', '/traducir', '/en/traducir/']
+  for (const path of paths) {
+    for (const type of ['text/plain;charset=UTF-8', 'application/octet-stream', undefined]) {
+      assert.equal(await typeOf(path, type), HTML, `${path} ${type}`)
+    }
+  }
+})
+
+test('scripts, styles, images and fonts get the type of their extension', async () => {
+  const types = {
+    '/cuenta/app.js': JS, '/traducir/app.js': JS, '/x.mjs': JS, '/favicon.ico': 'image/x-icon',
+    '/admin/style.css': 'text/css; charset=utf-8', '/x.json': 'application/json; charset=utf-8',
+    '/x.webmanifest': 'application/manifest+json; charset=utf-8', '/img/icono.svg': 'image/svg+xml',
+    '/apple-touch-icon.png': 'image/png', '/img/x.jpg': 'image/jpeg', '/img/x.JPEG': 'image/jpeg', '/img/x.webp': 'image/webp',
+    '/x.xml': 'application/xml; charset=utf-8', '/fonts/barlow-400.woff2': 'font/woff2'
+  }
+  for (const [path, expected] of Object.entries(types)) {
+    for (const type of ['text/plain', undefined]) assert.equal(await typeOf(path, type), expected, `${path} ${type}`)
+  }
+})
+
+test('text files stay plain text', async () => {
+  for (const type of ['text/plain; charset=utf-8', 'application/octet-stream', undefined]) {
+    assert.equal(await typeOf('/humans.txt', type), TXT, String(type))
+  }
+  for (const path of ['/llms.txt', '/robots.txt']) {
+    const res = await worker.fetch(new Request('https://x.example' + path), {DB})
+    assert.equal(res.headers.get('Content-Type'), TXT, path)
+  }
+})
+
+test('a valid type, an unknown extension and anything but success are left alone', async () => {
+  assert.equal(await typeOf('/cuenta/app.js', 'text/javascript'), 'text/javascript')
+  assert.equal(await typeOf('/en/cuenta/', 'text/html'), 'text/html')
+  assert.equal(await typeOf('/img/icono.svg', 'image/png'), 'image/png')
+  assert.equal(await typeOf('/x.bin'), null)
+  for (const status of [301, 307, 304, 404, 500]) {
+    const res = await worker.fetch(new Request('https://x.example/cuenta/'),
+      {ASSETS: {fetch: async () => new Response(null, {status})}})
+    assert.equal(res.status, status)
+    assert.equal(res.headers.get('Content-Type'), null, String(status))
+  }
 })

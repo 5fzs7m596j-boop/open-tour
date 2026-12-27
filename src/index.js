@@ -14,11 +14,45 @@ function isAssetPath(path) {
   return /\.(?:js|mjs|css|png|jpe?g|webp|svg|ico|woff2|webmanifest|txt|json|map)$/i.test(path)
 }
 
+const ASSET_TYPES = new Map(Object.entries({
+  html: 'text/html; charset=utf-8',
+  js: 'application/javascript; charset=utf-8',
+  mjs: 'application/javascript; charset=utf-8',
+  css: 'text/css; charset=utf-8',
+  json: 'application/json; charset=utf-8',
+  webmanifest: 'application/manifest+json; charset=utf-8',
+  ico: 'image/x-icon',
+  svg: 'image/svg+xml',
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  webp: 'image/webp',
+  xml: 'application/xml; charset=utf-8',
+  txt: 'text/plain; charset=utf-8',
+  woff2: 'font/woff2'
+}))
+
+// Assets uploaded through the API without a MIME part arrive untyped or as text/plain, and nosniff
+// stops the browser from guessing. The type comes from the path asked for; extensionless ones are pages.
+async function fetchAsset(env, request, input) {
+  const asset = await env.ASSETS.fetch(input)
+  if (!asset.ok) return asset
+  const name = new URL(request.url).pathname.split('/').pop()
+  const extension = name.includes('.') ? name.split('.').pop().toLowerCase() : 'html'
+  const type = ASSET_TYPES.get(extension)
+  const current = asset.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase()
+  const usable = current && current !== 'application/octet-stream' && (current !== 'text/plain' || extension === 'txt')
+  if (!type || usable) return asset
+  const headers = new Headers(asset.headers)
+  headers.set('Content-Type', type)
+  return new Response(asset.body, {status: asset.status, statusText: asset.statusText, headers})
+}
+
 async function spa(env, request, lang = 'es') {
   const url = new URL(request.url)
-  const asset = await env.ASSETS.fetch(new URL(lang === 'es' ? '/index.html' : `/${lang}/index.html`, url.origin))
+  const asset = await fetchAsset(env, request, new URL(lang === 'es' ? '/index.html' : `/${lang}/index.html`, url.origin))
   if (asset.ok) return withHomeMeta(env, request, asset, lang)
-  return withHomeMeta(env, request, await env.ASSETS.fetch(new URL('/index.html', url.origin)), 'es')
+  return withHomeMeta(env, request, await fetchAsset(env, request, new URL('/index.html', url.origin)), 'es')
 }
 
 // The built page does not know its domain or brand: the sharing tags are written as it is served.
@@ -116,14 +150,14 @@ export default {
       }
 
       if (path === '/admin' || path === '/admin/') {
-        return applySiteHeaders(await env.ASSETS.fetch(new URL('/admin/index.html', url.origin)), env, request)
+        return applySiteHeaders(await fetchAsset(env, request, new URL('/admin/index.html', url.origin)), env, request)
       }
       if (path === '/moderar' || path === '/moderar/') {
-        return applySiteHeaders(await env.ASSETS.fetch(new URL('/moderar/index.html', url.origin)), env, request)
+        return applySiteHeaders(await fetchAsset(env, request, new URL('/moderar/index.html', url.origin)), env, request)
       }
       // The account and translation pages also answer under each language prefix.
       if (/^(\/(en|fr|de|it|pt))?\/(cuenta|traducir)$/.test(path)) {
-        return applySiteHeaders(await env.ASSETS.fetch(new URL(path + '/index.html', url.origin)), env, request)
+        return applySiteHeaders(await fetchAsset(env, request, new URL(path + '/index.html', url.origin)), env, request)
       }
 
       if (path === '/' || path === '/index.html') return applySiteHeaders(await spa(env, request, 'es'), env, request)
@@ -135,7 +169,7 @@ export default {
         if (seo) return applySiteHeaders(seo, env, request)
       }
 
-      const asset = cacheAsset(path, await env.ASSETS.fetch(request))
+      const asset = cacheAsset(path, await fetchAsset(env, request, request))
       if (asset.status === 404 && request.headers.get('Accept')?.includes('text/html')) return applySiteHeaders(notFound(env, path), env, request)
       return applySiteHeaders(asset, env, request)
     } catch (err) {
