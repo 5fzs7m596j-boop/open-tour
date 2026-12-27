@@ -96,10 +96,11 @@ test('rutas públicas de las 4 ciudades en los 6 idiomas', async t => {
   await t.test('destinos de los enlaces que la app genera en la portada', async () => {
     const app = readFileSync(join(root, 'public/index.html'), 'utf8')
     const templates = new Set([...app.matchAll(/href="(\$\{(?:esc\()?\(?BASE[^"]*)"/g)].map(m => m[1]))
-    assert.deepEqual([...templates].sort(), ["${BASE+here0}traducir/", "${esc((BASE||'./')+mine.path)}"],
+    assert.deepEqual([...templates].sort(), ["${BASE+here0}traducir/", "${BASE}cuenta/", "${esc((BASE||'./')+mine.path)}"],
       'La app tiene un enlace interno nuevo: añade aquí cómo comprobarlo')
     const {languages} = JSON.parse(await ok('/api/v1/config', 'la app'))
     assert.equal(languages.length, 6)
+    assert.match(await ok('/cuenta/', 'el menú de la app'), /<h1>Cuenta<\/h1>/)
     for (const {locale} of languages) {
       const home = homeOf(locale)
       assert.match(await ok(home, 'el selector de idioma'), new RegExp(`<html lang="${locale}"`))

@@ -2,6 +2,7 @@ import {siteConfig} from './config.js'
 import {createSession, currentUser, destroySession, hashPassword, normalizeEmail, sealContact, sessionSecret, validEmail, validPassword, verifyPassword} from './auth.js'
 import {fail, hmacHex, json, nowIso, readJson, sha256Hex} from './http.js'
 import {countAttempt} from './limits.js'
+import {placePath} from './seo.js'
 
 const clientIp = request => request.headers.get('CF-Connecting-IP') || ''
 
@@ -76,53 +77,72 @@ export async function handleAccounts(env, request, path) {
   const user = await currentUser(env, request)
   if (path === '/api/v1/me/favorites' && request.method === 'GET') {
     if (!user) return fail('Hay que entrar', 401)
-    const rows = await env.DB.prepare('SELECT poi_id FROM user_favorites WHERE user_id = ? ORDER BY created_at').bind(user.id).all()
-    return json({favorites: (rows.results || []).map(r => r.poi_id)}, 200, {'Cache-Control': 'no-store'})
+    return json(await favoritesOf(env, user.id), 200, {'Cache-Control': 'no-store'})
   }
-  if (path === '/api/v1/me/favorites' && request.method === 'PUT') {
+  // PUT replaces the whole list. POST sends only changes, so two devices do not undo each other.
+  if (path === '/api/v1/me/favorites' && (request.method === 'PUT' || request.method === 'POST')) {
     if (!user) return fail('Hay que entrar', 401)
-    const body = await readJson(request)
-    const ids = Array.isArray(body.favorites) ? body.favorites.filter(x => typeof x === 'string' && x.includes(':')).slice(0, 500) : []
-    const stmts = [env.DB.prepare('DELETE FROM user_favorites WHERE user_id = ?').bind(user.id)]
-    for (const poi of ids) stmts.push(env.DB.prepare('INSERT OR IGNORE INTO user_favorites (user_id, poi_id) VALUES (?,?)').bind(user.id, poi))
+    const body = await readJson(request) || {}
+    const replace = request.method === 'PUT'
+    const add = poiIds(replace ? body.favorites : body.add)
+    const stmts = [replace
+      ? env.DB.prepare('DELETE FROM user_favorites WHERE user_id = ?').bind(user.id)
+      : env.DB.prepare('DELETE FROM user_favorites WHERE user_id = ? AND poi_id IN (SELECT value FROM json_each(?))').bind(user.id, JSON.stringify(poiIds(body.remove)))]
+    // Joined with pois: an id the guide does not know is skipped instead of breaking the foreign key.
+    stmts.push(env.DB.prepare('INSERT OR IGNORE INTO user_favorites (user_id, poi_id) SELECT ?, p.id FROM pois p JOIN json_each(?) j ON j.value = p.id').bind(user.id, JSON.stringify(add)))
     await env.DB.batch(stmts)
-    return json({ok: true, favorites: ids}, 200, {'Cache-Control': 'no-store'})
+    return json({ok: true, ...await favoritesOf(env, user.id)}, 200, {'Cache-Control': 'no-store'})
   }
   if (path === '/api/v1/me/tours' && request.method === 'GET') {
     if (!user) return fail('Hay que entrar', 401)
-    const rows = await env.DB.prepare('SELECT * FROM user_tours WHERE user_id = ? ORDER BY updated_at DESC').bind(user.id).all()
-    return json({tours: rows.results || []}, 200, {'Cache-Control': 'no-store'})
+    const [tours, stops] = await env.DB.batch([
+      env.DB.prepare('SELECT * FROM user_tours WHERE user_id = ? ORDER BY updated_at DESC').bind(user.id),
+      env.DB.prepare('SELECT s.* FROM user_tour_stops s JOIN user_tours t ON t.id = s.user_tour_id WHERE t.user_id = ? ORDER BY s.user_tour_id, s.position').bind(user.id)
+    ])
+    return json({tours: (tours.results || []).map(tour => ({
+      ...tour,
+      stops: (stops.results || []).filter(s => s.user_tour_id === tour.id).map(({position, poi_id, state}) => ({position, poi_id, state}))
+    }))}, 200, {'Cache-Control': 'no-store'})
   }
   if (path === '/api/v1/me/tours' && request.method === 'POST') {
     if (!user) return fail('Hay que entrar', 401)
-    const body = await readJson(request)
+    const body = await readJson(request) || {}
     const cityId = String(body.cityId || '')
     const base = body.baseTourId ? String(body.baseTourId) : null
     const locale = String(body.locale || 'es-ES')
-    const stops = Array.isArray(body.stops) ? body.stops : []
-    if (!cityId || !stops.length) return fail('Falta la ciudad o las paradas')
+    const sent = (Array.isArray(body.stops) ? body.stops : []).slice(0, 500).map(stop => typeof stop === 'string'
+      ? {poi: stop, state: 'pending'}
+      : {poi: String(stop?.poiId || ''), state: STOP_STATES.includes(stop?.state) ? stop.state : 'pending'})
+    if (!cityId || !sent.length) return fail('Falta la ciudad o las paradas')
+    const known = await env.DB.prepare('SELECT id FROM pois WHERE city_id = ? AND id IN (SELECT value FROM json_each(?))')
+      .bind(cityId, JSON.stringify(sent.map(s => s.poi))).all()
+    const ids = new Set((known.results || []).map(r => r.id))
+    const stops = sent.filter(s => ids.has(s.poi)).map((s, i) => ({...s, position: i + 1}))
+    if (!stops.length) return fail('No conozco esas paradas')
+    if (base && !await env.DB.prepare('SELECT id FROM tours WHERE id = ? AND city_id = ?').bind(base, cityId).first()) return fail('No conozco ese paseo')
     const existing = await env.DB.prepare(
       `SELECT * FROM user_tours WHERE user_id = ? AND city_id = ? AND ifnull(base_tour_id,'') = ifnull(?, '') AND locale = ?`
     ).bind(user.id, cityId, base, locale).first()
+    // Version 0 means "I believe there is no plan yet". No version at all overwrites.
+    if (body.version != null && Number(body.version) !== (existing?.version || 0)) return fail('El plan ha cambiado', 412)
     const id = existing?.id || crypto.randomUUID()
     const version = (existing?.version || 0) + 1
+    const title = body.title ? String(body.title).slice(0, 200) : null
     const stmts = []
     if (existing) {
-      if (body.version && Number(body.version) !== existing.version) return fail('El plan ha cambiado', 412)
-      stmts.push(env.DB.prepare('UPDATE user_tours SET title = ?, version = ?, updated_at = ? WHERE id = ?').bind(body.title || existing.title, version, nowIso(), id))
+      stmts.push(env.DB.prepare('UPDATE user_tours SET title = ?, version = ?, updated_at = ? WHERE id = ?').bind(title || existing.title, version, nowIso(), id))
       stmts.push(env.DB.prepare('DELETE FROM user_tour_stops WHERE user_tour_id = ?').bind(id))
     } else {
       stmts.push(env.DB.prepare(
         'INSERT INTO user_tours (id,user_id,city_id,base_tour_id,locale,title,version,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?)'
-      ).bind(id, user.id, cityId, base, locale, body.title || null, 1, nowIso(), nowIso()))
+      ).bind(id, user.id, cityId, base, locale, title, 1, nowIso(), nowIso()))
     }
-    stops.forEach((stop, i) => {
-      const poi = typeof stop === 'string' ? stop : stop.poiId
-      const state = typeof stop === 'object' && stop.state ? stop.state : 'pending'
-      stmts.push(env.DB.prepare('INSERT INTO user_tour_stops (user_tour_id,position,poi_id,state) VALUES (?,?,?,?)').bind(id, i + 1, poi, state))
-    })
+    stmts.push(env.DB.prepare(
+      `INSERT INTO user_tour_stops (user_tour_id,position,poi_id,state)
+       SELECT ?, json_extract(value,'$.position'), json_extract(value,'$.poi'), json_extract(value,'$.state') FROM json_each(?)`
+    ).bind(id, JSON.stringify(stops)))
     await env.DB.batch(stmts)
-    return json({id, version: existing ? version : 1}, existing ? 200 : 201, {'Cache-Control': 'no-store'})
+    return json({id, version}, existing ? 200 : 201, {'Cache-Control': 'no-store'})
   }
   const tourMatch = path.match(/^\/api\/v1\/me\/tours\/([^/]+)$/)
   if (tourMatch && request.method === 'GET') {
@@ -133,6 +153,23 @@ export async function handleAccounts(env, request, path) {
     return json({...tour, stops: stops.results || []}, 200, {'Cache-Control': 'no-store', ETag: `"${tour.version}"`})
   }
   return null
+}
+
+const STOP_STATES = ['pending', 'visited', 'skipped', 'removed']
+const poiIds = list => (Array.isArray(list) ? list : []).filter(x => typeof x === 'string' && x.includes(':')).slice(0, 500)
+
+async function favoritesOf(env, userId) {
+  const rows = await env.DB.prepare(
+    `SELECT f.poi_id, p.origin_id, p.name, p.status, p.city_id, c.name AS city_name, c.status AS city_status
+     FROM user_favorites f JOIN pois p ON p.id = f.poi_id JOIN cities c ON c.id = p.city_id
+     WHERE f.user_id = ? ORDER BY f.created_at, f.poi_id`
+  ).bind(userId).all()
+  const all = rows.results || []
+  return {
+    favorites: all.map(r => r.poi_id),
+    places: all.filter(r => r.status === 'published' && r.city_status === 'published')
+      .map(r => ({id: r.poi_id, name: r.name, city: r.city_name, path: placePath('es', r.city_id, r.origin_id, r.name)}))
+  }
 }
 
 async function insertUser(env, email, password, displayName, inviteId) {

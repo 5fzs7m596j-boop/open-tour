@@ -37,7 +37,8 @@ writeFileSync(join(out, 'img/icono.svg'), read('apps/site/simbolo.svg'))
 
 const parts = [
   'packages/core/i18n.mjs', 'packages/core/atlas.mjs', 'packages/core/walk.mjs', 'packages/core/catalog.mjs',
-  'packages/io/store.mjs', 'apps/walk/art.mjs', 'apps/walk/cover.mjs', 'packages/core/access.mjs',
+  'packages/io/store.mjs', 'packages/io/prefs.mjs', 'packages/io/favorites.mjs', 'packages/io/plans.mjs',
+  'packages/core/photos.mjs', 'apps/walk/art.mjs', 'apps/walk/cover.mjs', 'packages/core/access.mjs',
   'packages/core/beta.mjs', 'packages/core/route.mjs', 'packages/maps/geo.mjs', 'apps/walk/entry.mjs',
   'apps/walk/people.mjs', 'apps/walk/nav.mjs', 'packages/maps/map.mjs', 'apps/walk/app.mjs', 'apps/walk/live.mjs'
 ]
@@ -69,5 +70,7 @@ for (const lang of ['en', 'fr', 'de', 'it', 'pt']) {
 
 // Tool pages keep script and style in their own files so their CSP can forbid anything inline.
 cpSync(join(root, 'apps/tools'), out, {recursive: true})
+// The account page shares the favourites logic with the guide, still as one external file.
+writeFileSync(join(out, 'cuenta/app.js'), `'use strict';\n(()=>{\n${joinModules(['packages/io/favorites.mjs', 'apps/tools/cuenta/app.js'])}\n})();\n`)
 writeFileSync(join(out, 'robots.txt'), 'User-agent: *\nAllow: /\n')
 console.log('public listo', createHash('sha256').update(readFileSync(join(out, 'index.html'))).digest('hex').slice(0, 12))

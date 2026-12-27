@@ -1,13 +1,28 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Freeselftour · Cuenta</title>
 <link rel="stylesheet" href="/cuenta/style.css">
+<p><a href="/">← Volver a la guía</a></p>
 <h1>Cuenta</h1>
-<p>El paseo libre no necesita cuenta. Aquí puedes entrar para sincronizar planes y favoritos.</p>
-<label>Correo<input id="email" type="email"></label>
-<label>Contraseña<input id="pass" type="password"></label>
-<label>Invitación, si hace falta<input id="invite"></label>
-<button id="login">Entrar</button>
-<button id="register">Crear cuenta</button>
-<button id="logout">Salir</button>
-<p id="status"></p>
+<p>El paseo libre no necesita cuenta. Entra para tener tus favoritos y planes en todos tus dispositivos.</p>
+<p id="state" role="status">Comprobando la sesión…</p>
+<section id="signed" hidden>
+<button type="button" id="logout" class="secondary">Salir</button>
+<h2>Quiero ir</h2>
+<ul id="favorites"></ul>
+<p id="noFavorites" hidden>Todavía no has guardado ningún lugar. Pulsa «♡ Quiero ir» en la guía.</p>
+</section>
+<form id="access" hidden novalidate>
+<label for="email">Correo</label>
+<input id="email" type="email" autocomplete="username" required>
+<label for="pass">Contraseña</label>
+<input id="pass" type="password" autocomplete="current-password" minlength="10" maxlength="200" required aria-describedby="passHint">
+<small id="passHint">Mínimo 10 caracteres.</small>
+<div id="inviteBox" hidden>
+<label for="invite">Invitación (solo para crear la cuenta)</label>
+<input id="invite">
+</div>
+<button type="submit" id="login">Entrar</button>
+<button type="button" id="register" class="secondary">Crear cuenta</button>
+</form>
+<p id="status" role="alert"></p>
 <script src="/cuenta/app.js"></script>

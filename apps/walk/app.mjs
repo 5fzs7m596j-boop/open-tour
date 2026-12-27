@@ -3,6 +3,7 @@ import {t,tn,LANG,BASE} from '../../packages/core/i18n.mjs'
 import {catalog,search,filterPieces,legBetween,walkingMinutes} from '../../packages/core/catalog.mjs'
 import {start,progress,reduce} from '../../packages/core/walk.mjs'
 import {loadState,writeState,findOlder,sweep,readPlan,planLimit,loadVisit,writeVisit} from '../../packages/io/store.mjs'
+import {readStreets,writeStreets} from '../../packages/io/prefs.mjs'
 import {scene} from './art.mjs'
 import {setupMap} from '../../packages/maps/map.mjs'
 import {streetsAllowed} from '../../packages/maps/geo.mjs'
@@ -48,20 +49,27 @@ function changeDestination(key,preset){
  choose(preset||data.collections[0].id)
  if(streets&&!fake)map?.enableTiles?.()
 }
-$('profileExit').onclick=()=>{fetch('/api/v1/auth/logout',{method:'POST',credentials:'include'}).finally(()=>{leaveProfile();homePage()})}
+$('profileExit').onclick=()=>{signOut().finally(()=>{leaveProfile();homePage()})}
 $('city').onclick=homePage
 $('home').onclick=homePage
 $('base').onclick=()=>{
- if(map?.online()){streets=false;map.enableTiles();return}
+ if(map?.online()){streets=false;writeStreets(storage,'no');map.enableTiles();return}
  if(!streetsAllowed(location)){
  dialog('Calles no disponibles aquí','<p>Has abierto la guía como un archivo suelto. Las calles solo se cargan desde una dirección web segura. Los puntos y los textos funcionan igual.</p>')
  return
  }
- dialog(t('¿Cargar calles de OpenStreetMap?'),'<p>'+t('El servicio recibe tu IP y la zona visible, no tu ubicación. Tu elección vale hasta que cierres o recargues la guía.')+'</p>'+btn('tiles',t('Activar calles'),'','primary full')+(pub?btn('cancel',t('Seguir sin calles'),'','ghost full'):''))
+ if(readStreets(storage)==='si'){streets=true;map?.enableTiles();return}
+ dialog(t('¿Cargar calles de OpenStreetMap?'),'<p>'+t('El servicio recibe tu IP y la zona visible, no tu ubicación. Tu elección se guarda en este navegador y puedes cambiarla en el menú.')+'</p>'+btn('tiles',t('Activar calles'),'','primary full')+(pub?btn('notiles',t('Seguir sin calles'),'','ghost full'):''))
+}
+// The setting in the menu. '' goes back to asking.
+function chooseStreets(value){
+ writeStreets(storage,value);asked=false
+ streets=value==='si'||value===''&&!!map?.online?.()
+ if(map?.online&&(value==='si'&&!map.online()||value==='no'&&map.online()))map.enableTiles()
 }
 const qr=/*QR*/
 const memory=new Map(),expired=sweep(storage,Date.now())
-let streets=false,asked=false
+let streets=readStreets(storage)==='si',asked=false
 let w,state,saved,previous,view='walk',map,selected,timer,focusBack,guideSession
 const place=id=>w.stops[id].place
 const nameOf=id=>esc(place(id).name)
@@ -87,13 +95,16 @@ dlg.addEventListener('close',()=>{if(!dlg.open){guideSession=null;const cancelle
 function choose(id){
  if(w)memory.set(w.key,{state,saved})
  w=scopeWalk(catalog(data,id),'visitor')
- const row=memory.get(w.key)||{state:loadVisit(w,session)||start(w),saved:false}
+ // Signed in with a plan for this walk: open the plan, not the prepared walk.
+ if(account){const mine=scopeWalk(catalog(data,id),account);if(planRow(mine))w=mine}
+ const row=planRow(w)||memory.get(w.key)||{state:loadVisit(w,session)||start(w),saved:false}
  state=row.state;saved=row.saved;previous=null
  tab('walk')
  if(row.warning)message(row.warning)
 }
 function persist(){
  if(w.owner==='visitor')writeVisit(w,state,session)
+ else keepPlan(w,state)
  if(saved&&!writeState(w,state,storage,Date.now(),true)){
    saved=false;message('No se pudo actualizar el guardado. Puede quedar una copia anterior. Seguimos en memoria.')
  }
@@ -271,7 +282,7 @@ function perform(op,id,b){
    if(op==='custom'){perform('plan');if(pendingIntent)pendingIntent.fromTours=true}
    if(op==='overview')tab('context')
    if(op==='all')tab('browse')
-   if(pub&&op==='begin'&&!streets&&!asked&&streetsAllowed(location)){asked=true;$('base').click()}
+   if(pub&&op==='begin'&&!streets&&!asked&&!readStreets(storage)&&streetsAllowed(location)){asked=true;$('base').click()}
    break
  case 'feedback':feedback();break
  case 'sendmail':case 'sendshare':sendFeedback(op);break
@@ -296,7 +307,7 @@ function perform(op,id,b){
  case 'goregister':accountForm('register');break
  case 'waitlist':dialog('Lista de espera','<p>Déjanos tu correo. Te avisaremos si se abre el alta por invitación.</p><label>Correo<input id="waitMail" class="full" type="email"></label><label class="consent"><input type="checkbox" id="waitOk"> Quiero apuntarme.</label>'+btn('queue','Enviar','','primary full'));break
  case 'queue':fetch('/api/v1/beta/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('waitMail').value,consent:$('waitOk').checked})}).then(r=>r.json()).then(j=>message(j.ok?'Estás en la lista.':'No se pudo apuntar')).catch(()=>message('No se pudo apuntar'));break
- case 'logout':fetch('/api/v1/auth/logout',{method:'POST',credentials:'include'}).finally(()=>leaveProfile());break
+ case 'logout':signOut().finally(()=>leaveProfile());break
  case 'resume':closeModal();message('Copia abierta');break
  case 'download':{
    const url=URL.createObjectURL(new Blob([JSON.stringify({version:1,namespace:data.meta.namespace,revision:data.revision,locale:data.locale,preset:w.route.id,state},null,2)],{type:'application/json'}))
@@ -304,7 +315,8 @@ function perform(op,id,b){
  }
  case 'import':importForm();break
  case 'bring':bringPlan();break
- case 'tiles':closeModal();streets=true;map?.enableTiles();break
+ case 'tiles':closeModal();streets=true;writeStreets(storage,'si');map?.enableTiles();break
+ case 'notiles':closeModal();streets=false;writeStreets(storage,'no');break
  case 'lens':{
    const poi=b.dataset.place
    if(!data.contexts.some(x=>x.id===id&&x.placeIds.includes(poi)))return
