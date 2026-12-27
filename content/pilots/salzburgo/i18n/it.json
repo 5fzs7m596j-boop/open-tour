@@ -13,6 +13,398 @@
   "city.country": {
    "t": "Austria",
    "o": "c9cab023"
+  },
+  "place.mirabell.name": {
+   "t": "Giardini di Mirabell",
+   "o": "1c57487a"
+  },
+  "place.mirabell.access": {
+   "t": "Giardino aperto dalle 6:00 circa fino al tramonto, con chiusure parziali in inverno.",
+   "o": "6fc7efd8"
+  },
+  "place.residenz.name": {
+   "t": "Residenzplatz",
+   "o": "ae3f6b72"
+  },
+  "place.mozart.name": {
+   "t": "Mozartplatz",
+   "o": "e35d2ee4"
+  },
+  "place.geburtshaus.name": {
+   "t": "Casa natale di Mozart",
+   "o": "76714b95"
+  },
+  "place.geburtshaus.access": {
+   "t": "Il museo non è accessibile in sedia a rotelle. La facciata si vede dalla strada.",
+   "o": "8d125d00"
+  },
+  "place.catedral.name": {
+   "t": "Duomo di Salisburgo",
+   "o": "5d1f2db4"
+  },
+  "place.catedral.access": {
+   "t": "Accesso senza barriere, tranne la cripta. È disponibile un sistema a induzione magnetica.",
+   "o": "f4200dc4"
+  },
+  "place.kapitelplatz.name": {
+   "t": "Kapitelplatz",
+   "o": "98c08c9e"
+  },
+  "place.kapitelplatz.access": {
+   "t": "Piazza aperta al pubblico. Pavimentazione e dislivelli non verificati.",
+   "o": "6a169adb"
+  },
+  "place.san-pedro.name": {
+   "t": "San Pietro e il suo cimitero",
+   "o": "198f3eac"
+  },
+  "place.san-pedro.access": {
+   "t": "Accesso al cimitero senza gradini dal cortile di San Pietro. Chiesa accessibile a sinistra dell'ingresso, con Euro-Key. Catacombe non accessibili.",
+   "o": "5ae390f8"
+  },
+  "place.hohensalzburg.name": {
+   "t": "Fortezza di Hohensalzburg",
+   "o": "b0ce90ca"
+  },
+  "place.hohensalzburg.access": {
+   "t": "Terrazza e cortile accessibili in funicolare. Interni non accessibili. Funicolare chiusa dall'11/01 al 14/03/2027.",
+   "o": "f4697e22"
+  },
+  "walk.miradas.title": {
+   "t": "La città come palcoscenico",
+   "o": "78b1c263"
+  },
+  "walk.miradas.focus": {
+   "t": "Arte e architettura",
+   "o": "be53f93c"
+  },
+  "walk.miradas.tip": {
+   "t": "Dal giardino barocco alle piazze che raccontano la storia della città.",
+   "o": "069e2b74"
+  },
+  "walk.plazas.title": {
+   "t": "Due piazze, due epoche",
+   "o": "755b5a32"
+  },
+  "walk.plazas.focus": {
+   "t": "Storia e cultura",
+   "o": "4cb698b5"
+  },
+  "walk.plazas.tip": {
+   "t": "Una statua che ha dovuto aspettare e una fontana piena di creature.",
+   "o": "d6bb8278"
+  },
+  "walk.agua.title": {
+   "t": "Cavalli e acqua",
+   "o": "43e23a8b"
+  },
+  "walk.agua.focus": {
+   "t": "Arte e curiosità",
+   "o": "a9b5a776"
+  },
+  "walk.agua.tip": {
+   "t": "Un cavallo alato, quattro che nuotano e una rampa per quelli veri.",
+   "o": "d621b08c"
+  },
+  "walk.ocho.title": {
+   "t": "Dal giardino alla fortezza",
+   "o": "4e819e9b"
+  },
+  "walk.ocho.focus": {
+   "t": "Storia e vita quotidiana",
+   "o": "edf739ac"
+  },
+  "walk.ocho.tip": {
+   "t": "Otto tappe, con il fiume e il potere degli arcivescovi lungo il percorso. L'ultima richiede una salita.",
+   "o": "5374fb74"
+  },
+  "story.eje.title": {
+   "t": "Un giardino con un orizzonte",
+   "o": "50b30c84"
+  },
+  "story.eje.short": {
+   "t": "Le linee del giardino incorniciano in lontananza il duomo e la fortezza. Il paesaggio entra a far parte della composizione.",
+   "o": "58bbe988"
+  },
+  "story.eje.long": {
+   "t": "Intorno al 1690 il Mirabellgarten fu riorganizzato secondo un progetto barocco di Johann Bernhard Fischer von Erlach. Nota la differenza tra osservare un'aiuola da sola e prolungarne l'asse fino al profilo della città.",
+   "o": "06706d69"
+  },
+  "story.pegaso.title": {
+   "t": "Un cavallo che ha cambiato casa",
+   "o": "ca45a88a"
+  },
+  "story.pegaso.short": {
+   "t": "Il Pegaso della fontana piccola fu realizzato per Kapitelplatz, dall'altra parte del fiume.",
+   "o": "6ba5dbc9"
+  },
+  "story.pegaso.long": {
+   "t": "Caspar Gras realizzò la figura nel 1661 per una vasca per cavalli situata in quella piazza. Passò per diversi luoghi prima di arrivare al giardino nel 1913. La storia di quest'opera permette di leggere Mirabell come una collezione di oggetti trasferiti da altri luoghi.",
+   "o": "e4b214a6"
+  },
+  "story.musica.title": {
+   "t": "Musica nel palazzo",
+   "o": "c2fcb321"
+  },
+  "story.musica.short": {
+   "t": "I due fratelli Mozart suonarono nella sala di marmo del palazzo insieme al padre.",
+   "o": "08fcb7bd"
+  },
+  "story.musica.long": {
+   "t": "Wolfgang e Nannerl appartenevano a una famiglia di musicisti. Pensa a quanto doveva essere diverso ascoltare un concerto in quella sala e in una piazza all'aperto. Questo racconto non richiede l'accesso all'interno.",
+   "o": "fdb52142"
+  },
+  "story.fuente.title": {
+   "t": "Un teatro d'acqua",
+   "o": "09236247"
+  },
+  "story.fuente.short": {
+   "t": "Quattro cavalli marini gettano acqua tra le rocce alla base del Residenzbrunnen. Più in alto, la scala cambia.",
+   "o": "b335867b"
+  },
+  "story.fuente.long": {
+   "t": "Alcune figure umane sostengono la prima vasca, tre delfini la seconda, e un tritone corona l'insieme. Prova a seguire il movimento dal basso verso l'alto e poi al contrario. La fontana fu commissionata dall'arcivescovo Guidobald Thun e realizzata tra il 1656 e il 1661. L'attribuzione a Tommaso di Garona è probabile, non certa.",
+   "o": "dbf0e4cc"
+  },
+  "story.derribo.title": {
+   "t": "Il prezzo di una piazza",
+   "o": "36aba573"
+  },
+  "story.derribo.short": {
+   "t": "Per aprire questo spazio furono demoliti 55 edifici medievali, secondo l'ufficio del turismo.",
+   "o": "dd7a687e"
+  },
+  "story.derribo.long": {
+   "t": "L'arcivescovo Wolf Dietrich von Raitenau promosse l'intervento intorno al 1590 e scomparve anche il cimitero del duomo. Immagina le facciate e i passaggi che avrebbero potuto occupare questo spazio vuoto. L'ampiezza attuale racconta anche una storia di decisioni politiche sullo spazio urbano.",
+   "o": "0e962a78"
+  },
+  "story.mosaico.title": {
+   "t": "Mozart ha dovuto aspettare",
+   "o": "b9aa915e"
+  },
+  "story.mosaico.short": {
+   "t": "La statua fu inaugurata nel 1842, un anno dopo il previsto. Sotto la piazza era emerso un mosaico romano.",
+   "o": "60707916"
+  },
+  "story.mosaico.long": {
+   "t": "Il recupero del mosaico cambiò i programmi dell'omaggio. I figli di Mozart assistettero all'inaugurazione del monumento di Ludwig Schwanthaler il 4 settembre.",
+   "o": "86145a2e"
+  },
+  "story.romano.title": {
+   "t": "Due epoche insieme",
+   "o": "d324cd44"
+  },
+  "story.romano.short": {
+   "t": "L'ufficio del turismo descrive una copia del mosaico ai piedi della statua.",
+   "o": "dd04b3b2"
+  },
+  "story.romano.long": {
+   "t": "Pensa a quale strato si vede per primo guardando la piazza e a quale sia apparso per primo nel tempo. L'attuale visibilità della riproduzione non è stata verificata sul posto.",
+   "o": "d67a2d55"
+  },
+  "story.toro.title": {
+   "t": "Il toro dai molti colori",
+   "o": "98c537c6"
+  },
+  "story.toro.short": {
+   "t": "LEGGENDA. Durante un assedio, i difensori di Salisburgo avrebbero dipinto ogni notte il loro ultimo toro di un colore diverso.",
+   "o": "6f8b0dc4"
+  },
+  "story.toro.long": {
+   "t": "La tradizione racconta che lo facevano passeggiare sulle mura davanti agli occhi del nemico: un giorno pezzato, un altro bianco e un altro nero. Gli assedianti credettero che ci fosse cibo in abbondanza e se ne andarono. Per questo gli abitanti di Salisburgo sono chiamati Stierwascher, lavatori di tori. La leggenda non è legata a Mirabell: viene raccontata qui per la vista sulla fortezza.",
+   "o": "641087cd"
+  },
+  "story.ciudad.title": {
+   "t": "Lo sguardo viaggia lontano",
+   "o": "41838e63"
+  },
+  "story.ciudad.short": {
+   "t": "Dalla geometria di un giardino al piedistallo di una statua, la città invita a cambiare scala.",
+   "o": "9a63c728"
+  },
+  "story.ciudad.long": {
+   "t": "Le tappe di questa passeggiata ti invitano a osservare l'orizzonte, una fontana e il suolo di una piazza. Non serve entrare in un edificio per cominciare a confrontare queste prospettive.",
+   "o": "2c95ef21"
+  },
+  "story.tercer-piso.title": {
+   "t": "Il figlio degli inquilini",
+   "o": "34e959f0"
+  },
+  "story.tercer-piso.short": {
+   "t": "Mettiti davanti al numero 9 della Getreidegasse e alza lo sguardo lungo la facciata gialla fino al terzo piano. Wolfgang Amadeus Mozart nacque in questa casa il 27 gennaio 1756.",
+   "o": "0e9400ed"
+  },
+  "story.tercer-piso.long": {
+   "t": "I genitori non ne erano proprietari. Leopold, musicista di corte, aveva preso in affitto l'abitazione nel 1747 dal mercante Lorenz Hagenauer, e la famiglia se ne andò solo dopo 26 anni. Da qui l'altro nome dell'edificio, Hagenauerhaus. Prima del genio c'era un bambino che viveva in affitto in una strada di negozi.",
+   "o": "2205bef2"
+  },
+  "story.casero.title": {
+   "t": "Un negozio dal nome illustre",
+   "o": "e112362b"
+  },
+  "story.casero.short": {
+   "t": "Abbassa ora lo sguardo fino al piano terra. Anche questa casa ha una storia commerciale, più lunga di quella dei Mozart.",
+   "o": "8269030e"
+  },
+  "story.casero.long": {
+   "t": "Gli Hagenauer vendevano spezie e generi coloniali, e Lorenz era proprietario di casa e amico della famiglia. Il negozio continuò a passare di mano in mano. Nel 1885 lo acquistarono due procuratori dell'attività, con un nome particolarmente azzeccato, Zum Mozart. Il museo aveva aperto nel 1880, ma la Fondazione Mozarteum divenne proprietaria dell'edificio solo nel 1917. Per decenni, negozio e luogo di pellegrinaggio condivisero lo stesso ingresso.",
+   "o": "4d89a146"
+  },
+  "story.clavicordio.title": {
+   "t": "La nota nascosta nella tastiera",
+   "o": "3259a1cc"
+  },
+  "story.clavicordio.short": {
+   "t": "L'oggetto più intimo del museo farebbe a malapena rumore in questa strada. È un clavicordo, uno strumento a tastiera dalla voce così delicata che serviva a suonare in privato.",
+   "o": "a33134f4"
+  },
+  "story.clavicordio.long": {
+   "t": "Al suo interno custodisce uno scritto di Constanze, la vedova di Mozart. Afferma che Mozart vi compose Il flauto magico, La clemenza di Tito e il Requiem, e confessa di amarlo il doppio per quanto lui lo aveva amato. Leggilo come la testimonianza di una moglie, non come una perizia. Si trova all'interno del museo, a cui si accede con un biglietto. Dalla strada basta immaginare quanto poco si sentirebbe.",
+   "o": "a5cc4e29"
+  },
+  "story.tres-fechas.title": {
+   "t": "Tre anni su una cancellata",
+   "o": "b544eea2"
+  },
+  "story.tres-fechas.short": {
+   "t": "Prima di varcare l'ingresso del Salzburger Dom, il duomo, cerca tre date sulle cancellate: 774, 1628 e 1959. Sono le sue tre consacrazioni.",
+   "o": "49e4a32a"
+  },
+  "story.tres-fechas.long": {
+   "t": "La prima ricorda la chiesa del vescovo Virgilio. La seconda, l'edificio che hai davanti, progettato da Santino Solari dopo che un incendio distrusse il precedente nel 1598. La terza è quasi di ieri: nel 1944 una bomba aerea danneggiò la cupola e parte della zona dell'altare, e si dovettero aspettare quindici anni per celebrare il ritorno. La facciata sembra fatta tutta in una volta. Le cancellate raccontano il contrario.",
+   "o": "dc38b0ca"
+  },
+  "story.cuatro-pistas.title": {
+   "t": "Guarda cosa tengono in mano",
+   "o": "05b12d44"
+  },
+  "story.cuatro-pistas.short": {
+   "t": "Quattro figure enormi vegliano sulla facciata in marmo dell'Untersberg. Non serve conoscere i loro nomi: ognuna porta un indizio.",
+   "o": "6b8ebbe4"
+  },
+  "story.cuatro-pistas.long": {
+   "t": "Le chiavi indicano Pietro e la spada Paolo. Gli altri due sono santi del luogo. Ruperto porta un barile di sale, il prodotto legato al nome della città, e Virgilio tiene una chiesa in miniatura. Continua ad alzare lo sguardo fino al frontone. Lì ci sono due stemmi, quello di Markus Sittikus, che promosse la costruzione, e quello di Paris Lodron, che la consacrò. È una doppia firma, nella pietra e sotto gli occhi di tutti.",
+   "o": "452c45c1"
+  },
+  "story.garabatos.title": {
+   "t": "Graffiti di quasi quattro secoli fa",
+   "o": "7fae69ec"
+  },
+  "story.garabatos.short": {
+   "t": "Già allora la gente scriveva sui muri. Avvicinati al marmo dell'ingresso e cerca gli scarabocchi: l'ufficio del turismo stima che abbiano circa 370 anni.",
+   "o": "28f3917e"
+  },
+  "story.garabatos.long": {
+   "t": "All'interno, un'altra traccia di uso quotidiano. Il fonte battesimale in bronzo risale al 1311 e poggia su leoni ancora più antichi, del 1200 circa. Vi furono battezzati Mozart e Joseph Mohr, autore delle parole di Astro del ciel (Stille Nacht). Il fonte sopravvisse al duomo per cui era stato realizzato. Gli scarabocchi si vedono meglio con la luce di lato. Non toccarli e non aggiungere il tuo.",
+   "o": "581171ff"
+  },
+  "story.rampa.title": {
+   "t": "La fontana in cui si entrava a cavallo",
+   "o": "9617039b"
+  },
+  "story.rampa.short": {
+   "t": "Perché una fontana ha bisogno di una rampa? Perché alla Kapitelschwemme, ai margini di Kapitelplatz, i visitatori erano cavalli e dovevano entrare nell'acqua.",
+   "o": "25aff5fa"
+  },
+  "story.rampa.long": {
+   "t": "Mettiti in linea con la discesa. Tutto conduce a Nettuno, che aspetta in fondo con tridente e corona, in groppa a un cavallo marino che getta acqua. Franz Anton Danreiter progettò l'insieme nel 1732 ispirandosi alle fontane di Roma, e Josef Anton Pfaffinger scolpì la figura. Sopra la nicchia, l'iscrizione nasconde un enigma: è un cronogramma, un testo le cui lettere sommate danno una data.",
+   "o": "85784bf0"
+  },
+  "story.rueda.title": {
+   "t": "Il fiume che attraversa la roccia",
+   "o": "f0ed73d6"
+  },
+  "story.rueda.short": {
+   "t": "Accanto al forno del monastero, la Stiftsbäckerei, gira una ruota di mulino. L'acqua che la muove arriva passando all'interno della montagna.",
+   "o": "fadfd8a4"
+  },
+  "story.rueda.long": {
+   "t": "Tra il 1137 e il 1143 il capitolo del duomo e l'abbazia di San Pietro fecero scavare un tunnel di quasi 400 metri sotto il Mönchsberg per portarla fin qui. Il canale, l'Almkanal, fornì acqua da bere, spense incendi e azionò mulini. Dal 1892 al 1959 alimentò anche la funicolare della fortezza. Oggi contribuisce a raffrescare edifici come il Festspielhaus. La ruota è una ricostruzione. Il mestiere praticato nella bottega accanto, no.",
+   "o": "bc7bb371"
+  },
+  "story.ausente.title": {
+   "t": "Qui manca un cavallo",
+   "o": "30f72e73"
+  },
+  "story.ausente.short": {
+   "t": "Il Pegaso di Mirabell nacque per questa piazza. Caspar Gras lo realizzò nel 1661 per la vasca per cavalli che si trovava qui prima di quella attuale.",
+   "o": "bd9a5f00"
+  },
+  "story.ausente.long": {
+   "t": "In seguito cambiò posto più volte, fino a finire nel 1913 nel giardino, dall'altra parte del fiume. La vasca medievale si trovava al centro della piazza e la fontana del 1732 fu collocata più in disparte. Guarda quel centro sgombro. Oggi ad attirare l'attenzione è spesso Sphaera, l'opera contemporanea di Stephan Balkenhol. Anche le città spostano i loro mobili.",
+   "o": "1f065f86"
+  },
+  "story.katakomben.title": {
+   "t": "Catacombe che non lo sono",
+   "o": "7585584c"
+  },
+  "story.katakomben.short": {
+   "t": "Dal Petersfriedhof, il cimitero di San Pietro, guarda verso la parete rocciosa. Le cavità scavate nella roccia si chiamano Katakomben, ma il nome inganna.",
+   "o": "75b84a48"
+  },
+  "story.katakomben.long": {
+   "t": "Con ogni probabilità non furono scavate per seppellire qualcuno, bensì perché i cristiani potessero riunirsi alla fine dell'epoca romana. Anche il cimitero precede i suoi vicini: le sue origini si collocano nella tarda antichità, e la prima chiesa dell'abbazia, costruita dal vescovo Ruperto, risale al 696. Qui il monastero arrivò quando il luogo aveva già una memoria.",
+   "o": "48c99f72"
+  },
+  "story.regreso.title": {
+   "t": "Il cimitero che riaprì",
+   "o": "285b9116"
+  },
+  "story.regreso.short": {
+   "t": "Tra le croci in ferro battuto è facile credere di trovarsi in una scenografia d'altri tempi. Osserva le date: qui si continua a seppellire.",
+   "o": "749a5a88"
+  },
+  "story.regreso.long": {
+   "t": "Per poco non fu più così. Quando Salisburgo inaugurò il suo cimitero comunale nel 1878, questo fu chiuso alle nuove sepolture e il suo futuro fu messo a rischio. L'abbazia insistette fino a riottenere il permesso, in vigore dal 1930. La lapide più antica conservata è quella dell'abate Dietmar, del 1288. Tra questa e le più recenti ci sono più di sette secoli di abitanti della città. Abbassa la voce: per alcune persone questa è una visita di famiglia.",
+   "o": "a998986b"
+  },
+  "story.cosquillas.title": {
+   "t": "Le croci degli Stumpfögger",
+   "o": "549fedba"
+  },
+  "story.cosquillas.short": {
+   "t": "LEGGENDA. C'è un gruppo di croci molto vicine tra loro che fece parlare di sé. Si raccontava che il maestro scalpellino Sebastian Stumpfögger uccidesse le mogli facendole morire di solletico.",
+   "o": "e007a507"
+  },
+  "story.cosquillas.long": {
+   "t": "La diceria nacque da un fatto visibile: cinque donne sposate con lui morirono dopo matrimoni piuttosto brevi. La spiegazione che oggi dà l'ufficio del turismo regionale è meno romanzesca e più triste. Molte donne morivano durante il parto o poco dopo. Cerca le croci e leggi il racconto al contrario: la voce trasformò il vedovo in un mostro e lasciò le donne senza una storia propria.",
+   "o": "3f9cae9b"
+  },
+  "story.poder.title": {
+   "t": "Costruita perché tu la vedessi",
+   "o": "eb137604"
+  },
+  "story.poder.short": {
+   "t": "La Festung Hohensalzburg domina quasi ogni spiraglio tra i tetti. Questa presenza insistente faceva parte del progetto: oltre a difendere, doveva ricordare chi comandava.",
+   "o": "89ffbc56"
+  },
+  "story.poder.long": {
+   "t": "L'arcivescovo Gebhard cominciò a fortificare la rocca nel 1077, in pieno conflitto tra l'imperatore Enrico IV e papa Gregorio VII. Salisburgo si era schierata con il papa. Quello che vedi oggi si deve soprattutto a Leonhard von Keutschach, che innalzò le torri e ampliò la residenza intorno al 1500. Gli arcivescovi, però, vivevano quasi sempre in basso, nella Residenz. La fortezza svolgeva il suo compito anche da vuota.",
+   "o": "b952726d"
+  },
+  "story.bramido.title": {
+   "t": "L'organo che ordinava di andare a dormire",
+   "o": "dedf0bc9"
+  },
+  "story.bramido.short": {
+   "t": "Questo toro non muggisce: suona in fa maggiore. Il Salzburger Stier è un grande organo meccanico che l'arcivescovo Keutschach commissionò nel 1502 per scandire il tempo della città.",
+   "o": "a81c9c70"
+  },
+  "story.bramido.long": {
+   "t": "Le sue oltre 130 canne svegliavano gli abitanti nelle prime ore del mattino e li avvertivano di sera che era il momento di ritirarsi. L'accordo ricordava un muggito e il soprannome rimase. Le fonti ufficiali annunciano che suona ogni giorno poco dopo le 7, le 11 e le 18, al termine del carillon. Non serve salire: ascolta da Domplatz o Residenzplatz.",
+   "o": "20026e7f"
+  },
+  "story.nabo.title": {
+   "t": "Una rapa nello stemma",
+   "o": "d07965b5"
+  },
+  "story.nabo.short": {
+   "t": "LEGGENDA. Cerca una rapa scolpita nelle mura. È l'emblema di Leonhard von Keutschach, e nella fortezza se ne possono trovare fino a 58.",
+   "o": "10fecc99"
+  },
+  "story.nabo.long": {
+   "t": "Si racconta che da bambino fosse un cattivo studente e un nipote ancora peggiore. Un giorno rispose con sfacciataggine allo zio, che strappò una rapa dal campo e gliela lanciò con un avvertimento: non tornare finché non si fosse corretto. Il ragazzo si impegnò, diventò arcivescovo e si tenne il proiettile come stemma. La storia appartiene alla tradizione. Gli stemmi, invece, si possono contare.",
+   "o": "0217d558"
   }
  }
 }

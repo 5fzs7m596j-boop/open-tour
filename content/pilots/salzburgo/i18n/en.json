@@ -13,6 +13,398 @@
   "city.country": {
    "t": "Austria",
    "o": "c9cab023"
+  },
+  "place.mirabell.name": {
+   "t": "Mirabell Gardens",
+   "o": "1c57487a"
+  },
+  "place.mirabell.access": {
+   "t": "Garden open from approx. 6:00 until dusk, with partial closures in winter.",
+   "o": "6fc7efd8"
+  },
+  "place.residenz.name": {
+   "t": "Residenzplatz",
+   "o": "ae3f6b72"
+  },
+  "place.mozart.name": {
+   "t": "Mozartplatz",
+   "o": "e35d2ee4"
+  },
+  "place.geburtshaus.name": {
+   "t": "Mozart's Birthplace",
+   "o": "76714b95"
+  },
+  "place.geburtshaus.access": {
+   "t": "The museum is not wheelchair accessible. The façade can be seen from the street.",
+   "o": "8d125d00"
+  },
+  "place.catedral.name": {
+   "t": "Salzburg Cathedral",
+   "o": "5d1f2db4"
+  },
+  "place.catedral.access": {
+   "t": "Barrier-free access, except for the crypt. An induction loop is available.",
+   "o": "f4200dc4"
+  },
+  "place.kapitelplatz.name": {
+   "t": "Kapitelplatz",
+   "o": "98c08c9e"
+  },
+  "place.kapitelplatz.access": {
+   "t": "Open public square. Paving and changes in level not confirmed.",
+   "o": "6a169adb"
+  },
+  "place.san-pedro.name": {
+   "t": "St Peter's and its Cemetery",
+   "o": "198f3eac"
+  },
+  "place.san-pedro.access": {
+   "t": "Step-free access to the cemetery via St Peter's courtyard. The church is accessible to the left of the entrance with a Euro-Key. The catacombs are not accessible.",
+   "o": "5ae390f8"
+  },
+  "place.hohensalzburg.name": {
+   "t": "Hohensalzburg Fortress",
+   "o": "b0ce90ca"
+  },
+  "place.hohensalzburg.access": {
+   "t": "The terrace and courtyard are accessible via the funicular. Interiors are not accessible. The funicular is closed from 11/01 to 14/03/2027.",
+   "o": "f4697e22"
+  },
+  "walk.miradas.title": {
+   "t": "The city as a stage",
+   "o": "78b1c263"
+  },
+  "walk.miradas.focus": {
+   "t": "Art and architecture",
+   "o": "be53f93c"
+  },
+  "walk.miradas.tip": {
+   "t": "From a Baroque garden to the squares that tell the city's story.",
+   "o": "069e2b74"
+  },
+  "walk.plazas.title": {
+   "t": "Two squares, two eras",
+   "o": "755b5a32"
+  },
+  "walk.plazas.focus": {
+   "t": "History and culture",
+   "o": "4cb698b5"
+  },
+  "walk.plazas.tip": {
+   "t": "A statue that had to wait and a fountain full of creatures.",
+   "o": "d6bb8278"
+  },
+  "walk.agua.title": {
+   "t": "Horses and water",
+   "o": "43e23a8b"
+  },
+  "walk.agua.focus": {
+   "t": "Art and curiosities",
+   "o": "a9b5a776"
+  },
+  "walk.agua.tip": {
+   "t": "One horse with wings, four that swim, and a ramp for real ones.",
+   "o": "d621b08c"
+  },
+  "walk.ocho.title": {
+   "t": "From the garden to the fortress",
+   "o": "4e819e9b"
+  },
+  "walk.ocho.focus": {
+   "t": "History and everyday life",
+   "o": "edf739ac"
+  },
+  "walk.ocho.tip": {
+   "t": "Eight stops, with the river and the power of the archbishops along the way. The last one requires a climb.",
+   "o": "5374fb74"
+  },
+  "story.eje.title": {
+   "t": "A garden with a view",
+   "o": "50b30c84"
+  },
+  "story.eje.short": {
+   "t": "The lines of the garden frame the cathedral and fortress in the distance. The landscape becomes part of the composition.",
+   "o": "58bbe988"
+  },
+  "story.eje.long": {
+   "t": "Around 1690, the Mirabellgarten was reorganised following a Baroque design by Johann Bernhard Fischer von Erlach. Notice the difference between looking at a flower bed on its own and following its axis all the way to the city's skyline.",
+   "o": "06706d69"
+  },
+  "story.pegaso.title": {
+   "t": "A horse that moved house",
+   "o": "ca45a88a"
+  },
+  "story.pegaso.short": {
+   "t": "The Pegasus in the small fountain was made for Kapitelplatz, across the river.",
+   "o": "6ba5dbc9"
+  },
+  "story.pegaso.long": {
+   "t": "Caspar Gras made the figure in 1661 for a horse pond in that square. It passed through several locations before reaching the garden in 1913. The story of this piece lets you see Mirabell as a collection of objects that have been moved from elsewhere.",
+   "o": "e4b214a6"
+  },
+  "story.musica.title": {
+   "t": "Music in the palace",
+   "o": "c2fcb321"
+  },
+  "story.musica.short": {
+   "t": "The two Mozart siblings played in the palace's Marble Hall together with their father.",
+   "o": "08fcb7bd"
+  },
+  "story.musica.long": {
+   "t": "Wolfgang and Nannerl belonged to a family of musicians. Think how different it must have been to hear a concert in that hall and in an open square. This story does not require access to the interior.",
+   "o": "fdb52142"
+  },
+  "story.fuente.title": {
+   "t": "A theatre of water",
+   "o": "09236247"
+  },
+  "story.fuente.short": {
+   "t": "Four sea horses spout water among the rocks at the base of the Residenzbrunnen. Higher up, the scale changes.",
+   "o": "b335867b"
+  },
+  "story.fuente.long": {
+   "t": "Human figures support the first basin, three dolphins the second, and a triton crowns the whole ensemble. Try following the movement from bottom to top and then in reverse. Archbishop Guidobald Thun commissioned it, and it was made between 1656 and 1661. Its attribution to Tommaso di Garona is probable, not certain.",
+   "o": "dbf0e4cc"
+  },
+  "story.derribo.title": {
+   "t": "The price of a square",
+   "o": "36aba573"
+  },
+  "story.derribo.short": {
+   "t": "According to the tourist office, 55 medieval buildings were demolished to open up this space.",
+   "o": "dd7a687e"
+  },
+  "story.derribo.long": {
+   "t": "Archbishop Wolf Dietrich von Raitenau initiated the project around 1590, and the cathedral cemetery disappeared too. Imagine the façades and passages that might once have occupied this open space. Today's spaciousness also tells a story of political decisions about urban space.",
+   "o": "0e962a78"
+  },
+  "story.mosaico.title": {
+   "t": "Mozart had to wait",
+   "o": "b9aa915e"
+  },
+  "story.mosaico.short": {
+   "t": "The statue was unveiled in 1842, a year later than planned. A Roman mosaic had been discovered beneath the square.",
+   "o": "60707916"
+  },
+  "story.mosaico.long": {
+   "t": "The recovery of the mosaic altered the plans for the tribute. Mozart's sons attended the unveiling of Ludwig Schwanthaler's monument on 4 September.",
+   "o": "86145a2e"
+  },
+  "story.romano.title": {
+   "t": "Two eras at once",
+   "o": "d324cd44"
+  },
+  "story.romano.short": {
+   "t": "The tourist office describes a copy of the mosaic at the foot of the statue.",
+   "o": "dd04b3b2"
+  },
+  "story.romano.long": {
+   "t": "Think about which layer you see first when looking at the square and which came first in time. Whether the reproduction is currently visible has not been verified on site.",
+   "o": "d67a2d55"
+  },
+  "story.toro.title": {
+   "t": "The many-coloured bull",
+   "o": "98c537c6"
+  },
+  "story.toro.short": {
+   "t": "LEGEND. During a siege, Salzburg's defenders are said to have painted their last bull a different colour every night.",
+   "o": "6f8b0dc4"
+  },
+  "story.toro.long": {
+   "t": "Tradition says they walked it along the walls in full view of the enemy, spotted one day, white the next and black another. The besiegers thought there was plenty of food and left. That is why Salzburg's residents are called Stierwascher, or bull washers. The legend is not tied to Mirabell: it is told here because of the view towards the fortress.",
+   "o": "641087cd"
+  },
+  "story.ciudad.title": {
+   "t": "Let your gaze wander",
+   "o": "41838e63"
+  },
+  "story.ciudad.short": {
+   "t": "From the geometry of a garden to the pedestal of a statue, the city invites you to change your sense of scale.",
+   "o": "9a63c728"
+  },
+  "story.ciudad.long": {
+   "t": "The stops on this walk invite you to look at the skyline, a fountain and the ground beneath a square. You need not enter a building to begin comparing those perspectives.",
+   "o": "2c95ef21"
+  },
+  "story.tercer-piso.title": {
+   "t": "The tenants' son",
+   "o": "34e959f0"
+  },
+  "story.tercer-piso.short": {
+   "t": "Stand in front of number 9 Getreidegasse and look up the yellow façade to the third floor. Wolfgang Amadeus Mozart was born in this house on 27 January 1756.",
+   "o": "0e9400ed"
+  },
+  "story.tercer-piso.long": {
+   "t": "His parents did not own it. Leopold, a court musician, had rented the apartment from merchant Lorenz Hagenauer in 1747, and the family stayed for 26 years before moving out. Hence the building's other name, Hagenauerhaus. Before the genius, there was a child living in rented accommodation on a street of shops.",
+   "o": "2205bef2"
+  },
+  "story.casero.title": {
+   "t": "A business with a famous name",
+   "o": "e112362b"
+  },
+  "story.casero.short": {
+   "t": "Now lower your eyes to street level. This house also has a commercial history, and it is longer than the Mozarts' story.",
+   "o": "8269030e"
+  },
+  "story.casero.long": {
+   "t": "The Hagenauers sold spices and groceries, and Lorenz was both landlord and friend to the family. The shop continued to change hands. In 1885, two authorised representatives of the business bought it, with a particularly fitting name, Zum Mozart. The museum had opened in 1880, but the Mozarteum Foundation did not own the building until 1917. For decades, shop and pilgrimage site shared a doorway.",
+   "o": "4d89a146"
+  },
+  "story.clavicordio.title": {
+   "t": "The note hidden in the keyboard",
+   "o": "3259a1cc"
+  },
+  "story.clavicordio.short": {
+   "t": "The museum's most intimate object would make barely a sound on this street. It is a clavichord, a keyboard instrument with a voice so delicate that it was used for playing in private.",
+   "o": "a33134f4"
+  },
+  "story.clavicordio.long": {
+   "t": "Inside it is a written note by Constanze, Mozart's widow. She states that Mozart composed The Magic Flute, La clemenza di Tito and the Requiem on it, and confesses that she loves it twice as much because he loved it so greatly. Read it as a wife's testimony, not an expert assessment. It is inside the museum, which requires a ticket. From the street, simply imagine how little you would hear.",
+   "o": "a5cc4e29"
+  },
+  "story.tres-fechas.title": {
+   "t": "Three dates on a gate",
+   "o": "b544eea2"
+  },
+  "story.tres-fechas.short": {
+   "t": "Before crossing the entrance to the Salzburger Dom, the cathedral, look for three dates on the gates: 774, 1628 and 1959. They mark its three consecrations.",
+   "o": "49e4a32a"
+  },
+  "story.tres-fechas.long": {
+   "t": "The first recalls Bishop Virgil's church. The second refers to the building before you, designed by Santino Solari after a fire destroyed its predecessor in 1598. The third is almost yesterday: in 1944 an aerial bomb damaged the dome and part of the altar area, and it took fifteen years before the return could be celebrated. The façade looks as though it was made all at once. The gates tell a different story.",
+   "o": "dc38b0ca"
+  },
+  "story.cuatro-pistas.title": {
+   "t": "Look at what they hold",
+   "o": "05b12d44"
+  },
+  "story.cuatro-pistas.short": {
+   "t": "Four enormous figures watch over the façade of Untersberg marble. You need not know their names: each carries a clue.",
+   "o": "6b8ebbe4"
+  },
+  "story.cuatro-pistas.long": {
+   "t": "The keys identify Peter, and the sword Paul. The other two are local saints. Rupert carries a barrel of salt, the product linked to the city's name, while Virgil holds a miniature church. Keep looking up towards the pediment. There are two coats of arms, belonging to Markus Sittikus, who set the project in motion, and Paris Lodron, who consecrated the cathedral. It is a double signature, in stone and in everyone's sight.",
+   "o": "452c45c1"
+  },
+  "story.garabatos.title": {
+   "t": "Graffiti from nearly four centuries ago",
+   "o": "7fae69ec"
+  },
+  "story.garabatos.short": {
+   "t": "People were already writing on walls back then. Go up to the marble at the entrance and look for scribbles: the tourist office estimates they are about 370 years old.",
+   "o": "28f3917e"
+  },
+  "story.garabatos.long": {
+   "t": "Inside is another trace of everyday use. The bronze baptismal font dates from 1311 and rests on even older lions, from around 1200. Mozart and Joseph Mohr, who wrote the lyrics to Silent Night, were baptised in it. The font outlived the cathedral for which it was made. The scribbles are easier to see in light coming from the side. Do not touch them or add your own.",
+   "o": "581171ff"
+  },
+  "story.rampa.title": {
+   "t": "The fountain you entered on horseback",
+   "o": "9617039b"
+  },
+  "story.rampa.short": {
+   "t": "Why would a fountain need a ramp? At the Kapitelschwemme, on the edge of Kapitelplatz, the visitors were horses, and they had to step into the water.",
+   "o": "25aff5fa"
+  },
+  "story.rampa.long": {
+   "t": "Stand in line with the slope. Everything leads to Neptune, who waits at the far end with trident and crown, riding a sea horse that spouts water. Franz Anton Danreiter designed the ensemble in 1732, taking inspiration from Rome's fountains, and Josef Anton Pfaffinger sculpted the figure. Above the niche, the inscription hides a riddle: it is a chronogram, a text whose letters add up to a date.",
+   "o": "85784bf0"
+  },
+  "story.rueda.title": {
+   "t": "The river that runs through rock",
+   "o": "f0ed73d6"
+  },
+  "story.rueda.short": {
+   "t": "Beside the monastery bakery, the Stiftsbäckerei, a mill wheel turns. The water driving it comes through the mountain itself.",
+   "o": "fadfd8a4"
+  },
+  "story.rueda.long": {
+   "t": "Between 1137 and 1143, the cathedral chapter and St Peter's Abbey had a tunnel of almost 400 metres cut beneath the Mönchsberg to bring in the water. The canal, the Almkanal, provided drinking water, extinguished fires and powered mills. From 1892 to 1959, it also powered the fortress funicular. Today it helps cool buildings such as the Festspielhaus. The wheel is a reconstruction. The trade practised next door is not.",
+   "o": "bc7bb371"
+  },
+  "story.ausente.title": {
+   "t": "A horse is missing here",
+   "o": "30f72e73"
+  },
+  "story.ausente.short": {
+   "t": "The Mirabell Pegasus was originally made for this square. Caspar Gras made it in 1661 for the horse pond that stood here before the present one.",
+   "o": "bd9a5f00"
+  },
+  "story.ausente.long": {
+   "t": "It then moved several times, until in 1913 it ended up in the garden across the river. The medieval pond stood in the centre of the square, and the 1732 fountain was placed further to the side. Look at that open centre. Today, Sphaera, Stephan Balkenhol's contemporary artwork, tends to attract attention. Cities move their furniture too.",
+   "o": "1f065f86"
+  },
+  "story.katakomben.title": {
+   "t": "Catacombs that are not catacombs",
+   "o": "7585584c"
+  },
+  "story.katakomben.short": {
+   "t": "From the Petersfriedhof, St Peter's Cemetery, look towards the rock face. The cavities carved into it are called Katakomben, and the name is misleading.",
+   "o": "75b84a48"
+  },
+  "story.katakomben.long": {
+   "t": "Most likely they were not dug to bury anyone, but to provide a meeting place for Christians towards the end of the Roman era. The cemetery also predates its neighbours: its origins are placed in Late Antiquity, and the abbey's first church, built by Bishop Rupert, dates from 696. Here the monastery arrived when the place already had a memory.",
+   "o": "48c99f72"
+  },
+  "story.regreso.title": {
+   "t": "The cemetery that reopened",
+   "o": "285b9116"
+  },
+  "story.regreso.short": {
+   "t": "Among the wrought-iron crosses, it is easy to believe you are standing in a historical film set. Look at the dates: burials still take place here.",
+   "o": "749a5a88"
+  },
+  "story.regreso.long": {
+   "t": "That nearly ceased to be the case. When Salzburg opened its municipal cemetery in 1878, this one closed to new burials and its future came under threat. The abbey persisted until permission was restored, in effect since 1930. The oldest surviving gravestone is that of Abbot Dietmar, from 1288. Between it and the recent ones lie more than seven centuries of local residents. Lower your voice: for some people this is a family visit.",
+   "o": "a998986b"
+  },
+  "story.cosquillas.title": {
+   "t": "The Stumpfögger crosses",
+   "o": "549fedba"
+  },
+  "story.cosquillas.short": {
+   "t": "LEGEND. A group of crosses standing very close together became the subject of much talk. It was said that master stonemason Sebastian Stumpfögger tickled his wives to death.",
+   "o": "e007a507"
+  },
+  "story.cosquillas.long": {
+   "t": "The gossip arose from a visible fact: five women married to him died after fairly short marriages. The explanation given today by the regional tourist office is less sensational and sadder. Many women died during childbirth or shortly afterwards. Look for the crosses and read the story the other way round: the rumour turned the widower into a monster and left the women without a story of their own.",
+   "o": "3f9cae9b"
+  },
+  "story.poder.title": {
+   "t": "Built for you to see",
+   "o": "eb137604"
+  },
+  "story.poder.short": {
+   "t": "The Festung Hohensalzburg dominates almost every gap between rooftops. That constant presence was part of the plan: as well as defending the city, it was meant to remind you who was in charge.",
+   "o": "89ffbc56"
+  },
+  "story.poder.long": {
+   "t": "Archbishop Gebhard began fortifying the rock in 1077, in the midst of the struggle between Emperor Henry IV and Pope Gregory VII. Salzburg had sided with the pope. What you see now is largely the work of Leonhard von Keutschach, who raised towers and expanded the residence around 1500. The archbishops, however, lived almost always down below, in the Residenz. The fortress did its job even when empty.",
+   "o": "b952726d"
+  },
+  "story.bramido.title": {
+   "t": "The organ that told you to go to bed",
+   "o": "dedf0bc9"
+  },
+  "story.bramido.short": {
+   "t": "This bull does not bellow: it sounds in F major. The Salzburger Stier is a large mechanical organ commissioned by Archbishop Keutschach in 1502 to keep the city on time.",
+   "o": "a81c9c70"
+  },
+  "story.bramido.long": {
+   "t": "Its more than 130 pipes woke residents in the early hours and warned them at night that it was time to retire. The chord sounded like a bellow and the nickname stuck. Official sources announce that it sounds daily shortly after 7, 11 and 18, once the carillon has finished. There is no need to go up: listen from Domplatz or Residenzplatz.",
+   "o": "20026e7f"
+  },
+  "story.nabo.title": {
+   "t": "A turnip on the coat of arms",
+   "o": "d07965b5"
+  },
+  "story.nabo.short": {
+   "t": "LEGEND. Look for a turnip carved into the walls. It is the emblem of Leonhard von Keutschach, and as many as 58 can be found in the fortress.",
+   "o": "10fecc99"
+  },
+  "story.nabo.long": {
+   "t": "The story goes that as a child he was a poor student and an even worse nephew. One day he answered his uncle cheekily, and the uncle pulled a turnip from the field and threw it at him with a warning: not to return until he had mended his ways. The boy applied himself, became archbishop and kept the projectile as his heraldic device. The story is tradition. The coats of arms, though, can be counted.",
+   "o": "0217d558"
   }
  }
 }

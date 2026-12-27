@@ -13,6 +13,398 @@
   "city.country": {
    "t": "Österreich",
    "o": "c9cab023"
+  },
+  "place.mirabell.name": {
+   "t": "Mirabellgarten",
+   "o": "1c57487a"
+  },
+  "place.mirabell.access": {
+   "t": "Der Garten ist ab ca. 6:00 Uhr bis zum Einbruch der Dunkelheit geöffnet, im Winter teilweise gesperrt.",
+   "o": "6fc7efd8"
+  },
+  "place.residenz.name": {
+   "t": "Residenzplatz",
+   "o": "ae3f6b72"
+  },
+  "place.mozart.name": {
+   "t": "Mozartplatz",
+   "o": "e35d2ee4"
+  },
+  "place.geburtshaus.name": {
+   "t": "Mozarts Geburtshaus",
+   "o": "76714b95"
+  },
+  "place.geburtshaus.access": {
+   "t": "Das Museum ist nicht rollstuhlgerecht. Die Fassade ist von der Straße aus zu sehen.",
+   "o": "8d125d00"
+  },
+  "place.catedral.name": {
+   "t": "Salzburger Dom",
+   "o": "5d1f2db4"
+  },
+  "place.catedral.access": {
+   "t": "Barrierefreier Zugang, ausgenommen die Krypta. Eine Induktionsschleife ist vorhanden.",
+   "o": "f4200dc4"
+  },
+  "place.kapitelplatz.name": {
+   "t": "Kapitelplatz",
+   "o": "98c08c9e"
+  },
+  "place.kapitelplatz.access": {
+   "t": "Öffentlich zugänglicher Platz. Bodenbelag und Höhenunterschiede nicht bestätigt.",
+   "o": "6a169adb"
+  },
+  "place.san-pedro.name": {
+   "t": "St. Peter und der Petersfriedhof",
+   "o": "198f3eac"
+  },
+  "place.san-pedro.access": {
+   "t": "Stufenloser Zugang zum Friedhof über den St.-Peter-Hof. Die Kirche ist links vom Eingang mit Euro-Key zugänglich. Die Katakomben sind nicht barrierefrei zugänglich.",
+   "o": "5ae390f8"
+  },
+  "place.hohensalzburg.name": {
+   "t": "Festung Hohensalzburg",
+   "o": "b0ce90ca"
+  },
+  "place.hohensalzburg.access": {
+   "t": "Terrasse und Innenhof sind mit der Festungsbahn erreichbar. Innenräume nicht barrierefrei zugänglich. Festungsbahn vom 11.01. bis 14.03.2027 geschlossen.",
+   "o": "f4697e22"
+  },
+  "walk.miradas.title": {
+   "t": "Die Stadt als Bühne",
+   "o": "78b1c263"
+  },
+  "walk.miradas.focus": {
+   "t": "Kunst und Architektur",
+   "o": "be53f93c"
+  },
+  "walk.miradas.tip": {
+   "t": "Vom Barockgarten zu den Plätzen, die die Geschichte der Stadt erzählen.",
+   "o": "069e2b74"
+  },
+  "walk.plazas.title": {
+   "t": "Zwei Plätze, zwei Epochen",
+   "o": "755b5a32"
+  },
+  "walk.plazas.focus": {
+   "t": "Geschichte und Kultur",
+   "o": "4cb698b5"
+  },
+  "walk.plazas.tip": {
+   "t": "Ein Denkmal, das warten musste, und ein Brunnen voller Fabelwesen.",
+   "o": "d6bb8278"
+  },
+  "walk.agua.title": {
+   "t": "Pferde und Wasser",
+   "o": "43e23a8b"
+  },
+  "walk.agua.focus": {
+   "t": "Kunst und Kuriositäten",
+   "o": "a9b5a776"
+  },
+  "walk.agua.tip": {
+   "t": "Ein Pferd mit Flügeln, vier schwimmende und eine Rampe für echte Pferde.",
+   "o": "d621b08c"
+  },
+  "walk.ocho.title": {
+   "t": "Vom Garten zur Festung",
+   "o": "4e819e9b"
+  },
+  "walk.ocho.focus": {
+   "t": "Geschichte und Alltag",
+   "o": "edf739ac"
+  },
+  "walk.ocho.tip": {
+   "t": "Acht Stationen, dazwischen der Fluss und die Macht der Erzbischöfe. Zur letzten geht es bergauf.",
+   "o": "5374fb74"
+  },
+  "story.eje.title": {
+   "t": "Ein Garten mit Weitblick",
+   "o": "50b30c84"
+  },
+  "story.eje.short": {
+   "t": "Die Linien des Gartens rahmen in der Ferne den Dom und die Festung ein. Die Landschaft wird Teil der Komposition.",
+   "o": "58bbe988"
+  },
+  "story.eje.long": {
+   "t": "Um 1690 wurde der Mirabellgarten nach einem barocken Entwurf von Johann Bernhard Fischer von Erlach umgestaltet. Achte auf den Unterschied, ob du ein einzelnes Beet betrachtest oder seiner Achse bis zur Silhouette der Stadt folgst.",
+   "o": "06706d69"
+  },
+  "story.pegaso.title": {
+   "t": "Ein Pferd, das umgezogen ist",
+   "o": "ca45a88a"
+  },
+  "story.pegaso.short": {
+   "t": "Der Pegasus im kleinen Brunnen wurde für den Kapitelplatz auf der anderen Seite der Salzach geschaffen.",
+   "o": "6ba5dbc9"
+  },
+  "story.pegaso.long": {
+   "t": "Caspar Gras schuf die Figur 1661 für eine Pferdeschwemme auf diesem Platz. Sie wechselte mehrmals ihren Standort, bevor sie 1913 in den Garten kam. Die Geschichte der Figur lässt dich Mirabell als Sammlung von Objekten entdecken, die von anderswo hierher gebracht wurden.",
+   "o": "e4b214a6"
+  },
+  "story.musica.title": {
+   "t": "Musik im Schloss",
+   "o": "c2fcb321"
+  },
+  "story.musica.short": {
+   "t": "Die beiden Mozart-Geschwister musizierten gemeinsam mit ihrem Vater im Marmorsaal des Schlosses.",
+   "o": "08fcb7bd"
+  },
+  "story.musica.long": {
+   "t": "Wolfgang und Nannerl stammten aus einer Musikerfamilie. Stell dir vor, wie unterschiedlich es gewesen sein muss, ein Konzert in diesem Saal oder auf einem offenen Platz zu hören. Für diese Geschichte musst du das Schloss nicht betreten.",
+   "o": "fdb52142"
+  },
+  "story.fuente.title": {
+   "t": "Ein Wassertheater",
+   "o": "09236247"
+  },
+  "story.fuente.short": {
+   "t": "Vier Seepferde speien zwischen den Felsen am Fuß des Residenzbrunnens Wasser. Weiter oben ändert sich der Maßstab.",
+   "o": "b335867b"
+  },
+  "story.fuente.long": {
+   "t": "Menschliche Figuren tragen die erste Brunnenschale, drei Delfine die zweite, und ein Triton krönt das Ganze. Versuche, der Bewegung von unten nach oben und dann umgekehrt zu folgen. Erzbischof Guidobald Thun gab den Brunnen in Auftrag, der zwischen 1656 und 1661 entstand. Die Zuschreibung an Tommaso di Garona ist wahrscheinlich, aber nicht gesichert.",
+   "o": "dbf0e4cc"
+  },
+  "story.derribo.title": {
+   "t": "Der Preis eines Platzes",
+   "o": "36aba573"
+  },
+  "story.derribo.short": {
+   "t": "Laut Tourismusbüro wurden 55 mittelalterliche Gebäude abgerissen, um diesen Platz zu schaffen.",
+   "o": "dd7a687e"
+  },
+  "story.derribo.long": {
+   "t": "Erzbischof Wolf Dietrich von Raitenau leitete das Vorhaben um 1590 ein; auch der Domfriedhof verschwand. Stell dir die Fassaden und Gassen vor, die früher in diesem Freiraum gelegen haben könnten. Die Weite des heutigen Platzes erzählt auch von politischen Entscheidungen über den Stadtraum.",
+   "o": "0e962a78"
+  },
+  "story.mosaico.title": {
+   "t": "Mozart musste warten",
+   "o": "b9aa915e"
+  },
+  "story.mosaico.short": {
+   "t": "Das Denkmal wurde 1842 enthüllt, ein Jahr später als geplant. Unter dem Platz war ein römisches Mosaik entdeckt worden.",
+   "o": "60707916"
+  },
+  "story.mosaico.long": {
+   "t": "Die Bergung des Mosaiks brachte die Pläne für die Ehrung durcheinander. Mozarts Söhne nahmen am 4. September an der Enthüllung des Denkmals von Ludwig Schwanthaler teil.",
+   "o": "86145a2e"
+  },
+  "story.romano.title": {
+   "t": "Zwei Epochen zugleich",
+   "o": "d324cd44"
+  },
+  "story.romano.short": {
+   "t": "Das Tourismusbüro beschreibt eine Kopie des Mosaiks am Fuß des Denkmals.",
+   "o": "dd04b3b2"
+  },
+  "story.romano.long": {
+   "t": "Überleg dir, welche Schicht dir beim Blick auf den Platz zuerst auffällt und welche zeitlich zuerst da war. Ob die Nachbildung heute sichtbar ist, wurde vor Ort nicht überprüft.",
+   "o": "d67a2d55"
+  },
+  "story.toro.title": {
+   "t": "Der vielfarbige Stier",
+   "o": "98c537c6"
+  },
+  "story.toro.short": {
+   "t": "SAGE. Während einer Belagerung sollen die Salzburger Verteidiger ihren letzten Stier jede Nacht in einer anderen Farbe bemalt haben.",
+   "o": "6f8b0dc4"
+  },
+  "story.toro.long": {
+   "t": "Der Überlieferung nach führten sie ihn vor den Augen der Feinde auf der Stadtmauer entlang: einmal gefleckt, einmal weiß und einmal schwarz. Die Belagerer glaubten, es gebe reichlich Nahrung, und zogen ab. Deshalb nennt man die Salzburger Stierwascher. Die Sage gehört nicht zu Mirabell: Sie wird hier wegen des Blicks auf die Festung erzählt.",
+   "o": "641087cd"
+  },
+  "story.ciudad.title": {
+   "t": "Den Blick schweifen lassen",
+   "o": "41838e63"
+  },
+  "story.ciudad.short": {
+   "t": "Von der Geometrie eines Gartens bis zum Sockel eines Denkmals lädt die Stadt zum Wechsel der Maßstäbe ein.",
+   "o": "9a63c728"
+  },
+  "story.ciudad.long": {
+   "t": "Die Stationen dieses Spaziergangs laden dich ein, die Stadtsilhouette, einen Brunnen und den Boden eines Platzes zu betrachten. Du brauchst kein Gebäude zu betreten, um diese Perspektiven miteinander zu vergleichen.",
+   "o": "2c95ef21"
+  },
+  "story.tercer-piso.title": {
+   "t": "Der Sohn der Mieter",
+   "o": "34e959f0"
+  },
+  "story.tercer-piso.short": {
+   "t": "Stell dich vor das Haus Getreidegasse 9 und lass deinen Blick an der gelben Fassade bis in den dritten Stock wandern. Wolfgang Amadeus Mozart wurde am 27. Jänner 1756 in diesem Haus geboren.",
+   "o": "0e9400ed"
+  },
+  "story.tercer-piso.long": {
+   "t": "Seinen Eltern gehörte das Haus nicht. Leopold, Hofmusiker, hatte die Wohnung 1747 vom Kaufmann Lorenz Hagenauer gemietet, und die Familie zog erst nach 26 Jahren aus. Daher der zweite Name des Gebäudes, Hagenauerhaus. Bevor aus ihm ein Genie wurde, war er ein Kind, das in einer Geschäftsstraße zur Miete wohnte.",
+   "o": "2205bef2"
+  },
+  "story.casero.title": {
+   "t": "Ein Geschäft mit berühmtem Namen",
+   "o": "e112362b"
+  },
+  "story.casero.short": {
+   "t": "Lass deinen Blick nun ins Erdgeschoß wandern. Dieses Haus hat auch eine Handelsgeschichte, die länger ist als jene der Mozarts.",
+   "o": "8269030e"
+  },
+  "story.casero.long": {
+   "t": "Die Hagenauers handelten mit Gewürzen und Kolonialwaren, und Lorenz war Vermieter und Freund der Familie. Das Geschäft wechselte weiterhin seine Besitzer. 1885 kauften es zwei Prokuristen des Geschäfts, mit dem passenden Namen Zum Mozart. Das Museum hatte 1880 eröffnet, doch erst 1917 ging das Gebäude in den Besitz der Stiftung Mozarteum über. Jahrzehntelang teilten sich Geschäft und Pilgerstätte einen Eingang.",
+   "o": "4d89a146"
+  },
+  "story.clavicordio.title": {
+   "t": "Die versteckte Notiz im Tasteninstrument",
+   "o": "3259a1cc"
+  },
+  "story.clavicordio.short": {
+   "t": "Das intimste Stück des Museums wäre auf dieser Straße kaum zu hören. Es ist ein Clavichord, ein Tasteninstrument mit einem so zarten Klang, dass man es zum Musizieren im privaten Rahmen verwendete.",
+   "o": "a33134f4"
+  },
+  "story.clavicordio.long": {
+   "t": "In seinem Inneren befindet sich eine schriftliche Notiz von Constanze, Mozarts Witwe. Sie erklärt, Mozart habe darauf Die Zauberflöte, La clemenza di Tito und das Requiem komponiert, und bekennt, dass es ihr doppelt lieb sei, weil er es so sehr geliebt habe. Lies das als Zeugnis einer Ehefrau, nicht als Gutachten. Das Instrument steht im Museum, für das du Eintritt brauchst. Auf der Straße genügt es, dir vorzustellen, wie leise es klingen würde.",
+   "o": "a5cc4e29"
+  },
+  "story.tres-fechas.title": {
+   "t": "Drei Jahreszahlen auf einem Gitter",
+   "o": "b544eea2"
+  },
+  "story.tres-fechas.short": {
+   "t": "Bevor du den Salzburger Dom betrittst, suche auf den Eingangsgittern nach drei Jahreszahlen: 774, 1628 und 1959. Sie stehen für seine drei Weihen.",
+   "o": "49e4a32a"
+  },
+  "story.tres-fechas.long": {
+   "t": "Die erste erinnert an die Kirche des Bischofs Virgil. Die zweite bezieht sich auf den Bau vor dir, den Santino Solari entwarf, nachdem ein Brand 1598 den Vorgängerbau zerstört hatte. Die dritte ist gefühlt erst gestern: 1944 beschädigte eine Fliegerbombe die Kuppel und einen Teil des Altarbereichs, und erst fünfzehn Jahre später konnte die Wiedereröffnung gefeiert werden. Die Fassade wirkt wie aus einem Guss. Die Gitter erzählen das Gegenteil.",
+   "o": "dc38b0ca"
+  },
+  "story.cuatro-pistas.title": {
+   "t": "Schau, was sie in den Händen halten",
+   "o": "05b12d44"
+  },
+  "story.cuatro-pistas.short": {
+   "t": "Vier riesige Figuren wachen über die Fassade aus Untersberger Marmor. Du musst ihre Namen nicht kennen: Jede trägt einen Hinweis bei sich.",
+   "o": "6b8ebbe4"
+  },
+  "story.cuatro-pistas.long": {
+   "t": "Die Schlüssel weisen auf Petrus hin, das Schwert auf Paulus. Die beiden anderen sind Salzburger Heilige. Rupert trägt ein Salzfass, jenes Produkt, das mit dem Namen der Stadt verbunden ist, und Virgil hält eine Kirche im Kleinformat. Blicke weiter hinauf zum Giebel. Dort findest du zwei Wappen: jenes von Markus Sittikus, der den Bau vorantrieb, und jenes von Paris Lodron, der den Dom weihte. Eine doppelte Unterschrift, in Stein und für alle sichtbar.",
+   "o": "452c45c1"
+  },
+  "story.garabatos.title": {
+   "t": "Fast vierhundert Jahre alte Kritzeleien",
+   "o": "7fae69ec"
+  },
+  "story.garabatos.short": {
+   "t": "Schon damals schrieben die Menschen an Wände. Geh zum Marmor am Eingang und halte nach Kritzeleien Ausschau: Das Tourismusbüro schätzt ihr Alter auf rund 370 Jahre.",
+   "o": "28f3917e"
+  },
+  "story.garabatos.long": {
+   "t": "Drinnen findet sich eine weitere Spur des alltäglichen Gebrauchs. Das bronzene Taufbecken stammt aus dem Jahr 1311 und ruht auf noch älteren Löwen aus der Zeit um 1200. Darin wurden Mozart und Joseph Mohr getauft, der den Text zu Stille Nacht schrieb. Das Taufbecken überdauerte den Dom, für den es geschaffen wurde. Die Kritzeleien sind bei seitlichem Lichteinfall besser zu sehen. Berühre sie nicht und füge keine eigenen hinzu.",
+   "o": "581171ff"
+  },
+  "story.rampa.title": {
+   "t": "Der Brunnen, in den man hineinritt",
+   "o": "9617039b"
+  },
+  "story.rampa.short": {
+   "t": "Warum braucht ein Brunnen eine Rampe? Weil die Besucher der Kapitelschwemme am Rand des Kapitelplatzes Pferde waren, die ins Wasser gehen mussten.",
+   "o": "25aff5fa"
+  },
+  "story.rampa.long": {
+   "t": "Stell dich in die Flucht der Rampe. Alles führt zu Neptun, der hinten mit Dreizack und Krone auf einem Wasser speienden Seepferd sitzt. Franz Anton Danreiter entwarf die Anlage 1732 nach dem Vorbild römischer Brunnen, Josef Anton Pfaffinger schuf die Figur. Über der Nische verbirgt die Inschrift ein Rätsel: Sie ist ein Chronogramm, ein Text, dessen Buchstaben zusammen eine Jahreszahl ergeben.",
+   "o": "85784bf0"
+  },
+  "story.rueda.title": {
+   "t": "Der Fluss durch den Fels",
+   "o": "f0ed73d6"
+  },
+  "story.rueda.short": {
+   "t": "Neben der Stiftsbäckerei dreht sich ein Mühlrad. Das Wasser, das es antreibt, kommt durch das Innere des Berges.",
+   "o": "fadfd8a4"
+  },
+  "story.rueda.long": {
+   "t": "Zwischen 1137 und 1143 ließen das Domkapitel und die Erzabtei St. Peter einen fast 400 Meter langen Stollen durch den Mönchsberg treiben, um das Wasser heranzuführen. Der Almkanal lieferte Trinkwasser, diente zum Löschen von Bränden und trieb Mühlen an. Von 1892 bis 1959 betrieb er auch die Festungsbahn. Heute hilft er, Gebäude wie das Festspielhaus zu kühlen. Das Rad ist ein Nachbau. Das Handwerk nebenan nicht.",
+   "o": "bc7bb371"
+  },
+  "story.ausente.title": {
+   "t": "Hier fehlt ein Pferd",
+   "o": "30f72e73"
+  },
+  "story.ausente.short": {
+   "t": "Der Pegasus im Mirabellgarten wurde ursprünglich für diesen Platz geschaffen. Caspar Gras fertigte ihn 1661 für die Pferdeschwemme an, die vor der heutigen hier stand.",
+   "o": "bd9a5f00"
+  },
+  "story.ausente.long": {
+   "t": "Danach wechselte er mehrmals den Standort, bis er 1913 im Garten auf der anderen Flussseite landete. Die mittelalterliche Schwemme lag in der Platzmitte, der Brunnen von 1732 wurde weiter an den Rand verlegt. Schau auf diese freie Mitte. Heute zieht meist Sphaera, das zeitgenössische Kunstwerk von Stephan Balkenhol, die Blicke auf sich. Auch Städte rücken ihre Möbel um.",
+   "o": "1f065f86"
+  },
+  "story.katakomben.title": {
+   "t": "Katakomben, die keine sind",
+   "o": "7585584c"
+  },
+  "story.katakomben.short": {
+   "t": "Blicke vom Petersfriedhof zur Felswand hinauf. Die in den Fels gehauenen Hohlräume heißen Katakomben, doch der Name täuscht.",
+   "o": "75b84a48"
+  },
+  "story.katakomben.long": {
+   "t": "Höchstwahrscheinlich wurden sie nicht als Begräbnisstätten ausgehauen, sondern dienten Christen gegen Ende der Römerzeit als Versammlungsort. Auch der Friedhof ist älter als seine Nachbarn: Seine Ursprünge werden in der Spätantike vermutet, und die erste Abteikirche, errichtet von Bischof Rupert, stammt aus dem Jahr 696. Als das Kloster hierherkam, hatte der Ort bereits eine Geschichte.",
+   "o": "48c99f72"
+  },
+  "story.regreso.title": {
+   "t": "Der Friedhof, der wieder geöffnet wurde",
+   "o": "285b9116"
+  },
+  "story.regreso.short": {
+   "t": "Zwischen schmiedeeisernen Kreuzen glaubst du leicht, in einer historischen Kulisse zu stehen. Achte auf die Jahreszahlen: Hier finden noch immer Bestattungen statt.",
+   "o": "749a5a88"
+  },
+  "story.regreso.long": {
+   "t": "Fast wäre das nicht mehr der Fall gewesen. Als Salzburg 1878 seinen Kommunalfriedhof eröffnete, wurde dieser Friedhof für neue Bestattungen geschlossen, und sein Fortbestand war gefährdet. Die Abtei setzte sich für ihn ein, bis die Genehmigung wieder erteilt wurde; sie gilt seit 1930. Der älteste erhaltene Grabstein ist jener von Abt Dietmar aus dem Jahr 1288. Zwischen ihm und den jüngeren Gräbern liegen mehr als sieben Jahrhunderte Salzburger Stadtgeschichte und ihrer Bewohner. Sprich leise: Für manche Menschen ist das hier ein Familienbesuch.",
+   "o": "a998986b"
+  },
+  "story.cosquillas.title": {
+   "t": "Die Stumpfögger-Kreuze",
+   "o": "549fedba"
+  },
+  "story.cosquillas.short": {
+   "t": "SAGE. Eine Gruppe eng beieinanderstehender Kreuze sorgte für Gesprächsstoff. Man erzählte, Steinmetzmeister Sebastian Stumpfögger habe seine Ehefrauen zu Tode gekitzelt.",
+   "o": "e007a507"
+  },
+  "story.cosquillas.long": {
+   "t": "Das Gerücht entstand aus einer sichtbaren Tatsache: Fünf mit ihm verheiratete Frauen starben nach recht kurzen Ehen. Die Erklärung, die das regionale Tourismusbüro heute gibt, ist weniger spektakulär und trauriger. Viele Frauen starben bei der Geburt eines Kindes oder kurz danach. Suche die Kreuze und lies die Geschichte einmal andersherum: Das Gerücht machte aus dem Witwer ein Ungeheuer und ließ den Frauen keine eigene Geschichte.",
+   "o": "3f9cae9b"
+  },
+  "story.poder.title": {
+   "t": "Gebaut, damit du sie siehst",
+   "o": "eb137604"
+  },
+  "story.poder.short": {
+   "t": "Die Festung Hohensalzburg beherrscht fast jede Lücke zwischen den Dächern. Diese ständige Präsenz war Teil des Plans: Sie sollte nicht nur Schutz bieten, sondern auch daran erinnern, wer das Sagen hatte.",
+   "o": "89ffbc56"
+  },
+  "story.poder.long": {
+   "t": "Erzbischof Gebhard begann 1077 mit der Befestigung des Felsens, mitten im Streit zwischen Kaiser Heinrich IV. und Papst Gregor VII. Salzburg hatte sich für den Papst entschieden. Was du heute siehst, geht vor allem auf Leonhard von Keutschach zurück, der um 1500 Türme erhöhte und den Wohnbereich ausbaute. Die Erzbischöfe lebten jedoch fast immer unten in der Residenz. Die Festung erfüllte ihren Zweck auch leer.",
+   "o": "b952726d"
+  },
+  "story.bramido.title": {
+   "t": "Die Orgel, die zur Nachtruhe rief",
+   "o": "dedf0bc9"
+  },
+  "story.bramido.short": {
+   "t": "Dieser Stier brüllt nicht: Er erklingt in F-Dur. Der Salzburger Stier ist eine große mechanische Orgel, die Erzbischof Keutschach 1502 in Auftrag gab, um der Stadt den Tagesrhythmus vorzugeben.",
+   "o": "a81c9c70"
+  },
+  "story.bramido.long": {
+   "t": "Ihre mehr als 130 Pfeifen weckten die Bewohner in den frühen Morgenstunden und gaben ihnen abends das Zeichen zur Nachtruhe. Der Akkord erinnerte an ein Brüllen, und der Spitzname blieb. Laut offiziellen Quellen erklingt er täglich kurz nach 7, 11 und 18 Uhr, sobald das Glockenspiel verstummt ist. Du musst nicht hinauf: Hör vom Domplatz oder Residenzplatz aus zu.",
+   "o": "20026e7f"
+  },
+  "story.nabo.title": {
+   "t": "Eine Rübe im Wappen",
+   "o": "d07965b5"
+  },
+  "story.nabo.short": {
+   "t": "SAGE. Suche eine in die Mauern gemeißelte Rübe. Sie ist das Wappenzeichen Leonhards von Keutschach, und auf der Festung lassen sich bis zu 58 finden.",
+   "o": "10fecc99"
+  },
+  "story.nabo.long": {
+   "t": "Man erzählt, dass er als Kind ein schlechter Schüler und ein noch schlechterer Neffe gewesen sei. Eines Tages gab er seinem Onkel eine freche Antwort. Der zog eine Rübe aus dem Feld und warf sie ihm mit der Mahnung nach, er solle erst zurückkehren, wenn er sich gebessert habe. Der Bub lernte fleißig, wurde Erzbischof und behielt das Wurfgeschoß als Wappenzeichen. Die Geschichte ist Überlieferung. Die Wappen hingegen lassen sich zählen.",
+   "o": "0217d558"
   }
  }
 }
