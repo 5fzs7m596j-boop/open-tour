@@ -32,19 +32,37 @@ const ASSET_TYPES = new Map(Object.entries({
   woff2: 'font/woff2'
 }))
 
+// Browsers keep the stored Content-Type through a 304, so a copy cached with a wrong one only heals
+// if its ETag stops matching. Pages and the files nosniff blocks carry this mark on theirs.
+const ETAG_MARK = '-t1'
+const MARKED = new Set(['html', 'js', 'mjs', 'css', 'ico'])
+
+// ASSETS only knows its own ETags: it gets back the marked ones, without the mark.
+function unmarked(request) {
+  const sent = request.headers.get('If-None-Match')
+  if (sent === null) return request
+  const ours = sent.split(',').filter(tag => tag.includes(`${ETAG_MARK}"`)).map(tag => tag.replace(`${ETAG_MARK}"`, '"'))
+  const headers = new Headers(request.headers)
+  if (ours.length) headers.set('If-None-Match', ours.join(','))
+  else headers.delete('If-None-Match')
+  return new Request(request, {headers})
+}
+
 // Assets uploaded through the API without a MIME part arrive untyped or as text/plain, and nosniff
 // stops the browser from guessing. The type comes from the path asked for; extensionless ones are pages.
 async function fetchAsset(env, request, input) {
-  const asset = await env.ASSETS.fetch(input)
-  if (!asset.ok) return asset
   const name = new URL(request.url).pathname.split('/').pop()
   const extension = name.includes('.') ? name.split('.').pop().toLowerCase() : 'html'
-  const type = ASSET_TYPES.get(extension)
-  const current = asset.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase()
-  const usable = current && current !== 'application/octet-stream' && (current !== 'text/plain' || extension === 'txt')
-  if (!type || usable) return asset
+  const marked = MARKED.has(extension)
+  const asset = await env.ASSETS.fetch(marked && input === request ? unmarked(request) : input)
+  if (!asset.ok && asset.status !== 304) return asset
   const headers = new Headers(asset.headers)
-  headers.set('Content-Type', type)
+  const etag = headers.get('ETag')
+  if (marked && etag) headers.set('ETag', etag.replace(/"$/, `${ETAG_MARK}"`))
+  const type = ASSET_TYPES.get(extension)
+  const current = headers.get('Content-Type')?.split(';')[0].trim().toLowerCase()
+  const usable = current && current !== 'application/octet-stream' && (current !== 'text/plain' || extension === 'txt')
+  if (asset.ok && type && !usable) headers.set('Content-Type', type)
   return new Response(asset.body, {status: asset.status, statusText: asset.statusText, headers})
 }
 

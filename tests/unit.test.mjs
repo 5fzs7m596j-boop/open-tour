@@ -91,3 +91,48 @@ test('a valid type, an unknown extension and anything but success are left alone
     assert.equal(res.headers.get('Content-Type'), null, String(status))
   }
 })
+
+// Stands in for ASSETS, which tags every file and answers 304 to its own tag.
+const tagged = seen => ({ASSETS: {fetch: async input => {
+  const sent = input.headers?.get('If-None-Match') ?? null
+  seen.push(sent)
+  const headers = {ETag: '"abc"', 'Content-Type': 'text/plain'}
+  return new Response(sent?.replace(/^W\//, '') === '"abc"' ? null : 'x', {status: sent?.replace(/^W\//, '') === '"abc"' ? 304 : 200, headers})
+}}})
+const revisit = async (path, tag, seen = []) => {
+  const headers = tag ? {'If-None-Match': tag} : {}
+  return worker.fetch(new Request('https://x.example' + path, {headers}), {...tagged(seen), DB})
+}
+
+test('a copy cached before the fix is downloaded again, and only once', async () => {
+  for (const path of ['/cuenta/app.js', '/traducir/app.js', '/favicon.ico', '/admin/style.css']) {
+    const seen = []
+    const stale = await revisit(path, '"abc"', seen)
+    assert.equal(stale.status, 200, path)
+    assert.equal(stale.headers.get('ETag'), '"abc-t1"', path)
+    for (const tag of ['"abc-t1"', 'W/"abc-t1"', '"old", "abc-t1"']) {
+      const again = await revisit(path, tag, seen)
+      assert.equal(again.status, 304, `${path} ${tag}`)
+      assert.equal(again.headers.get('ETag'), '"abc-t1"', path)
+    }
+    assert.deepEqual(seen, [null, '"abc"', 'W/"abc"', '"abc"'], path)
+  }
+})
+
+test('the home page and the tool pages get a new ETag too', async () => {
+  for (const path of ['/', '/en/']) {
+    const tag = (await revisit(path)).headers.get('ETag')
+    assert.match(tag, /^"abc-t1-[0-9a-f]{8}"$/, path)
+    assert.equal((await revisit(path, tag.replace('-t1', ''))).status, 200, path)
+    assert.equal((await revisit(path, tag)).status, 304, path)
+  }
+  const tool = await revisit('/cuenta/', '"abc"')
+  assert.equal(tool.status, 200)
+  assert.equal(tool.headers.get('ETag'), '"abc-t1"')
+})
+
+test('images keep the ETag and revalidation of ASSETS', async () => {
+  const res = await revisit('/img/icono.svg', '"abc"')
+  assert.equal(res.status, 304)
+  assert.equal(res.headers.get('ETag'), '"abc"')
+})
