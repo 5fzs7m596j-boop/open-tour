@@ -1,0 +1,3 @@
+OT_ADMIN_TOKEN=cambia-esta-clave-de-admin
+OT_SESSION_SECRET=cambia-este-secreto-de-sesion-largo
+OT_MODERAR=cambia-esta-clave-de-moderacion

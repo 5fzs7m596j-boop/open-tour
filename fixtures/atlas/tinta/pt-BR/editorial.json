@@ -1,0 +1,92 @@
+{
+  "contexts": [
+    {
+      "locale": "pt-BR",
+      "status": "draft",
+      "sourceIds": [
+        "taller"
+      ],
+      "license": "UNRESOLVED",
+      "updatedOn": "2026-12-26",
+      "verifiedOn": null,
+      "destinationIds": [
+        "tinta"
+      ],
+      "id": "c-arco",
+      "title": "Arco dos ventos",
+      "short": "O vento atravessa o arco.",
+      "long": "Imagine uma cidade inventada à beira de um rio.",
+      "topic": "Arquitetura",
+      "period": "Século XIX",
+      "kind": "fiction",
+      "placeIds": [
+        "arco"
+      ],
+      "collectionIds": [
+        "puertas"
+      ],
+      "year": 1801
+    },
+    {
+      "locale": "pt-BR",
+      "status": "draft",
+      "sourceIds": [
+        "taller"
+      ],
+      "license": "UNRESOLVED",
+      "updatedOn": "2026-12-26",
+      "verifiedOn": null,
+      "destinationIds": [
+        "tinta"
+      ],
+      "id": "c-reloj",
+      "title": "Relógio do sol",
+      "short": "O relógio acompanha a sombra.",
+      "long": "Imagine uma cidade inventada à beira de um rio.",
+      "topic": "História",
+      "period": "Século XIX",
+      "kind": "fiction",
+      "placeIds": [
+        "reloj"
+      ],
+      "collectionIds": [
+        "puertas"
+      ],
+      "year": 1801
+    },
+    {
+      "locale": "pt-BR",
+      "status": "draft",
+      "sourceIds": [
+        "taller"
+      ],
+      "license": "UNRESOLVED",
+      "updatedOn": "2026-12-26",
+      "verifiedOn": null,
+      "destinationIds": [
+        "tinta"
+      ],
+      "id": "c-jardin",
+      "title": "Jardim das águas",
+      "short": "O jardim guarda a chuva.",
+      "long": "Imagine uma cidade inventada à beira de um rio.",
+      "topic": "Cultura",
+      "period": "Século XIX",
+      "kind": "fiction",
+      "placeIds": [
+        "jardin"
+      ],
+      "collectionIds": [
+        "puertas"
+      ],
+      "year": 1801
+    }
+  ],
+  "sources": [
+    {
+      "id": "taller",
+      "title": "Ficção local",
+      "date": "2026-12-26"
+    }
+  ]
+}

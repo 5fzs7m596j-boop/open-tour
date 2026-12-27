@@ -1,0 +1,398 @@
+{
+ "locale": "en",
+ "by": "IA, sin revisar por una persona nativa",
+ "strings": {
+  "city.name": {
+   "t": "Segovia",
+   "o": "964c2aac"
+  },
+  "city.description": {
+   "t": "From the Aqueduct to the Alcázar, with water under your feet",
+   "o": "6599aafe"
+  },
+  "city.country": {
+   "t": "Spain",
+   "o": "f85c9fe3"
+  },
+  "place.azoguejo.name": {
+   "t": "Plaza del Azoguejo",
+   "o": "122a1389"
+  },
+  "place.postigo.name": {
+   "t": "Postigo del Consuelo",
+   "o": "c1dc8b8c"
+  },
+  "place.postigo.access": {
+   "t": "You climb on foot by the steps of the Postigo. A step-free alternative has not been checked yet.",
+   "o": "ac36945d"
+  },
+  "place.mayor.name": {
+   "t": "Plaza Mayor",
+   "o": "e4a23cb0"
+  },
+  "place.picos.name": {
+   "t": "Casa de los Picos",
+   "o": "7a206e69"
+  },
+  "place.picos.access": {
+   "t": "The façade can be seen from Calle Juan Bravo. Access to the hallway and courtyard is not confirmed.",
+   "o": "b8d2763a"
+  },
+  "place.san-martin.name": {
+   "t": "Church of San Martín",
+   "o": "1548a0b1"
+  },
+  "place.san-martin.access": {
+   "t": "The outside can be seen from Plaza de Medina del Campo. Steps in the square and the church are not confirmed.",
+   "o": "dab65323"
+  },
+  "place.corpus.name": {
+   "t": "Former Main Synagogue, church of Corpus Christi",
+   "o": "bd322cf2"
+  },
+  "place.corpus.access": {
+   "t": "Entrance at Plaza del Corpus, 7. Steps, ramps and door widths not confirmed.",
+   "o": "f0786df3"
+  },
+  "place.catedral.name": {
+   "t": "Segovia Cathedral",
+   "o": "0fc68d69"
+  },
+  "place.catedral.access": {
+   "t": "Entrance on Marqués del Arco: 9 cm step with a short 24.9 % ramp. Naves accessible. Choir and high altar have steps. Date of this information unknown.",
+   "o": "82fde296"
+  },
+  "place.alcazar.name": {
+   "t": "Alcázar of Segovia",
+   "o": "814fcd1e"
+  },
+  "place.alcazar.access": {
+   "t": "Palace and museum with ramps, some steeper than 20 %. Tower of Juan II has 152 steps and is not accessible. Two free wheelchairs.",
+   "o": "a2c9b303"
+  },
+  "walk.agua.title": {
+   "t": "The journey of the water",
+   "o": "bbc94e98"
+  },
+  "walk.agua.focus": {
+   "t": "History and engineering",
+   "o": "0cd6c415"
+  },
+  "walk.agua.tip": {
+   "t": "Find out what happens when the aqueduct disappears beneath the city.",
+   "o": "f4b1ca9d"
+  },
+  "walk.huellas.title": {
+   "t": "Marks in the stone",
+   "o": "9aea8d2b"
+  },
+  "walk.huellas.focus": {
+   "t": "Architecture and legend",
+   "o": "632a0bd0"
+  },
+  "walk.huellas.tip": {
+   "t": "Two stops to look closely at the granite blocks and tell technique from folk tale.",
+   "o": "f718699f"
+  },
+  "walk.paseo-alcazar.title": {
+   "t": "From the water to the rock",
+   "o": "013faf96"
+  },
+  "walk.paseo-alcazar.focus": {
+   "t": "History, architecture and legend",
+   "o": "eded5924"
+  },
+  "walk.paseo-alcazar.tip": {
+   "t": "Eight stops from one end of the old town to the other, from the Aqueduct to the Alcázar, without doubling back.",
+   "o": "f5e16030"
+  },
+  "story.arcos.title": {
+   "t": "A bridge for water",
+   "o": "08b164ec"
+  },
+  "story.arcos.short": {
+   "t": "From the Azoguejo, follow the top line of the arches with your eyes. That is where the water travelled.",
+   "o": "f1fcada7"
+  },
+  "story.arcos.long": {
+   "t": "Imagine the gaps filled in, leaving one long wall. The arches hold the channel high above the square and let people pass underneath. The city leaflet counts 167 arches and 28.10 metres at the highest point, though other official pages give slightly different figures. The blocks are laid without mortar. There is a catch at the top: the granite channel you see today was put in at the end of the 15th century, during a repair in the time of the Catholic Monarchs.",
+   "o": "c355035d"
+  },
+  "story.aguadora.title": {
+   "t": "The missing stone",
+   "o": "db5df7fd"
+  },
+  "story.aguadora.short": {
+   "t": "A water carrier, tired of hauling pitchers up the slopes, made a deal with the devil. The deal had a deadline.",
+   "o": "2384c46e"
+  },
+  "story.aguadora.long": {
+   "t": "Tradition says he would keep her soul if water reached her front door before the cock crowed. The girl regretted it and spent the night praying. The cock crowed when the devil was one stone short. It is a folk tale about the building work and explains nothing about its history.",
+   "o": "3d4925e0"
+  },
+  "story.detalle.title": {
+   "t": "One floor, two textures",
+   "o": "4a93f801"
+  },
+  "story.detalle.short": {
+   "t": "Look down for a moment. Can you spot where the paving of the square changes?",
+   "o": "fc912cb5"
+  },
+  "story.detalle.long": {
+   "t": "The city's description separates areas of flat slabs from others of uneven stone. Comparing the surfaces helps you grasp the size of the aqueduct's blocks. The state of the paving may have changed.",
+   "o": "4bf531e7"
+  },
+  "story.arca.title": {
+   "t": "The point of change",
+   "o": "6be92aad"
+  },
+  "story.arca.short": {
+   "t": "Near here the water stopped travelling through the air and slipped under the streets.",
+   "o": "460e44cd"
+  },
+  "story.arca.long": {
+   "t": "The change took place at the Arca del Seminario, which no longer exists. City sources do not agree on where it stood: one places it at the Postigo del Consuelo, and the 2025 leaflet takes the end of the raised section to Plaza de Adolfo Suárez. Look both ways. On one side is the Aqueduct everyone knows. On the other, a city that drank from a channel nobody sees.",
+   "o": "663d563f"
+  },
+  "story.placa.title": {
+   "t": "A clue in bronze",
+   "o": "06abf102"
+  },
+  "story.placa.short": {
+   "t": "Search the ground for a small bronze plaque with a drawing of the Aqueduct. The channel runs beneath it.",
+   "o": "20956ccb"
+  },
+  "story.placa.long": {
+   "t": "There are more than twenty, 10 × 15 cm each, between Plaza de Adolfo Suárez and the entrance to the Alcázar. They mark the line archaeologists have been tracing since 2002, whenever streets were opened to renew the pipes. From the Postigo, the first one is a little further on. Not all of them may be visible today.",
+   "o": "af9e1e08"
+  },
+  "story.diagonal.title": {
+   "t": "An invisible diagonal",
+   "o": "499c0463"
+  },
+  "story.diagonal.short": {
+   "t": "Under the Plaza Mayor, the channel ran diagonally. Water had no reason to go round the square the way a pedestrian would.",
+   "o": "20c1ac81"
+  },
+  "story.diagonal.long": {
+   "t": "Picture the channel as one layer of the city and the façades as another. What different directions would you find if you laid one over the other? The city's reference describes the historic line, not today's pedestrian route.",
+   "o": "ff509b6d"
+  },
+  "story.espacio.title": {
+   "t": "Outline of a square",
+   "o": "47b2d802"
+  },
+  "story.espacio.short": {
+   "t": "Draw the edge of the square in your mind, then cross that drawing diagonally.",
+   "o": "829ea108"
+  },
+  "story.espacio.long": {
+   "t": "It is a way of comparing the space we see with the works that stayed hidden. It is not a suggestion to cross at any particular point.",
+   "o": "b9493d4d"
+  },
+  "story.ciudad.title": {
+   "t": "The city beneath your feet",
+   "o": "fc0c620a"
+  },
+  "story.ciudad.short": {
+   "t": "Segovia keeps more than a silhouette of arches. The story of its water carries on under the paving.",
+   "o": "e2dc0d09"
+  },
+  "story.ciudad.long": {
+   "t": "Read the city in two stages. First, the Roman structure that spans the valley. Then the network recorded since the Middle Ages, which shared the water among fountains, cisterns and houses. The Roman line probably already reached the Alcázar area, but what has been found under the streets is the medieval and early modern channel.",
+   "o": "230937a5"
+  },
+  "story.romana.title": {
+   "t": "From the arches to the channel",
+   "o": "eeeb8f1f"
+  },
+  "story.romana.short": {
+   "t": "The raised structure is only one part of the supply system.",
+   "o": "e94a9654"
+  },
+  "story.romana.long": {
+   "t": "The great size of the arches at the Azoguejo contrasts with how discreet the channel is. Looking at both scales makes it easier to see what the whole was for.",
+   "o": "5e2792b6"
+  },
+  "story.picos-fachada.title": {
+   "t": "A wall with an edge",
+   "o": "5436a5b3"
+  },
+  "story.picos-fachada.short": {
+   "t": "Do not look at it straight on. Stand close to one side and let your eyes slide along the façade: every block shows its point.",
+   "o": "0253e113"
+  },
+  "story.picos-fachada.long": {
+   "t": "They are granite blocks cut like diamonds, and they cover the whole wall. Then look for the large stones that form the arch of the doorway and, on the façade, the coat of arms of the De la Hoz family, who owned it. The house is one of the city's fortified homes and had an important neighbour: the gate of San Martín, one of the ways in through the walls. The gate is gone. A plaque nearby remembers it.",
+   "o": "0eb4a281"
+  },
+  "story.picos-mote.title": {
+   "t": "The nickname that had to go",
+   "o": "1f9dbd63"
+  },
+  "story.picos-mote.short": {
+   "t": "They say the points were made to erase a name. People called this the Jew's house, or the executioner's.",
+   "o": "a4b428f1"
+  },
+  "story.picos-mote.long": {
+   "t": "The story goes that Juan de la Hoz, its owner, was fed up with the nickname and had the façade covered in points so that people would talk about something else. If so, it worked: today everyone knows it as the Casa de los Picos, the House of Points. Take it as tradition. The Castile and León tourism site tells it, but we have found no document of the time to back it up.",
+   "o": "22da5583"
+  },
+  "story.picos-patio.title": {
+   "t": "If the door is open",
+   "o": "d4515f4d"
+  },
+  "story.picos-patio.short": {
+   "t": "Look in if there is an exhibition. Behind all that sharp stone there is an art school.",
+   "o": "5b606ff0"
+  },
+  "story.picos-patio.long": {
+   "t": "The hallway and courtyard are used as exhibition rooms, together or separately. Notice the Talavera tiles: they show buildings of Segovia, so you can try to recognise the ones you have already seen on the walk and the ones still to come. It is a working school, so you can only go in when a show is open. Do not count on it.",
+   "o": "7603dd96"
+  },
+  "story.martin-galeria.title": {
+   "t": "Thirteen openings to look at slowly",
+   "o": "d400621d"
+  },
+  "story.martin-galeria.short": {
+   "t": "Before you look for the door, follow the arches. A gallery wraps around three sides of the church.",
+   "o": "189c84a3"
+  },
+  "story.martin-galeria.long": {
+   "t": "The church dates from the 12th century. Stand on the south side and count the openings: there are thirteen, on double columns. Go up to the capitals. You will see animals in pairs, plants and scenes from the Gospels side by side with others that are not religious at all. Then walk round to the north. The arches are still visible there, but they are walled up, because that side was closed to gain chapels and rooms. The same porch shows you what it was and what it was turned into.",
+   "o": "b87ce278"
+  },
+  "story.martin-figuras.title": {
+   "t": "Four who stand as columns",
+   "o": "f944c044"
+  },
+  "story.martin-figuras.short": {
+   "t": "Go to the west doorway. Where you would expect columns there are four standing figures.",
+   "o": "ddf66f81"
+  },
+  "story.martin-figuras.long": {
+   "t": "Who are they? The regional government speaks of prophets. The city leaflet hesitates between prophets and apostles. Above them open five large concentric arches with geometric patterns. It is worth stopping, because sculpture this full is rare in Segovia's Romanesque, which usually spent its effort on cornices and capitals. Then walk round to the far end of the church and look for Saint Martin, set into the central apse, giving a blessing.",
+   "o": "9d9db8be"
+  },
+  "story.corpus-dos-vidas.title": {
+   "t": "Two religions, one building",
+   "o": "d70dbe69"
+  },
+  "story.corpus-dos-vidas.short": {
+   "t": "Look for the Gothic arch in Plaza del Corpus. Behind it is a church that was once Segovia's main synagogue.",
+   "o": "b459ebbb"
+  },
+  "story.corpus-dos-vidas.long": {
+   "t": "The first paper to mention it is from 1373. In 1419 another document already calls what stood there a new church. The Jewish community lost the building at the start of the 15th century, decades before the expulsion of 1492. If you go in, look at the horseshoe arches and the eight-sided pillars that divide the three naves. They are the trace of its first life and recall Santa María la Blanca in Toledo.",
+   "o": "9bc092cd"
+  },
+  "story.corpus-dibujos.title": {
+   "t": "What a draughtsman saved",
+   "o": "d929b102"
+  },
+  "story.corpus-dibujos.short": {
+   "t": "Look up at the capitals shaped like pine cones. They seem medieval, but they were made in 2004.",
+   "o": "cb9f8d93"
+  },
+  "story.corpus-dibujos.long": {
+   "t": "On the night of 2 to 3 August 1899 the convent burned. The fire took the wooden roof and the plasterwork of the old synagogue, and only six small fragments of the original capitals remain. How did anyone know how to remake them? José María Avrial had drawn the interior before the fire, and his drawings served as a guide. Walk through the room with that question in mind: what survived and what was made again.",
+   "o": "2ded4dac"
+  },
+  "story.corpus-barrio.title": {
+   "t": "A quarter with its own oven and hospital",
+   "o": "8b647ecd"
+  },
+  "story.corpus-barrio.short": {
+   "t": "Walk into Calle Judería Vieja. It was the main street of a quarter that ran its own affairs.",
+   "o": "3a9f4904"
+  },
+  "story.corpus-barrio.long": {
+   "t": "Documents mention two religious schools, a hospital, two butchers, an oven and baths. There were five synagogues over time, though never all at once. The cemetery lay outside the walls, across the Clamores valley. Many of those buildings are gone, so look at the layout: narrow streets that twist. Abraham Seneor, financier to the Catholic Monarchs, lived here. His house is now the Jewish Quarter Education Centre.",
+   "o": "14a48258"
+  },
+  "story.catedral-segunda.title": {
+   "t": "The cathedral that moved",
+   "o": "53468e06"
+  },
+  "story.catedral-segunda.short": {
+   "t": "This is the second cathedral. The first stood opposite the Alcázar, and a war decided the move.",
+   "o": "428020c0"
+  },
+  "story.catedral-segunda.long": {
+   "t": "In the War of the Communities the old church was used for defence and was damaged. Charles I wanted the church away from the castle, and in 1525 the first stone was laid here. Gothic was chosen when the Renaissance already ruled in Europe. From the Plaza Mayor you see the east end, with its pinnacles. It is the latest part: work began at the opposite end and the crossing was not closed until 1685.",
+   "o": "27953b8e"
+  },
+  "story.catedral-torre.title": {
+   "t": "The missing spire",
+   "o": "39c803c3"
+  },
+  "story.catedral-torre.short": {
+   "t": "Look at how the tower ends: in a dome, not a spire. The spire burned in 1614.",
+   "o": "2d16c0eb"
+  },
+  "story.catedral-torre.long": {
+   "t": "It was made of pine from Valsaín, covered in lead. On 18 September lightning struck and, according to the historian Diego de Colmenares, the metal ran molten for three hours. With it the tower rose to 108 metres. Today it is given as 88. Pedro de Brizuela designed the eight-sided section and the dome that replaced it. One last fact to make you look up differently: a bell-ringer lived there until the middle of the 20th century.",
+   "o": "e1896482"
+  },
+  "story.catedral-claustro.title": {
+   "t": "A second-hand cloister",
+   "o": "de99da5f"
+  },
+  "story.catedral-claustro.short": {
+   "t": "Inside there is a cloister older than the cathedral around it. It came from somewhere else, stone by stone.",
+   "o": "3b0155cf"
+  },
+  "story.catedral-claustro.long": {
+   "t": "Juan Guas designed it in the 15th century for the previous cathedral, the one beside the Alcázar. When it was time to start again, reusing what still served made the work cheaper. The choir made the same journey. It is walnut and keeps the seats of Henry IV and Joan of Portugal. If you go in, compare the two ages of the building: first the cloister, then the naves. The old is tucked inside the new.",
+   "o": "7ffd824f"
+  },
+  "story.alcazar-fuego.title": {
+   "t": "The castle that lost its roofs",
+   "o": "bcb89f7f"
+  },
+  "story.alcazar-fuego.short": {
+   "t": "Look up at the roofs. The ones that stood here burned on 6 March 1862.",
+   "o": "cd0f63e1"
+  },
+  "story.alcazar-fuego.long": {
+   "t": "The fire also destroyed the interiors and much of what the archive and library held. By then there was no court here but cadets: the Artillery College moved in in 1764. Before that the building was a fortress, a royal residence and a state prison. Now look down at the rock. It stands at the point where the Eresma and Clamores valleys meet, which is why the whole thing looks like the prow of a ship.",
+   "o": "10958bca"
+  },
+  "story.alcazar-quimica.title": {
+   "t": "Chemistry for gunners",
+   "o": "2cc9d1ea"
+  },
+  "story.alcazar-quimica.short": {
+   "t": "Opposite the ticket office is the Casa de la Química, the House of Chemistry. Future artillery officers learned science here.",
+   "o": "096c4111"
+  },
+  "story.alcazar-quimica.long": {
+   "t": "The laboratory opened in February 1792. It was run by the Frenchman Louis Proust, who asked for so many resources that in his opening lecture he called it the best in Europe. What the College cared about most was metallurgy. In this laboratory Proust did research and gave final shape to his law of definite proportions. Before you cross the bridge, give it a glance: it is a modest house next to a castle that takes all the photos.",
+   "o": "2859e575"
+  },
+  "story.alcazar-isabel.title": {
+   "t": "The morning Isabella left here",
+   "o": "ca1ec4fb"
+  },
+  "story.alcazar-isabel.short": {
+   "t": "On 13 December 1474 Isabella left this castle to be proclaimed queen of Castile.",
+   "o": "08303cd2"
+  },
+  "story.alcazar-isabel.long": {
+   "t": "The ceremony was at the church of San Miguel, in today's Plaza Mayor. If you have come from the square, you have just joined those two points in the opposite direction. We have no source that says which streets she took, so do not take your walk for hers. What you can compare is the distance between the two places: the castle at the tip of the rock and the square in the middle of the city. Inside, a painting by Carlos Muñoz de Pablos recalls the scene.",
+   "o": "12ec506d"
+  },
+  "story.letras.title": {
+   "t": "The devil's holes",
+   "o": "5891f65d"
+  },
+  "story.letras.short": {
+   "t": "Legend sees the devil's hoof marks in the holes in the stone. Look at the ones in the band between the two rows of arches.",
+   "o": "2757ad79"
+  },
+  "story.letras.long": {
+   "t": "That is where the monument's inscription was. The holes held metal letters, probably gilded bronze, now lost. Specialists have used their position to try to read the text. The reading given in the official leaflet names two local magistrates, Mummius Mummianus and Fabius Taurus, who are said to have repaired the aqueduct on Trajan's orders. If they repaired it, something was there before. That is why the exact date of the Aqueduct is still open, between the end of the 1st century and the start of the 2nd.",
+   "o": "0ea7ff8b"
+  }
+ }
+}

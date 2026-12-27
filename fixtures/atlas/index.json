@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "packages": [
+    {
+      "key": "bruma",
+      "namespace": "d4cb8df3-5445-4a05-aab1-50eeb94b1642",
+      "country": "ES",
+      "zone": "Europe/Madrid",
+      "bbox": [
+        -5,
+        40,
+        -4,
+        41
+      ],
+      "defaultLocale": "es-ES",
+      "locales": [
+        "es-ES"
+      ],
+      "labels": [
+        "Casco antiguo",
+        "La vega",
+        "Niebla",
+        "Río de Luz"
+      ],
+      "fictional": true
+    },
+    {
+      "key": "tinta",
+      "namespace": "9e1385ea-5683-4482-8125-5b6fffd6fd64",
+      "country": "BR",
+      "zone": "America/Sao_Paulo",
+      "bbox": [
+        -47,
+        -24,
+        -46,
+        -23
+      ],
+      "defaultLocale": "pt-BR",
+      "locales": [
+        "pt-BR"
+      ],
+      "labels": [
+        "Porto Velho",
+        "O bosque",
+        "Vale",
+        "Rio da Lua"
+      ],
+      "fictional": true
+    },
+    {
+      "key": "sora",
+      "namespace": "5e651a4d-5827-4499-bfc2-f98417e15224",
+      "country": "JP",
+      "zone": "Asia/Tokyo",
+      "bbox": [
+        138,
+        35,
+        139,
+        36
+      ],
+      "defaultLocale": "ja-JP",
+      "locales": [
+        "ja-JP"
+      ],
+      "labels": [
+        "旧市街",
+        "みどり",
+        "星",
+        "青い川"
+      ],
+      "fictional": true
+    }
+  ]
+}

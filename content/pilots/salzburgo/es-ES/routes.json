@@ -1,0 +1,64 @@
+{
+  "collections": [
+    {
+      "id": "miradas",
+      "title": "La ciudad como escenario",
+      "focus": "Arte y arquitectura",
+      "tip": "Del jardín barroco a las plazas que cuentan la historia de la ciudad.",
+      "placeIds": [
+        "mirabell",
+        "residenz",
+        "mozart"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ]
+    },
+    {
+      "id": "plazas",
+      "title": "Dos plazas, dos épocas",
+      "focus": "Historia y cultura",
+      "tip": "Una estatua que tuvo que esperar y una fuente llena de criaturas.",
+      "placeIds": [
+        "mozart",
+        "residenz"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ]
+    },
+    {
+      "id": "agua",
+      "title": "Caballos y agua",
+      "focus": "Arte y curiosidades",
+      "tip": "Un caballo con alas, cuatro que nadan y una rampa para los de verdad.",
+      "placeIds": [
+        "mirabell",
+        "residenz",
+        "kapitelplatz"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ]
+    },
+    {
+      "id": "ocho",
+      "title": "Del jardín a la fortaleza",
+      "focus": "Historia y vida cotidiana",
+      "tip": "Ocho paradas, con el río y el poder de los arzobispos por medio. La última exige subir.",
+      "placeIds": [
+        "mirabell",
+        "geburtshaus",
+        "mozart",
+        "residenz",
+        "catedral",
+        "kapitelplatz",
+        "san-pedro",
+        "hohensalzburg"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ]
+    }
+  ]
+}

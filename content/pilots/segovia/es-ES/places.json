@@ -1,0 +1,257 @@
+{
+  "schemaVersion": "2.0",
+  "locale": "es-ES",
+  "revision": 3,
+  "destinations": [
+    {
+      "id": "country",
+      "name": "España",
+      "type": "country",
+      "parentId": null
+    },
+    {
+      "id": "region",
+      "name": "Castilla y León",
+      "type": "region",
+      "parentId": "country"
+    },
+    {
+      "id": "segovia",
+      "name": "Segovia",
+      "type": "city",
+      "parentId": "region"
+    }
+  ],
+  "places": [
+    {
+      "id": "azoguejo",
+      "name": "Plaza del Azoguejo",
+      "dwellMin": 8,
+      "primaryContextId": "arcos",
+      "diagram": [
+        730,
+        610
+      ],
+      "point": [
+        -4.118131,
+        40.947847
+      ],
+      "geo": {
+        "link": "https://www.wikidata.org/wiki/Q16620289",
+        "credit": "Wikidata · Q16620289 · P625",
+        "license": "CC0",
+        "reference": "Punto de la plaza",
+        "raw": "40 56 52.25 -4 7 5.27",
+        "checked": "2026-12-26"
+      },
+      "destinationIds": [
+        "segovia"
+      ]
+    },
+    {
+      "id": "postigo",
+      "name": "Postigo del Consuelo",
+      "dwellMin": 6,
+      "primaryContextId": "arca",
+      "diagram": [
+        615,
+        335
+      ],
+      "point": [
+        -4.11835,
+        40.94851
+      ],
+      "geo": {
+        "link": "https://mapcarta.com/N10261199827",
+        "credit": "© OpenStreetMap contributors · nodo 10261199827 vía Mapcarta",
+        "license": "ODbL 1.0",
+        "reference": "Nodo del postigo, precisión de fuente secundaria",
+        "raw": "40.94851 -4.11835",
+        "checked": "2026-12-26"
+      },
+      "destinationIds": [
+        "segovia"
+      ],
+      "access": {
+        "note": "Subida a pie por las escaleras del Postigo. Alternativa sin escalones aún sin comprobar.",
+        "sourceId": "ruta6",
+        "checked": "2026-12-26"
+      }
+    },
+    {
+      "id": "mayor",
+      "name": "Plaza Mayor",
+      "dwellMin": 7,
+      "primaryContextId": "diagonal",
+      "diagram": [
+        230,
+        220
+      ],
+      "point": [
+        -4.123978,
+        40.950297
+      ],
+      "geo": {
+        "link": "https://www.wikidata.org/wiki/Q41532894",
+        "credit": "Wikidata · Q41532894 · P625",
+        "license": "CC0",
+        "reference": "Primera de las dos coordenadas de la plaza",
+        "raw": "40 57 1.07 -4 7 26.32",
+        "checked": "2026-12-26"
+      },
+      "destinationIds": [
+        "segovia"
+      ]
+    },
+    {
+      "id": "picos",
+      "name": "Casa de los Picos",
+      "dwellMin": 6,
+      "primaryContextId": "picos-fachada",
+      "diagram": [
+        560,
+        560
+      ],
+      "point": [
+        -4.12058,
+        40.947996
+      ],
+      "geo": {
+        "link": "https://www.wikidata.org/wiki/Q1046543",
+        "credit": "Wikidata · Q1046543 · P625",
+        "license": "CC0",
+        "reference": "Punto del edificio, a 24 m del centroide de OpenStreetMap. No es la puerta",
+        "raw": "40.947996 -4.12058",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "segovia"
+      ],
+      "access": {
+        "note": "La fachada se ve desde la calle Juan Bravo. Accesibilidad del zaguán y del patio sin confirmar.",
+        "sourceId": "easd",
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "san-martin",
+      "name": "Iglesia de San Martín",
+      "dwellMin": 8,
+      "primaryContextId": "martin-galeria",
+      "diagram": [
+        440,
+        460
+      ],
+      "point": [
+        -4.121919,
+        40.948958
+      ],
+      "geo": {
+        "link": "https://www.wikidata.org/wiki/Q5910761",
+        "credit": "Wikidata · Q5910761 · P625",
+        "license": "CC0",
+        "reference": "Punto del templo, a 6 m del centroide de OpenStreetMap",
+        "raw": "40.948958 -4.121919",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "segovia"
+      ],
+      "access": {
+        "note": "El exterior se ve desde la plaza de Medina del Campo. Escalones de la plaza y del templo sin confirmar.",
+        "sourceId": "paseo",
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "corpus",
+      "name": "Antigua Sinagoga Mayor, iglesia del Corpus Christi",
+      "dwellMin": 8,
+      "primaryContextId": "corpus-dos-vidas",
+      "diagram": [
+        330,
+        400
+      ],
+      "point": [
+        -4.123722,
+        40.949417
+      ],
+      "geo": {
+        "link": "https://www.wikidata.org/wiki/Q7085486",
+        "credit": "Wikidata · Q7085486 · P625",
+        "license": "CC0",
+        "reference": "Precisión declarada muy baja en Wikidata. Cae a unos 12 m de la plaza del Corpus en OpenStreetMap. Revisar en calle",
+        "raw": "40.949417 -4.123722",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "segovia"
+      ],
+      "access": {
+        "note": "Acceso por la plaza del Corpus, 7. Escalones, rampas y anchos de paso sin confirmar.",
+        "sourceId": "corpus-ficha",
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "catedral",
+      "name": "Catedral de Segovia",
+      "dwellMin": 10,
+      "primaryContextId": "catedral-segunda",
+      "diagram": [
+        180,
+        250
+      ],
+      "point": [
+        -4.125623,
+        40.950181
+      ],
+      "geo": {
+        "link": "https://www.wikidata.org/wiki/Q1499912",
+        "credit": "Wikidata · Q1499912 · P625",
+        "license": "CC0",
+        "reference": "Centro del edificio, a 7 m del centroide de OpenStreetMap. No es la entrada",
+        "raw": "40.950181 -4.125623",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "segovia"
+      ],
+      "access": {
+        "note": "Entrada por Marqués del Arco: escalón de 9 cm con rampa corta del 24,9 %. Naves accesibles. Coro y altar mayor con escalones. Fecha de la ficha desconocida.",
+        "sourceId": "cat-ficha",
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "alcazar",
+      "name": "Alcázar de Segovia",
+      "dwellMin": 12,
+      "primaryContextId": "alcazar-fuego",
+      "diagram": [
+        60,
+        110
+      ],
+      "point": [
+        -4.1325,
+        40.9525
+      ],
+      "geo": {
+        "link": "https://www.wikidata.org/wiki/Q557337",
+        "credit": "Wikidata · Q557337 · P625",
+        "license": "CC0",
+        "reference": "Centro del recinto, redondeado al segundo de arco. A 8 m del centroide de OpenStreetMap",
+        "raw": "40.9525 -4.1325",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "segovia"
+      ],
+      "access": {
+        "note": "Palacio y museo con rampas, algunas de más del 20 %. Torre de Juan II con 152 escalones, no accesible. Dos sillas de ruedas gratis.",
+        "sourceId": "alcazar-web",
+        "checked": "2026-12-27"
+      }
+    }
+  ]
+}

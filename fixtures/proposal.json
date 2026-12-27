@@ -1,0 +1,21 @@
+{
+  "proposalId": "cambio-a",
+  "routeId": "bruma",
+  "baseRevision": 1,
+  "targetId": "p1",
+  "field": "name",
+  "replacement": "Arco imaginario",
+  "source": {
+    "id": "fuente",
+    "title": "Registro inventado",
+    "url": "https://example.invalid/story",
+    "publisher": "Ficción",
+    "accessedOn": "2026-12-01",
+    "locator": "Ejemplo",
+    "termsUrl": "https://example.invalid/terms"
+  },
+  "credit": "Persona ficticia",
+  "license": "UNRESOLVED",
+  "confirmedRights": true,
+  "submittedAt": "2026-12-01T10:10:00Z"
+}

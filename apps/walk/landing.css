@@ -1,0 +1,97 @@
+body.landing main,body.landing header nav,body.landing #menu,body.landing #guide,body.landing #city,body:not(.landing) #startPage{display:none}
+.brand{padding:0}
+body.landing header{height:72px;padding:0 max(6vw,22px);background:transparent}
+body.landing header:has(#profileExit:not([hidden])):after{display:none}
+#profileExit{margin-left:auto;font-size:13px}
+#startPage{max-width:1150px;padding:0 32px 36px;margin:auto}
+.intro{padding:55px 0 31px}
+.intro h1,.tourhead h1{font-size:clamp(38px,5vw,68px);font-weight:500;letter-spacing:0;margin:12px 0}
+.intro p,.tourhead p{font-size:19px}
+.destinations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.dest,.tour{overflow:hidden;padding:0;border-radius:24px;border:1px solid #d5dbd8;background:#ffffff;text-align:left;box-shadow:0 4px 16px #163d3e06;display:flex;flex-direction:column;align-items:stretch}
+.print svg{display:block;width:100%;height:100%}
+.info,.tour{padding:25px}
+.info h2,.tour h2{font-size:clamp(30px,3vw,41px);font-weight:500}
+.info p{font-size:17px;font-weight:400;margin-bottom:18px}
+.round{float:right;width:44px;height:44px;background:#e9eef7;display:grid;place-items:center;border-radius:50%;font-size:23px}
+.dest:hover{background:#ffffff;box-shadow:0 10px 25px #163d3e12}
+.dest:hover .round{background:var(--green);color:white}
+.foot,.toursTop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted);padding:22px 0}
+summary{cursor:pointer;min-height:40px;line-height:2.6}
+.tourhead{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 0 30px}
+.tourhead svg{width:36%;border-radius:20px}
+.duration{color:#17211e;font-size:15px;font-weight:700;margin:6px 0}
+.tour small{margin-bottom:20px;flex:1}
+.tour button{min-width:0;padding:10px;font-size:15px}
+.lenses{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.lens{border:1px solid #c3ccc8;font-size:14px;padding:6px 12px;border-radius:24px}
+.lens[aria-pressed=true]{background:#17211e;color:white;border-color:#17211e}
+.source{overflow-wrap:anywhere;font-size:14px;border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.source a,.source p{font-size:14px;color:#1d4e9e}
+.coordinateGrid{background-color:#e9eceb!important;background-image:linear-gradient(90deg,#7a8c851f 1px,transparent 1px),linear-gradient(#7a8c851f 1px,transparent 1px),linear-gradient(150deg,#e4e9e7,#eff1f0)!important;background-size:42px 42px,42px 42px,cover!important}
+#base{position:absolute;left:180px;top:16px;background:white;border-radius:24px;box-shadow:0 3px 12px #153d3e17;font-size:14px}
+#credit{position:absolute;bottom:0;right:0;padding:4px 8px;background:#fffffff2;font-size:12px;z-index:1}
+#credit a{color:#1d4e9e}
+#credit:not([hidden])+.caption{bottom:32px}
+#map.coordinateGrid .leaflet-control-scale{margin:0 0 10px 12px}
+.mapbadge b{max-width:165px;text-align:center;white-space:normal;width:max-content}
+#walk .guest svg{width:100%}
+#walk .lenses{clear:both}
+@media(max-width:800px){
+body.landing header{height:auto;min-height:60px;padding:0 18px}
+
+#startPage{padding:0 16px 24px}
+.intro{padding:26px 0 16px}.intro h1{font-size:38px;max-width:480px}
+.intro p,.tourhead p{font-size:16px}
+.destinations{grid-template-columns:1fr;gap:15px}
+.print{height:clamp(120px,34vw,205px)}
+.info,.tour{padding:16px 17px}.info h2,.tour h2{font-size:30px;margin:6px 0}
+.info p{font-size:15px;margin-bottom:9px}
+.foot{align-items:flex-start;line-height:1.5}
+.toursTop{padding:9px 0}.toursTop .tag{font-size:11px}
+.tourhead{padding:0 0 12px}.tourhead svg{width:34%;height:100px}
+.tourhead h1{font-size:35px;margin:6px 0}
+.tour small{margin-bottom:4px}
+#base{left:146px;top:10px;font-size:13px;padding:6px 10px}
+#credit{bottom:14px;font-size:11px}#credit:not([hidden])+.caption{bottom:41px}
+#map.coordinateGrid .leaflet-control-scale{margin:0 0 36px 8px}
+#board:has(.coordinateGrid){height:clamp(320px,40dvh,420px)}
+.lens{font-size:13px;padding:6px 9px}.mapbadge b{max-width:130px}
+}
+
+.offset:before,.offset:after{content:"";position:absolute;pointer-events:none;background:#17211e;z-index:-1}
+.offset:before{width:8px;height:8px;border-radius:50%;translate:var(--dx) var(--dy)}
+.offset:after{left:50%;height:1px;width:var(--length);transform-origin:left;rotate:var(--angle)}
+#base{z-index:1}
+#board .leaflet-control-scale{pointer-events:none}
+@media(max-width:420px){.lens{font-size:12px;padding:6px 7px}}
+
+.coordinateGrid .mapbadge b{pointer-events:none;line-height:1.35}
+.coordinateGrid .mapbadge:not(.active) b{background:#ffffffe8;color:var(--ink)}
+.coordinateGrid .mapbadge b[hidden]{display:none}
+@media(min-width:801px) and (max-width:1050px){header nav button{padding-inline:12px}.brand{font-size:20px}header{padding-inline:12px}}
+
+@media(min-width:355px) and (max-width:430px){#city{max-width:27vw;font-size:12px;padding-inline:3px}}
+
+.betaBox{padding:17px;border-radius:18px;background:#eef1f0}
+.betaBox p,.existing button{font-size:14px}
+.betaBox .ghost{margin-top:8px;border-color:#76847e}
+.existing{display:flex;gap:7px;flex-wrap:wrap}
+.existing button{flex:1;padding:8px 6px}
+.consent{display:flex;align-items:center;gap:12px;min-height:56px;margin:12px 0}
+#consent{min-height:24px;width:24px;height:24px;flex:none;accent-color:#1d4e9e}
+#inviteCode{width:100%;margin-top:10px;background:#eef1f0;border:1px solid #76847e}
+#waitStatus,#inviteStatus{color:#9b2c4a;font-weight:600}
+
+.access{font-size:14px;line-height:1.45;color:#4a3a06;background:#fff4d1;border-radius:12px;padding:9px 12px;margin:10px 0}
+.access a{color:#4a3a06}
+.tour .access{margin:4px 0 12px}
+#credit a,.source a{display:inline-block;min-height:24px;line-height:24px}
+@media(max-width:340px){#base{left:auto;right:62px;padding:6px 8px}.float{padding:8px 9px}#city{max-width:60px}header{padding-inline:8px}.actions{flex-wrap:wrap}}
+@media(max-width:260px){#guide{display:none}.brand{font-size:17px}#credit{position:static}nav button{font-size:12px;padding-inline:2px}}
+
+#update{position:fixed;z-index:11;left:50%;bottom:16px;transform:translateX(-50%);width:min(460px,94vw);display:flex;align-items:center;justify-content:space-between;gap:12px;background:#17211e;color:#fff;border-radius:18px;padding:10px 10px 10px 18px;font-size:15px}
+#update button{background:#fff;color:#17211e;flex:none}
+.leg{background:#eef1f0;border-radius:12px;padding:2px 12px;margin:14px 0 0;font-size:15px}.leg summary{font-weight:600;line-height:1.4;padding:10px 0}.leg p{font-size:15px}.leg small{display:block;padding-bottom:10px}
+/* A sideways phone must keep room to scroll past the map. */
+@media(max-width:800px) and (max-height:450px){#board,#board:has(.coordinateGrid),body[data-view="browse"] #board{height:clamp(170px,55dvh,250px)}}

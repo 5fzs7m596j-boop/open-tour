@@ -1,0 +1,805 @@
+{
+  "contexts": [
+    {
+      "id": "eje",
+      "title": "Un jardín con horizonte",
+      "topic": "Arquitectura",
+      "period": "Siglo XVII",
+      "year": 1690,
+      "kind": "history",
+      "short": "Las líneas del jardín enmarcan a lo lejos la catedral y la fortaleza. El paisaje entra en la composición.",
+      "long": "Hacia 1690, el Mirabellgarten se reorganizó siguiendo un diseño barroco de Johann Bernhard Fischer von Erlach. Busca la diferencia entre mirar un parterre por sí solo y prolongar su eje hasta el perfil de la ciudad.",
+      "sourceIds": [
+        "mirabell"
+      ],
+      "placeIds": [
+        "mirabell"
+      ],
+      "collectionIds": [
+        "miradas",
+        "ocho"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "pegaso",
+      "title": "Un caballo que cambió de casa",
+      "topic": "Curiosidades",
+      "period": "Siglo XVII",
+      "year": 1661,
+      "kind": "history",
+      "short": "El Pegaso de la fuente pequeña se hizo para Kapitelplatz, al otro lado del río.",
+      "long": "Caspar Gras hizo la figura en 1661 para un estanque de caballos situado en esa plaza. Pasó por varios lugares antes de llegar al jardín en 1913. La historia de la pieza permite leer Mirabell como una colección de objetos trasladados.",
+      "sourceIds": [
+        "mirabell"
+      ],
+      "placeIds": [
+        "mirabell"
+      ],
+      "collectionIds": [
+        "miradas",
+        "ocho",
+        "agua"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "musica",
+      "title": "Música en el palacio",
+      "topic": "Cultura",
+      "period": "Siglo XVIII",
+      "year": null,
+      "kind": "history",
+      "short": "Los dos hermanos Mozart tocaron en la sala de mármol del palacio junto con su padre.",
+      "long": "Wolfgang y Nannerl pertenecían a una familia de músicos. Piensa en lo diferente que debía de ser escuchar un concierto en aquella sala y en una plaza abierta. Este relato no supone acceso al interior.",
+      "sourceIds": [
+        "mirabell"
+      ],
+      "placeIds": [
+        "mirabell"
+      ],
+      "collectionIds": [
+        "miradas",
+        "ocho"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-26",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "fuente",
+      "title": "Un teatro de agua",
+      "topic": "Arquitectura",
+      "period": "Barroco",
+      "year": null,
+      "kind": "history",
+      "short": "Cuatro caballos marinos echan agua entre las rocas de la base del Residenzbrunnen. Más arriba, la escala cambia.",
+      "long": "Unas figuras humanas sostienen la primera taza, tres delfines la segunda y un tritón remata el conjunto. Prueba a seguir el movimiento de abajo arriba y luego a la inversa. La encargó el arzobispo Guidobald Thun y se hizo entre 1656 y 1661. La autoría de Tommaso di Garona es probable, no segura.",
+      "sourceIds": [
+        "residenz",
+        "garona"
+      ],
+      "placeIds": [
+        "residenz"
+      ],
+      "collectionIds": [
+        "miradas",
+        "plazas",
+        "ocho",
+        "agua"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "derribo",
+      "title": "El precio de una plaza",
+      "topic": "Historia",
+      "period": "Transformación urbana",
+      "year": 1590,
+      "kind": "history",
+      "short": "Para abrir este espacio se derribaron 55 edificios medievales, según la oficina de turismo.",
+      "long": "El arzobispo Wolf Dietrich von Raitenau impulsó la operación hacia 1590 y también desapareció el cementerio de la catedral. Imagina las fachadas y pasajes que podrían haber ocupado el vacío. La amplitud actual también cuenta una historia de decisiones políticas sobre el espacio urbano.",
+      "sourceIds": [
+        "residenz",
+        "plaza-wiki"
+      ],
+      "placeIds": [
+        "residenz"
+      ],
+      "collectionIds": [
+        "miradas",
+        "plazas",
+        "ocho"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "mosaico",
+      "title": "Mozart tuvo que esperar",
+      "topic": "Historia",
+      "period": "Siglo XIX",
+      "year": 1842,
+      "kind": "history",
+      "short": "La estatua se inauguró en 1842, un año después de lo previsto. Bajo la plaza había aparecido un mosaico romano.",
+      "long": "La recuperación del mosaico alteró los planes del homenaje. Los hijos de Mozart asistieron a la inauguración del monumento de Ludwig Schwanthaler el 4 de septiembre.",
+      "sourceIds": [
+        "mozart"
+      ],
+      "placeIds": [
+        "mozart"
+      ],
+      "collectionIds": [
+        "miradas",
+        "plazas",
+        "ocho"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-26",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "romano",
+      "title": "Dos épocas a la vez",
+      "topic": "Curiosidades",
+      "period": "Época romana",
+      "year": null,
+      "kind": "observation",
+      "short": "La oficina de turismo describe una copia del mosaico al pie de la estatua.",
+      "long": "Piensa qué capa se ve antes al mirar la plaza y cuál apareció primero en el tiempo. La visibilidad actual de la reproducción no se ha comprobado en campo.",
+      "sourceIds": [
+        "mozart"
+      ],
+      "placeIds": [
+        "mozart"
+      ],
+      "collectionIds": [
+        "miradas",
+        "plazas",
+        "ocho"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "toro",
+      "title": "El toro de muchos colores",
+      "topic": "Leyendas",
+      "period": "Tradición oral",
+      "year": null,
+      "kind": "legend",
+      "short": "LEYENDA. Durante un asedio, los defensores de Salzburgo habrían pintado cada noche de otro color a su último toro.",
+      "long": "La tradición dice que lo paseaban por la muralla a la vista del enemigo, un día manchado, otro blanco y otro negro. Los sitiadores creyeron que sobraba comida y se marcharon. Por eso a los salzburgueses se les llama Stierwascher, lavadores de toros. No está ligada a Mirabell: se cuenta aquí por la vista hacia la fortaleza.",
+      "sourceIds": [
+        "toro"
+      ],
+      "placeIds": [
+        "mirabell",
+        "hohensalzburg"
+      ],
+      "collectionIds": [
+        "miradas",
+        "ocho"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "ciudad",
+      "title": "La mirada viaja lejos",
+      "topic": "Cultura",
+      "period": "Panorama",
+      "year": null,
+      "kind": "observation",
+      "short": "Desde la geometría de un jardín hasta el pedestal de una estatua, la ciudad invita a cambiar de escala.",
+      "long": "Las paradas de este paseo proponen mirar el horizonte, una fuente y el suelo de una plaza. No necesitas entrar en un edificio para empezar a comparar esas perspectivas.",
+      "sourceIds": [
+        "mirabell",
+        "residenz",
+        "mozart"
+      ],
+      "placeIds": [],
+      "collectionIds": [
+        "miradas",
+        "plazas",
+        "ocho"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "tercer-piso",
+      "title": "El hijo de los inquilinos",
+      "topic": "Historia",
+      "period": "Siglo XVIII",
+      "year": 1756,
+      "kind": "history",
+      "short": "Colócate ante el número 9 de Getreidegasse y sube la vista por la fachada amarilla hasta el tercer piso. Wolfgang Amadeus Mozart nació en esa casa el 27 de enero de 1756.",
+      "long": "Sus padres no eran los dueños. Leopold, músico de la corte, había alquilado la vivienda en 1747 al comerciante Lorenz Hagenauer, y la familia tardó 26 años en marcharse. De ahí el otro nombre del edificio, Hagenauerhaus. Antes del genio hubo un niño que vivía de alquiler en una calle de tiendas.",
+      "sourceIds": [
+        "natal",
+        "natal-turismo",
+        "natal-wiki"
+      ],
+      "placeIds": [
+        "geburtshaus"
+      ],
+      "collectionIds": [
+        "ocho"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "casero",
+      "title": "Un negocio con apellido ilustre",
+      "topic": "Vida cotidiana",
+      "period": "Siglo XIX",
+      "year": null,
+      "kind": "history",
+      "short": "Baja ahora los ojos hasta la planta de calle. Esta casa también tiene biografía de comercio, y es más larga que la de los Mozart.",
+      "long": "Los Hagenauer vendían especias y ultramarinos, y Lorenz fue casero y amigo de la familia. El almacén siguió pasando de unas manos a otras. En 1885 lo compraron dos apoderados del negocio, con un nombre muy oportuno, Zum Mozart. El museo había abierto en 1880, pero la Fundación Mozarteum no fue dueña del edificio hasta 1917. Durante décadas, tienda y peregrinación compartieron portal.",
+      "sourceIds": [
+        "natal-wiki",
+        "natal-turismo"
+      ],
+      "placeIds": [
+        "geburtshaus"
+      ],
+      "collectionIds": [
+        "ocho"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "clavicordio",
+      "title": "La nota escondida en el teclado",
+      "topic": "Cultura",
+      "period": "Siglo XVIII",
+      "year": null,
+      "kind": "history",
+      "short": "El objeto más íntimo del museo apenas haría ruido en esta calle. Es un clavicordio, un teclado de voz tan delicada que servía para tocar en privado.",
+      "long": "Dentro guarda un escrito de Constanze, la viuda. Afirma que Mozart compuso en él La flauta mágica, La clemenza di Tito y el Réquiem, y confiesa que lo quiere el doble por lo mucho que lo quiso él. Léelo como testimonio de una esposa, no como peritaje. Está en el interior, con entrada. Desde la calle basta con imaginar lo poco que se oiría.",
+      "sourceIds": [
+        "natal",
+        "natal-turismo"
+      ],
+      "placeIds": [
+        "geburtshaus"
+      ],
+      "collectionIds": [
+        "ocho"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "tres-fechas",
+      "title": "Tres años en una reja",
+      "topic": "Historia",
+      "period": "Barroco",
+      "year": 1628,
+      "kind": "history",
+      "short": "Antes de cruzar la entrada del Salzburger Dom, la catedral, busca tres fechas en las rejas: 774, 1628 y 1959. Son sus tres consagraciones.",
+      "long": "La primera recuerda el templo del obispo Virgilio. La segunda, el edificio que tienes delante, diseñado por Santino Solari después de que un incendio destrozara el anterior en 1598. La tercera es casi de ayer: en 1944 una bomba aérea dañó la cúpula y parte de la zona del altar, y hubo que esperar quince años para celebrar el regreso. La fachada parece hecha de una vez. Las rejas cuentan lo contrario.",
+      "sourceIds": [
+        "catedral"
+      ],
+      "placeIds": [
+        "catedral"
+      ],
+      "collectionIds": [
+        "ocho"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "cuatro-pistas",
+      "title": "Mira lo que llevan en las manos",
+      "topic": "Arquitectura",
+      "period": "Barroco",
+      "year": null,
+      "kind": "history",
+      "short": "Cuatro figuras enormes vigilan la fachada de mármol de Untersberg. No hace falta saber sus nombres: cada una lleva una pista.",
+      "long": "Las llaves señalan a Pedro y la espada a Pablo. Los otros dos son santos de la casa. Ruperto carga un barril de sal, el producto unido al nombre de la ciudad, y Virgilio sostiene una iglesia en miniatura. Sigue subiendo hasta el frontón. Allí hay dos escudos, el de Markus Sittikus, que impulsó la obra, y el de Paris Lodron, que la consagró. Es una firma doble, en piedra y a la vista de todos.",
+      "sourceIds": [
+        "catedral"
+      ],
+      "placeIds": [
+        "catedral"
+      ],
+      "collectionIds": [
+        "ocho"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "garabatos",
+      "title": "Pintadas de hace casi cuatro siglos",
+      "topic": "Vida cotidiana",
+      "period": "Siglo XVII",
+      "year": null,
+      "kind": "observation",
+      "short": "La gente ya escribía en las paredes. Acércate al mármol de la entrada y busca garabatos: la oficina de turismo les calcula unos 370 años.",
+      "long": "Dentro, otra huella de uso corriente. La pila bautismal de bronce es de 1311 y descansa sobre leones todavía más viejos, de hacia 1200. En ella recibieron el agua Mozart y Joseph Mohr, autor de la letra de Noche de paz. La pila sobrevivió a la catedral para la que se hizo. Los garabatos se ven mejor con luz de lado. No los toques ni añadas el tuyo.",
+      "sourceIds": [
+        "catedral"
+      ],
+      "placeIds": [
+        "catedral"
+      ],
+      "collectionIds": [
+        "ocho"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "rampa",
+      "title": "La fuente a la que se entraba a caballo",
+      "topic": "Arquitectura",
+      "period": "Barroco",
+      "year": 1732,
+      "kind": "history",
+      "short": "¿Por qué una fuente necesita rampa? Porque en la Kapitelschwemme, al borde de Kapitelplatz, los visitantes eran caballos y tenían que meterse en el agua.",
+      "long": "Ponte alineado con la bajada. Todo conduce a Neptuno, que espera al fondo con tridente y corona, subido a un caballo marino que lanza agua. Franz Anton Danreiter trazó el conjunto en 1732 mirando a las fuentes de Roma, y Josef Anton Pfaffinger esculpió la figura. Sobre el nicho, la inscripción guarda un acertijo: es un cronograma, un texto cuyas letras suman una fecha.",
+      "sourceIds": [
+        "kapitel"
+      ],
+      "placeIds": [
+        "kapitelplatz"
+      ],
+      "collectionIds": [
+        "ocho",
+        "agua"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "rueda",
+      "title": "El río que atraviesa la roca",
+      "topic": "Vida cotidiana",
+      "period": "Edad Media",
+      "year": 1143,
+      "kind": "history",
+      "short": "Junto a la panadería del monasterio, la Stiftsbäckerei, gira una rueda de molino. El agua que la mueve llega por dentro de la montaña.",
+      "long": "Entre 1137 y 1143 el cabildo de la catedral y la abadía de San Pedro hicieron perforar un túnel de casi 400 metros bajo el Mönchsberg para traerla. El canal, el Almkanal, dio de beber, apagó incendios y movió molinos. De 1892 a 1959 impulsó también el funicular de la fortaleza. Hoy ayuda a refrigerar edificios como el Festspielhaus. La rueda es una reconstrucción. El oficio de la puerta de al lado, no.",
+      "sourceIds": [
+        "almkanal",
+        "panaderia"
+      ],
+      "placeIds": [
+        "kapitelplatz"
+      ],
+      "collectionIds": [
+        "ocho",
+        "agua"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "ausente",
+      "title": "Aquí falta un caballo",
+      "topic": "Curiosidades",
+      "period": "Siglo XVII",
+      "year": 1661,
+      "kind": "history",
+      "short": "El Pegaso de Mirabell nació para esta plaza. Caspar Gras lo hizo en 1661 para el estanque de caballos que hubo aquí antes del actual.",
+      "long": "Después cambió de sitio varias veces, hasta que en 1913 acabó en el jardín, al otro lado del río. El estanque medieval estaba en el centro de la plaza y la fuente de 1732 quedó más apartada. Mira ese centro despejado. Hoy suele llevarse la atención Sphaera, la obra contemporánea de Stephan Balkenhol. Las ciudades también mueven sus muebles.",
+      "sourceIds": [
+        "mirabell",
+        "mirabell-wiki",
+        "kapitel"
+      ],
+      "placeIds": [
+        "kapitelplatz"
+      ],
+      "collectionIds": [
+        "ocho",
+        "agua"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "katakomben",
+      "title": "Catacumbas que no lo son",
+      "topic": "Historia",
+      "period": "Época romana",
+      "year": null,
+      "kind": "history",
+      "short": "Desde el Petersfriedhof, el cementerio de San Pedro, mira hacia la pared de roca. Las cavidades talladas en ella se llaman Katakomben, y el nombre engaña.",
+      "long": "Lo más probable es que no se excavaran para enterrar a nadie, sino para que se reunieran cristianos al final de la época romana. También el cementerio se adelantó a sus vecinos: sus orígenes se sitúan en la Antigüedad tardía, y la primera iglesia de la abadía, levantada por el obispo Ruperto, es de 696. Aquí el monasterio llegó cuando el lugar ya tenía memoria.",
+      "sourceIds": [
+        "pedro"
+      ],
+      "placeIds": [
+        "san-pedro"
+      ],
+      "collectionIds": [
+        "ocho"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "regreso",
+      "title": "El cementerio que volvió a abrir",
+      "topic": "Vida cotidiana",
+      "period": "Siglo XX",
+      "year": 1930,
+      "kind": "history",
+      "short": "Entre cruces de hierro forjado es fácil creer que estás en un decorado antiguo. Fíjate en las fechas: aquí se sigue enterrando.",
+      "long": "Estuvo a punto de no ser así. Cuando Salzburgo estrenó su cementerio municipal en 1878, este cerró a nuevos entierros y empezó a peligrar. La abadía insistió hasta recuperar el permiso, vigente desde 1930. La lápida conservada más antigua es la del abad Dietmar, de 1288. Entre ella y las recientes caben más de siete siglos de vecinos. Baja la voz: para algunas personas esto es una visita familiar.",
+      "sourceIds": [
+        "petersfriedhof"
+      ],
+      "placeIds": [
+        "san-pedro"
+      ],
+      "collectionIds": [
+        "ocho"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "cosquillas",
+      "title": "Las cruces de los Stumpfögger",
+      "topic": "Leyendas",
+      "period": "Tradición oral",
+      "year": null,
+      "kind": "legend",
+      "short": "LEYENDA. Hay un grupo de cruces muy juntas que dio que hablar. Se contaba que el maestro cantero Sebastian Stumpfögger mataba a sus esposas a cosquillas.",
+      "long": "La murmuración nació de un dato visible: cinco mujeres casadas con él murieron tras matrimonios bastante cortos. La explicación que da hoy la oficina de turismo regional es menos novelesca y más triste. Muchas mujeres morían al dar a luz o poco después. Busca las cruces y lee el relato al revés: el rumor hizo un monstruo del viudo y dejó a ellas sin historia.",
+      "sourceIds": [
+        "petersfriedhof"
+      ],
+      "placeIds": [
+        "san-pedro"
+      ],
+      "collectionIds": [
+        "ocho"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "poder",
+      "title": "Construida para que la vieras",
+      "topic": "Historia",
+      "period": "Edad Media",
+      "year": 1077,
+      "kind": "history",
+      "short": "La Festung Hohensalzburg domina casi cualquier hueco entre tejados. Esa insistencia era parte del plan: además de defender, debía recordar quién mandaba.",
+      "long": "El arzobispo Gebhard empezó a fortificar la roca en 1077, en plena pelea entre el emperador Enrique IV y el papa Gregorio VII. Salzburgo había elegido al papa. Lo que ves ahora se debe sobre todo a Leonhard von Keutschach, que elevó torres y amplió la residencia hacia 1500. Los arzobispos, sin embargo, vivían casi siempre abajo, en la Residenz. La fortaleza trabajaba incluso vacía.",
+      "sourceIds": [
+        "festung",
+        "festung-turismo"
+      ],
+      "placeIds": [
+        "hohensalzburg"
+      ],
+      "collectionIds": [
+        "ocho"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "bramido",
+      "title": "El órgano que ordenaba dormir",
+      "topic": "Vida cotidiana",
+      "period": "Siglo XVI",
+      "year": 1502,
+      "kind": "history",
+      "short": "Este toro no muge: suena en fa mayor. El Salzburger Stier es un gran órgano mecánico que el arzobispo Keutschach encargó en 1502 para poner en hora a la ciudad.",
+      "long": "Sus más de 130 tubos despertaban a los vecinos de madrugada y les avisaban por la noche de que tocaba recogerse. El acorde recordaba a un bramido y el mote se quedó. Las fuentes oficiales anuncian que suena cada día poco después de las 7, las 11 y las 18, al acabar el carillón. No hace falta subir: escucha desde Domplatz o Residenzplatz.",
+      "sourceIds": [
+        "stier",
+        "festung"
+      ],
+      "placeIds": [
+        "hohensalzburg"
+      ],
+      "collectionIds": [
+        "ocho"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "nabo",
+      "title": "Un nabo en el escudo",
+      "topic": "Leyendas",
+      "period": "Tradición oral",
+      "year": null,
+      "kind": "legend",
+      "short": "LEYENDA. Busca un nabo esculpido en los muros. Es el emblema de Leonhard von Keutschach, y en la fortaleza se pueden encontrar hasta 58.",
+      "long": "Cuentan que de niño era mal estudiante y peor sobrino. Un día contestó con descaro a su tío, y este arrancó un nabo del campo y se lo lanzó con una advertencia: que no volviera sin haberse enmendado. El muchacho se aplicó, llegó a arzobispo y se quedó con el proyectil como blasón. La historia es tradición. Los escudos sí se pueden contar.",
+      "sourceIds": [
+        "nabo"
+      ],
+      "placeIds": [
+        "hohensalzburg"
+      ],
+      "collectionIds": [
+        "ocho"
+      ],
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    }
+  ],
+  "sources": [
+    {
+      "id": "mirabell",
+      "title": "Tourismus Salzburg · Mirabell",
+      "url": "https://www.salzburg.info/en/sights/top10/mirabell-palace-gardens",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "residenz",
+      "title": "Tourismus Salzburg · Residenzplatz",
+      "url": "https://www.salzburg.info/en/sights/squares-streets/residenzplatz",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "mozart",
+      "title": "Tourismus Salzburg · Mozartplatz",
+      "url": "https://www.salzburg.info/en/sights/squares-streets/mozartplatz",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "toro",
+      "title": "Tourismus Salzburg · The Legend of the Bull Washers",
+      "url": "https://www.salzburg.info/en/magazin/art-culture/salzburger-bierfleisch-and-the-legend-of-the-bull-washers_a_445970",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "mirabell-wiki",
+      "title": "Salzburgwiki · Mirabellgarten (apoyo)",
+      "url": "https://wiki.sn.at/wiki/Mirabellgarten",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "garona",
+      "title": "Universität Innsbruck · Tommaso Garona",
+      "url": "https://www.uibk.ac.at/aia/garona_tommaso.html",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "plaza-wiki",
+      "title": "Salzburgwiki · Residenzplatz (apoyo)",
+      "url": "https://wiki.sn.at/wiki/Residenzplatz",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "natal",
+      "title": "Internationale Stiftung Mozarteum · Mozarts Geburtshaus",
+      "url": "https://mozarteum.at/en/mozart-museums/mozarts-birthplace",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "natal-turismo",
+      "title": "Tourismus Salzburg · Mozarts Geburtshaus",
+      "url": "https://www.salzburg.info/en/travel-info/infos/mozart-s-birthplace_az_13748",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "natal-wiki",
+      "title": "Salzburgwiki · Hagenauerhaus (apoyo)",
+      "url": "https://wiki.sn.at/wiki/Mozarts_Geburtshaus",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "catedral",
+      "title": "Tourismus Salzburg · Dom zu Salzburg",
+      "url": "https://www.salzburg.info/en/travel-info/infos/dom-zu-salzburg_az_9900",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "kapitel",
+      "title": "Tourismus Salzburg · Kapitelplatz y Kapitelschwemme",
+      "url": "https://www.salzburg.info/en/sights/squares-streets/kapitelplatz-kapitelschwemme",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "almkanal",
+      "title": "Tourismus Salzburg · Almkanal",
+      "url": "https://www.salzburg.info/de/reiseinfos/salzburg-a-z/almkanal_az_7149",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "panaderia",
+      "title": "Tourismus Salzburg · Stiftsbäckerei St. Peter",
+      "url": "https://www.salzburg.info/de/reiseinfos/salzburg-a-z/stiftsbaeckerei-st.peter_az_6974",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "pedro",
+      "title": "Tourismus Salzburg · Stift St. Peter",
+      "url": "https://www.salzburg.info/de/reiseinfos/salzburg-a-z/stift-st.peter-erzabtei-salzburg_az_14358",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "petersfriedhof",
+      "title": "SalzburgerLand Tourismus · Petersfriedhof",
+      "url": "https://www.salzburgerland.com/de/magazin/allerheiligen-friedhofsgang-der-petersfriedhof-salzburg/",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "festung",
+      "title": "Festung Hohensalzburg · Historia",
+      "url": "https://www.festung-hohensalzburg.at/en/the-fortress/history-at-the-fortress",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "festung-turismo",
+      "title": "Tourismus Salzburg · Festung Hohensalzburg",
+      "url": "https://www.salzburg.info/en/travel-info/infos/festung-hohensalzburg_az_7955",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "stier",
+      "title": "Tourismus Salzburg · Salzburger Stier",
+      "url": "https://www.salzburg.info/de/reiseinfos/salzburg-a-z/salzburger-stier_az_5744",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "nabo",
+      "title": "Tourismus Salzburg · Von göttlichen Gnaden",
+      "url": "https://www.salzburg.info/de/magazin/kunst-kultur/von-goettlichen-gnaden-salzburgs-fuersten-und-erzbischoefe_a_24506668",
+      "date": "2026-12-27"
+    }
+  ]
+}

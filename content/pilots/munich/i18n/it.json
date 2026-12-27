@@ -1,0 +1,18 @@
+{
+ "locale": "it",
+ "by": "IA, sin revisar por una persona nativa",
+ "strings": {
+  "city.name": {
+   "t": "Monaco di Baviera",
+   "o": "4ad895a2"
+  },
+  "city.description": {
+   "t": "Da una cappella nascosta al giardino dei duchi",
+   "o": "3c80c8cb"
+  },
+  "city.country": {
+   "t": "Germania",
+   "o": "7630decd"
+  }
+ }
+}

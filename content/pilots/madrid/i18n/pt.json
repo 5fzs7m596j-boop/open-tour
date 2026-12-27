@@ -1,0 +1,18 @@
+{
+ "locale": "pt",
+ "by": "IA, sin revisar por una persona nativa",
+ "strings": {
+  "city.name": {
+   "t": "Madrid",
+   "o": "e9c722cb"
+  },
+  "city.description": {
+   "t": "Da Puerta de Alcalá a um templo do Nilo",
+   "o": "dff06491"
+  },
+  "city.country": {
+   "t": "Espanha",
+   "o": "f85c9fe3"
+  }
+ }
+}

@@ -1,0 +1,592 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "2.0"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "locale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "destinations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,62}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "enum": [
+              "city",
+              "region",
+              "district",
+              "country"
+            ]
+          },
+          "parentId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]{0,62}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "type",
+          "parentId"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "places": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,62}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "point": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  }
+                ]
+              }
+            ]
+          },
+          "diagram": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "type": "number",
+                "maximum": 1000,
+                "minimum": -1000
+              },
+              {
+                "type": "number",
+                "maximum": 900,
+                "minimum": -900
+              }
+            ]
+          },
+          "destinationIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]{0,62}$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "dwellMin": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "primaryContextId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,62}$"
+          },
+          "geo": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "link",
+              "credit",
+              "license",
+              "reference",
+              "raw",
+              "checked"
+            ],
+            "properties": {
+              "link": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^https://[a-z0-9.-]+/"
+              },
+              "credit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "license": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reference": {
+                "type": "string",
+                "minLength": 1
+              },
+              "raw": {
+                "type": "string",
+                "minLength": 1
+              },
+              "checked": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          },
+          "access": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "note",
+              "sourceId",
+              "checked"
+            ],
+            "properties": {
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "sourceId": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,62}$"
+              },
+              "checked": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          },
+          "field": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "on",
+              "by",
+              "point",
+              "accuracy"
+            ],
+            "properties": {
+              "on": {
+                "type": "string",
+                "format": "date"
+              },
+              "by": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "point": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  }
+                ]
+              },
+              "accuracy": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "point",
+          "diagram",
+          "destinationIds",
+          "dwellMin",
+          "primaryContextId"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,62}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^https://[a-z0-9.-]+/"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "date"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "collections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,62}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "placeIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]{0,62}$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "destinationIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]{0,62}$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "focus": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "tip",
+          "placeIds",
+          "destinationIds"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "contexts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,62}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "topic": {
+            "type": "string",
+            "minLength": 1
+          },
+          "period": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "fiction",
+              "history",
+              "legend",
+              "observation"
+            ]
+          },
+          "locale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "review",
+              "approved",
+              "withdrawn"
+            ]
+          },
+          "short": {
+            "type": "string",
+            "minLength": 1
+          },
+          "long": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]{0,62}$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "updatedOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "verifiedOn": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1
+          },
+          "placeIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]{0,62}$"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "collectionIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]{0,62}$"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "destinationIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]{0,62}$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "year": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "review": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "on",
+              "by",
+              "rights"
+            ],
+            "properties": {
+              "on": {
+                "type": "string",
+                "format": "date"
+              },
+              "by": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "rights": {
+                "enum": [
+                  "cleared"
+                ]
+              }
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "topic",
+          "period",
+          "kind",
+          "locale",
+          "status",
+          "short",
+          "long",
+          "sourceIds",
+          "updatedOn",
+          "verifiedOn",
+          "license",
+          "placeIds",
+          "collectionIds",
+          "destinationIds"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "legs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to",
+          "minutes",
+          "steps",
+          "stepFree",
+          "crossing",
+          "directions",
+          "checkedOn",
+          "by"
+        ],
+        "properties": {
+          "from": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,62}$"
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,62}$"
+          },
+          "minutes": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 180
+          },
+          "steps": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000
+          },
+          "stepFree": {
+            "enum": [
+              "yes",
+              "no",
+              "unsure"
+            ]
+          },
+          "crossing": {
+            "enum": [
+              "yes",
+              "no",
+              "unsure"
+            ]
+          },
+          "directions": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1500
+          },
+          "alternative": {
+            "type": "string",
+            "maxLength": 1500
+          },
+          "checkedOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "by": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "revision",
+    "locale",
+    "destinations",
+    "places",
+    "sources",
+    "collections",
+    "contexts"
+  ]
+}

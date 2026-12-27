@@ -1,8 +1,114 @@
 # Open Tour
 
-Paseos autoguiados con mapa y relatos con fuente (v0.6).
+Paseos a pie gratuitos por ciudades, con historias, leyendas y sus fuentes. Se abren en el móvil. Hoy: Segovia, Salzburgo, Madrid y Múnich. La web está en español, inglés, francés, alemán, italiano y portugués.
 
-- Demo: https://5fzs7m596j-boop.github.io/open-tour/
-- Hoja de campo: https://5fzs7m596j-boop.github.io/open-tour/field/
+La aplicación corre en **Cloudflare Workers** con **Static Assets** y **D1**. El contenido editorial (ciudades, lugares, tours, relatos, traducciones, fuentes, fotos y el buzón) vive en D1. No hace falta un pull request para corregir un texto: se edita en `/admin`.
 
-Prototipo en pruebas. Los textos y las posiciones son borradores aproximados; no usar como guía de marcha.
+El paseo preparado, el mapa, las visitas de la sesión y la lista local **Quiero ir** funcionan sin registro. Quien quiera personalizar o sincronizar un itinerario puede crear una cuenta.
+
+## Verlo en local
+
+Hace falta Node 22.
+
+```sh
+npm install
+cp .dev.vars.example .dev.vars
+# Edita .dev.vars y pon claves de prueba de 16 caracteres o más
+npm run build
+npx wrangler d1 migrations apply open-tour --local
+npm run seed:generate
+npx wrangler d1 execute open-tour --local --file seed/seed.sql
+npx wrangler dev --local --port 8787
+```
+
+Abre http://127.0.0.1:8787
+
+`.dev.vars` no se sube al repositorio. En local, Wrangler lee de ahí `OT_ADMIN_TOKEN`, `OT_SESSION_SECRET` y `OT_MODERAR`.
+
+## Publicar en una cuenta personal de Cloudflare
+
+1. Entra en Wrangler:
+
+```sh
+npx wrangler login
+```
+
+2. Crea la base D1 y copia el `database_id` que devuelve el comando:
+
+```sh
+npx wrangler d1 create open-tour
+```
+
+3. Pega ese identificador en `wrangler.jsonc`, en `d1_databases[0].database_id`. El valor actual es solo un marcador para el desarrollo local.
+
+4. Aplica el esquema y el seed inicial (4 ciudades, 6 idiomas y créditos de fotos de Múnich):
+
+```sh
+npx wrangler d1 migrations apply open-tour --remote
+npm run seed:generate
+npx wrangler d1 execute open-tour --remote --file seed/seed.sql
+```
+
+Reimportar el seed solo es seguro antes de editar en D1. Después, D1 es la fuente de verdad. Copia de seguridad: `npx wrangler d1 export open-tour --remote --output respaldo.sql`.
+
+5. Fija los secretos (Wrangler los pide por teclado; no los pongas en el código):
+
+```sh
+npx wrangler secret put OT_ADMIN_TOKEN
+npx wrangler secret put OT_SESSION_SECRET
+npx wrangler secret put OT_MODERAR
+```
+
+`OT_ADMIN_TOKEN` abre `/admin`. `OT_MODERAR` abre `/moderar/`. `OT_SESSION_SECRET` firma las cookies de sesión.
+
+6. Marca y contacto, sin tocar código. En `wrangler.jsonc`, `vars`, o en el panel del Worker:
+
+| Variable | Uso |
+|---|---|
+| `OT_BRAND_NAME` | Nombre visible. Por defecto `Open Tour`. |
+| `OT_NAME` | Responsable, en privacidad y pies de página. |
+| `OT_MAIL` | Correo de contacto. |
+| `OT_SITE` | Dominio definitivo, con `https://` y sin barra final. Si está vacío, la web envía `X-Robots-Tag: noindex`. |
+| `OT_BETA_INVITE_ONLY` | `true` exige invitación y deja abierta la lista de espera. `false` permite crear cuenta con correo y contraseña. |
+
+7. Despliega:
+
+```sh
+npm run build
+npx wrangler deploy
+```
+
+La capa gratuita de Workers y D1 basta para empezar. No hace falta KV: el buzón también está en D1.
+
+## Uso público
+
+- `/` elige ciudad y paseo.
+- El mapa carga calles de OpenStreetMap solo si la persona lo acepta, y solo bajo HTTP local o HTTPS.
+- Las visitas se marcan en la pestaña. **Quiero ir** se guarda en el navegador por identificador estable (`segovia:azoguejo`) y no se mezcla con lo ya visto.
+- `/moderar/` revisa historias y traducciones enviadas por cualquiera.
+- `/admin` crea, edita, publica, archiva y consulta el historial.
+
+## API
+
+Lectura pública, cacheable, solo contenido `published`:
+
+- `GET /api/v1/cities`
+- `GET /api/v1/cities/:slug`
+- `GET /api/v1/tours/:id`
+- `GET /api/v1/export/:city`
+
+Cuentas: `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `POST /api/v1/auth/logout`, `GET /api/v1/auth/session`, `GET|POST /api/v1/me/tours`, `GET|PUT /api/v1/me/favorites`, `POST /api/v1/beta/waitlist`.
+
+Administración, con `Authorization: Bearer` y `OT_ADMIN_TOKEN`: `/api/v1/admin/*`.
+
+## Comprobar
+
+```sh
+npm test
+```
+
+Las pruebas cubren el hash de contraseñas, el esquema y el seed de las 4 ciudades, la API pública, las cuentas, los tours personales, `/admin` y el buzón.
+
+## Derechos
+
+Código, textos e ilustraciones: todos los derechos reservados mientras no se añada una licencia. Leaflet 1.9.4 conserva la suya. Las fotografías de Múnich son de Wikimedia Commons; autor y licencia van en cada ficha. Las posiciones mantienen la de su fuente.

@@ -1,0 +1,18 @@
+{
+ "locale": "en",
+ "by": "IA, sin revisar por una persona nativa",
+ "strings": {
+  "city.name": {
+   "t": "Salzburg",
+   "o": "9382071b"
+  },
+  "city.description": {
+   "t": "From the Mirabell gardens to the fortress",
+   "o": "8561876a"
+  },
+  "city.country": {
+   "t": "Austria",
+   "o": "c9cab023"
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "locale": "de",
+ "by": "IA, sin revisar por una persona nativa",
+ "strings": {
+  "city.name": {
+   "t": "München",
+   "o": "4ad895a2"
+  },
+  "city.description": {
+   "t": "Von einer versteckten Kapelle zum Garten der Herzöge",
+   "o": "3c80c8cb"
+  },
+  "city.country": {
+   "t": "Deutschland",
+   "o": "7630decd"
+  }
+ }
+}

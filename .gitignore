@@ -1,0 +1,16 @@
+/publico/
+/demo/
+/field/
+/evidence/
+/public/
+__pycache__/
+.venv/
+node_modules/
+.wrangler/
+/interno/
+.env*
+.dev.vars
+*.pem
+*.key
+*.log
+*.zip

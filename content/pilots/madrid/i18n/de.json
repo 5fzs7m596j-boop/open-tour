@@ -1,0 +1,18 @@
+{
+ "locale": "de",
+ "by": "IA, sin revisar por una persona nativa",
+ "strings": {
+  "city.name": {
+   "t": "Madrid",
+   "o": "e9c722cb"
+  },
+  "city.description": {
+   "t": "Von der Puerta de Alcalá zu einem Tempel vom Nil",
+   "o": "dff06491"
+  },
+  "city.country": {
+   "t": "Spanien",
+   "o": "f85c9fe3"
+  }
+ }
+}

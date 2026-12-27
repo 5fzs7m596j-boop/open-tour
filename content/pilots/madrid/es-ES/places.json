@@ -1,0 +1,232 @@
+{
+  "schemaVersion": "2.0",
+  "locale": "es-ES",
+  "revision": 1,
+  "destinations": [
+    {
+      "id": "country",
+      "name": "España",
+      "type": "country",
+      "parentId": null
+    },
+    {
+      "id": "region",
+      "name": "Comunidad de Madrid",
+      "type": "region",
+      "parentId": "country"
+    },
+    {
+      "id": "madrid",
+      "name": "Madrid",
+      "type": "city",
+      "parentId": "region"
+    }
+  ],
+  "places": [
+    {
+      "id": "alcala",
+      "name": "Puerta de Alcalá",
+      "dwellMin": 8,
+      "primaryContextId": "dos-caras",
+      "diagram": [
+        60,
+        110
+      ],
+      "point": [
+        -3.68872,
+        40.41995
+      ],
+      "geo": {
+        "link": "https://es.wikipedia.org/wiki/Puerta_de_Alcal%C3%A1",
+        "credit": "Open Tour · © OpenStreetMap contributors",
+        "license": "ODbL 1.0",
+        "reference": "Punto aproximado, contrastado con las calles peatonales de OpenStreetMap. No señala una entrada",
+        "raw": "40.41995 -3.68872",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "madrid"
+      ]
+    },
+    {
+      "id": "cibeles",
+      "name": "Fuente de Cibeles",
+      "dwellMin": 8,
+      "primaryContextId": "oso-dragon",
+      "diagram": [
+        180,
+        310
+      ],
+      "point": [
+        -3.69308,
+        40.41934
+      ],
+      "geo": {
+        "link": "https://es.wikipedia.org/wiki/Fuente_de_Cibeles",
+        "credit": "Open Tour · © OpenStreetMap contributors",
+        "license": "ODbL 1.0",
+        "reference": "Punto aproximado, contrastado con las calles peatonales de OpenStreetMap. No señala una entrada",
+        "raw": "40.41934 -3.69308",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "madrid"
+      ]
+    },
+    {
+      "id": "sol",
+      "name": "Puerta del Sol",
+      "dwellMin": 10,
+      "primaryContextId": "km-cero",
+      "diagram": [
+        300,
+        510
+      ],
+      "point": [
+        -3.70361,
+        40.41694
+      ],
+      "geo": {
+        "link": "https://es.wikipedia.org/wiki/Puerta_del_Sol",
+        "credit": "Open Tour · © OpenStreetMap contributors",
+        "license": "ODbL 1.0",
+        "reference": "Punto aproximado, contrastado con las calles peatonales de OpenStreetMap. No señala una entrada",
+        "raw": "40.41694 -3.70361",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "madrid"
+      ]
+    },
+    {
+      "id": "mayor",
+      "name": "Plaza Mayor",
+      "dwellMin": 12,
+      "primaryContextId": "caballo",
+      "diagram": [
+        420,
+        110
+      ],
+      "point": [
+        -3.70738,
+        40.41544
+      ],
+      "geo": {
+        "link": "https://es.wikipedia.org/wiki/Estatua_ecuestre_de_Felipe_III",
+        "credit": "Wikipedia · Estatua ecuestre de Felipe III",
+        "license": "CC BY-SA 4.0",
+        "reference": "Estatua del centro de la plaza",
+        "raw": "40.41544 -3.70738",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "madrid"
+      ]
+    },
+    {
+      "id": "villa",
+      "name": "Plaza de la Villa",
+      "dwellMin": 8,
+      "primaryContextId": "tres-siglos",
+      "diagram": [
+        540,
+        310
+      ],
+      "point": [
+        -3.71056,
+        40.41528
+      ],
+      "geo": {
+        "link": "https://es.wikipedia.org/wiki/Plaza_de_la_Villa",
+        "credit": "Open Tour · © OpenStreetMap contributors",
+        "license": "ODbL 1.0",
+        "reference": "Punto aproximado, contrastado con las calles peatonales de OpenStreetMap. No señala una entrada",
+        "raw": "40.41528 -3.71056",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "madrid"
+      ]
+    },
+    {
+      "id": "oriente",
+      "name": "Plaza de Oriente",
+      "dwellMin": 10,
+      "primaryContextId": "dos-patas",
+      "diagram": [
+        660,
+        510
+      ],
+      "point": [
+        -3.71222,
+        40.41806
+      ],
+      "geo": {
+        "link": "https://es.wikipedia.org/wiki/Plaza_de_Oriente",
+        "credit": "Wikipedia · Plaza de Oriente",
+        "license": "CC BY-SA 4.0",
+        "reference": "Punto de la plaza, redondeado al segundo de arco",
+        "raw": "40.41806 -3.71222",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "madrid"
+      ]
+    },
+    {
+      "id": "palacio",
+      "name": "Palacio Real",
+      "dwellMin": 12,
+      "primaryContextId": "nochebuena",
+      "diagram": [
+        780,
+        110
+      ],
+      "point": [
+        -3.71417,
+        40.4181
+      ],
+      "geo": {
+        "link": "https://es.wikipedia.org/wiki/Alcazar_de_Madrid",
+        "credit": "Wikipedia · Real Alcázar de Madrid",
+        "license": "CC BY-SA 4.0",
+        "reference": "Solar del antiguo Alcázar, que hoy ocupa el palacio. No señala la entrada",
+        "raw": "40.4181 -3.71417",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "madrid"
+      ]
+    },
+    {
+      "id": "debod",
+      "name": "Templo de Debod",
+      "dwellMin": 15,
+      "primaryContextId": "regalo",
+      "diagram": [
+        900,
+        310
+      ],
+      "point": [
+        -3.71777,
+        40.42404
+      ],
+      "geo": {
+        "link": "https://es.wikipedia.org/wiki/Templo_de_Debod",
+        "credit": "Open Tour · © OpenStreetMap contributors",
+        "license": "ODbL 1.0",
+        "reference": "Punto aproximado, contrastado con las calles peatonales de OpenStreetMap. No señala una entrada",
+        "raw": "40.42404 -3.71777",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "madrid"
+      ],
+      "access": {
+        "note": "Interior sin accesos adaptados. Entrada gratuita de martes a domingo. Mira el horario del día antes de ir: el aforo es limitado.",
+        "sourceId": "debod-ayto",
+        "checked": "2026-12-27"
+      }
+    }
+  ]
+}

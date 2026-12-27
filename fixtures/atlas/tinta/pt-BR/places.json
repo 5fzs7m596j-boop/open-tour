@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "2.0",
+  "revision": 1,
+  "locale": "pt-BR",
+  "destinations": [
+    {
+      "id": "country",
+      "type": "country",
+      "parentId": null,
+      "name": "BR"
+    },
+    {
+      "id": "region",
+      "type": "region",
+      "parentId": "country",
+      "name": "Vale"
+    },
+    {
+      "id": "tinta",
+      "type": "city",
+      "parentId": "region",
+      "name": "Tinta"
+    }
+  ],
+  "places": [
+    {
+      "id": "arco",
+      "name": "Arco dos ventos",
+      "point": [
+        -46.9,
+        -23.9
+      ],
+      "diagram": [
+        300,
+        545
+      ],
+      "destinationIds": [
+        "tinta"
+      ],
+      "dwellMin": 4,
+      "primaryContextId": "c-arco"
+    },
+    {
+      "id": "reloj",
+      "name": "Relógio do sol",
+      "point": [
+        -46.8,
+        -23.8
+      ],
+      "diagram": [
+        525,
+        348
+      ],
+      "destinationIds": [
+        "tinta"
+      ],
+      "dwellMin": 5,
+      "primaryContextId": "c-reloj"
+    },
+    {
+      "id": "jardin",
+      "name": "Jardim das águas",
+      "point": [
+        -46.7,
+        -23.7
+      ],
+      "diagram": [
+        718,
+        513
+      ],
+      "destinationIds": [
+        "tinta"
+      ],
+      "dwellMin": 6,
+      "primaryContextId": "c-jardin"
+    }
+  ]
+}

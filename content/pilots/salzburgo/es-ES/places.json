@@ -1,0 +1,257 @@
+{
+  "schemaVersion": "2.0",
+  "locale": "es-ES",
+  "revision": 3,
+  "destinations": [
+    {
+      "id": "country",
+      "name": "Austria",
+      "type": "country",
+      "parentId": null
+    },
+    {
+      "id": "region",
+      "name": "Salzburg",
+      "type": "region",
+      "parentId": "country"
+    },
+    {
+      "id": "salzburgo",
+      "name": "Salzburgo",
+      "type": "city",
+      "parentId": "region"
+    }
+  ],
+  "places": [
+    {
+      "id": "mirabell",
+      "name": "Jardines de Mirabell",
+      "dwellMin": 12,
+      "primaryContextId": "eje",
+      "diagram": [
+        200,
+        160
+      ],
+      "point": [
+        13.042611,
+        47.804111
+      ],
+      "geo": {
+        "link": "https://www.wikidata.org/wiki/Q250852",
+        "credit": "Wikidata · Q250852 · P625",
+        "license": "CC0",
+        "reference": "Punto de jardín, sin validar entrada",
+        "raw": "47 48 14.8 13 2 33.4",
+        "checked": "2026-12-26"
+      },
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "access": {
+        "note": "Jardín abierto desde las 6:00 aprox. hasta el anochecer, con cierres parciales en invierno.",
+        "sourceId": "mirabell",
+        "checked": "2026-12-26"
+      }
+    },
+    {
+      "id": "residenz",
+      "name": "Residenzplatz",
+      "dwellMin": 8,
+      "primaryContextId": "fuente",
+      "diagram": [
+        490,
+        680
+      ],
+      "point": [
+        13.046389,
+        47.798389
+      ],
+      "geo": {
+        "link": "https://www.wikidata.org/wiki/Q875360",
+        "credit": "Wikidata · Q875360 · P625",
+        "license": "CC0",
+        "reference": "Referencia de plaza",
+        "raw": "47 47 54.2 13 2 47.0",
+        "checked": "2026-12-26"
+      },
+      "destinationIds": [
+        "salzburgo"
+      ]
+    },
+    {
+      "id": "mozart",
+      "name": "Mozartplatz",
+      "dwellMin": 6,
+      "primaryContextId": "mosaico",
+      "diagram": [
+        805,
+        565
+      ],
+      "point": [
+        13.0475,
+        47.798889
+      ],
+      "geo": {
+        "link": "https://www.wikidata.org/wiki/Q1951321",
+        "credit": "Wikidata · Q1951321 · P625",
+        "license": "CC0",
+        "reference": "Punto de plaza, no puerta ni estatua",
+        "raw": "47 47 56 13 2 51",
+        "checked": "2026-12-26"
+      },
+      "destinationIds": [
+        "salzburgo"
+      ]
+    },
+    {
+      "id": "geburtshaus",
+      "name": "Casa natal de Mozart",
+      "dwellMin": 8,
+      "primaryContextId": "tercer-piso",
+      "diagram": [
+        350,
+        433
+      ],
+      "point": [
+        13.043333,
+        47.8
+      ],
+      "geo": {
+        "link": "https://www.wikidata.org/wiki/Q3327039",
+        "credit": "Wikidata · Q3327039 · P625",
+        "license": "CC0",
+        "reference": "Edificio, sin validar puerta",
+        "raw": "47 48 0.0 13 2 36.0",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "access": {
+        "note": "Museo no accesible en silla de ruedas. La fachada se ve desde la calle.",
+        "sourceId": "natal",
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "catedral",
+      "name": "Catedral de Salzburgo",
+      "dwellMin": 12,
+      "primaryContextId": "tres-fechas",
+      "diagram": [
+        675,
+        587
+      ],
+      "point": [
+        13.046944,
+        47.797778
+      ],
+      "geo": {
+        "link": "https://www.wikidata.org/wiki/Q258908",
+        "credit": "Wikidata · Q258908 · P625",
+        "license": "CC0",
+        "reference": "Edificio, no fachada ni entrada",
+        "raw": "47 47 52.0 13 2 49.0",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "access": {
+        "note": "Acceso sin barreras, salvo la cripta. Hay bucle de inducción.",
+        "sourceId": "catedral",
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "kapitelplatz",
+      "name": "Kapitelplatz",
+      "dwellMin": 8,
+      "primaryContextId": "rampa",
+      "diagram": [
+        671,
+        627
+      ],
+      "point": [
+        13.0469,
+        47.7972
+      ],
+      "geo": {
+        "link": "https://www.wikidata.org/wiki/Q110312363",
+        "credit": "Wikidata · Q110312363 · P625",
+        "license": "CC0",
+        "reference": "Punto de plaza, no fuente. Cuatro decimales",
+        "raw": "47 47 49.9 13 2 48.8",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "access": {
+        "note": "Plaza abierta. Pavimento y desniveles sin confirmar.",
+        "sourceId": "kapitel",
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "san-pedro",
+      "name": "San Pedro y su cementerio",
+      "dwellMin": 15,
+      "primaryContextId": "katakomben",
+      "diagram": [
+        550,
+        664
+      ],
+      "point": [
+        13.045556,
+        47.796667
+      ],
+      "geo": {
+        "link": "https://www.wikidata.org/wiki/Q873904",
+        "credit": "Wikidata · Q873904 · P625",
+        "license": "CC0",
+        "reference": "Cementerio, sin validar entrada",
+        "raw": "47 47 48.0 13 2 44.0",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "access": {
+        "note": "Cementerio sin escalones por el patio de San Pedro. Iglesia accesible a la izquierda de la entrada, con Euro-Key. Catacumbas no accesibles.",
+        "sourceId": "pedro",
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "hohensalzburg",
+      "name": "Fortaleza de Hohensalzburg",
+      "dwellMin": 60,
+      "primaryContextId": "poder",
+      "diagram": [
+        707,
+        780
+      ],
+      "point": [
+        13.0473,
+        47.795
+      ],
+      "geo": {
+        "link": "https://www.wikidata.org/wiki/Q679292",
+        "credit": "Wikidata · Q679292 · P625",
+        "license": "CC0",
+        "reference": "Recinto, no entrada. Cuatro decimales",
+        "raw": "47 47 42.0 13 2 50.3",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "salzburgo"
+      ],
+      "access": {
+        "note": "Terraza y patio accesibles en funicular. Interiores no accesibles. Funicular cerrado del 11/01 al 14/03/2027.",
+        "sourceId": "festung-turismo",
+        "checked": "2026-12-27"
+      }
+    }
+  ]
+}

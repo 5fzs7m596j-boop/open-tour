@@ -1,0 +1,57 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Historias de la gente, en el idioma en que se escribieron",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "id",
+   "fecha",
+   "lugar",
+   "idioma",
+   "titulo",
+   "texto",
+   "fuente",
+   "firma"
+  ],
+  "properties": {
+   "id": {
+    "type": "string",
+    "pattern": "^[0-9]{14}-[0-9a-f]{8}$"
+   },
+   "fecha": {
+    "type": "string",
+    "format": "date"
+   },
+   "lugar": {
+    "type": "string",
+    "pattern": "^[a-z][a-z0-9-]{0,62}$"
+   },
+   "idioma": {
+    "type": "string",
+    "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+   },
+   "titulo": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 90
+   },
+   "texto": {
+    "type": "string",
+    "minLength": 10,
+    "maxLength": 1500
+   },
+   "fuente": {
+    "type": "string",
+    "pattern": "^(https://[^\\s\"<>]+)?$",
+    "maxLength": 400
+   },
+   "firma": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60
+   }
+  }
+ }
+}

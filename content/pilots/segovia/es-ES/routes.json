@@ -1,0 +1,50 @@
+{
+  "collections": [
+    {
+      "id": "agua",
+      "title": "El viaje del agua",
+      "focus": "Historia e ingeniería",
+      "tip": "Descubre qué ocurre cuando el acueducto desaparece bajo la ciudad.",
+      "placeIds": [
+        "azoguejo",
+        "postigo",
+        "mayor"
+      ],
+      "destinationIds": [
+        "segovia"
+      ]
+    },
+    {
+      "id": "huellas",
+      "title": "Huellas en la piedra",
+      "focus": "Arquitectura y leyenda",
+      "tip": "Dos paradas para mirar de cerca los sillares y separar técnica y tradición oral.",
+      "placeIds": [
+        "azoguejo",
+        "postigo"
+      ],
+      "destinationIds": [
+        "segovia"
+      ]
+    },
+    {
+      "id": "paseo-alcazar",
+      "title": "Del agua a la roca",
+      "focus": "Historia, arquitectura y leyenda",
+      "tip": "Ocho paradas de una punta a otra del casco, del Acueducto al Alcázar, sin volver atrás.",
+      "placeIds": [
+        "azoguejo",
+        "postigo",
+        "picos",
+        "san-martin",
+        "corpus",
+        "mayor",
+        "catedral",
+        "alcazar"
+      ],
+      "destinationIds": [
+        "segovia"
+      ]
+    }
+  ]
+}

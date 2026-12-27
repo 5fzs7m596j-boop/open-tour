@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "2.0",
+  "revision": 1,
+  "locale": "ja-JP",
+  "destinations": [
+    {
+      "id": "country",
+      "type": "country",
+      "parentId": null,
+      "name": "JP"
+    },
+    {
+      "id": "region",
+      "type": "region",
+      "parentId": "country",
+      "name": "星"
+    },
+    {
+      "id": "sora",
+      "type": "city",
+      "parentId": "region",
+      "name": "空野 · Sora"
+    }
+  ],
+  "places": [
+    {
+      "id": "arco",
+      "name": "紙の門",
+      "point": [
+        138.1,
+        35.1
+      ],
+      "diagram": [
+        300,
+        545
+      ],
+      "destinationIds": [
+        "sora"
+      ],
+      "dwellMin": 4,
+      "primaryContextId": "c-arco"
+    },
+    {
+      "id": "reloj",
+      "name": "星の時計",
+      "point": [
+        138.2,
+        35.2
+      ],
+      "diagram": [
+        525,
+        348
+      ],
+      "destinationIds": [
+        "sora"
+      ],
+      "dwellMin": 5,
+      "primaryContextId": "c-reloj"
+    },
+    {
+      "id": "jardin",
+      "name": "青の庭",
+      "point": [
+        138.3,
+        35.3
+      ],
+      "diagram": [
+        718,
+        513
+      ],
+      "destinationIds": [
+        "sora"
+      ],
+      "dwellMin": 6,
+      "primaryContextId": "c-jardin"
+    }
+  ]
+}

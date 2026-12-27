@@ -1,0 +1,92 @@
+{
+  "contexts": [
+    {
+      "locale": "ja-JP",
+      "status": "draft",
+      "sourceIds": [
+        "taller"
+      ],
+      "license": "UNRESOLVED",
+      "updatedOn": "2026-12-26",
+      "verifiedOn": null,
+      "destinationIds": [
+        "sora"
+      ],
+      "id": "c-arco",
+      "title": "紙の門",
+      "short": "紙で作られた架空の門です。",
+      "long": "空野は物語のための架空の町です。風景の色を想像してください。",
+      "topic": "建築",
+      "period": "19世紀",
+      "kind": "fiction",
+      "placeIds": [
+        "arco"
+      ],
+      "collectionIds": [
+        "puertas"
+      ],
+      "year": 1801
+    },
+    {
+      "locale": "ja-JP",
+      "status": "draft",
+      "sourceIds": [
+        "taller"
+      ],
+      "license": "UNRESOLVED",
+      "updatedOn": "2026-12-26",
+      "verifiedOn": null,
+      "destinationIds": [
+        "sora"
+      ],
+      "id": "c-reloj",
+      "title": "星の時計",
+      "short": "星を映す時計です。",
+      "long": "空野は物語のための架空の町です。風景の色を想像してください。",
+      "topic": "歴史",
+      "period": "19世紀",
+      "kind": "fiction",
+      "placeIds": [
+        "reloj"
+      ],
+      "collectionIds": [
+        "puertas"
+      ],
+      "year": 1801
+    },
+    {
+      "locale": "ja-JP",
+      "status": "draft",
+      "sourceIds": [
+        "taller"
+      ],
+      "license": "UNRESOLVED",
+      "updatedOn": "2026-12-26",
+      "verifiedOn": null,
+      "destinationIds": [
+        "sora"
+      ],
+      "id": "c-jardin",
+      "title": "青の庭",
+      "short": "青い花が咲く庭です。",
+      "long": "空野は物語のための架空の町です。風景の色を想像してください。",
+      "topic": "文化",
+      "period": "19世紀",
+      "kind": "fiction",
+      "placeIds": [
+        "jardin"
+      ],
+      "collectionIds": [
+        "puertas"
+      ],
+      "year": 1801
+    }
+  ],
+  "sources": [
+    {
+      "id": "taller",
+      "title": "架空のテストデータ",
+      "date": "2026-12-26"
+    }
+  ]
+}
