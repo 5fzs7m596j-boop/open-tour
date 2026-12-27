@@ -3,7 +3,11 @@ $('start').onclick=async()=>{
   const city=$('pack').value
   const cat=city==='interfaz'?null:await (await fetch('/api/v1/cities/'+city)).json()
   const rows=city==='interfaz'?[['city.help','Elige un paseo']]:[['city.name',cat.destinations.find(d=>d.id===city).name],...cat.places.map(p=>['place.'+p.id+'.name',p.name]),...cat.contexts.map(s=>['story.'+s.id+'.title',s.title])]
-  $('list').innerHTML=rows.map(([k,es])=>'<p>'+es+'</p><textarea data-key="'+k+'" rows="2"></textarea>').join('')
+  $('list').replaceChildren(...rows.flatMap(([k,es])=>{
+    const text=document.createElement('p'),area=document.createElement('textarea')
+    text.textContent=es;area.dataset.key=k;area.rows=2
+    return [text,area]
+  }))
 }
 $('go').onclick=async()=>{
   if(!$('ok').checked){$('status').textContent='Falta marcar la casilla.';return}
