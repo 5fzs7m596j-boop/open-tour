@@ -1,0 +1,752 @@
+{
+  "contexts": [
+    {
+      "id": "vecinos",
+      "title": "La capilla que abrieron los vecinos",
+      "topic": "Historia",
+      "period": "Siglo XVIII",
+      "year": 1746,
+      "kind": "history",
+      "short": "Dos hermanos artistas se hicieron una capilla para ellos, al lado de su casa. Los vecinos insistieron hasta que la abrieron.",
+      "long": "Cosmas Damian y Egid Quirin Asam la construyeron entre 1733 y 1746. Se llama San Juan Nepomuceno, pero casi nadie usa ese nombre. Egid Quirin quería que lo enterraran en la cripta y acabó en Mannheim.",
+      "sourceIds": [
+        "asam"
+      ],
+      "placeIds": [
+        "asamkirche"
+      ],
+      "collectionIds": [
+        "mercado",
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "tres-luces",
+      "title": "De la sombra a la luz",
+      "topic": "Arquitectura",
+      "period": "Siglo XVIII",
+      "year": null,
+      "kind": "observation",
+      "short": "Desde la entrada, sube la vista despacio. Abajo está oscuro y arriba entra la luz.",
+      "long": "Está hecho a propósito. La parte de abajo representa el sufrimiento de la vida, la del medio estaba reservada al soberano y la de arriba es la eternidad. Todo cabe en un edificio de solo 8 metros de ancho y 22 de largo.",
+      "sourceIds": [
+        "asam"
+      ],
+      "placeIds": [
+        "asamkirche"
+      ],
+      "collectionIds": [
+        "mercado",
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "tacui",
+      "title": "Cinco estrellas para un silencio",
+      "topic": "Curiosidades",
+      "period": "Siglo XVIII",
+      "year": null,
+      "kind": "history",
+      "short": "En el altar hay una lengua y cinco estrellas. Cada estrella es una letra.",
+      "long": "Forman TACUI, que en latín significa «he guardado silencio». Es un homenaje al santo de la iglesia. Las tallas de madera de la puerta cuentan su martirio, así que puedes empezar la historia sin entrar.",
+      "sourceIds": [
+        "asam"
+      ],
+      "placeIds": [
+        "asamkirche"
+      ],
+      "collectionIds": [
+        "mercado",
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "vituallas",
+      "title": "Un mercado que se quedó pequeño",
+      "topic": "Historia",
+      "period": "Siglo XIX",
+      "year": 1807,
+      "kind": "history",
+      "short": "El mercado estaba en Marienplatz hasta que dejó de caber.",
+      "long": "En 1807 el rey Maximiliano I José ordenó traerlo aquí. Primero se llamó plaza del mercado, sin más. «Viktualien» viene del latín, igual que nuestra palabra vituallas. Alcanzó el tamaño actual en 1890.",
+      "sourceIds": [
+        "markt"
+      ],
+      "placeIds": [
+        "viktualienmarkt"
+      ],
+      "collectionIds": [
+        "mercado",
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "mayo",
+      "title": "El árbol que no es un árbol",
+      "topic": "Cultura",
+      "period": "Siglo XX",
+      "year": 1962,
+      "kind": "history",
+      "short": "Busca el poste alto con figuras. Es un árbol de mayo, típico de los pueblos de Baviera.",
+      "long": "Un alcalde defendió que Múnich era un pueblo de un millón de habitantes y que también le tocaba uno. Las cervecerías donaron el primero en 1962. Entre las figuras hay carros de cerveza, toneleros y músicos.",
+      "sourceIds": [
+        "markt"
+      ],
+      "placeIds": [
+        "viktualienmarkt"
+      ],
+      "collectionIds": [
+        "mercado",
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "comicos",
+      "title": "Fuentes con nombre de cómico",
+      "topic": "Vida cotidiana",
+      "period": "Actualidad",
+      "year": null,
+      "kind": "observation",
+      "short": "Entre los puestos hay fuentes dedicadas a humoristas y cantantes populares.",
+      "long": "Uno es Karl Valentin y otra Liesl Karlstadt. Quédate con el nombre de Valentin, porque vuelve a salir en la próxima parada. Hay unos cien puestos, así que lo más fácil es perderse un poco.",
+      "sourceIds": [
+        "markt"
+      ],
+      "placeIds": [
+        "viktualienmarkt"
+      ],
+      "collectionIds": [
+        "mercado",
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "ocho-relojes",
+      "title": "¿Por qué tiene ocho relojes?",
+      "topic": "Curiosidades",
+      "period": "Tradición oral",
+      "year": null,
+      "kind": "observation",
+      "short": "Cuenta los relojes de la torre. Hay ocho.",
+      "long": "El cómico Karl Valentin tenía una explicación: así pueden mirar la hora ocho personas a la vez. La otra versión es más seria. Las casas de alrededor crecieron, taparon los de abajo y hubo que poner otros más arriba. Ninguna está confirmada.",
+      "sourceIds": [
+        "peter"
+      ],
+      "placeIds": [
+        "alter-peter"
+      ],
+      "collectionIds": [
+        "mercado",
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "campana",
+      "title": "La campana de los condenados",
+      "topic": "Historia",
+      "period": "Edad Media",
+      "year": null,
+      "kind": "history",
+      "short": "En la planta baja de la torre, detrás de una reja, cuelga una campana con un nombre terrible.",
+      "long": "Es la del Pobre Pecador. Se hizo después del incendio de 1327 y se tocaba cuando había una ejecución en Marienplatz, que está a un paso. La iglesia que ves también viene, en lo esencial, de aquella reconstrucción.",
+      "sourceIds": [
+        "peter"
+      ],
+      "placeIds": [
+        "alter-peter"
+      ],
+      "collectionIds": [
+        "mercado",
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "tiara",
+      "title": "San Pedro se quita la corona",
+      "topic": "Leyendas",
+      "period": "Tradición oral",
+      "year": null,
+      "kind": "legend",
+      "short": "TRADICIÓN. La estatua dorada de san Pedro lleva una tiara que se puede quitar.",
+      "long": "Cuentan que se la retiran cuando muere un papa y no se la devuelven hasta que hay otro. La talló Erasmus Grasser y está dentro, en el altar mayor. Si entras y lo ves con la cabeza descubierta, ya sabes qué ha pasado.",
+      "sourceIds": [
+        "peter"
+      ],
+      "placeIds": [
+        "alter-peter"
+      ],
+      "collectionIds": [
+        "mercado",
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "boda",
+      "title": "Una boda que se repite cada día",
+      "topic": "Historia",
+      "period": "Siglo XVI",
+      "year": 1568,
+      "kind": "history",
+      "short": "En la torre del ayuntamiento hay un balcón con figuras. Arriba se celebra un torneo.",
+      "long": "Es el de la boda de Guillermo V y Renata de Lorena, que se disputó en esta plaza en 1568. El carillón suena desde 1908 y tiene 43 campanas. El caballero de Lorena pierde siempre, y si se atasca al caer, alguien lo sube a mano cuando acaba la función.",
+      "sourceIds": [
+        "carillon"
+      ],
+      "placeIds": [
+        "marienplatz"
+      ],
+      "collectionIds": [
+        "mercado",
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "toneleros",
+      "title": "El baile después de la peste",
+      "topic": "Leyendas",
+      "period": "Tradición oral",
+      "year": 1517,
+      "kind": "legend",
+      "short": "TRADICIÓN. Los que bailan en el piso de abajo son los toneleros.",
+      "long": "Se dice que, tras la peste de 1517, salieron a la calle a bailar para que la gente perdiera el miedo a salir de casa. El baile de verdad se sigue haciendo cada siete años. El de las figuras, todos los días.",
+      "sourceIds": [
+        "carillon"
+      ],
+      "placeIds": [
+        "marienplatz"
+      ],
+      "collectionIds": [
+        "mercado",
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "falso-medieval",
+      "title": "Parece más viejo de lo que es",
+      "topic": "Arquitectura",
+      "period": "Siglo XX",
+      "year": null,
+      "kind": "observation",
+      "short": "El Nuevo Ayuntamiento parece medieval. No lo es.",
+      "long": "La oficina de turismo bromea con que quizá sea el edificio medieval falso más bonito al norte de los Alpes. Compáralo con la torre de Alter Peter, que acabas de ver, y busca en qué se nota la diferencia de edad.",
+      "sourceIds": [
+        "carillon"
+      ],
+      "placeIds": [
+        "marienplatz"
+      ],
+      "collectionIds": [
+        "mercado",
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "huella",
+      "title": "La pisada del diablo",
+      "topic": "Leyendas",
+      "period": "Tradición oral",
+      "year": null,
+      "kind": "legend",
+      "short": "LEYENDA. Junto a la entrada hay una huella en el suelo. Dicen que es del diablo.",
+      "long": "Entró a ver la iglesia recién terminada y, desde ese punto, no vio ninguna ventana. Le hizo tanta gracia el despiste del constructor que dio un salto. Un paso más allá aparecieron todas. Del enfado levantó una tormenta, y cuentan que ese viento todavía sopla en las calles de alrededor.",
+      "sourceIds": [
+        "frauen"
+      ],
+      "placeIds": [
+        "frauenkirche"
+      ],
+      "collectionIds": [
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "nada-mas-alto",
+      "title": "Nada más alto que esto",
+      "topic": "Vida cotidiana",
+      "period": "Actualidad",
+      "year": 2004,
+      "kind": "history",
+      "short": "Las torres miden 98 metros y pico. Una es 12 centímetros más alta que la otra.",
+      "long": "En 2004 los muniqueses votaron que ningún edificio nuevo de la ciudad las superase. Tienen hasta apodo: la sur es Stasi y la norte, Blasi. Salieron de una propuesta de lectores de periódico en los años cincuenta.",
+      "sourceIds": [
+        "frauen"
+      ],
+      "placeIds": [
+        "frauenkirche"
+      ],
+      "collectionIds": [
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "cupulas",
+      "title": "Dos cúpulas de Jerusalén",
+      "topic": "Arquitectura",
+      "period": "Siglo XVI",
+      "year": 1525,
+      "kind": "history",
+      "short": "Las torres estuvieron años sin remate. Las cúpulas son de 1525.",
+      "long": "La iglesia es del siglo XV y se hizo de ladrillo porque no había una cantera cerca. Las cúpulas imitan la de la Roca, en Jerusalén, que entonces se tomaba por el templo de Salomón. Mientras las torres estuvieron abiertas, llegaron a tener cañones.",
+      "sourceIds": [
+        "frauen"
+      ],
+      "placeIds": [
+        "frauenkirche"
+      ],
+      "collectionIds": [
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "tesoro",
+      "title": "Prohibido vender",
+      "topic": "Historia",
+      "period": "Siglo XVI",
+      "year": 1565,
+      "kind": "history",
+      "short": "En 1565 el duque Alberto V ordenó que el tesoro de la familia no se vendiera nunca.",
+      "long": "Por eso sigue aquí: unas 1.500 piezas en diez salas. Los Wittelsbach gobernaron desde este palacio entre 1508 y 1918. Es el palacio urbano más grande de Alemania, aunque desde la calle no lo parezca.",
+      "sourceIds": [
+        "residencia"
+      ],
+      "placeIds": [
+        "residenz"
+      ],
+      "collectionIds": [
+        "wittelsbach",
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "florencia",
+      "title": "Un trozo de Florencia",
+      "topic": "Arquitectura",
+      "period": "Siglo XIX",
+      "year": 1825,
+      "kind": "observation",
+      "short": "Mira la fachada que da a la plaza del teatro. Está copiando palacios italianos.",
+      "long": "Luis I llegó al trono en 1825 enamorado de Italia. Su arquitecto, Leo von Klenze, tomó ideas de los palacios Pitti y Rucellai. En la próxima parada vas a ver otra copia de Florencia, y esa se reconoce todavía mejor.",
+      "sourceIds": [
+        "residencia"
+      ],
+      "placeIds": [
+        "residenz"
+      ],
+      "collectionIds": [
+        "wittelsbach",
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "reconstruida",
+      "title": "Lo que se rehízo",
+      "topic": "Historia",
+      "period": "Siglo XX",
+      "year": 1944,
+      "kind": "history",
+      "short": "Las habitaciones quedaron destruidas en 1944 y se volvieron a hacer.",
+      "long": "Hoy se visitan más de 150. Buena parte del mobiliario sigue los originales. Antes de la guerra, la iglesia de la corte estaba muy decorada. Ahora es una sala de conciertos.",
+      "sourceIds": [
+        "residencia"
+      ],
+      "placeIds": [
+        "residenz"
+      ],
+      "collectionIds": [
+        "wittelsbach",
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "putsch",
+      "title": "El 9 de noviembre de 1923",
+      "topic": "Historia",
+      "period": "Siglo XX",
+      "year": 1923,
+      "kind": "history",
+      "short": "Delante de esos tres arcos la policía detuvo el golpe de Hitler.",
+      "long": "La marcha se dirigía hacia la Feldherrnhalle y la policía estatal la frenó aquí. El edificio era de 1844 y se había levantado en honor de las tropas bávaras. La plaza es bonita y tranquila, y conviene saber las dos cosas.",
+      "sourceIds": [
+        "odeon"
+      ],
+      "placeIds": [
+        "odeonsplatz"
+      ],
+      "collectionIds": [
+        "wittelsbach",
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "loggia",
+      "title": "La otra copia de Florencia",
+      "topic": "Arquitectura",
+      "period": "Siglo XIX",
+      "year": 1844,
+      "kind": "history",
+      "short": "La Feldherrnhalle imita la Loggia dei Lanzi, la de la plaza de la Signoria.",
+      "long": "La diseñó Friedrich von Gärtner. En esta plaza casi todo mira a Italia: el palacio de Leuchtenberg, al oeste, se inspira en uno de Roma. La culpa la tiene Luis I, que volvió de sus viajes con ganas de traérselo todo.",
+      "sourceIds": [
+        "odeon"
+      ],
+      "placeIds": [
+        "odeonsplatz"
+      ],
+      "collectionIds": [
+        "wittelsbach",
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "promesa",
+      "title": "Una iglesia por un hijo",
+      "topic": "Cultura",
+      "period": "Siglo XVII",
+      "year": null,
+      "kind": "history",
+      "short": "La iglesia amarilla es un agradecimiento.",
+      "long": "La mandó construir Enriqueta Adelaida de Saboya cuando nació el heredero. Se la dio a los teatinos, y de ahí el nombre: Theatinerkirche. Fue la primera de estilo barroco italiano tardío al norte de los Alpes.",
+      "sourceIds": [
+        "odeon"
+      ],
+      "placeIds": [
+        "odeonsplatz"
+      ],
+      "collectionIds": [
+        "wittelsbach",
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "templete",
+      "title": "Un templo con ocho puertas",
+      "topic": "Arquitectura",
+      "period": "Siglo XVII",
+      "year": 1615,
+      "kind": "observation",
+      "short": "Entra en el templete del centro. Cada arco te enseña un trozo distinto del jardín.",
+      "long": "Es el templo de Diana, de 1615. Tiene doce lados y ocho arcos abiertos. La figura de bronce del tejado representa a Baviera, con el agua, el grano, la sal y la caza. Es una copia, y la original está en la Residencia.",
+      "sourceIds": [
+        "hofgarten-t"
+      ],
+      "placeIds": [
+        "hofgarten"
+      ],
+      "collectionIds": [
+        "wittelsbach",
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "publico-1780",
+      "title": "Cuando no se podía entrar",
+      "topic": "Historia",
+      "period": "Siglo XVIII",
+      "year": 1780,
+      "kind": "history",
+      "short": "Durante más de siglo y medio este jardín fue solo para quienes gobernaban.",
+      "long": "Maximiliano I lo mandó hacer entre 1613 y 1617, al estilo de los jardines italianos. Carlos Teodoro lo abrió al público en 1780. Desde el siglo XVII conserva el mismo tamaño.",
+      "sourceIds": [
+        "hofgarten-t"
+      ],
+      "placeIds": [
+        "hofgarten"
+      ],
+      "collectionIds": [
+        "wittelsbach",
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "petanca",
+      "title": "Petanca y tango",
+      "topic": "Vida cotidiana",
+      "period": "Actualidad",
+      "year": null,
+      "kind": "observation",
+      "short": "En los laterales de arena se juega a la petanca.",
+      "long": "En las tardes de verano hay gente bailando tango, y dentro del templete suena a veces música clásica sin anunciar. Es un buen sitio para terminar: siéntate y mira para qué usa la ciudad el jardín de los duques.",
+      "sourceIds": [
+        "hofgarten-t"
+      ],
+      "placeIds": [
+        "hofgarten"
+      ],
+      "collectionIds": [
+        "wittelsbach",
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "ciudad",
+      "title": "Dos ciudades en un paseo",
+      "topic": "Cultura",
+      "period": "Panorama",
+      "year": null,
+      "kind": "observation",
+      "short": "Primero cruzas la ciudad de los vecinos. Después, la de los duques.",
+      "long": "Cerca del mercado mandan las campanas, los puestos y las bromas. A partir de la Residencia todo se ensancha y empieza a parecerse a Italia. Busca el momento en que cambia la calle.",
+      "sourceIds": [
+        "markt",
+        "odeon",
+        "residencia"
+      ],
+      "placeIds": [],
+      "collectionIds": [
+        "mercado",
+        "wittelsbach",
+        "capilla-jardin"
+      ],
+      "destinationIds": [
+        "munich"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    }
+  ],
+  "sources": [
+    {
+      "id": "asam",
+      "title": "Turismo de Múnich · Asamkirche",
+      "url": "https://www.munich.travel/es/pois/ciudad-barrios/asamkirche",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "markt",
+      "title": "Turismo de Múnich · Viktualienmarkt",
+      "url": "https://www.munich.travel/es/pois/ciudad-barrios/viktualienmarkt",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "peter",
+      "title": "Turismo de Múnich · Alter Peter",
+      "url": "https://www.munich.travel/es/pois/ciudad-barrios/alter-peter",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "carillon",
+      "title": "Turismo de Múnich · Carillón del Nuevo Ayuntamiento",
+      "url": "https://www.munich.travel/es/articulos/ciudad-barrios/carillon-nueo-ayuntamiento",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "frauen",
+      "title": "Turismo de Múnich · Frauenkirche",
+      "url": "https://www.munich.travel/es/pois/ciudad-barrios/frauenkirche",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "residencia",
+      "title": "Turismo de Múnich · Residencia",
+      "url": "https://www.munich.travel/es/pois/ciudad-barrios/residencia",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "odeon",
+      "title": "Turismo de Múnich · Odeonsplatz",
+      "url": "https://www.munich.travel/es/pois/ciudad-barrios/odeonsplatz",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "hofgarten-t",
+      "title": "Turismo de Múnich · Hofgarten",
+      "url": "https://www.munich.travel/es/pois/ciudad-barrios/hofgarten",
+      "date": "2026-12-27"
+    }
+  ]
+}

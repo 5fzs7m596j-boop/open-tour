@@ -1,0 +1,28 @@
+<!doctype html><html lang="es" data-offline="off"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://tile.openstreetmap.org https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://routing.openstreetmap.de; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/img/icono.svg" type="image/svg+xml">
+<title>Freeselftour</title>
+<style>/*CSS*/</style></head>
+<body class="landing">
+<header><button class="brand" id="home" aria-label="Freeselftour"><svg aria-hidden="true" viewBox="0 0 64 64"><rect width="64" height="64" rx="13" fill="#1d4e9e"/><rect x="5" y="5" width="54" height="54" rx="8.500" fill="none" stroke="#fff" stroke-width="2.500"/><path fill="#fff" d="M16 50V30a16 16 0 0 1 32 0v20h-8V30a8 8 0 0 0-16 0v20z"/><circle cx="32" cy="42" r="5" fill="#fff"/></svg>Freeselftour</button><button hidden id="profileExit"></button><span id="langBox"></span><button id="city" class="demo"></button>
+<nav aria-label="Vistas"><button data-tab="walk">Paseo</button><button data-tab="browse">Explorar</button><button data-tab="context">Contexto</button></nav>
+<button id="guide" class="ghost">Modo guía</button><button id="menu" aria-label="Opciones">•••</button></header>
+<section id="startPage" aria-label="Selección de destino"></section>
+<div id="live" class="sr" aria-live="polite"></div><main>
+<section id="board" aria-label="Plano ilustrado"><div id="map" role="group" aria-label="Mapa. Muévelo con las flechas"></div>
+<div id="controls"><button id="fit" aria-label="Ver todo el mapa">⛶</button><button id="in" aria-label="Acercar">+</button><button id="out" aria-label="Alejar">−</button><button id="loc" aria-pressed="false" aria-label="Mostrar mi posición">◎</button></div>
+<button id="listMap" class="float">☰　Mi plan</button><button id="base" hidden></button><div id="nav" role="region" aria-label="Navegación" hidden></div><span id="credit" hidden></span><span id="caption" class="caption">Plano ficticio · Sin navegación</span></section>
+<section id="panel" aria-label="Cuaderno de viaje"><div id="walk"></div>
+<div id="explore" hidden><div class="eyebrow"><span id="cityName"></span> · <span id="edition"></span></div><h1 id="heading"></h1>
+<div class="filters"><input type="search" id="query" placeholder="Buscar lugares" aria-label="Buscar lugares"><select id="topic" aria-label="Tema"></select><select id="period" aria-label="Periodo"></select></div>
+<div id="results"></div></div>
+</section></main>
+<dialog aria-labelledby="modalTitle"><div class="bar"><h2 id="modalTitle"></h2><button id="close" aria-label="Cerrar">×</button></div><div id="inside"></div></dialog>
+<div id="update" role="status" hidden><span>Hay una edición corregida de esta guía.</span><button id="updateNow">Actualizar</button></div>
+<div role="status" id="notice" aria-live="polite"></div>
+<noscript>Activa JavaScript para abrir la guía interactiva.</noscript>
+<script>/*LEAFLET*/</script>
+<script>/*APP*/</script>
+</body></html>

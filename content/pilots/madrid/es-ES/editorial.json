@@ -1,0 +1,888 @@
+{
+  "contexts": [
+    {
+      "id": "dos-caras",
+      "title": "Una puerta con dos caras",
+      "topic": "Arquitectura",
+      "period": "Siglo XVIII",
+      "year": 1778,
+      "kind": "history",
+      "short": "Rodea la puerta antes de seguir. La cara que mira al este y la que mira al centro no son iguales.",
+      "long": "Francesco Sabatini presentó dos soluciones, una con columnas y otra con pilastras, y la obra acabó mezclándolas. Por fuera hay diez columnas de granito. Por dentro casi todo son pilastras, más planas. La fachada rica era la que veía quien llegaba a Madrid por el camino de Alcalá.",
+      "sourceIds": [
+        "alcala-wiki"
+      ],
+      "placeIds": [
+        "alcala"
+      ],
+      "collectionIds": [
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "marcas",
+      "title": "Los agujeros de la piedra",
+      "topic": "Curiosidades",
+      "period": "Siglo XIX",
+      "year": null,
+      "kind": "history",
+      "short": "Busca los impactos de proyectil. En la cara este hay muchos más.",
+      "long": "Lo que no está claro es de cuándo son. Unos autores los atribuyen a los franceses en 1808 y otros a las tropas que entraron en 1823. También se citan el atentado contra Eduardo Dato, en 1921, y los combates de 1939. Las restauraciones los han dejado a la vista, así que la discusión sigue escrita en la piedra.",
+      "sourceIds": [
+        "alcala-wiki"
+      ],
+      "placeIds": [
+        "alcala"
+      ],
+      "collectionIds": [
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "entrada",
+      "title": "Cuando Madrid terminaba aquí",
+      "topic": "Historia",
+      "period": "Siglo XVIII",
+      "year": 1759,
+      "kind": "history",
+      "short": "Carlos III entró en Madrid en 1759 y la puerta que encontró no le gustó.",
+      "long": "Encargó otra, y la nueva se terminó en 1778. Sobre el arco central se lee la fecha en números romanos: MDCCLXXVIII. Es más antigua que la Puerta de Brandeburgo y que el Arco de Triunfo de París. Hoy el tráfico la rodea y cuesta imaginar que esto fuese el borde de la ciudad.",
+      "sourceIds": [
+        "alcala-turismo",
+        "alcala-wiki"
+      ],
+      "placeIds": [
+        "alcala"
+      ],
+      "collectionIds": [
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "oso-dragon",
+      "title": "Un oso y un dragón que ya no están",
+      "topic": "Vida cotidiana",
+      "period": "Siglo XVIII",
+      "year": 1791,
+      "kind": "history",
+      "short": "La diosa tuvo compañía. A sus lados había un oso y un dragón que echaban agua para los vecinos.",
+      "long": "La fuente se terminó en 1781, pero no funcionó hasta 1791. Los dos animales eran símbolos de Madrid y de sus bocas se llenaban los cántaros. Se retiraron en 1860. Desde entonces es una fuente para mirar, no para beber.",
+      "sourceIds": [
+        "cibeles-ayto"
+      ],
+      "placeIds": [
+        "cibeles"
+      ],
+      "collectionIds": [
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "leones",
+      "title": "Una diosa en su carro",
+      "topic": "Arquitectura",
+      "period": "Siglo XVIII",
+      "year": 1777,
+      "kind": "history",
+      "short": "Mira el conjunto de lado para ver bien el carro y los leones.",
+      "long": "Ventura Rodríguez hizo el diseño en 1777. Francisco Gutiérrez talló a la diosa y el carro, y Roberto Michel los leones. El mármol vino de Montesclaros, en Toledo. El resto es piedra de Redueña, un pueblo del norte de Madrid.",
+      "sourceIds": [
+        "cibeles-wiki",
+        "cibeles-ayto"
+      ],
+      "placeIds": [
+        "cibeles"
+      ],
+      "collectionIds": [
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "mudanza",
+      "title": "La fuente que cambió de sitio",
+      "topic": "Curiosidades",
+      "period": "Siglo XVIII",
+      "year": null,
+      "kind": "history",
+      "short": "Cibeles no siempre estuvo en el centro de la plaza que lleva su nombre.",
+      "long": "Al principio estaba a un lado, junto al palacio de Buenavista, y miraba hacia otra fuente del mismo arquitecto, la de Neptuno. Prueba a imaginarlas frente a frente, con el paseo entre las dos.",
+      "sourceIds": [
+        "mitologico"
+      ],
+      "placeIds": [
+        "cibeles"
+      ],
+      "collectionIds": [
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "km-cero",
+      "title": "Todo empieza en esta baldosa",
+      "topic": "Curiosidades",
+      "period": "Siglo XX",
+      "year": 1950,
+      "kind": "history",
+      "short": "Busca la placa del kilómetro cero en el suelo, delante de la Casa de Correos.",
+      "long": "Está aquí desde 1950, aunque la actual es una versión posterior. Marca el origen de las seis carreteras radiales que salen de Madrid. Casi siempre hay alguien haciéndole una foto a sus zapatos.",
+      "sourceIds": [
+        "sol-wiki",
+        "sol-historia"
+      ],
+      "placeIds": [
+        "sol"
+      ],
+      "collectionIds": [
+        "austrias",
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "correos",
+      "title": "Antes del reloj, las cartas",
+      "topic": "Historia",
+      "period": "Siglo XVIII",
+      "year": 1768,
+      "kind": "history",
+      "short": "El edificio del reloj se construyó para el correo.",
+      "long": "Lo terminó el francés Jaime Marquet en 1768, después de que el encargo pasara antes por Ventura Rodríguez. En 1847 se convirtió en ministerio, y para darle seguridad se decidió derribar casas de alrededor. De ahí salió la gran plaza que ves ahora.",
+      "sourceIds": [
+        "sol-historia",
+        "sol-wiki"
+      ],
+      "placeIds": [
+        "sol"
+      ],
+      "collectionIds": [
+        "austrias",
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "oso-madrono",
+      "title": "Quedamos en el oso",
+      "topic": "Vida cotidiana",
+      "period": "Siglo XX",
+      "year": 1967,
+      "kind": "observation",
+      "short": "El oso y el madroño son los del escudo de la ciudad. La estatua es de 1967.",
+      "long": "Es uno de los puntos donde más queda la gente. Quédate un minuto y fíjate en cuántas personas esperan mirando el móvil. La plaza, en cambio, viene de mucho antes: ocupa el lugar de una de las puertas de la ciudad.",
+      "sourceIds": [
+        "sol-wiki",
+        "sol-turismo",
+        "sol-en"
+      ],
+      "placeIds": [
+        "sol"
+      ],
+      "collectionIds": [
+        "austrias",
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "caballo",
+      "title": "El caballo que se tragaba pájaros",
+      "topic": "Curiosidades",
+      "period": "Siglo XX",
+      "year": 1931,
+      "kind": "history",
+      "short": "Acércate a la estatua de Felipe III y mira la boca del caballo. Está cerrada, y hay un motivo.",
+      "long": "En abril de 1931 alguien metió explosivos por ella y el caballo reventó. Dentro aparecieron montones de huesecillos. Eran de pájaros que se habían colado por la boca durante siglos y no habían sabido salir. Al restaurarla, la sellaron.",
+      "sourceIds": [
+        "felipe-iii",
+        "mayor-wiki",
+        "mayor-austrias"
+      ],
+      "placeIds": [
+        "mayor"
+      ],
+      "collectionIds": [
+        "austrias",
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "tres-fuegos",
+      "title": "Tres incendios y una plaza igual",
+      "topic": "Arquitectura",
+      "period": "Siglo XVIII",
+      "year": 1790,
+      "kind": "history",
+      "short": "Las fachadas parecen hechas de una vez. No fue así.",
+      "long": "Juan Gómez de Mora levantó la plaza entre 1617 y 1619. Ardió en 1631, en 1672 y en 1790, y el último fuego se llevó un tercio. Juan de Villanueva la rehízo con dos alturas menos. La reconstrucción no se terminó hasta 1854.",
+      "sourceIds": [
+        "mayor-turismo",
+        "mayor-wiki",
+        "mayor-austrias"
+      ],
+      "placeIds": [
+        "mayor"
+      ],
+      "collectionIds": [
+        "austrias",
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "arrabal",
+      "title": "Antes fue un mercado",
+      "topic": "Vida cotidiana",
+      "period": "Siglo XVI",
+      "year": null,
+      "kind": "history",
+      "short": "Este solar era la plaza del Arrabal, donde estaba el mercado más popular de la villa.",
+      "long": "Después llegaron las fiestas, las corridas de toros, las coronaciones y algún auto de fe. En 1848 se puso la estatua en el centro y se plantó un jardín, y los toros dejaron de tener sitio. Hoy vuelve a ser sobre todo un lugar para sentarse.",
+      "sourceIds": [
+        "mayor-turismo",
+        "mayor-wiki",
+        "mayor-austrias"
+      ],
+      "placeIds": [
+        "mayor"
+      ],
+      "collectionIds": [
+        "austrias",
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "tres-siglos",
+      "title": "Una plaza pequeña con mucho dentro",
+      "topic": "Arquitectura",
+      "period": "Siglo XV",
+      "year": null,
+      "kind": "observation",
+      "short": "Gira sobre ti. Los edificios principales son de siglos distintos.",
+      "long": "La casa y la torre de los Lujanes son del siglo XV y están en el lado este. La Casa de la Villa, que fue el ayuntamiento, se proyectó en el siglo XVII y ocupa el lado contrario. Las tres callejuelas que salen de aquí conservan el trazado medieval.",
+      "sourceIds": [
+        "villa-wiki",
+        "austrias-wiki",
+        "lujanes"
+      ],
+      "placeIds": [
+        "villa"
+      ],
+      "collectionIds": [
+        "austrias",
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "rey-preso",
+      "title": "Un rey de Francia en la torre",
+      "topic": "Leyendas",
+      "period": "Tradición oral",
+      "year": 1525,
+      "kind": "legend",
+      "short": "LEYENDA. Se cuenta que Francisco I de Francia estuvo preso en la torre de los Lujanes.",
+      "long": "El rey fue capturado en la batalla de Pavía, en 1525, y eso sí es historia. Lo de la torre es más dudoso. La oficina de turismo lo da como leyenda y recoge otra versión: que solo se alojó en ella.",
+      "sourceIds": [
+        "lujanes",
+        "villa-wiki"
+      ],
+      "placeIds": [
+        "villa"
+      ],
+      "collectionIds": [
+        "austrias",
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "codo",
+      "title": "Calles con nombre de forma",
+      "topic": "Vida cotidiana",
+      "period": "Siglo XV",
+      "year": null,
+      "kind": "observation",
+      "short": "Busca la calle del Codo, a un lado de la torre. El nombre se entiende al recorrerla.",
+      "long": "De la plaza salen también la del Cordón y la de Madrid. Son tan cortas que se pasan de largo. Si tienes cinco minutos, entra en la del Codo y vuelve.",
+      "sourceIds": [
+        "villa-wiki"
+      ],
+      "placeIds": [
+        "villa"
+      ],
+      "collectionIds": [
+        "austrias",
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "dos-patas",
+      "title": "Un caballo imposible",
+      "topic": "Arquitectura",
+      "period": "Siglo XVII",
+      "year": 1640,
+      "kind": "history",
+      "short": "La estatua de Felipe IV se sostiene sobre las patas traseras del caballo. Y, con disimulo, sobre la cola.",
+      "long": "El rey quería una escultura mejor que la de su padre. Pietro Tacca la hizo a partir de un diseño de Velázquez, y para que no se cayera pidió consejo a Galileo. Está considerada la primera estatua ecuestre del mundo en esa postura.",
+      "sourceIds": [
+        "felipe-iv",
+        "oriente-wiki"
+      ],
+      "placeIds": [
+        "oriente"
+      ],
+      "collectionIds": [
+        "reyes",
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "reyes-piedra",
+      "title": "Los reyes que bajaron del tejado",
+      "topic": "Curiosidades",
+      "period": "Siglo XVIII",
+      "year": null,
+      "kind": "history",
+      "short": "Los reyes de piedra de los jardines se hicieron para lo alto del Palacio Real.",
+      "long": "Hay veinte en la plaza. La gente los llama los reyes godos, aunque no todos lo son. Mira si te parecen toscos de cerca: estaban pensados para verse desde muy abajo.",
+      "sourceIds": [
+        "oriente-turismo",
+        "austrias-wiki"
+      ],
+      "placeIds": [
+        "oriente"
+      ],
+      "collectionIds": [
+        "reyes",
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "plaza-napoleon",
+      "title": "Una idea de José Bonaparte",
+      "topic": "Historia",
+      "period": "Siglo XIX",
+      "year": null,
+      "kind": "history",
+      "short": "La plaza nació para que el palacio se viera bien.",
+      "long": "La idea fue de José Bonaparte, el hermano de Napoleón. Él no la vio terminada: los proyectos se sucedieron durante décadas y el teatro del fondo no se inauguró hasta 1850. El dibujo actual de los parterres es de 1941.",
+      "sourceIds": [
+        "oriente-turismo",
+        "oriente-ayto"
+      ],
+      "placeIds": [
+        "oriente"
+      ],
+      "collectionIds": [
+        "reyes",
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "nochebuena",
+      "title": "El palacio que salió de un incendio",
+      "topic": "Historia",
+      "period": "Siglo XVIII",
+      "year": 1734,
+      "kind": "history",
+      "short": "Aquí estaba el Alcázar de los Austrias. Ardió en la Nochebuena de 1734.",
+      "long": "Felipe V mandó construir uno nuevo en el mismo sitio. Lo empezó Filippo Juvara, murió, y lo adaptó su discípulo Sachetti. La primera piedra se puso en 1738 y la obra duró diecisiete años.",
+      "sourceIds": [
+        "palacio-pn",
+        "palacio-turismo",
+        "palacio-ayto"
+      ],
+      "placeIds": [
+        "palacio"
+      ],
+      "collectionIds": [
+        "reyes",
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "fuego-provocado",
+      "title": "¿Quién quemó el Alcázar?",
+      "topic": "Leyendas",
+      "period": "Tradición oral",
+      "year": 1734,
+      "kind": "legend",
+      "short": "LEYENDA. Se dice que el incendio lo provocó gente de la corte de Felipe V.",
+      "long": "El motivo encaja demasiado bien: el rey venía de Francia y así podía levantar un palacio a su gusto. Patrimonio Nacional, que cuida el edificio, cuenta la historia y a continuación avisa de que es solo una leyenda.",
+      "sourceIds": [
+        "palacio-pn"
+      ],
+      "placeIds": [
+        "palacio"
+      ],
+      "collectionIds": [
+        "reyes",
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "magerit",
+      "title": "Antes de los reyes, un emir",
+      "topic": "Historia",
+      "period": "Origen árabe",
+      "year": null,
+      "kind": "history",
+      "short": "El primer edificio de este alto fue una fortaleza árabe.",
+      "long": "La levantó el emir Mohamed I para defender Toledo, en un lugar que se llamaba Magerit. Después fue alcázar y residencia real. El palacio de hoy tiene 3.418 habitaciones, y los reyes no viven en él.",
+      "sourceIds": [
+        "palacio-turismo",
+        "palacio-ayto"
+      ],
+      "placeIds": [
+        "palacio"
+      ],
+      "collectionIds": [
+        "reyes",
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "regalo",
+      "title": "Un templo de regalo",
+      "topic": "Historia",
+      "period": "Siglo XX",
+      "year": 1968,
+      "kind": "history",
+      "short": "Este templo es egipcio de verdad. Llegó a Madrid piedra a piedra.",
+      "long": "La presa de Asuán iba a dejar bajo el agua los templos de Nubia. España ayudó a salvar los de Abu Simbel y Egipto lo agradeció en 1968 con este edificio. Se abrió al público en julio de 1972, colocado de este a oeste, como estaba en su lugar de origen.",
+      "sourceIds": [
+        "debod-ayto",
+        "debod-wiki"
+      ],
+      "placeIds": [
+        "debod"
+      ],
+      "collectionIds": [
+        "reyes",
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "meroe",
+      "title": "El rey que lo empezó",
+      "topic": "Cultura",
+      "period": "Antigüedad",
+      "year": -185,
+      "kind": "history",
+      "short": "Lo mandó construir Adijalamani, rey de Meroe, en el actual Sudán.",
+      "long": "Fue entre los años 195 y 185 antes de Cristo, y al principio era una sola capilla dedicada a Amón. Luego lo ampliaron otros reyes y emperadores romanos. Se cerró en el siglo VI, cuando Nubia se hizo cristiana.",
+      "sourceIds": [
+        "debod-plano",
+        "debod-ayto"
+      ],
+      "placeIds": [
+        "debod"
+      ],
+      "collectionIds": [
+        "reyes",
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "atardecer",
+      "title": "Quédate al atardecer",
+      "topic": "Vida cotidiana",
+      "period": "Actualidad",
+      "year": null,
+      "kind": "observation",
+      "short": "Desde los jardines se ve el Palacio Real a un lado y la Casa de Campo enfrente.",
+      "long": "Es uno de los sitios de Madrid donde la gente viene a ver ponerse el sol. Aquí estuvo antes el cuartel de la Montaña. Si llegas de día, busca el palacio que acabas de dejar atrás y mide con la vista lo que has andado.",
+      "sourceIds": [
+        "debod-jardines",
+        "debod-wiki"
+      ],
+      "placeIds": [
+        "debod"
+      ],
+      "collectionIds": [
+        "reyes",
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    },
+    {
+      "id": "ciudad",
+      "title": "Una ciudad que se mueve de sitio",
+      "topic": "Cultura",
+      "period": "Panorama",
+      "year": null,
+      "kind": "observation",
+      "short": "En este paseo casi todo ha cambiado de lugar: una fuente, dos caballos, unos reyes y hasta un templo.",
+      "long": "Fíjate en eso mientras andas. La puerta ya no es una puerta, el mercado es una plaza y el correo da las campanadas de Nochevieja. Madrid guarda las cosas, pero las recoloca.",
+      "sourceIds": [
+        "mitologico",
+        "felipe-iii",
+        "debod-ayto",
+        "sol-en"
+      ],
+      "placeIds": [],
+      "collectionIds": [
+        "austrias",
+        "reyes",
+        "de-puerta-a-templo"
+      ],
+      "destinationIds": [
+        "madrid"
+      ],
+      "locale": "es-ES",
+      "status": "draft",
+      "updatedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "license": "Texto original privado · difusión pendiente"
+    }
+  ],
+  "sources": [
+    {
+      "id": "alcala-wiki",
+      "title": "Wikipedia · Puerta de Alcalá",
+      "url": "https://es.wikipedia.org/wiki/Puerta_de_Alcal%C3%A1",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "alcala-turismo",
+      "title": "Turismo de Madrid · Puerta de Alcalá",
+      "url": "https://www.esmadrid.com/en/tourist-information/puerta-alcala",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "cibeles-ayto",
+      "title": "Ayuntamiento de Madrid · Intervención en la fuente de Cibeles",
+      "url": "https://patrimonioypaisaje.madrid.es/portales/monumenta/es/Actuaciones-de-Conservacion-y-Mejora-del-Patrimonio-Cultural/Actuaciones-con-final-en-2016/Intervencion-en-la-fuente-de-la-diosa-Cibeles/?vgnextfmt=default&vgnextoid=bcebc6926f152610VgnVCM1000001d4a900aRCRD&vgnextchannel=c1be673c8d2e9610VgnVCM1000001d4a900aRCRD",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "cibeles-wiki",
+      "title": "Wikipedia · Fuente de Cibeles",
+      "url": "https://es.wikipedia.org/wiki/Fuente_de_Cibeles",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "mitologico",
+      "title": "Turismo de Madrid · Mythological Madrid",
+      "url": "https://www.esmadrid.com/en/mythological-madrid",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "sol-turismo",
+      "title": "Turismo de Madrid · Puerta del Sol",
+      "url": "https://www.esmadrid.com/informacion-turistica/puerta-del-sol",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "sol-wiki",
+      "title": "Wikipedia · Puerta del Sol",
+      "url": "https://es.wikipedia.org/wiki/Puerta_del_Sol",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "sol-historia",
+      "title": "Wikipedia · Historia de la Puerta del Sol",
+      "url": "https://es.wikipedia.org/wiki/Historia_de_la_Puerta_del_Sol",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "sol-en",
+      "title": "Turismo de Madrid · Puerta del Sol, en inglés",
+      "url": "https://www.esmadrid.com/en/tourist-information/puerta-del-sol",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "mayor-turismo",
+      "title": "Turismo de Madrid · Plaza Mayor",
+      "url": "https://www.esmadrid.com/informacion-turistica/plaza-mayor-madrid",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "mayor-wiki",
+      "title": "Wikipedia · Plaza Mayor de Madrid",
+      "url": "https://es.wikipedia.org/wiki/Plaza_Mayor_de_Madrid",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "mayor-austrias",
+      "title": "Ayuntamiento de Madrid · El Madrid de los Austrias",
+      "url": "https://www.madrid.es/UnidadesDescentralizadas/EducacionyJuventud/ActividadesEducativasComplementarias/MadridUnLibroAbierto/BibliotecaDigital/ficheros/H14MadridDeLosAustrias.pdf",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "felipe-iii",
+      "title": "Wikipedia · Estatua ecuestre de Felipe III",
+      "url": "https://es.wikipedia.org/wiki/Estatua_ecuestre_de_Felipe_III",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "villa-wiki",
+      "title": "Wikipedia · Plaza de la Villa",
+      "url": "https://es.wikipedia.org/wiki/Plaza_de_la_Villa",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "lujanes",
+      "title": "Turismo de Madrid · Torre y casas de los Lujanes",
+      "url": "https://www.esmadrid.com/informacion-turistica/torre-y-casa-de-los-lujanes",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "oriente-wiki",
+      "title": "Wikipedia · Plaza de Oriente",
+      "url": "https://es.wikipedia.org/wiki/Plaza_de_Oriente",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "oriente-ayto",
+      "title": "Ayuntamiento de Madrid · Historia de los Jardines de la Plaza de Oriente",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Medio-ambiente/Historia-de-Jardines-de-la-Plaza-de-Oriente/?vgnextfmt=default&vgnextoid=28c97e5365dbd210VgnVCM1000000b205a0aRCRD&vgnextchannel=3edd31d3b28fe410VgnVCM1000000b205a0aRCRD",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "felipe-iv",
+      "title": "Turismo de Madrid · Escultura ecuestre de Felipe IV",
+      "url": "https://www.esmadrid.com/informacion-turistica/escultura-ecuestre-de-felipe-iv",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "oriente-turismo",
+      "title": "Turismo de Madrid · Jardines de la Plaza de Oriente",
+      "url": "https://www.esmadrid.com/informacion-turistica/jardines-de-la-plaza-de-oriente",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "austrias-wiki",
+      "title": "Wikipedia · Madrid de los Austrias",
+      "url": "https://es.wikipedia.org/wiki/Madrid_de_los_Austrias",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "palacio-pn",
+      "title": "Patrimonio Nacional · Palacio Real de Madrid",
+      "url": "https://www.patrimonionacional.es/visita/palacio-real-de-madrid",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "palacio-turismo",
+      "title": "Turismo de Madrid · Palacio Real",
+      "url": "https://www.esmadrid.com/informacion-turistica/palacio-real",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "palacio-ayto",
+      "title": "Ayuntamiento de Madrid · Palacio Real de Madrid",
+      "url": "https://patrimonioypaisaje.madrid.es/portales/monumenta/es/Monumentos-y-Edificios-Singulares/Edificios-singulares/Palacio-Real-de-Madrid/?vgnextfmt=default&vgnextoid=2008f7d9560a4510f7d9560a45102e085a0aRCRD&vgnextchannel=83bc3cb702aa4510VgnVCM1000008a4a900aRCRD",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "debod-ayto",
+      "title": "Ayuntamiento de Madrid · Templo de Debod",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Cultura-y-ocio/Templo-de-Debod/?amp=&amp=&amp=&amp=&idCapitulo=5518208&rm=46caa0d03aa8b010VgnVCM100000d90ca8c0RCRD&vgnextchannel=c937f073808fe410VgnVCM2000000c205a0aRCRD&vgnextfmt=default&vgnextoid=13b432df1d51c010VgnVCM2000000c205a0aRCRD",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "debod-plano",
+      "title": "Ayuntamiento de Madrid · Plano del Templo de Debod, 2024",
+      "url": "https://www.madrid.es/UnidadesDescentralizadas/MuseosMunicipales/TemploDeDebod/Publicaciones/ficheros/Plano%20esp%20AF%202024%20red.pdf",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "debod-wiki",
+      "title": "Wikipedia · Templo de Debod",
+      "url": "https://es.wikipedia.org/wiki/Templo_de_Debod",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "debod-jardines",
+      "title": "Turismo de Madrid · Jardines del Templo de Debod",
+      "url": "https://www.esmadrid.com/informacion-turistica/jardines-del-templo-de-debod",
+      "date": "2026-12-27"
+    }
+  ]
+}

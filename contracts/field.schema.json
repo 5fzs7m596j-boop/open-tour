@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hoja de campo de una ciudad",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "version", "destination", "revision", "route", "reviewer", "date", "stops", "legs"],
+  "properties": {
+    "kind": {"const": "ot-field"},
+    "version": {"const": 1},
+    "destination": {"$ref": "#/$defs/id"},
+    "revision": {"type": "integer", "minimum": 1},
+    "route": {"$ref": "#/$defs/id"},
+    "reviewer": {"type": "string", "maxLength": 80},
+    "date": {"type": "string", "pattern": "^(|\\d{4}-\\d{2}-\\d{2})$"},
+    "stops": {"type": "object", "propertyNames": {"$ref": "#/$defs/id"}, "additionalProperties": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "place": {"$ref": "#/$defs/answer"}, "seen": {"$ref": "#/$defs/answer"}, "safe": {"$ref": "#/$defs/answer"},
+        "reading": {"type": "object", "additionalProperties": false, "required": ["lon", "lat", "accuracy"], "properties": {
+          "lon": {"type": "number", "minimum": -180, "maximum": 180}, "lat": {"type": "number", "minimum": -90, "maximum": 90}, "accuracy": {"type": "number", "minimum": 0}}},
+        "pieces": {"type": "object", "propertyNames": {"$ref": "#/$defs/id"}, "additionalProperties": {"enum": ["ok", "fix", "unseen", ""]}},
+        "note": {"$ref": "#/$defs/note"}}}},
+    "legs": {"type": "object", "additionalProperties": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "minutes": {"type": ["number", "null"], "minimum": 0, "maximum": 180},
+        "steps": {"type": ["integer", "null"], "minimum": 0, "maximum": 2000},
+        "stepfree": {"$ref": "#/$defs/answer"}, "crossing": {"$ref": "#/$defs/answer"}, "fit": {"$ref": "#/$defs/answer"},
+        "directions": {"$ref": "#/$defs/note"}, "alternative": {"$ref": "#/$defs/note"}}}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,62}$"},
+    "answer": {"enum": ["yes", "no", "unsure", ""]},
+    "note": {"type": "string", "maxLength": 1500}
+  }
+}

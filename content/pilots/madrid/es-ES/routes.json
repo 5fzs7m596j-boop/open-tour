@@ -1,0 +1,51 @@
+{
+  "collections": [
+    {
+      "id": "austrias",
+      "title": "El Madrid más viejo",
+      "focus": "Historia y vida cotidiana",
+      "tip": "Tres plazas cercanas y tres maneras de usar una plaza.",
+      "placeIds": [
+        "sol",
+        "mayor",
+        "villa"
+      ],
+      "destinationIds": [
+        "madrid"
+      ]
+    },
+    {
+      "id": "reyes",
+      "title": "Reyes, fuego y un templo",
+      "focus": "Historia y leyenda",
+      "tip": "Un palacio nacido de un incendio y un edificio que viajó desde el Nilo.",
+      "placeIds": [
+        "oriente",
+        "palacio",
+        "debod"
+      ],
+      "destinationIds": [
+        "madrid"
+      ]
+    },
+    {
+      "id": "de-puerta-a-templo",
+      "title": "De la puerta al templo",
+      "focus": "Historia, arquitectura y leyenda",
+      "tip": "Ocho paradas de este a oeste. Es el paseo más largo: puedes partirlo en dos en la Puerta del Sol.",
+      "placeIds": [
+        "alcala",
+        "cibeles",
+        "sol",
+        "mayor",
+        "villa",
+        "oriente",
+        "palacio",
+        "debod"
+      ],
+      "destinationIds": [
+        "madrid"
+      ]
+    }
+  ]
+}

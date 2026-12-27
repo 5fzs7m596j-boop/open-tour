@@ -1,0 +1,351 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Propuesta de ciudad para Open Tour",
+ "description": "Una ciudad completa en un archivo. Textos propios, en español de España, cada dato con su fuente. No copies frases de las fuentes. Una leyenda se marca como legend. Lo que no se haya podido comprobar no se incluye.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "key",
+  "name",
+  "region",
+  "country",
+  "countryCode",
+  "timeZone",
+  "description",
+  "art",
+  "author",
+  "periodOrder",
+  "sources",
+  "places",
+  "stories",
+  "walks"
+ ],
+ "properties": {
+  "key": {
+   "type": "string",
+   "pattern": "^[a-z][a-z0-9-]{0,62}$",
+   "description": "Identificador y dirección de la ciudad. No se cambia después"
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 80
+  },
+  "region": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 80
+  },
+  "country": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 80
+  },
+  "countryCode": {
+   "type": "string",
+   "pattern": "^[A-Z]{2}$"
+  },
+  "timeZone": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 60,
+   "description": "Nombre IANA, por ejemplo Europe/Madrid"
+  },
+  "description": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 120,
+   "description": "Una frase sin punto final"
+  },
+  "art": {
+   "type": "string",
+   "pattern": "^[a-z-]+$",
+   "description": "Ilustración propia. neutral si no hay"
+  },
+  "author": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 80,
+   "description": "Quién o qué agente la ha redactado"
+  },
+  "periodOrder": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 40
+   },
+   "minItems": 1,
+   "maxItems": 40
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "title",
+     "url",
+     "date"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,62}$"
+     },
+     "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+     },
+     "url": {
+      "type": "string",
+      "pattern": "^https://[a-z0-9.-]+/"
+     },
+     "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Día en que se leyó"
+     }
+    }
+   },
+   "minItems": 1,
+   "maxItems": 200
+  },
+  "places": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name",
+     "latitude",
+     "longitude",
+     "visitMinutes",
+     "mainStory",
+     "position"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,62}$"
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+     },
+     "latitude": {
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90
+     },
+     "longitude": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+     },
+     "visitMinutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 240
+     },
+     "mainStory": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,62}$"
+     },
+     "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "link",
+       "credit",
+       "license",
+       "reference"
+      ],
+      "properties": {
+       "link": {
+        "type": "string",
+        "pattern": "^https://[a-z0-9.-]+/"
+       },
+       "credit": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+       },
+       "license": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 60
+       },
+       "reference": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Qué marca el punto y con qué precisión"
+       }
+      }
+     },
+     "access": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "note",
+       "sourceId"
+      ],
+      "properties": {
+       "note": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+       },
+       "sourceId": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,62}$"
+       }
+      }
+     }
+    }
+   },
+   "minItems": 2,
+   "maxItems": 60
+  },
+  "stories": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "title",
+     "topic",
+     "period",
+     "year",
+     "kind",
+     "short",
+     "long",
+     "sourceIds",
+     "placeIds"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,62}$"
+     },
+     "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 90
+     },
+     "topic": {
+      "enum": [
+       "Historia",
+       "Arquitectura",
+       "Cultura",
+       "Curiosidades",
+       "Leyendas",
+       "Vida cotidiana"
+      ]
+     },
+     "period": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+     },
+     "year": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "kind": {
+      "enum": [
+       "history",
+       "legend",
+       "observation"
+      ]
+     },
+     "short": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 260,
+      "description": "Qué mirar o por qué importa. Se lee de pie, en el móvil"
+     },
+     "long": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 900
+     },
+     "sourceIds": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9-]{0,62}$"
+      },
+      "minItems": 1,
+      "maxItems": 8
+     },
+     "placeIds": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9-]{0,62}$"
+      },
+      "minItems": 0,
+      "maxItems": 8
+     }
+    }
+   },
+   "minItems": 2,
+   "maxItems": 300
+  },
+  "walks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "title",
+     "focus",
+     "summary",
+     "stops"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,62}$"
+     },
+     "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+     },
+     "focus": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+     },
+     "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "stops": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9-]{0,62}$"
+      },
+      "minItems": 2,
+      "maxItems": 20
+     }
+    }
+   },
+   "minItems": 1,
+   "maxItems": 20
+  }
+ }
+}

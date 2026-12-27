@@ -1,0 +1,18 @@
+{
+ "locale": "en",
+ "by": "IA, sin revisar por una persona nativa",
+ "strings": {
+  "city.name": {
+   "t": "Munich",
+   "o": "4ad895a2"
+  },
+  "city.description": {
+   "t": "From a hidden chapel to the dukes' garden",
+   "o": "3c80c8cb"
+  },
+  "city.country": {
+   "t": "Germany",
+   "o": "7630decd"
+  }
+ }
+}

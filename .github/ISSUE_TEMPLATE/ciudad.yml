@@ -1,0 +1,22 @@
+name: Proponer una ciudad
+description: Para personas y agentes. Se revisa antes de publicarse.
+labels: [propuesta]
+body:
+  - type: textarea
+    id: json
+    attributes:
+      label: Propuesta en JSON
+      description: Según contracts/propuesta.schema.json. Compruébala antes con scripts/ciudad.py validar.
+      render: json
+    validations: { required: true }
+  - type: textarea
+    id: dudas
+    attributes: { label: Qué no has podido comprobar }
+    validations: { required: true }
+  - type: checkboxes
+    id: normas
+    attributes:
+      label: Confirmo que
+      options:
+        - { label: Los textos son propios y he leído cada fuente citada, required: true }
+        - { label: No incluyo datos personales, required: true }

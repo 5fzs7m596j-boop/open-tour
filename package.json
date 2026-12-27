@@ -1,0 +1,18 @@
+{
+  "name": "open-tour",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "seed:generate": "node scripts/seed.mjs",
+    "db:migrate:local": "wrangler d1 migrations apply open-tour --local",
+    "db:seed:local": "wrangler d1 execute open-tour --local --file seed/seed.sql",
+    "db:reset:local": "rm -rf .wrangler/state && npm run db:migrate:local && npm run seed:generate && npm run db:seed:local",
+    "dev": "npm run build && wrangler dev --local --port 8787",
+    "test": "npm run build && node --test tests/unit.test.mjs tests/schema.test.mjs tests/api.test.mjs",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.54.0"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "collections": [
+    {
+      "id": "puertas",
+      "title": "Las puertas de Bruma",
+      "placeIds": [
+        "arco",
+        "reloj",
+        "jardin"
+      ],
+      "tip": "Tres miradas al casco antiguo.",
+      "destinationIds": [
+        "bruma"
+      ]
+    },
+    {
+      "id": "oficios",
+      "title": "La ciudad de los oficios",
+      "placeIds": [
+        "lonja",
+        "jardin",
+        "reloj",
+        "muelle"
+      ],
+      "tip": "Del telar a la orilla del río.",
+      "destinationIds": [
+        "bruma"
+      ]
+    }
+  ],
+  "legs": [
+    {
+      "from": "arco",
+      "to": "reloj",
+      "minutes": 4,
+      "steps": 12,
+      "stepFree": "yes",
+      "crossing": "no",
+      "directions": "Sigue la calle de los faroles hasta la torre.",
+      "alternative": "Rodea por la rampa del mercado.",
+      "checkedOn": "2026-12-26",
+      "by": "ficción"
+    }
+  ]
+}

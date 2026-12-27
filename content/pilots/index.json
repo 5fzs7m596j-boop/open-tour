@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "packages": [
+    {
+      "key": "segovia",
+      "namespace": "a108ba1f-59df-4c05-b73b-2b4ae3c32b87",
+      "country": "ES",
+      "countryName": "España",
+      "zone": "Europe/Madrid",
+      "bbox": [
+        -4.17,
+        40.9,
+        -4.05,
+        41
+      ],
+      "art": "arches",
+      "description": "Del Acueducto al Alcázar, con el agua bajo los pies",
+      "defaultLocale": "es-ES",
+      "locales": [
+        "es-ES"
+      ],
+      "labels": [
+        "segovia",
+        "España",
+        "Europe/Madrid",
+        "arches"
+      ],
+      "fictional": false,
+      "periodOrder": [
+        "Época romana",
+        "Edad Media y Moderna",
+        "Siglo XVIII",
+        "Siglo XIX",
+        "Siglos XIX a XXI",
+        "Actualidad",
+        "Lectura urbana",
+        "Panorama",
+        "Tradición oral"
+      ]
+    },
+    {
+      "key": "salzburgo",
+      "namespace": "bd8e7f0c-b347-49a4-92aa-eefb59937583",
+      "country": "AT",
+      "countryName": "Austria",
+      "zone": "Europe/Vienna",
+      "bbox": [
+        12.99,
+        47.75,
+        13.09,
+        47.87
+      ],
+      "art": "alps",
+      "description": "De los jardines de Mirabell a la fortaleza",
+      "defaultLocale": "es-ES",
+      "locales": [
+        "es-ES"
+      ],
+      "labels": [
+        "salzburgo",
+        "Austria",
+        "Europe/Vienna",
+        "alps"
+      ],
+      "fictional": false,
+      "periodOrder": [
+        "Época romana",
+        "Edad Media",
+        "Siglo XVI",
+        "Siglo XVII",
+        "Barroco",
+        "Siglo XVIII",
+        "Siglo XIX",
+        "Siglo XX",
+        "Transformación urbana",
+        "Panorama",
+        "Tradición oral"
+      ]
+    },
+    {
+      "key": "madrid",
+      "namespace": "bc5bf1d4-7184-4efd-b45b-0bc193ea398f",
+      "country": "ES",
+      "countryName": "España",
+      "zone": "Europe/Madrid",
+      "bbox": [
+        -3.8,
+        40.36,
+        -3.62,
+        40.48
+      ],
+      "art": "madrid",
+      "description": "De la Puerta de Alcalá a un templo del Nilo",
+      "defaultLocale": "es-ES",
+      "locales": [
+        "es-ES"
+      ],
+      "labels": [
+        "madrid",
+        "España",
+        "Europe/Madrid",
+        "madrid"
+      ],
+      "fictional": false,
+      "periodOrder": [
+        "Antigüedad",
+        "Origen árabe",
+        "Siglo XV",
+        "Siglo XVI",
+        "Siglo XVII",
+        "Siglo XVIII",
+        "Siglo XIX",
+        "Siglo XX",
+        "Actualidad",
+        "Panorama",
+        "Tradición oral"
+      ]
+    },
+    {
+      "key": "munich",
+      "namespace": "4aacc27e-4da2-4d98-a4bb-56d5ed4fb453",
+      "country": "DE",
+      "countryName": "Alemania",
+      "zone": "Europe/Berlin",
+      "bbox": [
+        11.45,
+        48.05,
+        11.7,
+        48.22
+      ],
+      "art": "munich",
+      "description": "De una capilla escondida al jardín de los duques",
+      "defaultLocale": "es-ES",
+      "locales": [
+        "es-ES"
+      ],
+      "labels": [
+        "munich",
+        "Alemania",
+        "Europe/Berlin",
+        "munich"
+      ],
+      "fictional": false,
+      "periodOrder": [
+        "Edad Media",
+        "Siglo XV",
+        "Siglo XVI",
+        "Siglo XVII",
+        "Siglo XVIII",
+        "Siglo XIX",
+        "Siglo XX",
+        "Actualidad",
+        "Panorama",
+        "Tradición oral"
+      ]
+    }
+  ]
+}

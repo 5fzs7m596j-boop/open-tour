@@ -1,0 +1,257 @@
+{
+  "schemaVersion": "2.0",
+  "locale": "es-ES",
+  "revision": 1,
+  "destinations": [
+    {
+      "id": "country",
+      "name": "Alemania",
+      "type": "country",
+      "parentId": null
+    },
+    {
+      "id": "region",
+      "name": "Baviera",
+      "type": "region",
+      "parentId": "country"
+    },
+    {
+      "id": "munich",
+      "name": "Múnich",
+      "type": "city",
+      "parentId": "region"
+    }
+  ],
+  "places": [
+    {
+      "id": "asamkirche",
+      "name": "Asamkirche",
+      "dwellMin": 10,
+      "primaryContextId": "vecinos",
+      "diagram": [
+        60,
+        110
+      ],
+      "point": [
+        11.56952,
+        48.13521
+      ],
+      "geo": {
+        "link": "https://mapcarta.com/W47515468",
+        "credit": "© OpenStreetMap contributors · vía Mapcarta",
+        "license": "ODbL 1.0",
+        "reference": "Punto aproximado del monumento, no de la puerta",
+        "raw": "48.13521 11.56952",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "munich"
+      ],
+      "access": {
+        "note": "Se celebran misas con regularidad. No hagas la visita durante el culto.",
+        "sourceId": "asam",
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "viktualienmarkt",
+      "name": "Viktualienmarkt",
+      "dwellMin": 12,
+      "primaryContextId": "vituallas",
+      "diagram": [
+        180,
+        310
+      ],
+      "point": [
+        11.57618,
+        48.1355
+      ],
+      "geo": {
+        "link": "https://mapcarta.com/26238068",
+        "credit": "© OpenStreetMap contributors · vía Mapcarta",
+        "license": "ODbL 1.0",
+        "reference": "Punto de la plaza",
+        "raw": "48.1355 11.57618",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "munich"
+      ],
+      "access": {
+        "note": "Puestos de lunes a sábado, de 8 a 20 h. Algunos cierran el lunes.",
+        "sourceId": "markt",
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "alter-peter",
+      "name": "Alter Peter",
+      "dwellMin": 10,
+      "primaryContextId": "ocho-relojes",
+      "diagram": [
+        300,
+        510
+      ],
+      "point": [
+        11.57603,
+        48.13647
+      ],
+      "geo": {
+        "link": "https://mapcarta.com/26238040",
+        "credit": "© OpenStreetMap contributors · vía Mapcarta",
+        "license": "ODbL 1.0",
+        "reference": "Punto aproximado del monumento, no de la puerta",
+        "raw": "48.13647 11.57603",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "munich"
+      ],
+      "access": {
+        "note": "El mirador exige subir 306 escalones. Este paseo no necesita que subas.",
+        "sourceId": "peter",
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "marienplatz",
+      "name": "Marienplatz",
+      "dwellMin": 15,
+      "primaryContextId": "boda",
+      "diagram": [
+        420,
+        110
+      ],
+      "point": [
+        11.57557,
+        48.13712
+      ],
+      "geo": {
+        "link": "https://mapcarta.com/es/25434816",
+        "credit": "© OpenStreetMap contributors · vía Mapcarta",
+        "license": "ODbL 1.0",
+        "reference": "Punto de la plaza",
+        "raw": "48.13712 11.57557",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "munich"
+      ],
+      "access": {
+        "note": "Carillón a las 11:00 y a las 12:00. De marzo a octubre, también a las 17:00. El Viernes Santo no suena.",
+        "sourceId": "carillon",
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "frauenkirche",
+      "name": "Frauenkirche",
+      "dwellMin": 12,
+      "primaryContextId": "huella",
+      "diagram": [
+        540,
+        310
+      ],
+      "point": [
+        11.5736,
+        48.1386
+      ],
+      "geo": {
+        "link": "https://mapcarta.com/25434820",
+        "credit": "© OpenStreetMap contributors · vía Mapcarta",
+        "license": "ODbL 1.0",
+        "reference": "Punto aproximado del monumento, no de la puerta",
+        "raw": "48.1386 11.5736",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "munich"
+      ],
+      "access": {
+        "note": "A la torre sur se sube por 89 peldaños y después en ascensor. Se paga entrada.",
+        "sourceId": "frauen",
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "residenz",
+      "name": "Residencia",
+      "dwellMin": 10,
+      "primaryContextId": "tesoro",
+      "diagram": [
+        660,
+        510
+      ],
+      "point": [
+        11.58026,
+        48.14158
+      ],
+      "geo": {
+        "link": "https://mapcarta.com/28165052",
+        "credit": "© OpenStreetMap contributors · vía Mapcarta",
+        "license": "ODbL 1.0",
+        "reference": "Punto aproximado del monumento, no de la puerta",
+        "raw": "48.14158 11.58026",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "munich"
+      ],
+      "access": {
+        "note": "Aquí se propone solo el exterior. El museo se paga y pide al menos dos horas.",
+        "sourceId": "residencia",
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "odeonsplatz",
+      "name": "Odeonsplatz",
+      "dwellMin": 12,
+      "primaryContextId": "putsch",
+      "diagram": [
+        780,
+        110
+      ],
+      "point": [
+        11.57803,
+        48.14358
+      ],
+      "geo": {
+        "link": "https://mapcarta.com/N582928284",
+        "credit": "© OpenStreetMap contributors · vía Mapcarta",
+        "license": "ODbL 1.0",
+        "reference": "Punto de la plaza",
+        "raw": "48.14358 11.57803",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "munich"
+      ]
+    },
+    {
+      "id": "hofgarten",
+      "name": "Hofgarten",
+      "dwellMin": 12,
+      "primaryContextId": "templete",
+      "diagram": [
+        900,
+        310
+      ],
+      "point": [
+        11.58001,
+        48.14295
+      ],
+      "geo": {
+        "link": "https://mapcarta.com/W150797475",
+        "credit": "© OpenStreetMap contributors · vía Mapcarta",
+        "license": "ODbL 1.0",
+        "reference": "Centro aproximado del jardín",
+        "raw": "48.14295 11.58001",
+        "checked": "2026-12-27"
+      },
+      "destinationIds": [
+        "munich"
+      ]
+    }
+  ]
+}

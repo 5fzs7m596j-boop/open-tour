@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Open Tour • orden del guía 1.0",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "commandId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,62}$"
+        },
+        "expectedSeq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "op": {
+          "const": "show"
+        },
+        "stopId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,62}$"
+        },
+        "resourceId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,62}$"
+        }
+      },
+      "required": [
+        "commandId",
+        "expectedSeq",
+        "op",
+        "stopId",
+        "resourceId"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "commandId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,62}$"
+        },
+        "expectedSeq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "op": {
+          "const": "hide"
+        }
+      },
+      "required": [
+        "commandId",
+        "expectedSeq",
+        "op"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "commandId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,62}$"
+        },
+        "expectedSeq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "op": {
+          "const": "close"
+        }
+      },
+      "required": [
+        "commandId",
+        "expectedSeq",
+        "op"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "commandId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,62}$"
+        },
+        "expectedSeq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "op": {
+          "const": "advance"
+        },
+        "stopId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,62}$"
+        }
+      },
+      "required": [
+        "commandId",
+        "expectedSeq",
+        "op",
+        "stopId"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "commandId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,62}$"
+        },
+        "expectedSeq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "op": {
+          "const": "repeat"
+        }
+      },
+      "required": [
+        "commandId",
+        "expectedSeq",
+        "op"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

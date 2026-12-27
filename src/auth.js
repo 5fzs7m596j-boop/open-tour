@@ -1,0 +1,104 @@
+import {clearCookie, cookie, hmacHex, nowIso, parseCookies, sha256Hex, timingSafeEqual} from './http.js'
+
+const ITERATIONS = 25000
+const encoder = new TextEncoder()
+
+function b64(bytes) {
+  let s = ''
+  for (const b of bytes) s += String.fromCharCode(b)
+  return btoa(s)
+}
+function fromB64(text) {
+  const raw = atob(text)
+  const out = new Uint8Array(raw.length)
+  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i)
+  return out
+}
+
+export async function hashPassword(password) {
+  const salt = crypto.getRandomValues(new Uint8Array(16))
+  const key = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits'])
+  const bits = await crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt, iterations: ITERATIONS}, key, 256)
+  return `pbkdf2$${ITERATIONS}$${b64(salt)}$${b64(new Uint8Array(bits))}`
+}
+
+export async function verifyPassword(password, stored) {
+  const [kind, iter, saltB64, hashB64] = String(stored || '').split('$')
+  if (kind !== 'pbkdf2' || !iter || !saltB64 || !hashB64) return false
+  const salt = fromB64(saltB64)
+  const key = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits'])
+  const bits = await crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt, iterations: Number(iter)}, key, 256)
+  return timingSafeEqual(b64(new Uint8Array(bits)), hashB64)
+}
+
+export function normalizeEmail(email) {
+  return String(email || '').trim().toLowerCase()
+}
+
+export function validEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+}
+
+export function validPassword(password) {
+  return typeof password === 'string' && password.length >= 10 && password.length <= 200
+}
+
+async function signSession(secret, token) {
+  return `${token}.${await hmacHex(secret, token)}`
+}
+
+async function readSigned(secret, value) {
+  const i = String(value || '').lastIndexOf('.')
+  if (i < 1) return null
+  const token = value.slice(0, i), sig = value.slice(i + 1)
+  const expect = await hmacHex(secret, token)
+  return timingSafeEqual(sig, expect) ? token : null
+}
+
+export async function createSession(env, userId, request) {
+  const token = [...crypto.getRandomValues(new Uint8Array(32))].map(x => x.toString(16).padStart(2, '0')).join('')
+  const id = crypto.randomUUID()
+  const expires = new Date(Date.now() + 30 * 86400000).toISOString().replace(/\.\d{3}Z$/, 'Z')
+  await env.DB.prepare('INSERT INTO sessions (id,user_id,token_hash,expires_at,created_at) VALUES (?,?,?,?,?)')
+    .bind(id, userId, await sha256Hex(token), expires, nowIso()).run()
+  const secret = env.OT_SESSION_SECRET || env.OT_ADMIN_TOKEN || 'dev-session-secret-change-me'
+  const secure = new URL(request.url).protocol === 'https:'
+  return cookie('ot_session', await signSession(secret, token), {secure})
+}
+
+export async function destroySession(env, request) {
+  const secret = env.OT_SESSION_SECRET || env.OT_ADMIN_TOKEN || 'dev-session-secret-change-me'
+  const token = await readSigned(secret, parseCookies(request.headers.get('Cookie')).ot_session)
+  if (token) await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(await sha256Hex(token)).run()
+  return clearCookie('ot_session', new URL(request.url).protocol === 'https:')
+}
+
+export async function currentUser(env, request) {
+  const secret = env.OT_SESSION_SECRET || env.OT_ADMIN_TOKEN || 'dev-session-secret-change-me'
+  const token = await readSigned(secret, parseCookies(request.headers.get('Cookie')).ot_session)
+  if (!token) return null
+  const row = await env.DB.prepare(
+    `SELECT u.id, u.email, u.display_name, u.role, u.status, s.expires_at
+     FROM sessions s JOIN users u ON u.id = s.user_id
+     WHERE s.token_hash = ?`
+  ).bind(await sha256Hex(token)).first()
+  if (!row || row.status !== 'active' || row.expires_at <= nowIso()) return null
+  return row
+}
+
+export async function adminAllowed(env, request) {
+  const secret = env.OT_ADMIN_TOKEN || ''
+  if (secret.length < 16) return false
+  const got = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '')
+  const [a, b] = await Promise.all([sha256Hex(got), sha256Hex(secret)])
+  return timingSafeEqual(a, b)
+}
+
+export async function moderateAllowed(env, request) {
+  if (await adminAllowed(env, request)) return true
+  const secret = env.OT_MODERAR || ''
+  if (secret.length < 16) return false
+  const got = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '')
+  const [a, b] = await Promise.all([sha256Hex(got), sha256Hex(secret)])
+  return timingSafeEqual(a, b)
+}

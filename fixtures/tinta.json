@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "1.0",
+  "status": "draft",
+  "revision": {
+    "number": 1,
+    "parent": null,
+    "author": "taller",
+    "at": "2026-12-01T10:00:00Z",
+    "summary": "Datos inventados para probar el contrato",
+    "verdict": "pending",
+    "reviewer": null,
+    "reviewedAt": null
+  },
+  "route": {
+    "sourceIds": [
+      "fuente"
+    ],
+    "rightsId": "pendiente",
+    "verifiedOn": null,
+    "id": "tinta",
+    "title": "Ficción en tinta",
+    "locale": "es-ES",
+    "stops": [
+      {
+        "id": "s-p1",
+        "placeId": "p1",
+        "storyIds": [
+          "h-p1"
+        ],
+        "dwellMin": 4,
+        "instruction": "Simulación sin indicaciones de marcha."
+      },
+      {
+        "id": "s-p2",
+        "placeId": "p2",
+        "storyIds": [
+          "h-p2"
+        ],
+        "dwellMin": 4,
+        "instruction": "Simulación sin indicaciones de marcha."
+      }
+    ],
+    "legs": [],
+    "events": [
+      {
+        "sourceIds": [
+          "fuente"
+        ],
+        "rightsId": "pendiente",
+        "verifiedOn": null,
+        "id": "e-1",
+        "era": "Época imaginaria",
+        "label": "Primer día",
+        "storyId": "h-p1",
+        "stopId": "s-p1",
+        "mediaId": null
+      }
+    ]
+  },
+  "places": [
+    {
+      "sourceIds": [
+        "fuente"
+      ],
+      "rightsId": "pendiente",
+      "verifiedOn": null,
+      "id": "p1",
+      "name": "Puerto violeta",
+      "point": [
+        -0.01,
+        0.02
+      ],
+      "coordinateSourceId": "fuente",
+      "access": "Desconocido"
+    },
+    {
+      "sourceIds": [
+        "fuente"
+      ],
+      "rightsId": "pendiente",
+      "verifiedOn": null,
+      "id": "p2",
+      "name": "Patio de las cometas",
+      "point": [
+        -0.011,
+        0.0205
+      ],
+      "coordinateSourceId": "fuente",
+      "access": "Desconocido"
+    }
+  ],
+  "stories": [
+    {
+      "sourceIds": [
+        "fuente"
+      ],
+      "rightsId": "pendiente",
+      "verifiedOn": null,
+      "id": "h-p1",
+      "locale": "es-ES",
+      "short": "Imagina Puerto violeta.",
+      "long": "En esta historia inventada cada esquina tiene un color distinto.",
+      "kind": "legend",
+      "mediaIds": [],
+      "validUntil": null
+    },
+    {
+      "sourceIds": [
+        "fuente"
+      ],
+      "rightsId": "pendiente",
+      "verifiedOn": null,
+      "id": "h-p2",
+      "locale": "es-ES",
+      "short": "Imagina Patio de las cometas.",
+      "long": "En esta historia inventada cada esquina tiene un color distinto.",
+      "kind": "legend",
+      "mediaIds": [],
+      "validUntil": null
+    }
+  ],
+  "media": [],
+  "rights": [
+    {
+      "id": "pendiente",
+      "license": "UNRESOLVED",
+      "licenseUrl": null,
+      "holder": "Simulado",
+      "credit": "Ejemplo ficticio",
+      "changes": "Ninguno",
+      "evidenceId": "fuente",
+      "review": "pending",
+      "uses": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "fuente",
+      "title": "Registro inventado",
+      "url": "https://example.invalid/story",
+      "publisher": "Ficción",
+      "accessedOn": "2026-12-01",
+      "locator": "Ejemplo",
+      "termsUrl": "https://example.invalid/terms"
+    }
+  ]
+}

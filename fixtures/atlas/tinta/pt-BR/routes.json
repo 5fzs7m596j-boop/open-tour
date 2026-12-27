@@ -1,0 +1,17 @@
+{
+  "collections": [
+    {
+      "id": "puertas",
+      "title": "Cores de Tinta",
+      "tip": "Uma cidade imaginária.",
+      "placeIds": [
+        "arco",
+        "reloj",
+        "jardin"
+      ],
+      "destinationIds": [
+        "tinta"
+      ]
+    }
+  ]
+}

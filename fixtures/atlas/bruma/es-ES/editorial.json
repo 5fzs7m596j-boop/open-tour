@@ -1,0 +1,261 @@
+{
+  "contexts": [
+    {
+      "locale": "es-ES",
+      "status": "draft",
+      "sourceIds": [
+        "taller"
+      ],
+      "license": "UNRESOLVED",
+      "updatedOn": "2026-12-26",
+      "verifiedOn": null,
+      "destinationIds": [
+        "bruma"
+      ],
+      "id": "agua",
+      "title": "Una ciudad entre dos orillas",
+      "topic": "Geografía",
+      "period": "Panorama",
+      "short": "El río divide Bruma en dos barrios. Al norte están los talleres y al sur se abren los embarcaderos.",
+      "long": "La curva del río explica por qué la ciudad creció alrededor de un único paso. Mira el plano e imagina qué se transportaría desde los talleres hasta el muelle.",
+      "kind": "fiction",
+      "placeIds": [
+        "arco",
+        "muelle",
+        "lonja"
+      ],
+      "collectionIds": [
+        "puertas",
+        "oficios"
+      ],
+      "year": null
+    },
+    {
+      "locale": "es-ES",
+      "status": "draft",
+      "sourceIds": [
+        "taller"
+      ],
+      "license": "UNRESOLVED",
+      "updatedOn": "2026-12-26",
+      "verifiedOn": null,
+      "destinationIds": [
+        "bruma"
+      ],
+      "id": "papel",
+      "title": "De los telares al papel",
+      "topic": "Historia",
+      "period": "Siglo XVIII",
+      "short": "Los telares dejaron retales que se aprovecharon para fabricar papel.",
+      "long": "El taller de la lonja y el arco pertenecen al mismo ciclo de trabajo. Una tela se rasga en fibras, se convierte en pulpa y se seca en hojas.",
+      "kind": "fiction",
+      "placeIds": [
+        "lonja",
+        "arco"
+      ],
+      "collectionIds": [
+        "puertas",
+        "oficios"
+      ],
+      "year": 1700
+    },
+    {
+      "locale": "es-ES",
+      "status": "draft",
+      "sourceIds": [
+        "taller"
+      ],
+      "license": "UNRESOLVED",
+      "updatedOn": "2026-12-26",
+      "verifiedOn": null,
+      "destinationIds": [
+        "bruma"
+      ],
+      "id": "eco",
+      "title": "La campana sumergida",
+      "topic": "Leyendas",
+      "period": "Tradición oral",
+      "short": "Una leyenda dice que el río tiene un reloj gemelo bajo el agua.",
+      "long": "Quien oye la campana de la torre desde el muelle puede pedirle al eco una hora más de luz. Así lo cuenta la tradición inventada de Bruma.",
+      "kind": "legend",
+      "placeIds": [
+        "muelle",
+        "reloj"
+      ],
+      "collectionIds": [
+        "puertas",
+        "oficios"
+      ],
+      "year": null
+    },
+    {
+      "locale": "es-ES",
+      "status": "draft",
+      "sourceIds": [
+        "taller"
+      ],
+      "license": "UNRESOLVED",
+      "updatedOn": "2026-12-26",
+      "verifiedOn": null,
+      "destinationIds": [
+        "bruma"
+      ],
+      "id": "c-arco",
+      "title": "Arco de papel",
+      "short": "Un arco hecho de hojas prensadas marca la antigua entrada a Bruma.",
+      "long": "Fíjate en la clave del arco. Cada invierno los vecinos escriben un deseo en una hoja y la encajan entre las capas de papel. El peso se reparte hacia los dos apoyos.",
+      "topic": "Arquitectura",
+      "period": "Siglo XVIII",
+      "kind": "fiction",
+      "placeIds": [
+        "arco"
+      ],
+      "collectionIds": [
+        "puertas"
+      ],
+      "year": 1700
+    },
+    {
+      "locale": "es-ES",
+      "status": "draft",
+      "sourceIds": [
+        "taller"
+      ],
+      "license": "UNRESOLVED",
+      "updatedOn": "2026-12-26",
+      "verifiedOn": null,
+      "destinationIds": [
+        "bruma"
+      ],
+      "id": "c-reloj",
+      "title": "Reloj de arena",
+      "short": "En esta torre la hora se leía por la sombra de una aguja de cobre.",
+      "long": "El reloj tiene dos caras. Una mira al mercado y la otra hacia el río. En nuestra ciudad imaginaria, los barqueros ajustaban la salida de sus botes a la primera sombra del día.",
+      "topic": "Historia",
+      "period": "Siglo XIX",
+      "kind": "fiction",
+      "placeIds": [
+        "reloj"
+      ],
+      "collectionIds": [
+        "puertas",
+        "oficios"
+      ],
+      "year": 1800
+    },
+    {
+      "locale": "es-ES",
+      "status": "draft",
+      "sourceIds": [
+        "taller"
+      ],
+      "license": "UNRESOLVED",
+      "updatedOn": "2026-12-26",
+      "verifiedOn": null,
+      "destinationIds": [
+        "bruma"
+      ],
+      "id": "c-jardin",
+      "title": "Jardín azul",
+      "short": "La plaza se tiñe de azul cuando abren las flores al caer la tarde.",
+      "long": "Los tintoreros cultivaban aquí las plantas de sus talleres. Busca los tres estanques escalonados en la ilustración y piensa cómo llevarías el agua de uno a otro.",
+      "topic": "Cultura",
+      "period": "Siglo XIX",
+      "kind": "fiction",
+      "placeIds": [
+        "jardin"
+      ],
+      "collectionIds": [
+        "puertas",
+        "oficios"
+      ],
+      "year": 1800
+    },
+    {
+      "locale": "es-ES",
+      "status": "draft",
+      "sourceIds": [
+        "taller"
+      ],
+      "license": "UNRESOLVED",
+      "updatedOn": "2026-12-26",
+      "verifiedOn": null,
+      "destinationIds": [
+        "bruma"
+      ],
+      "id": "c-muelle",
+      "title": "Muelle de la luna",
+      "short": "Se cuenta que, en noches sin luna, el río devuelve la luz que guardó durante el día.",
+      "long": "Una barquera soñó que podía recoger la luz con una red. Desde entonces, cuenta la leyenda, los niños dejan barquitos de papel en el muelle para iluminar la corriente.",
+      "topic": "Leyendas",
+      "period": "Tradición oral",
+      "kind": "legend",
+      "placeIds": [
+        "muelle"
+      ],
+      "collectionIds": [
+        "oficios"
+      ],
+      "year": null
+    },
+    {
+      "locale": "es-ES",
+      "status": "draft",
+      "sourceIds": [
+        "taller"
+      ],
+      "license": "UNRESOLVED",
+      "updatedOn": "2026-12-26",
+      "verifiedOn": null,
+      "destinationIds": [
+        "bruma"
+      ],
+      "id": "c-lonja",
+      "title": "Lonja de las telas",
+      "short": "Los antiguos puestos se reconocen por las franjas de color en el suelo.",
+      "long": "El ancho de cada franja recuerda el tamaño de un telar. Imagina el sonido que harían seis artesanos al mover sus lanzaderas en la misma plaza.",
+      "topic": "Cultura",
+      "period": "Siglo XVIII",
+      "kind": "fiction",
+      "placeIds": [
+        "lonja"
+      ],
+      "collectionIds": [
+        "oficios"
+      ],
+      "year": 1700
+    },
+    {
+      "locale": "es-ES",
+      "status": "draft",
+      "sourceIds": [
+        "taller"
+      ],
+      "license": "UNRESOLVED",
+      "updatedOn": "2026-12-26",
+      "verifiedOn": null,
+      "destinationIds": [
+        "bruma"
+      ],
+      "id": "c-faro",
+      "title": "Faro de cobre",
+      "short": "Un pabellón de cobre corona la colina sobre el puerto.",
+      "long": "La cubierta plegada recoge el agua y la lleva hasta un depósito bajo la torre. El material se vuelve verde con el paso de los años.",
+      "topic": "Arquitectura",
+      "period": "Siglo XX",
+      "kind": "fiction",
+      "placeIds": [
+        "faro"
+      ],
+      "collectionIds": [],
+      "year": 1900
+    }
+  ],
+  "sources": [
+    {
+      "id": "taller",
+      "title": "Relatos e ilustraciones ficticios del taller local",
+      "date": "2026-12-26"
+    }
+  ]
+}

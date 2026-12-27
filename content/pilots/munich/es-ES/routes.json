@@ -1,0 +1,52 @@
+{
+  "collections": [
+    {
+      "id": "mercado",
+      "title": "Fe, mercado y campanas",
+      "focus": "Historia y vida cotidiana",
+      "tip": "Cuatro paradas muy juntas en el centro más antiguo.",
+      "placeIds": [
+        "asamkirche",
+        "viktualienmarkt",
+        "alter-peter",
+        "marienplatz"
+      ],
+      "destinationIds": [
+        "munich"
+      ]
+    },
+    {
+      "id": "wittelsbach",
+      "title": "La ciudad de los duques",
+      "focus": "Arquitectura e historia",
+      "tip": "Un palacio, una plaza y un jardín para entender quién mandaba.",
+      "placeIds": [
+        "residenz",
+        "odeonsplatz",
+        "hofgarten"
+      ],
+      "destinationIds": [
+        "munich"
+      ]
+    },
+    {
+      "id": "capilla-jardin",
+      "title": "De la capilla al jardín",
+      "focus": "Historia, arquitectura y leyenda",
+      "tip": "Ocho paradas de sur a norte por el centro, sin volver atrás.",
+      "placeIds": [
+        "asamkirche",
+        "viktualienmarkt",
+        "alter-peter",
+        "marienplatz",
+        "frauenkirche",
+        "residenz",
+        "odeonsplatz",
+        "hofgarten"
+      ],
+      "destinationIds": [
+        "munich"
+      ]
+    }
+  ]
+}

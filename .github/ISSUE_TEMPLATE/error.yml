@@ -1,0 +1,12 @@
+name: Avisar de un error
+description: Un dato, una indicación o algo que no funciona.
+labels: [error]
+body:
+  - type: input
+    id: donde
+    attributes: { label: Ciudad y lugar, o dirección de la página }
+    validations: { required: true }
+  - type: textarea
+    id: que
+    attributes: { label: Qué está mal y cómo lo sabes }
+    validations: { required: true }

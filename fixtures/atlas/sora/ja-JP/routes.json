@@ -1,0 +1,17 @@
+{
+  "collections": [
+    {
+      "id": "puertas",
+      "title": "空野の散歩",
+      "tip": "三つの場所を訪ねる架空の散歩。",
+      "placeIds": [
+        "arco",
+        "reloj",
+        "jardin"
+      ],
+      "destinationIds": [
+        "sora"
+      ]
+    }
+  ]
+}

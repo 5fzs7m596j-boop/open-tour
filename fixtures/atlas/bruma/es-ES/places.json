@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "2.0",
+  "revision": 1,
+  "locale": "es-ES",
+  "destinations": [
+    {
+      "id": "country",
+      "type": "country",
+      "parentId": null,
+      "name": "ES"
+    },
+    {
+      "id": "region",
+      "type": "region",
+      "parentId": "country",
+      "name": "Niebla"
+    },
+    {
+      "id": "bruma",
+      "type": "city",
+      "parentId": "region",
+      "name": "Bruma"
+    },
+    {
+      "id": "ribera",
+      "name": "Ribera",
+      "type": "district",
+      "parentId": "bruma"
+    }
+  ],
+  "places": [
+    {
+      "id": "arco",
+      "name": "Arco de papel",
+      "point": null,
+      "diagram": [
+        300,
+        545
+      ],
+      "destinationIds": [
+        "bruma"
+      ],
+      "dwellMin": 4,
+      "primaryContextId": "c-arco"
+    },
+    {
+      "id": "reloj",
+      "name": "Reloj de arena",
+      "point": null,
+      "diagram": [
+        525,
+        348
+      ],
+      "destinationIds": [
+        "bruma"
+      ],
+      "dwellMin": 5,
+      "primaryContextId": "c-reloj"
+    },
+    {
+      "id": "jardin",
+      "name": "Jardín azul",
+      "point": null,
+      "diagram": [
+        718,
+        513
+      ],
+      "destinationIds": [
+        "bruma"
+      ],
+      "dwellMin": 6,
+      "primaryContextId": "c-jardin"
+    },
+    {
+      "id": "muelle",
+      "name": "Muelle de la luna",
+      "point": null,
+      "diagram": [
+        430,
+        685
+      ],
+      "destinationIds": [
+        "bruma",
+        "ribera"
+      ],
+      "dwellMin": 3,
+      "primaryContextId": "c-muelle"
+    },
+    {
+      "id": "lonja",
+      "name": "Lonja de las telas",
+      "point": null,
+      "diagram": [
+        246,
+        287
+      ],
+      "destinationIds": [
+        "bruma"
+      ],
+      "dwellMin": 5,
+      "primaryContextId": "c-lonja"
+    },
+    {
+      "id": "faro",
+      "name": "Faro de cobre",
+      "point": null,
+      "diagram": [
+        775,
+        243
+      ],
+      "destinationIds": [
+        "bruma"
+      ],
+      "dwellMin": 4,
+      "primaryContextId": "c-faro"
+    }
+  ]
+}
