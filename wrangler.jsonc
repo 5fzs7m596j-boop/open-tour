@@ -20,7 +20,7 @@
     {
       "binding": "DB",
       "database_name": "open-tour",
-      "database_id": "00000000-0000-4000-8000-000000000001",
+      "database_id": "978380bd-41c7-4943-8365-49cc2a6556ea",
       "migrations_dir": "migrations"
     }
   ],
