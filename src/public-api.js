@@ -80,7 +80,7 @@ export async function handlePublicApi(env, request, path) {
   if (path === '/api/v1/openapi.json' && request.method === 'GET') {
     return cached({
       openapi: '3.0.3',
-      info: {title: 'Open Tour', version: '1.0.0'},
+      info: {title: siteConfig(env).brand, version: '1.0.0'},
       paths: {
         '/api/v1/cities': {get: {summary: 'Ciudades publicadas'}},
         '/api/v1/cities/{city}': {get: {summary: 'Catálogo de una ciudad'}},

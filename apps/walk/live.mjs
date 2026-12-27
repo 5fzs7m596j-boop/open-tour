@@ -1,6 +1,6 @@
 // Arranque contra la API, favoritos «Quiero ir» y cuentas reales.
 const WANT_KEY='ot-quiero-ir-v1'
-const brandName=()=>window.OT_BRAND||'Open Tour'
+const brandName=()=>window.OT_BRAND||'Freeselftour'
 function wantList(){try{return JSON.parse(localStorage.getItem(WANT_KEY)||'[]')}catch{return []}}
 function saveWant(ids){try{localStorage.setItem(WANT_KEY,JSON.stringify([...new Set(ids)]))}catch{}}
 function stablePoi(id){return data?.meta?.key&&id?data.meta.key+':'+id:id}
@@ -84,7 +84,7 @@ async function bootLive(){
     fetch('/api/v1/i18n?locale='+encodeURIComponent(lang)).then(r=>r.json()),
     fetch('/api/v1/cities?locale='+encodeURIComponent(lang)).then(r=>r.json())
   ])
-  window.OT_BRAND=cfg.brand||'Open Tour'
+  window.OT_BRAND=cfg.brand||'Freeselftour'
   window.OT_INVITE_ONLY=!!cfg.inviteOnly
   contact.name=cfg.name||''
   contact.mail=cfg.mail||''

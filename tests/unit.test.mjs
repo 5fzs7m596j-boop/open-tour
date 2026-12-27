@@ -27,6 +27,7 @@ test('locale and brand defaults', () => {
   assert.equal(localeCode('zz'), 'es')
   const cfg = siteConfig({OT_BRAND_NAME: 'Freeselftour', OT_SITE: '', OT_BETA_INVITE_ONLY: 'true'})
   assert.equal(cfg.brand, 'Freeselftour')
+  assert.equal(siteConfig({}).brand, 'Freeselftour')
   assert.equal(cfg.indexable, false)
   assert.equal(cfg.inviteOnly, true)
 })

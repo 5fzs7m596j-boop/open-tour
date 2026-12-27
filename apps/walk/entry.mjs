@@ -30,7 +30,7 @@ function homePage(){
  document.body.classList.add('landing')
  $('profileExit').hidden=!account
  $('profileExit').textContent=account?('Salir · '+(window.OT_USER?.displayName||window.OT_USER?.email||'cuenta')):''
- document.title='Open Tour'
+ document.title=brandName()
  $('startPage').innerHTML=`<div class="intro"><h1>${t('¿Dónde te apetece pasear?')}</h1><p>${t('La letra pequeña de la ciudad: historias, leyendas y sus fuentes, para leer delante del sitio.')} ${pub?t('Gratis y sin registro.'):'Edición privada.'}</p>${otherLanguage()}</div>
  ${atlas.filter(x=>!x.meta.fictional).length>6?`<input type="search" id="findCity" class="full" placeholder="${t('Buscar ciudad o país')}" aria-label="${t('Buscar ciudad o país')}"><p id="noCity" role="status"></p>`:''}
  <div class="destinations">${atlas.filter(x=>!x.meta.fictional).map(e=>{
@@ -68,7 +68,7 @@ function tours(key){
  document.body.classList.add('landing')
  $('profileExit').hidden=!account
  $('profileExit').textContent=account?('Salir · '+(window.OT_USER?.displayName||window.OT_USER?.email||'cuenta')):''
- document.title='Open Tour · '+cityName
+ document.title=brandName()+' · '+cityName
  $('startPage').innerHTML=`<div class="toursTop">${btn('home',t('← Ciudades'),'','link')}<span class="tag">${m.fictional?'Ficción':t('Sin comprobar en la calle')}</span></div>
  <div class="tourhead"><div><div class="eyebrow">${esc(brief(chosen).country||m.country)}</div><h1 class="plate">${esc(cityName)}</h1><p>${pub?t('Elige un paseo y empieza cuando quieras.'):'Elige un tour o adapta una copia a tu ritmo.'}</p>${pub&&foreign(chosen)?`<p>${t('Textos en español por ahora')}. <a class="way" href="${BASE+here0}traducir/">${t('Traduce a tu idioma')}</a></p>`:''}</div>${m.art?postcard(m.art):''}</div>
  <div class="destinations">${d.collections.map(r=>{
@@ -190,18 +190,18 @@ function feedback(){
  ${contact.mail?btn('sendmail',t('Enviar por correo'),'','primary full'):''}${btn('sendshare',navigator.share?t('Compartir mi respuesta'):t('Copiar mi respuesta'),'',contact.mail?'ghost full':'primary full')}
  <p id="fbStatus" role="status"></p><small>${t('Esta página no guarda ni envía nada por su cuenta. No incluyas datos personales de otras personas.')}</small>`)
 }
-const feedbackText=()=>['Open Tour, beta'+(data?' · '+city:''),'1. Empezar: '+$('fb1').value,'2. Errores: '+$('fb2').value,'3. Repetir: '+$('fb3').value].join('\n')
+const feedbackText=()=>[brandName()+', beta'+(data?' · '+city:''),'1. Empezar: '+$('fb1').value,'2. Errores: '+$('fb2').value,'3. Repetir: '+$('fb3').value].join('\n')
 async function sendFeedback(op){
  const text=feedbackText(),out=$('fbStatus')
- if(op==='sendmail'){location.href='mailto:'+contact.mail+'?subject='+encodeURIComponent('Open Tour, mi opinión')+'&body='+encodeURIComponent(text);return}
+ if(op==='sendmail'){location.href='mailto:'+contact.mail+'?subject='+encodeURIComponent(brandName()+', mi opinión')+'&body='+encodeURIComponent(text);return}
  try{
-   if(navigator.share)await navigator.share({title:'Open Tour',text})
+   if(navigator.share)await navigator.share({title:brandName(),text})
    else{await navigator.clipboard.writeText(text);out.textContent=t('Copiado. Pégalo en un mensaje a quien te pasó el enlace.')}
  }catch(e){if(e.name!=='AbortError')out.textContent=t('No se pudo. Selecciona el texto y cópialo a mano.')}
 }
 function privacy(){
  const part=(head,body)=>`<p><strong>${t(head)}</strong> ${t(body)}</p>`
- dialog(t('Privacidad y aviso'),`<p><strong>${t('Quién responde.')}</strong> ${esc(contact.name||'Open Tour')}${contact.mail?', '+esc(contact.mail):''}. ${t('Es un proyecto personal, sin publicidad ni ventas.')}</p>
+ dialog(t('Privacidad y aviso'),`<p><strong>${t('Quién responde.')}</strong> ${esc(contact.name||brandName())}${contact.mail?', '+esc(contact.mail):''}. ${t('Es un proyecto personal, sin publicidad ni ventas.')}</p>
  ${part('Qué guardamos.','Las paradas que marcas se quedan en esta pestaña y se borran al cerrarla. No hay cuentas, cookies ni analítica.')}
  ${part('Si aportas algo.','Guardamos el texto, el idioma, la fuente y la firma que escribas, para revisarlo y publicarlo. Tu dirección IP solo se usa, transformada, para limitar el abuso durante un día. Puedes pedir que lo borremos.')}
  ${part('Quién recibe datos técnicos.','El alojamiento recibe tu dirección IP, como cualquier web. Si activas las calles, OpenStreetMap recibe tu IP y la zona del mapa que miras.')}
@@ -210,7 +210,7 @@ function privacy(){
  <p>${btn('feedback',t('¿Ves un error? Cuéntanoslo'),'','link')}</p>`)
 }
 function publicOptions(){
- dialog(t('Sobre {0}','Open Tour'),`<p>${t('Paseos cortos para entender una ciudad por tu cuenta, con relatos breves y sus fuentes.')}</p>
+ dialog(t('Sobre {0}',brandName()),`<p>${t('Paseos cortos para entender una ciudad por tu cuenta, con relatos breves y sus fuentes.')}</p>
  <p>${t('Tus visitas se conservan hasta que cierres esta pestaña. Los textos siguen si pierdes la cobertura.')}</p>
  <label for="langHere">${t('Idioma')}</label>${languageMenu('langHere')}
  ${btn('contribute',t('Añade una historia'),view==='walk'?state.selected:'','primary full')}<a class="way" href="${BASE+here0}traducir/">${t('Traduce a tu idioma')}</a>

@@ -1,5 +1,5 @@
 export function siteConfig(env) {
-  const brand = String(env.OT_BRAND_NAME || 'Open Tour').trim() || 'Open Tour'
+  const brand = String(env.OT_BRAND_NAME || 'Freeselftour').trim() || 'Freeselftour'
   const site = String(env.OT_SITE || '').trim().replace(/\/$/, '')
   const invite = String(env.OT_BETA_INVITE_ONLY || 'false').toLowerCase()
   return {

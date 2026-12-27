@@ -38,7 +38,7 @@
       ],
       "geo": {
         "link": "https://es.wikipedia.org/wiki/Puerta_de_Alcal%C3%A1",
-        "credit": "Open Tour · © OpenStreetMap contributors",
+        "credit": "© OpenStreetMap contributors",
         "license": "ODbL 1.0",
         "reference": "Punto aproximado, contrastado con las calles peatonales de OpenStreetMap. No señala una entrada",
         "raw": "40.41995 -3.68872",
@@ -63,7 +63,7 @@
       ],
       "geo": {
         "link": "https://es.wikipedia.org/wiki/Fuente_de_Cibeles",
-        "credit": "Open Tour · © OpenStreetMap contributors",
+        "credit": "© OpenStreetMap contributors",
         "license": "ODbL 1.0",
         "reference": "Punto aproximado, contrastado con las calles peatonales de OpenStreetMap. No señala una entrada",
         "raw": "40.41934 -3.69308",
@@ -88,7 +88,7 @@
       ],
       "geo": {
         "link": "https://es.wikipedia.org/wiki/Puerta_del_Sol",
-        "credit": "Open Tour · © OpenStreetMap contributors",
+        "credit": "© OpenStreetMap contributors",
         "license": "ODbL 1.0",
         "reference": "Punto aproximado, contrastado con las calles peatonales de OpenStreetMap. No señala una entrada",
         "raw": "40.41694 -3.70361",
@@ -138,7 +138,7 @@
       ],
       "geo": {
         "link": "https://es.wikipedia.org/wiki/Plaza_de_la_Villa",
-        "credit": "Open Tour · © OpenStreetMap contributors",
+        "credit": "© OpenStreetMap contributors",
         "license": "ODbL 1.0",
         "reference": "Punto aproximado, contrastado con las calles peatonales de OpenStreetMap. No señala una entrada",
         "raw": "40.41528 -3.71056",
@@ -213,7 +213,7 @@
       ],
       "geo": {
         "link": "https://es.wikipedia.org/wiki/Templo_de_Debod",
-        "credit": "Open Tour · © OpenStreetMap contributors",
+        "credit": "© OpenStreetMap contributors",
         "license": "ODbL 1.0",
         "reference": "Punto aproximado, contrastado con las calles peatonales de OpenStreetMap. No señala una entrada",
         "raw": "40.42404 -3.71777",

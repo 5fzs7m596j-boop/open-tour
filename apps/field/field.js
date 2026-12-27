@@ -41,7 +41,7 @@ function draw(){
  `<p class="small">Las lecturas de ubicación solo se toman al pulsar y no salen del móvil hasta que descargues la hoja.</p>`
  counts()}
 function summary(){const t={yes:'sí',no:'no',unsure:'no sé','':'sin contestar',ok:'correcta',fix:'corregir',unseen:'no visible'}
- return [`Open Tour · ${city.name} · ${sheet.date} · ${sheet.reviewer||'sin nombre'}`,...city.stops.flatMap((s,i)=>{const r=sheet.stops[s.id],l=city.legs[i],k=l&&sheet.legs[l.id]
+ return [`Freeselftour · ${city.name} · ${sheet.date} · ${sheet.reviewer||'sin nombre'}`,...city.stops.flatMap((s,i)=>{const r=sheet.stops[s.id],l=city.legs[i],k=l&&sheet.legs[l.id]
  return [`\n${i+1}. ${s.name}: sitio ${t[r.place]}, se ve ${t[r.seen]}, seguro ${t[r.safe]}`,...s.pieces.map(p=>`   ${p.title}: ${t[r.pieces[p.id]]}`),r.note&&'   Notas: '+r.note,l&&`→ ${l.title}: ${k.minutes??'?'} min, ${k.steps??'?'} escalones, sin escalones ${t[k.stepfree]}, tráfico ${t[k.crossing]}, recomendable ${t[k.fit]}${k.directions?'\n   '+k.directions:''}`]})].filter(Boolean).join('\n')}
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return
  if(b.dataset.city){open(cities.find(c=>c.key===b.dataset.city));say('');return}

@@ -65,9 +65,9 @@ npx wrangler secret put OT_MODERAR
 
 | Variable | Uso |
 |---|---|
-| `OT_BRAND_NAME` | Nombre visible. Por defecto `Open Tour`. |
-| `OT_NAME` | Responsable, en privacidad y pies de página. |
-| `OT_MAIL` | Correo de contacto. |
+| `OT_BRAND_NAME` | Nombre visible. Por defecto `Freeselftour`. |
+| `OT_NAME` | Responsable, en privacidad y pies de página. En el despliegue previsto: `Jorge Martín`. |
+| `OT_MAIL` | Correo de contacto. En el despliegue previsto: `jorge.martin.llorente@gmail.com`. |
 | `OT_SITE` | Dominio definitivo, con `https://` y sin barra final. Si está vacío, la web envía `X-Robots-Tag: noindex`. |
 | `OT_BETA_INVITE_ONLY` | `true` exige invitación y deja abierta la lista de espera. `false` permite crear cuenta con correo y contraseña. |
 

@@ -24,7 +24,7 @@ function changeDestination(key,preset){
  city=data.destinations.find(x=>x.id===key).name
  $('city').textContent=city+' ⌄'
  $('cityName').textContent=city
- document.title='Open Tour · '+city
+ document.title=brandName()+' · '+city
  $('query').placeholder=t('Buscar en {0}',city)
  $('query').setAttribute('aria-label',t('Buscar en {0}',city))
  const fake=data.meta.fictional

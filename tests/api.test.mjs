@@ -50,7 +50,7 @@ test('public API, auth, personal tours, admin and moderation', async t => {
       OT_SESSION_SECRET: session,
       OT_MODERAR: 'moderation-key-32chars!!!!',
       OT_BETA_INVITE_ONLY: 'false',
-      OT_BRAND_NAME: 'Open Tour',
+      OT_BRAND_NAME: 'Freeselftour',
       OT_SITE: ''
     },
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -159,5 +159,5 @@ test('public API, auth, personal tours, admin and moderation', async t => {
 
   const home = await fetch(base + '/')
   assert.equal(home.status, 200)
-  assert.match(await home.text(), /Open Tour/)
+  assert.match(await home.text(), /Freeselftour/)
 })

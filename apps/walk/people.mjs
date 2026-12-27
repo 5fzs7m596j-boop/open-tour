@@ -69,6 +69,6 @@ function offerStory(){
 async function shareStory(op){
  const s=readStory();if(!s)return
  const text=[s.titulo,s.texto,s.fuente,s.firma,[s.ciudad,s.lugar,s.donde,s.idiomaEscrito].filter(Boolean).join(' / ')].filter(Boolean).join('\n\n')
- if(op==='storymail'){location.href='mailto:'+contact.mail+'?subject='+encodeURIComponent('Open Tour: '+s.titulo)+'&body='+encodeURIComponent(text);return}
- try{if(navigator.share)await navigator.share({title:'Open Tour',text});else{await navigator.clipboard.writeText(text);$('stStatus').textContent=t('Copiado.')}}catch(e){if(e.name!=='AbortError')$('stStatus').textContent=t('No se pudo. Selecciona el texto y cópialo a mano.')}
+ if(op==='storymail'){location.href='mailto:'+contact.mail+'?subject='+encodeURIComponent(brandName()+': '+s.titulo)+'&body='+encodeURIComponent(text);return}
+ try{if(navigator.share)await navigator.share({title:brandName(),text});else{await navigator.clipboard.writeText(text);$('stStatus').textContent=t('Copiado.')}}catch(e){if(e.name!=='AbortError')$('stStatus').textContent=t('No se pudo. Selecciona el texto y cópialo a mano.')}
 }

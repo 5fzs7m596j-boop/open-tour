@@ -84,7 +84,7 @@ export function writeVisit(w,state,session){
 // find(namespace,preset) returns the reader's own model of that tour, or null.
 export const planLimit=65536
 export function readPlan(text,find){
-  const no=error=>({error}),strange=no('Este archivo no es un plan de Open Tour o está dañado.')
+  const no=error=>({error}),strange=no('Este archivo no es un plan de esta guía o está dañado.')
   if(typeof text!=='string'||text.length>planLimit)return no('El archivo es demasiado grande para ser un plan.')
   let d
   try{d=JSON.parse(text)}catch{return strange}

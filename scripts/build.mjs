@@ -68,7 +68,7 @@ for (const lang of ['en', 'fr', 'de', 'it', 'pt']) {
 }
 
 const admin = `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin</title>
+<title>Freeselftour · Admin</title>
 <style>body{font:16px/1.45 Barlow,system-ui,sans-serif;max-width:920px;margin:auto;padding:20px;color:#17211e}input,textarea,select,button{font:inherit}button{background:#1d4e9e;color:#fff;border:0;border-radius:8px;padding:8px 12px}article{border:1px solid #d5dbd8;border-radius:10px;padding:12px;margin:10px 0}textarea{width:100%;min-height:70px}</style>
 <h1>Administración</h1>
 <p>Edita ciudades, lugares, tours y relatos. Publicar no necesita un pull request.</p>
@@ -112,7 +112,7 @@ $('token').value=sessionStorage.getItem('ot-admin')||''
 </script>`
 
 const moderar = `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Moderar</title>
+<title>Freeselftour · Moderar</title>
 <style>body{font:16px/1.45 Barlow,system-ui,sans-serif;max-width:820px;margin:auto;padding:20px;color:#17211e}article{border:1px solid #d5dbd8;border-radius:10px;padding:12px;margin:12px 0}textarea,input,select,button{font:inherit}button{background:#1d4e9e;color:#fff;border:0;border-radius:8px;padding:8px 12px;margin-right:6px}</style>
 <h1>Revisar aportaciones</h1>
 <label>Clave <input id="key" type="password"></label> <button id="open">Abrir</button>
@@ -141,7 +141,7 @@ $('key').value=sessionStorage.getItem('ot-mod')||''
 </script>`
 
 const cuenta = `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cuenta</title>
+<title>Freeselftour · Cuenta</title>
 <style>body{font:16px/1.45 Barlow,system-ui,sans-serif;max-width:520px;margin:auto;padding:20px;color:#17211e}input,button{font:inherit;display:block;width:100%;margin:8px 0;padding:10px}button{background:#1d4e9e;color:#fff;border:0;border-radius:8px}</style>
 <h1>Cuenta</h1>
 <p>El paseo libre no necesita cuenta. Aquí puedes entrar para sincronizar planes y favoritos.</p>
@@ -165,7 +165,7 @@ fetch('/api/v1/auth/session',{credentials:'include'}).then(r=>r.json()).then(j=>
 </script>`
 
 const traducir = `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Traducir</title>
+<title>Freeselftour · Traducir</title>
 <style>body{font:16px/1.45 Barlow,system-ui,sans-serif;max-width:720px;margin:auto;padding:20px;color:#17211e}textarea,input,button,select{font:inherit}textarea{width:100%}</style>
 <h1>Traduce a tu idioma</h1>
 <p>El borrador se queda en este navegador. Al enviarlo entra en el buzón para revisión.</p>

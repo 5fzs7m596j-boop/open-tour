@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "open-tour",
+  "name": "freeselftour",
   "main": "src/index.js",
   "compatibility_date": "2026-12-27",
   "compatibility_flags": ["nodejs_compat"],
@@ -25,9 +25,9 @@
     }
   ],
   "vars": {
-    "OT_BRAND_NAME": "Open Tour",
-    "OT_NAME": "",
-    "OT_MAIL": "",
+    "OT_BRAND_NAME": "Freeselftour",
+    "OT_NAME": "Jorge Martín",
+    "OT_MAIL": "jorge.martin.llorente@gmail.com",
     "OT_SITE": "",
     "OT_BETA_INVITE_ONLY": "false"
   }
