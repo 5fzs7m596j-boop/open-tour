@@ -8,7 +8,7 @@ header{height:78px;padding:0 3vw;position:relative;border-bottom:1px solid var(-
 nav{position:absolute;left:50%;transform:translateX(-50%);background:#e9eceb;border-radius:28px;padding:4px;gap:3px}
 nav button{border-radius:24px;padding:10px 22px;font-size:15px}nav button[aria-pressed=true],.primary{background:var(--green);color:#fff}
 #guide{margin-left:auto}.ghost{border:1px solid #c3ccc8}.filters>*{border:1px solid #76847e}#menu{letter-spacing:2px}
-main{height:calc(100dvh - 78px);display:grid;grid-template-columns:minmax(390px,34vw) 1fr;grid-template-areas:"panel map"}
+main{height:calc(100dvh - 78px - var(--beta-h));display:grid;grid-template-columns:minmax(390px,34vw) 1fr;grid-template-areas:"panel map"}
 #board{grid-area:map;min-width:0;position:relative;background:#e9eceb}
 #map{position:absolute;inset:0;background:#e9eceb;z-index:0;isolation:isolate}
 #panel{grid-area:panel;overflow:auto;padding:clamp(20px,2vw,36px);box-shadow:4px 0 26px #17211e12;z-index:1}

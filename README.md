@@ -96,6 +96,7 @@ Después, si la lista de espera ya tenía correos de antes del cifrado, ábrela 
 ## Uso público
 
 - `/` elige ciudad y paseo.
+- Las páginas públicas llevan arriba un aviso de beta. Su texto en los 6 idiomas es `beta` en `src/meta.js`, sin D1.
 - El mapa carga calles de OpenStreetMap solo si la persona lo acepta, y solo bajo HTTP local o HTTPS. La elección (sí o no) se guarda en el navegador y se cambia en el menú •••.
 - Las visitas se marcan en la pestaña. **Quiero ir** se guarda en el navegador por identificador estable (`segovia:azoguejo`) y no se mezcla con lo ya visto.
 - `/cuenta/` crea la cuenta, entra, sale y lista los favoritos. Con sesión, los favoritos se fusionan una vez con los del navegador y después solo viajan los cambios; los planes personalizados se guardan en la cuenta. Sin conexión o con la sesión caducada quedan en `localStorage` y suben al volver.

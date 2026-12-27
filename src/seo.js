@@ -2,7 +2,7 @@ import {loadCityCatalog, listPublishedCities, localeCode, translatedText, LOCALE
 import {siteConfig} from './config.js'
 import {photoAt, photoLarge, photoSmall} from '../packages/core/photos.mjs'
 import {escapeHtml, html} from './http.js'
-import {iconLinks, shareImage, socialTags, TEXT} from './meta.js'
+import {BETA_CSS, betaBanner, iconLinks, shareImage, socialTags, TEXT} from './meta.js'
 
 // Published addresses. They are fixed here so that editing a translation in D1 cannot move them.
 const WALKS = {es: 'paseos', en: 'walks', fr: 'promenades', de: 'spaziergaenge', it: 'passeggiate', pt: 'passeios'}
@@ -70,7 +70,10 @@ h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif}
 img{max-width:100%;height:auto;display:block;border-radius:10px}figure{margin:1em 0}figcaption{font-size:14px;color:#566560}
 a{color:#1d4e9e}.legend{color:#9b2c4a}.observation{color:#1e6b52}
 article{margin:2em 0}.sources{border-top:1px solid #d5dbd8;font-size:15px;color:#566560;overflow-wrap:anywhere}.sources h3{margin:.6em 0 .2em;font:600 15px/1.4 Barlow,system-ui,sans-serif}.sources ul{margin:0;padding-left:1.2em}
+
+${BETA_CSS}
 </style></head><body>
+${betaBanner(lang)}
 <header><a href="${homePath(lang)}">${escapeHtml(cfg.brand)}</a></header>
 <main>${body}</main>
 <footer><p>${escapeHtml(cfg.name || cfg.brand)}${cfg.mail ? ' · ' + escapeHtml(cfg.mail) : ''}</p></footer>
