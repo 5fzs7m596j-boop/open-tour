@@ -1,5 +1,6 @@
 import {handleAccounts} from './accounts.js'
 import {handleAdmin} from './admin.js'
+import {analyticsTags, clarityScript, withAnalytics} from './analytics.js'
 import {applySiteHeaders, isPrivateApi, siteConfig} from './config.js'
 import {moderate, receiveContribution} from './contributions.js'
 import {fail, json, sha256Hex} from './http.js'
@@ -86,7 +87,7 @@ async function withHomeMeta(env, request, asset, lang) {
   headers.delete('Content-Length')
   const version = headers.get('ETag')?.replace(/^W\/|"/g, '')
   if (version) {
-    const etag = `"${version}-${(await sha256Hex(tags + cfg.indexable)).slice(0, 8)}"`
+    const etag = `"${version}-${(await sha256Hex(tags + cfg.indexable + analyticsTags(env))).slice(0, 8)}"`
     headers.set('ETag', etag)
     if (request.headers.get('If-None-Match')?.replace(/^W\//, '') === etag) return new Response(null, {status: 304, headers})
   }
@@ -118,6 +119,7 @@ export default {
     try {
       const url = new URL(request.url)
       const path = url.pathname.replace(/\/+$/, '') || '/'
+      const publicPage = response => withAnalytics(env, path, applySiteHeaders(response, env, request))
 
       if (url.protocol === 'http:' && !LOCAL_HOSTS.includes(url.hostname)) {
         url.protocol = 'https:'
@@ -141,6 +143,7 @@ export default {
           : 'User-agent: *\nAllow: /\n'
         return applySiteHeaders(new Response(body, {headers: {'Content-Type': 'text/plain; charset=utf-8'}}), env, request)
       }
+      if (path === '/analytics/clarity.js') return applySiteHeaders(clarityScript(env) || fail('No encontrado', 404), env, request)
       if (path === '/sitemap.xml') return applySiteHeaders(await sitemap(env, url.origin), env, request)
       if (path === '/llms.txt') return applySiteHeaders(await llmsText(env, url.origin), env, request)
       if (path === '/manifest.webmanifest') {
@@ -175,20 +178,20 @@ export default {
       }
       // The account and translation pages also answer under each language prefix.
       if (/^(\/(en|fr|de|it|pt))?\/(cuenta|traducir)$/.test(path)) {
-        return applySiteHeaders(await fetchAsset(env, request, new URL(path + '/index.html', url.origin)), env, request)
+        return publicPage(await fetchAsset(env, request, new URL(path + '/index.html', url.origin)))
       }
 
-      if (path === '/' || path === '/index.html') return applySiteHeaders(await spa(env, request, 'es'), env, request)
+      if (path === '/' || path === '/index.html') return publicPage(await spa(env, request, 'es'))
       const langHome = path.match(/^\/(en|fr|de|it|pt)$/)
-      if (langHome) return applySiteHeaders(await spa(env, request, langHome[1]), env, request)
+      if (langHome) return publicPage(await spa(env, request, langHome[1]))
 
       if (!isAssetPath(path)) {
         const seo = await handleSeo(env, request, path)
-        if (seo) return applySiteHeaders(seo, env, request)
+        if (seo) return publicPage(seo)
       }
 
       const asset = cacheAsset(path, await fetchAsset(env, request, request))
-      if (asset.status === 404 && request.headers.get('Accept')?.includes('text/html')) return applySiteHeaders(notFound(env, path), env, request)
+      if (asset.status === 404 && request.headers.get('Accept')?.includes('text/html')) return publicPage(notFound(env, path))
       return applySiteHeaders(asset, env, request)
     } catch (err) {
       const status = err?.status || 500

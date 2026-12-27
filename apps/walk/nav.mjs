@@ -16,6 +16,8 @@ function locate(){
  if(watching!==null){following=true;if(here)map?.showMe?.(here,true);else message(t('Buscando tu posición. No sale de este dispositivo.'));return}
  if(!navigator.geolocation||!window.isSecureContext){message(t('Ubicación no disponible en este navegador. Usa «Cómo llegar».'));return}
  following=true;message(t('Buscando tu posición. No sale de este dispositivo.'))
+ // A session replay must not follow the walker: see /analytics/clarity.js.
+ window.OT_LOCATED=true;window.clarity?.('stop')
  watching=navigator.geolocation.watchPosition(moved,lost,{enableHighAccuracy:true,maximumAge:3000,timeout:20000})
  $('loc').setAttribute('aria-pressed','true')
 }

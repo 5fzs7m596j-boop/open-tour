@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto'
 import {cpSync, mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
 import {dirname, join} from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {BETA_CSS, betaBanner} from '../src/meta.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const out = join(root, 'public')
@@ -71,6 +72,11 @@ function localize(html, lang, entries) {
   return html.replace('<html lang="es"', `<html lang="${lang}"`)
 }
 
+function withBeta(html, lang) {
+  if (!html.includes('<!--beta-->')) throw new Error('La plantilla ha perdido el aviso de beta')
+  return html.replace('<!--beta-->', () => betaBanner(lang))
+}
+
 const SHELL = [
   'Vistas', 'Paseo', 'Explorar', 'Contexto', 'Modo guía', 'Opciones', 'Selección de destino', 'Plano ilustrado',
   'Mapa. Muévelo con las flechas', 'Ver todo el mapa', 'Acercar', 'Alejar', 'Mostrar mi posición', ['☰　Mi plan', 'Mi plan'],
@@ -94,11 +100,11 @@ const TOOLS = {
 
 function page(lang) {
   const dir = ['ar', 'he', 'fa', 'ur'].includes(lang) ? 'rtl' : 'ltr'
-  const shell = localize(read('apps/walk/shell.html'), lang, SHELL)
+  const shell = withBeta(localize(read('apps/walk/shell.html'), lang, SHELL), lang)
   const html = shell
     .replace(`<html lang="${lang}"`, `<html lang="${lang}" dir="${dir}"`)
     .replace('href="/manifest.webmanifest"', `href="/manifest.webmanifest${lang === 'es' ? '' : '?lang=' + lang}"`)
-    .replace('/*CSS*/', fonts + css + read('apps/walk/style.css') + read('apps/walk/landing.css') + read('apps/walk/marca.css'))
+    .replace('/*CSS*/', fonts + css + read('apps/walk/style.css') + read('apps/walk/landing.css') + read('apps/walk/marca.css') + BETA_CSS)
     .replace('/*LEAFLET*/', leaflet)
     .replace('/*APP*/', `'use strict';\n(()=>{\nconst license=${JSON.stringify(license)}\n${source}\n})();`)
   return html
@@ -118,9 +124,12 @@ writeFileSync(join(out, 'cuenta/app.js'), bundle(['packages/core/i18n.mjs', 'pac
 writeFileSync(join(out, 'traducir/app.js'), bundle(['packages/core/i18n.mjs', 'apps/tools/traducir/app.js']))
 for (const [tool, entries] of Object.entries(TOOLS)) {
   const source = read(`apps/tools/${tool}/index.html`)
+  writeFileSync(join(out, tool, 'index.html'), withBeta(source, 'es'))
+  writeFileSync(join(out, tool, 'style.css'), read(`apps/tools/${tool}/style.css`) + BETA_CSS + '\n')
   for (const lang of LANGS) {
     mkdirSync(join(out, lang, tool), {recursive: true})
-    writeFileSync(join(out, lang, tool, 'index.html'), localize(source, lang, entries).replace('<a href="/">', `<a href="/${lang}/">`))
+    const html = withBeta(localize(source, lang, entries), lang).replace('<a href="/">', `<a href="/${lang}/">`)
+    writeFileSync(join(out, lang, tool, 'index.html'), html)
   }
 }
 

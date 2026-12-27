@@ -136,3 +136,14 @@ test('images keep the ETag and revalidation of ASSETS', async () => {
   assert.equal(res.status, 304)
   assert.equal(res.headers.get('ETag'), '"abc"')
 })
+
+test('a mistyped page is corrected before analytics decides whether to add its tags', async () => {
+  const env = {OT_CF_BEACON_TOKEN: 'testtoken', DB, ASSETS: {fetch: async () => new Response(new TextEncoder().encode('<body></body>'),
+    {headers: {'Content-Type': 'text/plain', ETag: '"abc"'}})}}
+  for (const path of ['/', '/en/', '/cuenta/', '/de/traducir/']) {
+    const res = await worker.fetch(new Request('https://x.example' + path), env)
+    assert.equal(res.headers.get('Content-Type'), HTML, path)
+    assert.match(res.headers.get('ETag'), /^"abc-t1/, path)
+    assert.match(await res.text(), /beacon\.min\.js.*<\/body>$/, path)
+  }
+})

@@ -73,6 +73,29 @@ De `OT_SESSION_SECRET` sale también la clave que cifra los correos de la lista 
 | `OT_SITE` | Dominio definitivo, con `https://` y sin barra final. Si está vacío, la web envía `X-Robots-Tag: noindex`. |
 | `OT_BETA_INVITE_ONLY` | `true` exige invitación y deja abierta la lista de espera. `false` permite crear cuenta con correo y contraseña. |
 
+### Analítica opcional
+
+Sin estas dos variables no se inyecta ningún script ni se abre la CSP a dominios externos.
+
+| Variable | Uso |
+|---|---|
+| `OT_CF_BEACON_TOKEN` | Token de Cloudflare Web Analytics (4 a 64 letras, números, `_` o `-`). |
+| `OT_CLARITY_ID` | Project ID de Microsoft Clarity (4 a 32 letras, números, `_` o `-`). |
+
+No van en `wrangler.jsonc`: el repositorio es público. En producción se fijan una vez, y los siguientes despliegues las conservan:
+
+```sh
+npx wrangler secret put OT_CF_BEACON_TOKEN
+npx wrangler secret put OT_CLARITY_ID
+```
+
+`wrangler secret put` publica una versión nueva al momento. Para quitar una, `npx wrangler secret delete <NOMBRE>`. En local, en `.dev.vars`.
+
+- Solo llevan analítica las portadas, las páginas para buscadores, la página 404, `/cuenta/` y `/traducir/`. Nunca `/admin`, `/moderar/` ni `/api/*`.
+- Con la inyección automática de Web Analytics activada en el panel de Cloudflare habría dos medidores: usa solo el token.
+- Clarity se inicia con el consentimiento denegado, así que no guarda cookies y cada página cuenta como una visita aparte. Desactiva también las cookies en los ajustes del proyecto de Clarity y deja el enmascarado en `Balanced` o `Strict`.
+- Las repeticiones ocultan la ventana de diálogo, la página de cuenta y la lista de traducción. Si alguien pulsa ◎, Clarity deja de grabar para no registrar dónde está.
+
 7. Despliega:
 
 ```sh
@@ -89,13 +112,14 @@ npx wrangler d1 migrations apply open-tour --remote
 npm run deploy
 ```
 
-Las migraciones `0003` (fotos de Múnich a 960 px), `0004` (textos nuevos de la interfaz y aviso de privacidad) y `0005` (resto de textos de la interfaz en los cinco idiomas, sin pisar lo editado en D1) solo tocan datos ya sembrados y se pueden repetir.
+Las migraciones `0003` (fotos de Múnich a 960 px), `0004` (textos nuevos de la interfaz y aviso de privacidad) y `0005` (resto de textos de la interfaz en los cinco idiomas, sin pisar lo editado en D1) solo tocan datos ya sembrados y se pueden repetir. Lo mismo vale para `0006` (aviso de privacidad con la analítica).
 
 Después, si la lista de espera ya tenía correos de antes del cifrado, ábrela una vez en `/admin`: al leerla se cifran.
 
 ## Uso público
 
 - `/` elige ciudad y paseo.
+- Las páginas públicas llevan arriba un aviso de beta. Su texto en los 6 idiomas es `beta` en `src/meta.js`, sin D1.
 - El mapa carga calles de OpenStreetMap solo si la persona lo acepta, y solo bajo HTTP local o HTTPS. La elección (sí o no) se guarda en el navegador y se cambia en el menú •••.
 - Las visitas se marcan en la pestaña. **Quiero ir** se guarda en el navegador por identificador estable (`segovia:azoguejo`) y no se mezcla con lo ya visto.
 - `/cuenta/` crea la cuenta, entra, sale y lista los favoritos. Con sesión, los favoritos se fusionan una vez con los del navegador y después solo viajan los cambios; los planes personalizados se guardan en la cuenta. Sin conexión o con la sesión caducada quedan en `localStorage` y suben al volver.
