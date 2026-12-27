@@ -4,6 +4,7 @@ import {escapeHtml} from './http.js'
 export const TEXT = {
   es: {
     lead: 'Paseos a pie con historias, leyendas y sus fuentes.', locale: 'es_ES',
+    beta: 'Esta guía está en pruebas y puede cambiar.',
     cityTitle: city => `Qué ver en ${city} a pie`,
     counts: (walks, places) => `${walks} paseos, ${places} lugares. Gratis y sin registro.`,
     walks: 'Paseos', places: 'Lugares', openMap: 'Abrir el mapa', onMap: 'Ver en el mapa', sources: 'Fuentes',
@@ -13,6 +14,7 @@ export const TEXT = {
   },
   en: {
     lead: 'Walking tours with stories, legends and their sources.', locale: 'en_GB',
+    beta: 'This guide is being tested and may change.',
     cityTitle: city => `What to see in ${city} on foot`,
     counts: (walks, places) => `${walks} walks, ${places} places. Free, no sign-up.`,
     walks: 'Walks', places: 'Places', openMap: 'Open the map', onMap: 'See it on the map', sources: 'Sources',
@@ -22,6 +24,7 @@ export const TEXT = {
   },
   fr: {
     lead: 'Des promenades à pied avec des histoires, des légendes et leurs sources.', locale: 'fr_FR',
+    beta: 'Guide en test, il peut encore changer.',
     cityTitle: city => `Que voir à ${city} à pied`,
     counts: (walks, places) => `${walks} promenades, ${places} lieux. Gratuit et sans inscription.`,
     walks: 'Promenades', places: 'Lieux', openMap: 'Ouvrir la carte', onMap: 'Voir sur la carte', sources: 'Sources',
@@ -31,6 +34,7 @@ export const TEXT = {
   },
   de: {
     lead: 'Stadtspaziergänge mit Geschichten, Legenden und ihren Quellen.', locale: 'de_DE',
+    beta: 'Noch im Test, Änderungen möglich.',
     cityTitle: city => `${city} zu Fuß: Was es zu sehen gibt`,
     counts: (walks, places) => `${walks} Spaziergänge, ${places} Orte. Kostenlos und ohne Anmeldung.`,
     walks: 'Spaziergänge', places: 'Orte', openMap: 'Karte öffnen', onMap: 'Auf der Karte ansehen', sources: 'Quellen',
@@ -40,6 +44,7 @@ export const TEXT = {
   },
   it: {
     lead: 'Passeggiate a piedi con storie, leggende e le loro fonti.', locale: 'it_IT',
+    beta: 'Guida in prova, può ancora cambiare.',
     cityTitle: city => `Cosa vedere a ${city} a piedi`,
     counts: (walks, places) => `${walks} passeggiate, ${places} luoghi. Gratis e senza registrazione.`,
     walks: 'Passeggiate', places: 'Luoghi', openMap: 'Apri la mappa', onMap: 'Vedi sulla mappa', sources: 'Fonti',
@@ -49,6 +54,7 @@ export const TEXT = {
   },
   pt: {
     lead: 'Passeios a pé com histórias, lendas e as suas fontes.', locale: 'pt_PT',
+    beta: 'Guia em testes, ainda pode mudar.',
     cityTitle: city => `O que ver em ${city} a pé`,
     counts: (walks, places) => `${walks} passeios, ${places} lugares. Grátis e sem registo.`,
     walks: 'Passeios', places: 'Lugares', openMap: 'Abrir o mapa', onMap: 'Ver no mapa', sources: 'Fontes',
@@ -57,6 +63,15 @@ export const TEXT = {
     aboutBody: 'Os textos citam as fontes. O percurso ainda não foi verificado no terreno.'
   }
 }
+
+// The beta notice of every public page. It is written into the HTML, so it shows without JavaScript or D1.
+export const betaBanner = lang => `<div class="beta-banner" role="note"><strong>Beta</strong> · ${escapeHtml(TEXT[lang].beta)}</div>`
+
+// One line down to 320px. The desktop guide subtracts --beta-h from the screen so the map still fits.
+export const BETA_CSS = ':root{--beta-h:28px}html{scroll-padding-top:var(--beta-h)}'
+  + '.beta-banner{position:sticky;top:0;z-index:9;box-sizing:border-box;min-height:var(--beta-h);padding:4px 8px;'
+  + 'background:#e9eceb;color:#17211e;border-bottom:1px solid #d5dbd8;font:400 13px/19px Barlow,system-ui,sans-serif;text-align:center}'
+  + '.beta-banner strong{color:#1d4e9e;font-weight:600}'
 
 // Cities with their own picture for link previews in apps/site/img; any other uses the general one.
 const PICTURED = new Set(['segovia', 'salzburgo', 'madrid', 'munich'])

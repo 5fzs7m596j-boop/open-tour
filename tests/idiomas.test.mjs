@@ -230,6 +230,41 @@ test('el Worker sin OT_SITE: idiomas, llms.txt, sitemap, iconos y sin conexión'
     }
   })
 
+  await t.test('el aviso de beta encabeza las páginas públicas en su idioma', async () => {
+    const notice = {
+      es: 'Esta guía está en pruebas y puede cambiar.',
+      en: 'This guide is being tested and may change.',
+      de: 'Noch im Test, Änderungen möglich.',
+      fr: 'Guide en test, il peut encore changer.',
+      it: 'Guida in prova, può ancora cambiare.',
+      pt: 'Guia em testes, ainda pode mudar.'
+    }
+    const about = {es: '/sobre/', en: '/en/about/', de: '/de/ueber/', fr: '/fr/a-propos/', it: '/it/informazioni/', pt: '/pt/sobre/'}
+    const walkAndPlace = async city => {
+      const links = [...(await page(city)).matchAll(/<li><a href="([^"]+)">/g)].map(m => m[1])
+      const walk = links.find(href => href.split('/').length === city.split('/').length + 2)
+      const place = links.find(href => href.split('/').length === city.split('/').length + 1)
+      assert.ok(walk && place, city)
+      return [walk, place]
+    }
+    for (const lang of ['es', ...foreign]) {
+      const home = lang === 'es' ? '/' : `/${lang}/`
+      const banner = `<div class="beta-banner" role="note"><strong>Beta</strong> · ${notice[lang]}</div>`
+      const city = `${home}segovia/`
+      const paths = [home, city, ...await walkAndPlace(city), about[lang], `${home}cuenta/`, `${home}traducir/`]
+      const pages = await Promise.all(paths.map(async path => [path, await page(path)]))
+      const missing = await get(`${home}nada/`)
+      assert.equal(missing.status, 404)
+      for (const [path, body] of [...pages, [`${home}nada/`, missing.body]]) {
+        const markup = body.replace(/<(script|style)>[\s\S]*?<\/\1>/g, '')
+        assert.equal(markup.split(banner).length, 2, `${path}: un aviso en ${lang}`)
+        assert.ok(markup.indexOf(banner) < markup.search(/<(header|main|h1)\b/), `${path}: arriba del todo`)
+        const sheet = body.match(/<link rel="stylesheet" href="([^"]+)"/)?.[1]
+        assert.match(sheet ? await page(sheet) : body, /\.beta-banner\{[^}]*position:sticky;top:0/, `${path}: estilo`)
+      }
+    }
+  })
+
   await t.test('llms.txt resume la guía y sus direcciones responden', async () => {
     const res = await get('/llms.txt', {})
     assert.equal(res.status, 200)

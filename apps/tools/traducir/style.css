@@ -1,3 +1,4 @@
-body{font:16px/1.45 Barlow,system-ui,sans-serif;max-width:720px;margin:auto;padding:20px;color:#17211e}
+body{font:16px/1.45 Barlow,system-ui,sans-serif;margin:0;color:#17211e}
+main{max-width:720px;margin:auto;padding:20px}
 textarea,input,button,select{font:inherit}
 textarea{width:100%}
