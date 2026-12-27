@@ -1,6 +1,7 @@
 import {clearCookie, cookie, hmacHex, nowIso, parseCookies, sha256Hex, timingSafeEqual} from './http.js'
 
-const ITERATIONS = 25000
+// Workers WebCrypto rejects more than 100000. Stored hashes carry their own count.
+const ITERATIONS = 100000
 const encoder = new TextEncoder()
 
 function b64(bytes) {
@@ -43,6 +44,12 @@ export function validPassword(password) {
   return typeof password === 'string' && password.length >= 10 && password.length <= 200
 }
 
+// No fallback: a session signed with a known or shared value could be forged.
+export function sessionSecret(env) {
+  if (!env.OT_SESSION_SECRET) throw Object.assign(Error('Las cuentas no están disponibles'), {status: 503})
+  return env.OT_SESSION_SECRET
+}
+
 async function signSession(secret, token) {
   return `${token}.${await hmacHex(secret, token)}`
 }
@@ -56,26 +63,26 @@ async function readSigned(secret, value) {
 }
 
 export async function createSession(env, userId, request) {
+  const secret = sessionSecret(env)
   const token = [...crypto.getRandomValues(new Uint8Array(32))].map(x => x.toString(16).padStart(2, '0')).join('')
   const id = crypto.randomUUID()
   const expires = new Date(Date.now() + 30 * 86400000).toISOString().replace(/\.\d{3}Z$/, 'Z')
   await env.DB.prepare('INSERT INTO sessions (id,user_id,token_hash,expires_at,created_at) VALUES (?,?,?,?,?)')
     .bind(id, userId, await sha256Hex(token), expires, nowIso()).run()
-  const secret = env.OT_SESSION_SECRET || env.OT_ADMIN_TOKEN || 'dev-session-secret-change-me'
   const secure = new URL(request.url).protocol === 'https:'
   return cookie('ot_session', await signSession(secret, token), {secure})
 }
 
 export async function destroySession(env, request) {
-  const secret = env.OT_SESSION_SECRET || env.OT_ADMIN_TOKEN || 'dev-session-secret-change-me'
-  const token = await readSigned(secret, parseCookies(request.headers.get('Cookie')).ot_session)
+  const secret = env.OT_SESSION_SECRET
+  const token = secret && await readSigned(secret, parseCookies(request.headers.get('Cookie')).ot_session)
   if (token) await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(await sha256Hex(token)).run()
   return clearCookie('ot_session', new URL(request.url).protocol === 'https:')
 }
 
 export async function currentUser(env, request) {
-  const secret = env.OT_SESSION_SECRET || env.OT_ADMIN_TOKEN || 'dev-session-secret-change-me'
-  const token = await readSigned(secret, parseCookies(request.headers.get('Cookie')).ot_session)
+  const secret = env.OT_SESSION_SECRET
+  const token = secret && await readSigned(secret, parseCookies(request.headers.get('Cookie')).ot_session)
   if (!token) return null
   const row = await env.DB.prepare(
     `SELECT u.id, u.email, u.display_name, u.role, u.status, s.expires_at

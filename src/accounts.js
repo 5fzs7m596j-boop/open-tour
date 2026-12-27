@@ -1,6 +1,13 @@
 import {siteConfig} from './config.js'
-import {createSession, currentUser, destroySession, hashPassword, normalizeEmail, validEmail, validPassword, verifyPassword} from './auth.js'
+import {createSession, currentUser, destroySession, hashPassword, normalizeEmail, sessionSecret, validEmail, validPassword, verifyPassword} from './auth.js'
 import {fail, hmacHex, json, nowIso, readJson, sha256Hex} from './http.js'
+import {countAttempt} from './limits.js'
+
+const clientIp = request => request.headers.get('CF-Connecting-IP') || ''
+
+function tooMany(retryAfter) {
+  return json({error: 'Demasiados intentos. Prueba más tarde.'}, 429, {'Cache-Control': 'no-store', 'Retry-After': String(retryAfter)})
+}
 
 function publicUser(u) {
   return u ? {id: u.id, email: u.email, displayName: u.display_name, role: u.role} : null
@@ -16,6 +23,8 @@ export async function handleAccounts(env, request, path) {
     return json({ok: true}, 200, {'Cache-Control': 'no-store', 'Set-Cookie': cookie})
   }
   if (path === '/api/v1/auth/register' && request.method === 'POST') {
+    const wait = await countAttempt(env, sessionSecret(env), 60, [[`register:${clientIp(request)}`, 10]])
+    if (wait) return tooMany(wait)
     const body = await readJson(request)
     const email = normalizeEmail(body.email)
     if (!validEmail(email) || !validPassword(body.password)) return fail('Correo o contraseña no válidos')
@@ -38,8 +47,12 @@ export async function handleAccounts(env, request, path) {
     return json({user: publicUser(user)}, 201, {'Cache-Control': 'no-store', 'Set-Cookie': cookie})
   }
   if (path === '/api/v1/auth/login' && request.method === 'POST') {
+    const secret = sessionSecret(env)
     const body = await readJson(request)
     const email = normalizeEmail(body.email)
+    const ip = clientIp(request)
+    const wait = await countAttempt(env, secret, 15, [[`login:${ip}`, 30], [`login:${ip}:${email}`, 10], [`login-email:${email}`, 50]])
+    if (wait) return tooMany(wait)
     const user = await env.DB.prepare('SELECT * FROM users WHERE email = ?').bind(email).first()
     if (!user || user.status !== 'active' || !await verifyPassword(String(body.password || ''), user.password_hash)) {
       return fail('Correo o contraseña incorrectos', 401)
@@ -51,8 +64,7 @@ export async function handleAccounts(env, request, path) {
     const body = await readJson(request)
     const email = normalizeEmail(body.email)
     if (!validEmail(email) || body.consent !== true) return fail('Falta el correo o el consentimiento')
-    const secret = env.OT_SESSION_SECRET || env.OT_ADMIN_TOKEN || 'dev-session-secret-change-me'
-    const hash = await hmacHex(secret, email)
+    const hash = await hmacHex(sessionSecret(env), email)
     const existing = await env.DB.prepare('SELECT id, status FROM waitlist_requests WHERE contact_hash = ?').bind(hash).first()
     if (existing) return json({ok: true, status: existing.status}, 200, {'Cache-Control': 'no-store'})
     const id = crypto.randomUUID()
