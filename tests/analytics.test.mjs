@@ -192,6 +192,7 @@ test('el Worker en marcha, sin y con analítica', async t => {
       const tail = end < 0 ? body.slice(-(BEACON + CLARITY).length) : body.slice(end - (BEACON + CLARITY).length, end)
       assert.equal(tail, BEACON + CLARITY, path)
       assert.equal(body.split(BEACON).length, 2, path)
+      assert.ok(body.includes('<div class="beta-banner" role="note">'), `${path}: aviso de beta`)
       const policies = [res.headers.get('Content-Security-Policy'), metaCsp(body)].filter(Boolean).map(parse)
       for (const csp of policies) {
         for (const source of ["'self'", 'https://static.cloudflareinsights.com', 'https://www.clarity.ms', 'https://scripts.clarity.ms']) {
