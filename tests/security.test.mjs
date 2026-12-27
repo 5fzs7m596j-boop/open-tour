@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {setTimeout as sleep} from 'node:timers/promises'
 import vm from 'node:vm'
-import {currentUser, hashPassword, verifyPassword} from '../src/auth.js'
+import {currentUser, hashPassword, openContact, sealContact, verifyPassword} from '../src/auth.js'
 import {applySiteHeaders} from '../src/config.js'
 import worker from '../src/index.js'
 
@@ -22,7 +22,7 @@ const FALSE_CLAIM = 'No hay cuentas, cookies ni analítica'
 // A page small enough to run a tool script. Any attempt to parse text as HTML fails the test.
 function fakePage() {
   class Node {
-    constructor(tag) { this.tag = tag; this.children = []; this.text = ''; this.value = '' }
+    constructor(tag) { this.tag = tag; this.children = []; this.text = ''; this.value = ''; this.dataset = {} }
     set textContent(v) { this.text = String(v ?? ''); this.children = [] }
     get textContent() { return this.text + this.children.map(c => c.textContent).join('') }
     set innerHTML(v) { assert.fail('innerHTML con ' + v) }
@@ -74,6 +74,96 @@ test('/moderar/ pinta las aportaciones como texto y conserva publicar y descarta
     {id: 'dos', accion: 'rechazar'}
   ])
   assert.ok(first.removed && second.removed)
+})
+
+const EVIL = '<img src=x onerror="alert(1)"></textarea><script>alert(2)</script>'
+const press = (box, label) => box.children.find(c => c.tag === 'button' && c.textContent === label).onclick()
+
+test('/admin/ pinta el contenido editorial como texto y conserva sus acciones', async () => {
+  const item = extra => ({id: 'a"b/c?d', ...extra})
+  const catalog = {
+    meta: {key: 'segovia'},
+    places: [item({name: EVIL})],
+    collections: [item({title: EVIL})],
+    contexts: [item({title: EVIL, short: EVIL})]
+  }
+  const answers = {
+    '/api/v1/admin/cities': {cities: [{id: 'segovia', name: EVIL, status: EVIL, revision: 3}]},
+    '/api/v1/admin/cities/segovia': {catalog},
+    '/api/v1/admin/changes': {changes: [{id: 1, action: EVIL, entity_type: EVIL, entity_id: EVIL}]},
+    '/api/v1/admin/waitlist': {requests: [{createdAt: 'hoy', email: EVIL, status: 'pending'}, {createdAt: 'ayer', email: null, status: 'pending'}]}
+  }
+  const calls = []
+  const {document} = fakePage()
+  vm.runInNewContext(read('public/admin/app.js'), {
+    document,
+    sessionStorage: {getItem: () => null, setItem() {}},
+    fetch: async (url, opt) => {
+      if (opt.method) calls.push([opt.method, url, JSON.parse(opt.body)])
+      return {ok: true, json: async () => answers[url] || {ok: true}}
+    }
+  })
+  const app = document.getElementById('app')
+  const status = document.getElementById('status')
+  await document.getElementById('open').onclick()
+  const [waitlist, city] = app.children
+  assert.equal(city.children[0].textContent, EVIL)
+
+  await press(city, 'Editar')
+  const [place, tour, story] = app.children.filter(c => c.tag === 'article')
+  for (const box of [place, tour, story]) {
+    assert.equal(box.children[0].textContent, EVIL)
+    assert.equal(box.children[1].value, EVIL)
+  }
+  await press(place, 'Guardar')
+  await press(tour, 'Guardar')
+  await press(story, 'Guardar')
+  await press(story, 'Publicar')
+  await press(place, 'Archivar')
+  assert.equal(status.textContent, 'Archivado')
+  const id = encodeURIComponent('segovia:a"b/c?d')
+  assert.deepEqual(JSON.parse(JSON.stringify(calls)), [
+    ['PUT', `/api/v1/admin/pois/${id}`, {name: EVIL}],
+    ['PUT', `/api/v1/admin/tours/${id}`, {title: EVIL}],
+    ['PUT', `/api/v1/admin/stories/${id}`, {short: EVIL}],
+    ['POST', `/api/v1/admin/stories/${id}/publish`, {}],
+    ['POST', `/api/v1/admin/pois/${id}/archive`, {}]
+  ])
+  await press(app, 'Ver cambios')
+  assert.equal(app.children.at(-1).textContent, `1 · ${EVIL} · ${EVIL} ${EVIL}`)
+
+  await waitlist.onclick()
+  assert.deepEqual(app.children.slice(2).map(c => c.textContent), [`hoy · ${EVIL} · pending`, 'ayer · no se puede descifrar · pending'])
+})
+
+test('/traducir/ pinta las frases como texto', async () => {
+  const {document} = fakePage()
+  vm.runInNewContext(read('public/traducir/app.js'), {
+    document,
+    fetch: async () => ({json: async () => ({destinations: [{id: 'segovia', name: EVIL}], places: [], contexts: []})})
+  })
+  document.getElementById('pack').value = 'segovia'
+  await document.getElementById('start').onclick()
+  const [text, area] = document.getElementById('list').children
+  assert.deepEqual([text.textContent, area.dataset.key], [EVIL, 'city.name'])
+})
+
+test('ninguna herramienta interpreta texto como HTML', () => {
+  for (const tool of ['admin', 'moderar', 'cuenta', 'traducir']) {
+    assert.doesNotMatch(read(`apps/tools/${tool}/app.js`), /innerHTML|outerHTML|insertAdjacentHTML|document\.write/, tool)
+  }
+})
+
+test('el correo de la lista de espera se cifra y solo se abre con su clave y su fila', async () => {
+  const env = {OT_SESSION_SECRET: 'test-session-secret-32chars!'}
+  const first = await sealContact(env, 'ana@example.com', 'fila-1')
+  assert.match(first, /^v1\.[\w+/=]+\.[\w+/=]+$/)
+  assert.ok(!first.includes('ana'))
+  assert.notEqual(await sealContact(env, 'ana@example.com', 'fila-1'), first)
+  assert.equal(await openContact(env, first, 'fila-1'), 'ana@example.com')
+  assert.equal(await openContact(env, first, 'fila-2'), null)
+  assert.equal(await openContact({OT_SESSION_SECRET: 'otro-secreto-de-32-caracteres!!'}, first, 'fila-1'), null)
+  await assert.rejects(sealContact({}, 'ana@example.com', 'fila-1'), {status: 503})
 })
 
 test('el aviso de privacidad es el mismo hecho en los 6 idiomas', () => {
@@ -154,8 +244,12 @@ test('el Worker en marcha', async t => {
   const state = mkdtempSync(join(tmpdir(), 'ot-security-'))
   await run(['wrangler', 'd1', 'migrations', 'apply', 'open-tour', '--local', '--persist-to', state])
   await run(['wrangler', 'd1', 'execute', 'open-tour', '--local', '--persist-to', state, '--file', 'seed/seed.sql'])
+  const sql = command => run(['wrangler', 'd1', 'execute', 'open-tour', '--local', '--persist-to', state, '--json', '--command', command])
+  await sql(`INSERT INTO waitlist_requests (id, contact_hash, contact_encrypted, consent_version) VALUES ('antigua', 'hash-antiguo', 'antiguo@example.com', '1')`)
+  const admin = 'test-admin-token-32chars!!'
   const dev = spawn('npx', ['wrangler', 'dev', '--local', '--port', String(port), '--ip', '127.0.0.1', '--inspector-port', '9233',
-    '--persist-to', state, '--var', 'OT_SESSION_SECRET:test-session-secret-32chars!'], {cwd: root, stdio: 'ignore', detached: true})
+    '--persist-to', state, '--var', 'OT_SESSION_SECRET:test-session-secret-32chars!', '--var', 'OT_ADMIN_TOKEN:' + admin],
+    {cwd: root, stdio: 'ignore', detached: true})
   t.after(() => {
     try { process.kill(-dev.pid, 'SIGTERM') } catch {}
     rmSync(state, {recursive: true, force: true, maxRetries: 5, retryDelay: 200})
@@ -262,6 +356,30 @@ test('el Worker en marcha', async t => {
       '/munich/marienplatz/', '/segovia/paseos/agua/', '/sobre/', '/en/about/', '/admin/', '/moderar/', '/cuenta/', '/traducir/',
       '/api/v1/cities', '/robots.txt', '/sitemap.xml', '/img/icono.svg', '/fonts/barlow-400.woff2', '/moderar/app.js']
     for (const path of paths) assert.equal((await browse(path)).status, 200, path)
+  })
+
+  await t.test('la lista de espera no guarda ni revela correos', async () => {
+    const answer = async () => {
+      const res = await post('/api/v1/beta/waitlist', {email: ' Espera@Example.com ', consent: true})
+      return [res.status, await res.json()]
+    }
+    assert.deepEqual(await answer(), [200, {ok: true}])
+    assert.deepEqual(await answer(), [200, {ok: true}], 'repetir no dice si ya estaba')
+
+    const list = headers => fetch(base + '/api/v1/admin/waitlist', {headers})
+    assert.equal((await list({})).status, 401)
+    const res = await list({Authorization: 'Bearer ' + admin})
+    assert.equal(res.headers.get('Cache-Control'), 'no-store')
+    assert.equal(res.headers.get('Access-Control-Allow-Origin'), null)
+    const {requests} = await res.json()
+    assert.deepEqual(requests.map(r => r.email).sort(), ['antiguo@example.com', 'espera@example.com'])
+
+    const [{results}] = JSON.parse(await sql('SELECT * FROM waitlist_requests'))
+    assert.equal(results.length, 2)
+    for (const row of results) {
+      assert.match(row.contact_encrypted, /^v1\./)
+      assert.doesNotMatch(JSON.stringify(row), /@/)
+    }
   })
 
   await t.test('el acceso se limita por dirección y correo', async () => {
