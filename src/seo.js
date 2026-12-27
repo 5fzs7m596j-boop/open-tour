@@ -1,12 +1,32 @@
-import {loadCityCatalog, listPublishedCities, localeCode} from './catalog.js'
+import {loadCityCatalog, listPublishedCities, localeCode, translatedText, LOCALES} from './catalog.js'
 import {siteConfig} from './config.js'
 import {escapeHtml, html} from './http.js'
+
+// Published addresses. They are fixed here so that editing a translation in D1 cannot move them.
+const WALKS = {es: 'paseos', en: 'walks', fr: 'promenades', de: 'spaziergaenge', it: 'passeggiate', pt: 'passeios'}
+const ABOUT = {es: 'sobre', en: 'about', fr: 'a-propos', de: 'ueber', it: 'informazioni', pt: 'sobre'}
 
 function slug(s) {
   return String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 }
 
-function page({cfg, lang, title, description, body, path}) {
+const homePath = lang => lang === 'es' ? '/' : `/${lang}/`
+const aboutPath = lang => `${homePath(lang)}${ABOUT[lang]}/`
+const cityPath = (lang, cityId) => `${homePath(lang)}${cityId}/`
+const placePath = (lang, cityId, id, name) => `${cityPath(lang, cityId)}${slug(name) || id}/`
+const walkPath = (lang, cityId, id, title) => `${cityPath(lang, cityId)}${WALKS[lang]}/${slug(title) || id}/`
+
+const findBySlug = (list, key, field) => list.find(x => slug(x[field]) === key)
+const findById = (list, key) => list.find(x => x.id === key)
+
+function alternateLinks(site, alternates) {
+  if (!site || !alternates) return ''
+  const link = (lang, path) => `<link rel="alternate" hreflang="${lang}" href="${escapeHtml(site + path)}">`
+  return Object.entries(alternates).map(([lang, path]) => link(lang, path)).join('')
+    + link('x-default', alternates.en || alternates.es)
+}
+
+function page({cfg, lang, title, description, body, path, alternates}) {
   const robots = cfg.indexable ? 'index,follow' : 'noindex,nofollow'
   const canonical = cfg.site ? `<link rel="canonical" href="${escapeHtml(cfg.site + path)}">` : ''
   return html(`<!doctype html><html lang="${escapeHtml(lang)}"><head>
@@ -14,7 +34,7 @@ function page({cfg, lang, title, description, body, path}) {
 <title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeHtml(description)}">
 <meta name="robots" content="${robots}">
-${canonical}
+${canonical}${alternateLinks(cfg.site, alternates)}
 <style>
 body{margin:0;background:#fff;color:#17211e;font:18px/1.55 Barlow,system-ui,sans-serif}
 header,main,footer{max-width:760px;margin:auto;padding:16px 20px}
@@ -22,22 +42,52 @@ h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif}
 .plate{display:inline-block;background:#1d4e9e;color:#fff;border-radius:9px;padding:.3em .55em}
 a{color:#1d4e9e}.legend{color:#9b2c4a}.observation{color:#1e6b52}
 </style></head><body>
-<header><a href="/">${escapeHtml(cfg.brand)}</a></header>
+<header><a href="${homePath(lang)}">${escapeHtml(cfg.brand)}</a></header>
 <main>${body}</main>
 <footer><p>${escapeHtml(cfg.name || cfg.brand)}${cfg.mail ? ' · ' + escapeHtml(cfg.mail) : ''}</p></footer>
 </body></html>`, 200, {'Cache-Control': 'public, max-age=300'})
+}
+
+// Languages in which a city is translated, with the name of one of its places or walks in each.
+async function namesByLang(env, cityId, key, spanish) {
+  const rows = await env.DB.prepare(
+    `SELECT locale, key, text, origin_hash FROM i18n_fields WHERE city_id = ? AND key IN ('city.name', ?)`
+  ).bind(cityId, key || 'city.name').all()
+  const city = await env.DB.prepare('SELECT name FROM cities WHERE id = ?').bind(cityId).first()
+  const names = {}
+  for (const lang of LOCALES) {
+    const row = k => (rows.results || []).find(r => r.locale === lang && r.key === k)
+    if (lang !== 'es' && await translatedText(row('city.name'), city.name, null) === null) continue
+    names[lang] = key && lang !== 'es' ? await translatedText(row(key), spanish, spanish) : spanish
+  }
+  return names
+}
+
+async function alternatesFor(env, cfg, cityId, kind, entity) {
+  if (!cfg.site) return null
+  if (!entity) {
+    const names = await namesByLang(env, cityId)
+    return Object.fromEntries(Object.keys(names).map(lang => [lang, cityPath(lang, cityId)]))
+  }
+  const [table, column, key, build] = kind === 'place'
+    ? ['pois', 'name', `place.${entity.id}.name`, placePath]
+    : ['tours', 'title', `walk.${entity.id}.title`, walkPath]
+  const row = await env.DB.prepare(`SELECT ${column} AS text FROM ${table} WHERE id = ?`).bind(entity.stableId).first()
+  const names = await namesByLang(env, cityId, key, row.text)
+  return Object.fromEntries(Object.entries(names).map(([lang, name]) => [lang, build(lang, cityId, entity.id, name)]))
 }
 
 export async function handleSeo(env, request, path) {
   const cfg = siteConfig(env)
   const parts = path.replace(/\/$/, '').split('/').filter(Boolean)
   let lang = 'es'
-  if (parts[0] && ['en', 'fr', 'de', 'it', 'pt'].includes(parts[0])) lang = parts.shift()
+  if (parts[0] && parts[0] !== 'es' && LOCALES.includes(parts[0])) lang = parts.shift()
   if (!parts.length) return null
 
-  if (parts[0] === 'sobre' || parts[0] === 'about' || parts[0] === 'a-propos') {
+  if (parts.length === 1 && Object.values(ABOUT).includes(parts[0])) {
     return page({
-      cfg, lang, path,
+      cfg, lang, path: aboutPath(lang),
+      alternates: Object.fromEntries(LOCALES.map(l => [l, aboutPath(l)])),
       title: `${cfg.brand} · Cómo se hace esta guía`,
       description: 'Paseos a pie con historias, leyendas y fuentes.',
       body: `<h1>Cómo se hace esta guía</h1><p>Los textos citan sus fuentes. El recorrido no se ha comprobado todavía en la calle.</p>`
@@ -46,56 +96,99 @@ export async function handleSeo(env, request, path) {
 
   const cities = await listPublishedCities(env, lang)
   const city = cities.find(c => c.id === parts[0])
-  if (!city) return null
+  if (!city || parts.length > 3) return null
   const catalog = await loadCityCatalog(env, city.id, lang)
   if (!catalog) return null
-  const prefix = lang === 'es' ? `/${city.id}` : `/${lang}/${city.id}`
+  const toPlace = p => placePath(lang, city.id, p.id, p.name)
+  const toWalk = t => walkPath(lang, city.id, t.id, t.title)
+  const mapLink = `${homePath(lang)}#/${city.id}`
 
   if (parts.length === 1) {
-    const items = catalog.collections.map(t => `<li><a href="${prefix}/${slug(t.title) || t.id}/">${escapeHtml(t.title)}</a>: ${escapeHtml(t.tip || '')}</li>`).join('')
-    const places = catalog.places.map(p => `<li><a href="${prefix}/${slug(p.name) || p.id}/">${escapeHtml(p.name)}</a></li>`).join('')
+    const items = catalog.collections.map(t => `<li><a href="${toWalk(t)}">${escapeHtml(t.title)}</a>: ${escapeHtml(t.tip || '')}</li>`).join('')
+    const places = catalog.places.map(p => `<li><a href="${toPlace(p)}">${escapeHtml(p.name)}</a></li>`).join('')
     return page({
-      cfg, lang, path: prefix + '/',
+      cfg, lang, path: cityPath(lang, city.id),
+      alternates: await alternatesFor(env, cfg, city.id),
       title: `Qué ver en ${city.name} a pie | ${cfg.brand}`,
       description: city.description || city.name,
       body: `<h1 class="plate">${escapeHtml(city.name)}</h1><p>${escapeHtml(city.description || '')}</p>
 <p>${catalog.collections.length} paseos, ${catalog.places.length} lugares. Gratis y sin registro.</p>
 <h2>Paseos</h2><ul>${items}</ul><h2>Lugares</h2><ul>${places}</ul>
-<p><a href="/#/${city.id}">Abrir el mapa</a></p>`
+<p><a href="${mapLink}">Abrir el mapa</a></p>`
     })
   }
 
-  const place = catalog.places.find(p => slug(p.name) === parts[1] || p.id === parts[1])
-  if (place && parts.length === 2) {
+  // /city/name is a place or a walk; /city/paseos/name (or the localized word) is always a walk.
+  let place, tour
+  if (parts.length === 2) {
+    const key = parts[1]
+    place = findBySlug(catalog.places, key, 'name')
+    tour = place ? null : findBySlug(catalog.collections, key, 'title')
+    if (!place && !tour) {
+      place = findById(catalog.places, key)
+      tour = place ? null : findById(catalog.collections, key)
+    }
+  } else if (parts[1] === WALKS[lang] || parts[1] === WALKS.es) {
+    tour = findBySlug(catalog.collections, parts[2], 'title') || findById(catalog.collections, parts[2])
+  }
+
+  if (place) {
     const stories = catalog.contexts.filter(s => s.placeIds.includes(place.id))
     const photos = (place.photos || []).map(ph => `<figure><img src="${escapeHtml(ph.file)}" alt="${escapeHtml(ph.caption || ph.title)}"><figcaption>${escapeHtml(ph.caption || '')} · ${escapeHtml(ph.author || '')} · ${escapeHtml(ph.license || '')}</figcaption></figure>`).join('')
     const blocks = stories.map(s => `<article><p class="${s.kind}">${s.kind === 'legend' ? 'Leyenda' : s.kind === 'observation' ? 'Para mirar' : 'Historia'}</p><h2>${escapeHtml(s.title)}</h2><p>${escapeHtml(s.short)}</p><p>${escapeHtml(s.long)}</p></article>`).join('')
     return page({
-      cfg, lang, path: `${prefix}/${slug(place.name) || place.id}/`,
+      cfg, lang, path: toPlace(place),
+      alternates: await alternatesFor(env, cfg, city.id, 'place', place),
       title: `${place.name} · ${city.name} | ${cfg.brand}`,
       description: stories[0]?.short || place.name,
-      body: `<h1 class="plate">${escapeHtml(place.name)}</h1>${photos}${blocks}<p><a href="/#/${city.id}">Ver en el mapa</a></p>`
+      body: `<h1 class="plate">${escapeHtml(place.name)}</h1>${photos}${blocks}<p><a href="${mapLink}">Ver en el mapa</a></p>`
     })
   }
 
-  const tour = catalog.collections.find(t => slug(t.title) === parts[2] || t.id === parts[2] || t.id === parts[1])
   if (tour) {
-    const stops = tour.placeIds.map(id => catalog.places.find(p => p.id === id)).filter(Boolean)
+    const stops = tour.placeIds.map(id => findById(catalog.places, id)).filter(Boolean)
     return page({
-      cfg, lang, path,
+      cfg, lang, path: toWalk(tour),
+      alternates: await alternatesFor(env, cfg, city.id, 'walk', tour),
       title: `${tour.title} · ${city.name} | ${cfg.brand}`,
       description: tour.tip || tour.title,
-      body: `<h1>${escapeHtml(tour.title)}</h1><p>${escapeHtml(tour.tip || '')}</p><ol>${stops.map(p => `<li><a href="${prefix}/${slug(p.name) || p.id}/">${escapeHtml(p.name)}</a></li>`).join('')}</ol>`
+      body: `<h1>${escapeHtml(tour.title)}</h1><p>${escapeHtml(tour.tip || '')}</p><ol>${stops.map(p => `<li><a href="${toPlace(p)}">${escapeHtml(p.name)}</a></li>`).join('')}</ol>`
     })
   }
   return null
 }
 
+// A handful of bulk queries: loading every catalog would exceed the D1 per-request query limit.
+async function sitemapPaths(env) {
+  const cities = await listPublishedCities(env, 'es')
+  const [pois, tours, fields] = await env.DB.batch([
+    env.DB.prepare(`SELECT city_id, origin_id, name AS text FROM pois WHERE status = 'published' ORDER BY city_id, name`),
+    env.DB.prepare(`SELECT city_id, origin_id, title AS text FROM tours WHERE status = 'published' ORDER BY city_id, origin_id`),
+    env.DB.prepare(`SELECT city_id, locale, key, text, origin_hash FROM i18n_fields WHERE key = 'city.name' OR key LIKE 'place.%.name' OR key LIKE 'walk.%.title'`)
+  ])
+  const byKey = new Map((fields.results || []).map(r => [`${r.city_id} ${r.locale} ${r.key}`, r]))
+  const paths = LOCALES.flatMap(lang => [homePath(lang), aboutPath(lang)])
+  for (const city of cities) {
+    for (const lang of LOCALES) {
+      const row = key => byKey.get(`${city.id} ${lang} ${key}`)
+      if (lang !== 'es' && await translatedText(row('city.name'), city.name, null) === null) continue
+      const named = (spanish, key) => lang === 'es' ? spanish : translatedText(row(key), spanish, spanish)
+      paths.push(cityPath(lang, city.id))
+      for (const p of (pois.results || []).filter(x => x.city_id === city.id)) {
+        paths.push(placePath(lang, city.id, p.origin_id, await named(p.text, `place.${p.origin_id}.name`)))
+      }
+      for (const t of (tours.results || []).filter(x => x.city_id === city.id)) {
+        paths.push(walkPath(lang, city.id, t.origin_id, await named(t.text, `walk.${t.origin_id}.title`)))
+      }
+    }
+  }
+  return paths
+}
+
 export async function sitemap(env) {
   const cfg = siteConfig(env)
   if (!cfg.site) return new Response('User-agent: *\nAllow: /\n', {headers: {'Content-Type': 'text/plain; charset=utf-8'}})
-  const cities = await listPublishedCities(env, 'es')
-  const urls = [`${cfg.site}/`, ...cities.map(c => `${cfg.site}/${c.id}/`)]
+  const urls = (await sitemapPaths(env)).map(path => cfg.site + path)
   const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${escapeHtml(u)}</loc></url>`).join('')}</urlset>`
   return new Response(xml, {headers: {'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=300'}})
 }
