@@ -155,3 +155,27 @@ li::marker{font-weight:600;color:#914021}
  .estimates strong{margin-top:4px}
 }
 @media(max-width:380px){#pace label{padding:7px 10px}}
+
+/* Calle Real. Show the Azoguejo to Plaza Mayor part of the same north-up map. */
+#calle-real{padding:clamp(26px,4vw,48px) 0;border-top:1px solid #d6ddd4}
+#calle-real .tag{margin-bottom:10px}
+.real-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 5%;align-items:start}
+.real-map{position:relative;overflow:hidden;border-radius:14px;aspect-ratio:710/455;background:#f1eee4;isolation:isolate;container-type:inline-size}
+.real-map img{position:absolute;width:231.55%;height:218.9%;max-width:none;left:-117.606%;top:-90.11%}
+.real-map span{position:absolute;z-index:1;background:#fff;color:#154531;font:600 clamp(14px,4.4cqw,20px)/1.15 Condensed,sans-serif;box-shadow:0 1px 5px #172c2a30;border-radius:4px;padding:3px 6px}
+.real-map .az{right:1%;bottom:29%}
+.real-map .pc{left:55.35%;top:77%;transform:translateX(-50%)}
+.real-map .sm{left:41%;bottom:53%}
+.real-map .pm{left:3%;bottom:82%}
+.real-grid figure{aspect-ratio:auto;min-height:0}
+.real-grid figcaption{position:static;display:block;width:auto;background:none;padding:0;text-align:left;font-weight:400;font-size:.875rem;line-height:1.35;color:#465b54;margin:8px 0}
+.real-grid p+p{margin-top:12px}
+.real-grid details{background:white;border:1px solid #d6ddd4;border-radius:12px;margin:16px 0;padding:0 16px}
+.real-grid summary{line-height:1.35;padding:12px 0}
+.real-grid details p{margin:0 0 14px}
+.real-grid .source{margin-top:14px}
+.join-real{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:18px;padding:18px;border-radius:14px;background:#e6eee6}
+.join-real p{flex:1 1 32ch}
+.join-real a{padding:10px 15px;display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;background:white;border-radius:10px;border:1px solid #becdc3;font-size:1rem}
+@media(max-width:800px){.join-real>*{width:100%}}
+@media(max-width:800px){.real-grid{grid-template-columns:1fr;gap:12px}}

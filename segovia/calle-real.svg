@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1644 996" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<desc>© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright</desc>
+<defs><path id="line" d="M1452,758 1421,756 1367,754 1346,753 1329,752 1321,753 1298,759 1268,761 1249,760 1247,759 1245,758 1244,757 1243,756 1228,736 1200,720 1164,690 1155,682 1149,676 1141,668 1140,668 1118,649 1110,644 1098,638 1087,631 1075,622 1066,618 1055,615 1049,613 1048,613 1040,610 1006,598 996,593 992,591 989,588 978,567 953,527 951,523 950,521 948,515"/></defs>
+<use href="#line" stroke="white" stroke-width="19"/>
+<use href="#line" stroke="#12674c" stroke-width="13"/>
+<circle cx="1452" cy="758" r="14" fill="white" stroke="#12674c" stroke-width="9"/>
+<circle cx="1228" cy="736" r="14" fill="white" stroke="#12674c" stroke-width="9"/>
+<circle cx="1118" cy="649" r="14" fill="white" stroke="#12674c" stroke-width="9"/>
+<circle cx="948" cy="515" r="14" fill="white" stroke="#12674c" stroke-width="9"/>
+</svg>

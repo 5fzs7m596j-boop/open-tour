@@ -90,3 +90,43 @@ test('la comparación sin JavaScript parte del trazado peatonal de cada paseo y 
     }
   }
 })
+
+test('la Calle Real evita el Postigo y conecta la guía con Picos y San Martín en cada idioma', () => {
+  const blockOf = page => page.split('id="calle-real"')[1]?.split('</section>')[0]
+  for(const [index,dir] of locales.entries()){
+    const page = read(dir+'segovia/index.html')
+    const street = blockOf(page)
+    assert.ok(street && page.split('</section>')[0].includes('href="#calle-real"'),dir+' acceso desde la cabecera')
+    assert.ok(page.split('class="tips"')[1].includes('href="#calle-real"'))
+    for(const text of ['600 m','Cervantes','Canaleja','Juan Bravo','Casa de los Picos','Medina del Campo','Isabel la Católica','Plaza Mayor','Postigo','Bellver','Yuste','<details>','<summary>','https://www.openstreetmap.org/copyright',dir==='en/'?'en/accessible-tourism/accessible-guided-tours':'es/turismo-accesible/visitas-guiadas-accesibles','www.caminosdelromanico.com/']){
+      assert.ok(street.includes(text),text)
+    }
+    assert.ok(street.includes(['sin comprobar a pie','not checked on foot','à vérifier sur place'][index]))
+    for(const spot of ['picos','san-martin']){
+      assert.ok(street.includes('href="'+worker+dir+'?via=calle#/segovia/paseo-alcazar/'+spot+'"'),dir+spot)
+    }
+    assert.ok(!street.includes('/postigo"'))
+    const prefix=dir?'../../':'../'
+    assert.ok(street.includes('src="'+prefix+'segovia/calle-real.svg"'))
+    assert.ok(street.includes('src="'+prefix+'apps/site/img/segovia-centro.svg"'))
+  }
+})
+
+test('el trazo de Calle Real invierte el regreso a partir de Plaza Mayor sin desviarse al Postigo', () => {
+  const back = json('scripts/segovia-return.json')
+  const path = read('segovia/calle-real.svg')
+  assert.match(path,/OpenStreetMap contributors · ODbL/)
+  const xy = svg=>svg.match(/<path id="line" d="M([^"]+)"/)[1].split(' ')
+  const expected = xy(read('segovia/vuelta.svg')).slice(back.stops.mayor.point).reverse()
+  assert.deepEqual(xy(path),expected)
+  const meters = back.lonLat.slice(back.stops.mayor.point).reduce((sum,[x,y],i,line)=>
+     i?sum+Math.hypot((line[i-1][0]-x)*84190,(line[i-1][1]-y)*111050):sum,0)
+  assert.equal(Math.round(meters/100)*100,600)
+  const walk = json('scripts/segovia-track.json')
+  const places = ['azoguejo','picos','san-martin'].map(k=>walk.lonLat[walk.stops[k].point])
+  const indices = places.map(([x,y])=>back.lonLat.findIndex(p=>p[0]===x && p[1]===y))
+  assert.ok(indices[2]>back.stops.mayor.point && indices[2]<indices[1] && indices[1]<indices[0])
+  const markers = [...path.matchAll(/<circle cx="(\d+)" cy="(\d+)"/g)].map(m=>m[1]+','+m[2])
+  assert.deepEqual(markers,[...indices,back.stops.mayor.point].map(i=>xy(read('segovia/vuelta.svg'))[i]))
+  assert.doesNotMatch(path,/<script|<foreignObject|\son\w+=/i)
+})

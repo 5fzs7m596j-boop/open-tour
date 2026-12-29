@@ -38,6 +38,14 @@ Dos recuentos se citan por separado. [José María Martín Sánchez](https://ela
 
 El [folleto municipal, página 3](https://www.turismodesegovia.com/sites/default/files/Media/Files/2022-10/POR%20LOS%20PATIOS%20DE%20LA%20CIUDAD.pdf#page=3) describe cinco balcones y el [estudio de rejería de la Real Academia de San Quirce, página 61](https://realacademiadesanquirce.es/wp-content/uploads/2023/03/SAP-15-Rejas-de-Segovia-eddig.pdf#page=61) menciona cuatro. El relato invita a encontrar el escudo, sin fijar cuántas veces aparece. La corrección afecta solo al texto largo y mantiene la revisión de los paseos para conservar las visitas de sesión.
 
+## Por la Calle Real sin subir al Postigo
+
+En las guías de Segovia en [español](https://5fzs7m596j-boop.github.io/open-tour/segovia/#calle-real), [inglés](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/#calle-real) y [francés](https://5fzs7m596j-boop.github.io/open-tour/fr/segovia/#calle-real), el plano del Azoguejo a la Plaza Mayor sigue unos 600 m por Cervantes, Juan Bravo e Isabel la Católica. Se genera con `scripts/segovia-layers.mjs` a partir del recorrido de vuelta en sentido inverso. [Turismo de Segovia](https://www.turismodesegovia.com/es/turismo-accesible/visitas-guiadas-accesibles) documenta el itinerario por la Calle Real. Antes de afirmar que el tramo completo es accesible, comprobar la pendiente, el pavimento, los bordillos y posibles desvíos sobre el terreno.
+
+La actividad distingue las [esfinges de la plaza](https://www.turismodesegovia.com/es/plano-de-segovia) de las sirenas de los capiteles de San Martín. El posible origen del sobrenombre es una [hipótesis de L. Miguel Yuste Burgos, páginas 1 y 2](https://www.caminosdelromanico.com/gest/public/archivos_investigacions/15/10/la-plaza-de-las-sirenas-de-segovia_2.pdf).
+
+Los enlaces con `?via=calle` abren la tercera o la cuarta parada del paseo al Alcázar. La aplicación conserva el itinerario de ocho paradas. El visitante puede revisar las pendientes o dejarlas como omitidas al terminar. Las posiciones y las visitas no se transmiten al seguir el enlace.
+
 ## Tiempo de ida y vuelta en Segovia
 
 El comparador de [español](https://5fzs7m596j-boop.github.io/open-tour/segovia/#elegir), [inglés](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/#elegir) y [francés](https://5fzs7m596j-boop.github.io/open-tour/fr/segovia/#elegir) funciona a 3 km/h sin JavaScript. Con el módulo local `segovia/tiempo.js` se puede cambiar el ritmo a 2 o 4 km/h. El ritmo es una hipótesis de planificación. No se registra ni se envía al abrir el paseo.
