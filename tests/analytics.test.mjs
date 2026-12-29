@@ -196,7 +196,7 @@ test('el plano local de Segovia respeta el consentimiento y vuelve sin red', () 
     L:{map:()=>map,latLngBounds:()=>({pad(){},getCenter(){}}),layerGroup:layer,control:{scale:layer},
       imageOverlay(url,bounds,opts){const img={...fake(),url,bounds,opts};images.push(img);return img},
       tileLayer(url){const tiles={...fake(),url};requested.push(tiles);return tiles}},
-    $:id=>ui[id], t:s=>s, LANG:'es', pub:true, setTimeout(){}, clearTimeout,
+    $:id=>ui[id], t:s=>s, LANG:'es', pub:true, setTimeout(fn,ms){if(ms===0)fn()}, clearTimeout,
     ResizeObserver:class {observe(){} disconnect(){}},
     data:{meta:{key:'segovia',bbox:[-4.14,40.94,-4.11,40.96]}},
     root:{classList:{add(){},remove(){}},offsetWidth:0}, notify:msg=>messages.push(msg)
@@ -220,19 +220,28 @@ test('el plano local de Segovia respeta el consentimiento y vuelve sin red', () 
   requested[0].tileload()
   requested[0].load()
   assert.equal(image.img.hidden,true)
+  requested[0].loading?.() // zoom sin pérdida de red, fallan todas las teselas nuevas
+  requested[0].load()
+  assert.equal(image.img.hidden,false)
+  assert.equal(run('api.online()'),false)
+  run('api.enableTiles()')
+  requested[1].loading?.()
+  requested[1].tileload()
+  requested[1].load()
+  assert.equal(image.img.hidden,true)
   events.offline()
   assert.equal(image.img.hidden,false)
   assert.match(messages.at(-1),/plano/i)
   run('api.disableTiles()')
   events.online()
-  assert.equal(requested.length,1)
+  assert.equal(requested.length,2)
   run("api.dispose(); data.meta.key='madrid'; api=pilotMap(root,null,notify)")
   assert.equal(images.length,1)
   assert.equal(ui.caption.textContent,'Posiciones aproximadas')
   run("api.dispose(); data.meta.key='segovia'; api=pilotMap(root,null,notify)")
   images[1].error()
   assert.equal(ui.caption.textContent,'Posiciones aproximadas')
-  assert.equal(requested.length,1)
+  assert.equal(requested.length,2)
 })
 
 test('la cartografía de Segovia se sirve en origen sin código ni recursos externos', () => {

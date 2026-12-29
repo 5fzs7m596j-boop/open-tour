@@ -191,14 +191,26 @@ export function pilotMap(root,select,notify,onDrag){
  function enableTiles(){
    if(tiles)return stopTiles()
    if(!streetsAllowed(location)||!navigator.onLine){stopTiles(true);resume=streetsAllowed(location);return}
-   let good=0,bad=0
+   let good=0,batch=0
    const active=tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{keepBuffer:0,detectRetina:false,maxZoom:18,updateWhenIdle:true,referrerPolicy:'strict-origin-when-cross-origin'})
    $('base').textContent=t('Quitar calles');$('caption').textContent=t('Cargando…')
-   // One lost tile is normal on a phone. Give up only when nothing arrives.
+   // Zooming or panning starts a fresh batch. A previous success must not hide a new outage.
+   active.on('loading',()=>{
+     batch++;good=0;clearTimeout(timeout)
+     timeout=setTimeout(()=>{if(!good&&tiles===active)stopTiles(true)},12000)
+   })
    active.on('tileload',()=>{good++})
-   active.on('tileerror',()=>{bad++;setTimeout(()=>{if(tiles===active&&!good&&bad>=3)stopTiles(true)},0)})
-   active.on('load',()=>{if(tiles!==active)return;if(!good){setTimeout(()=>{if(tiles===active)stopTiles(true)},0);return}clearTimeout(timeout);loaded=true;paintBase()})
-   timeout=setTimeout(()=>{if(!loaded&&!good&&tiles===active)stopTiles(true)},12000)
+   active.on('load',()=>{
+     if(tiles!==active)return
+     clearTimeout(timeout)
+     if(!good){
+       const failed=batch
+       // Let Leaflet finish dispatching before removing this layer.
+       setTimeout(()=>{if(tiles===active&&failed===batch&&!good)stopTiles(true)},0)
+       return
+     }
+     loaded=true;paintBase()
+   })
    active.addTo(map)
  }
  function disableTiles(){resume=false;stopTiles()}
