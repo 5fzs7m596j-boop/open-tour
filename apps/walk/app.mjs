@@ -171,7 +171,7 @@ function render(reset=false){
  const controls=walkControls(order,id,next,pending.includes(id))
  navigate(where(),true)
  $('live').textContent=st.place.name+'. '+t('{0} de {1} vistas',seen,order.length)
- $('walk').innerHTML=`<div class="eyebrow">${esc(city)}${pub?'':' · '+(data.meta.fictional?'Ficción':draft())+' · '+(w.owner==='visitor'?'Tour libre':'Simulación · '+profileName(account))}</div>
+ $('walk').innerHTML=`<div class="eyebrow line"><span>${esc(city)}${pub?'':' · '+(data.meta.fictional?'Ficción':draft())+' · '+(w.owner==='visitor'?'Tour libre':'Simulación · '+profileName(account))}</span>${typeof refreshWalkCopy==='function'?'<span id="walkCopy" role="status"></span>':''}</div>
  ${btn('tours',esc(w.route.title)+'<span>⌄</span>','','change')}
   <div class="line"><span>${t('{0} de {1} vistas',seen,order.length)}${omitted?', '+t('{0} omitidas',omitted):''}</span><span>${t('{0} min de visita',minutes)}</span></div>
  <div class="progress">${order.map(k=>`<i class="${done(k)?'v':skipped(k)?'s':k===id?'here':''}"></i>`).join('')}</div>
@@ -205,6 +205,7 @@ function render(reset=false){
     if(map)map.draw(markers,view==='walk'?id:selected,state,reset)
     else $('map').innerHTML='<div class="fallback"><strong>'+t('Mapa no disponible')+'</strong><p>'+t('Elige un lugar de la lista.')+'</p>'+markers.map(k=>btn(view==='walk'?'select':'poi',nameOf(k.id),k.id,'ghost')).join(' ')+'</div>'
  }
+ if(typeof refreshWalkCopy==='function')refreshWalkCopy()
  walkBar()
  restoreFocus(focused)
 }

@@ -290,6 +290,80 @@ test('el QR guarda el catálogo aunque el primer arranque termine antes de recib
   }
 })
 
+test('el aviso sin conexión exige la ciudad, el paseo y el idioma correctos en la caché activa', async () => {
+  for (const [lang,city] of [['es','segovia'],['en','segovia'],['de','madrid']]) {
+    const sw = serviceWorker()
+    const locale = lang === 'es' ? 'es-ES' : lang
+    const route = city === 'segovia' ? 'agua' : 'austrias'
+    const catalog = '/api/v1/cities/' + city + '?locale=' + locale
+    const plan = '/img/segovia-centro.svg'
+    const readStatus = async (extra={}) => {
+      let result
+      const count = sw.calls.length
+      await sw.send('message', {data:{type:'walk-copy',city,lang,route,...extra},
+        ports:[{postMessage: value => {result = value}}]})
+      assert.equal(sw.calls.length,count,'consultar el estado no debe pedir datos')
+      return result
+    }
+    const pack = {meta:{key:city},locale,collections:[{id:route}]}
+    const items = new Map([
+      [lang === 'es' ? '/' : '/' + lang + '/', new Response('<html>',{headers:{'Content-Type':'text/html'}})],
+      ['/api/v1/config',Response.json({languages:[]})],
+      ['/api/v1/i18n?locale=' + lang,Response.json({locale:lang,strings:{}})],
+      ['/api/v1/cities?locale=' + lang,Response.json({cities:[{id:city}]})],
+      [catalog,Response.json(pack)]
+    ])
+    if (city === 'segovia') items.set(plan,new Response('<svg/>',{headers:{'Content-Type':'image/svg+xml'}}))
+    const addr = path => 'https://guia.test' + path
+    sw.stores.set('ot-site-anterior',new Map([...items].map(([path,res])=>[addr(path),res])))
+    assert.equal(await readStatus(),false)
+    sw.net.answer = url => items.get(new URL(url).pathname+new URL(url).search).clone()
+    for (const [path] of items) {
+      assert.equal(await readStatus(),false)
+      await sw.get(path)
+    }
+    assert.equal(await readStatus(),true)
+    const active = [...sw.stores.values()].at(-1)
+    for (const [path,orig] of items) {
+      active.delete(addr(path))
+      assert.equal(await readStatus(),false,path)
+      active.set(addr(path),orig)
+    }
+    assert.equal(await readStatus({city:'../auth/session'}),false)
+    assert.equal(await readStatus({route:'otro'}),false)
+    assert.equal(await readStatus({lang:'it'}),false)
+    for (const bad of [Response.json({...pack,locale:'fr'}), Response.json({...pack,meta:{key:'otra'}}),
+      Response.json(pack,{headers:{'Cache-Control':'no-store'}}),new Response('incompleto')]) {
+      active.set(addr(catalog),bad)
+      assert.equal(await readStatus(),false)
+    }
+  }
+})
+
+test('una respuesta tardía de la caché nunca confirma el paseo siguiente', async () => {
+  const calls = [], el = {isConnected:true,textContent:''}
+  const workers = {controller:{}}
+  const context = vm.createContext({
+    copyCheck:0, $:()=>el, LANG:'es', view:'walk', document:{body:{classList:{contains:()=>false}}},
+    MessageChannel: class {}, navigator:{serviceWorker:workers}, data:{meta:{key:'segovia'}},
+    w:{route:{id:'agua'}}, cachedWalk: (worker,info)=>new Promise(resolve=>calls.push({info,resolve}))
+  })
+  const run = script => vm.runInContext(script,context)
+  const first = run(read('apps/walk/live.mjs').match(/async function refreshWalkCopy\(\)\{[\s\S]*?\n\}/)[0] + '\nrefreshWalkCopy()')
+  const second = run("data.meta.key='madrid'; w.route.id='austrias'; refreshWalkCopy()")
+  assert.deepEqual(Object.keys(calls[0].info).sort(), ['city','lang','route','type'])
+  calls[1].resolve(true)
+  await second
+  calls[0].resolve(true)
+  await first
+  assert.equal(el.textContent,'✓ Textos sin conexión')
+  const third = run('refreshWalkCopy()')
+  workers.controller = {}
+  calls[2].resolve(true)
+  await third
+  assert.equal(el.textContent,'')
+})
+
 test('el service worker no toca cuentas, edición ni otros orígenes', async () => {
   const sw = serviceWorker()
   for (const path of ['/api/v1/auth/me', '/api/v1/auth/login', '/api/v1/me/favorites', '/api/v1/me/tours', '/admin/', '/admin/app.js',

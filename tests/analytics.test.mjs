@@ -181,8 +181,8 @@ test('un enlace directo muestra el mapa entero y el avance normal centra la lect
   assert.deepEqual(calls, ['focus',[0,0],'focus','read'])
 })
 
-test('el plano local de Segovia respeta el consentimiento y vuelve sin red', () => {
-  const events = {}, images = [], requested = [], messages = []
+test('el plano local de Segovia respeta el consentimiento y vuelve sin red', async () => {
+  const events = {}, images = [], copies = [], requested = [], messages = []
   const ui = {caption:{},base:{},credit:{}}
   const map = {setMaxBounds(){}, setView(){}, on(){}, removeLayer(){}, remove(){}, getZoom(){return 15}}
   const layer = () => ({addTo(){return this}, getLayers(){return []}})
@@ -192,7 +192,9 @@ test('el plano local de Segovia respeta el consentimiento y vuelve sin red', () 
   })
   const sandbox = vm.createContext({
     window:{addEventListener(key,fn){events[key]=fn},removeEventListener(key){delete events[key]}},
-    location:{protocol:'https:'}, navigator:{onLine:true}, document:{},
+    location:{protocol:'https:'}, navigator:{onLine:true,serviceWorker:{
+      controller:null, ready:Promise.resolve({active:{postMessage:m=>copies.push(...m.urls)}})
+    }}, document:{},
     L:{map:()=>map,latLngBounds:()=>({pad(){},getCenter(){}}),layerGroup:layer,control:{scale:layer},
       imageOverlay(url,bounds,opts){const img={...fake(),url,bounds,opts};images.push(img);return img},
       tileLayer(url){const tiles={...fake(),url};requested.push(tiles);return tiles}},
@@ -212,7 +214,10 @@ test('el plano local de Segovia respeta el consentimiento y vuelve sin red', () 
   for (const {id,point:[lon,lat]} of places) {
     assert.ok(lon>west && lon<east && lat>south && lat<north,id)
   }
-  image.load()
+  sandbox.navigator.serviceWorker.controller = {}
+  image.load() // la descarga empezó antes de que el worker tomara el control
+  await sleep(0)
+  assert.deepEqual(copies, ['/img/segovia-centro.svg'])
   assert.match(ui.caption.textContent,/Plano/)
   assert.match(ui.credit.innerHTML,/openstreetmap\.org\/copyright/)
   assert.equal(requested.length,0)

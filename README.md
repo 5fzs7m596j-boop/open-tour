@@ -14,7 +14,7 @@ El recorrido largo va del Acueducto al Alcázar. La hoja incluye ocho pistas, no
 
 ¿Por dónde sigue el agua cuando desaparecen los arcos del Acueducto? Empieza en el Azoguejo, sube por las escaleras del Postigo del Consuelo y termina en la Plaza Mayor. Son tres paradas y unos 21 minutos de visita, más los desplazamientos. El recorrido está en beta y falta comprobarlo a pie.
 
-Abre el enlace con conexión y espera a que se cargue la guía. Si pierdes cobertura, puedes seguir leyendo las paradas en la misma pestaña. En Segovia se conserva también el [plano orientativo del centro](docs/BUSCADORES.md#plano-interactivo-de-segovia) si ya se ha cargado. La línea ocre señala los arcos del Acueducto. Las calles detalladas y el cálculo de rutas necesitan red. Puedes avanzar sin activar la ubicación y, al terminar, indicar si harías otro paseo así.
+Abre el paseo con conexión. Cuando aparezca **✓ Textos y plano sin conexión** junto a Segovia, el navegador habrá guardado los relatos y el [plano orientativo del centro](docs/BUSCADORES.md#plano-interactivo-de-segovia). En las demás ciudades el aviso solo confirma los textos. Si no aparece, mantén abierta la pestaña. Borrar los datos del sitio elimina la copia. La línea ocre señala los arcos del Acueducto. Las calles detalladas y el cálculo de rutas necesitan red. Puedes avanzar sin activar la ubicación y, al terminar, indicar si harías otro paseo así.
 
 La aplicación corre en **Cloudflare Workers** con **Static Assets** y **D1**. El contenido editorial (ciudades, lugares, tours, relatos, traducciones, fuentes, fotos y el buzón) vive en D1. No hace falta un pull request para corregir un texto: se edita en `/admin`.
 

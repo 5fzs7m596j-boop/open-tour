@@ -52,7 +52,31 @@ self.addEventListener('fetch',event=>{
   event.respondWith(saved.then(copy=>found.fresh?fresh(copy,network):copy||network))
 })
 
+// Read only this worker's public copies. A visible map may have finished before the city.
+async function walkCopy({lang,city,route}){
+  if(!['es','en','de','fr','it','pt'].includes(lang)||typeof city!=='string'||
+    !/^[a-z0-9-]+$/.test(city)||typeof route!=='string'||!route)return false
+  const locale=lang==='es'?'es-ES':lang
+  const paths=[
+    lang==='es'?'/':'/'+lang+'/', '/api/v1/config', '/api/v1/i18n?locale='+lang,
+    '/api/v1/cities?locale='+lang, '/api/v1/cities/'+city+'?locale='+locale
+  ]
+  if(city==='segovia')paths.push('/img/segovia-centro.svg')
+  const copies=await Promise.all(paths.map(path=>caches.match(self.location.origin+path,{cacheName:CACHE,ignoreVary:true})))
+  if(!copies.every(res=>res&&keepable(res)))return false
+  if(!copies[0].headers.get('Content-Type')?.startsWith('text/html'))return false
+  if(city==='segovia'&&!copies[5].headers.get('Content-Type')?.startsWith('image/svg+xml'))return false
+  const [config,dict,index,pack]=await Promise.all(copies.slice(1,5).map(res=>res.json()))
+  return Array.isArray(config.languages)&&dict.locale===lang&&index.cities.some(c=>c.id===city)&&
+    pack.meta.key===city&&pack.locale===locale&&pack.collections.some(w=>w.id===route)
+}
+
 self.addEventListener('message',event=>{
+  if(event.data?.type==='walk-copy'){
+    const port=event.ports?.[0]
+    if(port)event.waitUntil(walkCopy(event.data).catch(()=>false).then(ok=>port.postMessage(ok)))
+    return
+  }
   if(event.data?.type!=='keep'||!Array.isArray(event.data.urls))return
   event.waitUntil(Promise.allSettled(event.data.urls.slice(0,200).map(async address=>{
     const url=new URL(address,self.location.origin),found=kind(url)

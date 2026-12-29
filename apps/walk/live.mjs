@@ -158,8 +158,53 @@ function keepOffline(){
   const workers=navigator.serviceWorker
   if(!workers)return
   const keep=worker=>worker?.postMessage({type:'keep',urls:[location.pathname,...performance.getEntriesByType('resource').map(x=>x.name)]})
-  workers.addEventListener('controllerchange',()=>keep(workers.controller))
+  workers.addEventListener('controllerchange',()=>{keep(workers.controller);refreshWalkCopy()})
+  window.addEventListener('online',refreshWalkCopy)
+  window.addEventListener('offline',refreshWalkCopy)
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshWalkCopy()})
   workers.register('/sw.js').then(()=>workers.ready).then(reg=>keep(reg.active)).catch(()=>{})
+}
+
+// A successful download is not proof of a cache write. Ask the controlling worker,
+// without requesting the resources again or sending position, account or progress.
+function cachedWalk(worker,request){
+  return new Promise(resolve=>{
+    const {port1,port2}=new MessageChannel()
+    function done(value){clearTimeout(timer);port1.close();resolve(value)}
+    const timer=setTimeout(()=>done(false),1500)
+    port1.onmessage=e=>done(e.data===true)
+    try{worker.postMessage(request,[port2])}catch{done(false)}
+  })
+}
+
+let copyCheck=0
+async function refreshWalkCopy(){
+  const turn=++copyCheck,el=$('walkCopy')
+  if(!el||!navigator.serviceWorker||typeof MessageChannel==='undefined')return
+  const worker=navigator.serviceWorker.controller
+  el.textContent=''
+  if(!worker||view!=='walk'||document.body.classList.contains('landing'))return
+  const city=data.meta.key
+  const request={type:'walk-copy',lang:LANG,city,route:w.route.id}
+  const current=()=>turn===copyCheck&&el.isConnected&&view==='walk'&&
+    worker===navigator.serviceWorker.controller&&!document.body.classList.contains('landing')
+  // During a first visit the shell and the catalogue can still be in flight.
+  for(const ms of [0,300,900,2400,6000,12000]){
+    if(ms)await new Promise(resolve=>setTimeout(resolve,ms))
+    if(!current())return
+    if(!await cachedWalk(worker,request))continue
+    if(!current())return
+    const text={
+      es:['Textos sin conexión','Textos y plano sin conexión'],
+      en:['Text saved offline','Text and map saved offline'],
+      de:['Texte offline verfügbar','Texte und Plan offline verfügbar'],
+      fr:['Textes hors ligne','Textes et plan hors ligne'],
+      it:['Testi disponibili offline','Testi e mappa disponibili offline'],
+      pt:['Textos disponíveis offline','Textos e mapa disponíveis offline']
+    }[LANG]
+    if(text)el.textContent='✓ '+text[city==='segovia'?1:0]
+    return
+  }
 }
 
 // The message comes translated in the page itself: the dictionary may be what failed to load.
