@@ -24,8 +24,9 @@ for d,e in zip(data,pilots+([] if PUB else assemble())):
     if not PUB: d["translations"]={l:c for l,c in d["translations"].items() if l==d["meta"]["defaultLocale"] or d["meta"]["fictional"]}; d["meta"]["locales"]=list(d["translations"])
     for c in d["translations"].values(): c["people"]=people
 qr="data:image/svg+xml;base64,"+base64.b64encode(Path("apps/walk/qr.svg").read_bytes()).decode()
-parts=["packages/core/i18n.mjs","packages/core/atlas.mjs","packages/core/walk.mjs","packages/core/catalog.mjs","packages/io/store.mjs",
+parts=["packages/core/i18n.mjs","packages/core/atlas.mjs","packages/core/walk.mjs","packages/core/catalog.mjs","packages/io/store.mjs","packages/io/prefs.mjs",
        "apps/walk/art.mjs","apps/walk/cover.mjs","packages/core/access.mjs","packages/core/beta.mjs","packages/core/route.mjs","packages/maps/geo.mjs","apps/walk/entry.mjs","apps/walk/people.mjs","apps/walk/nav.mjs","packages/maps/map.mjs","apps/walk/app.mjs"]
+if not PUB: parts.append("apps/walk/demo.mjs")
 source=join(parts)
 dump=lambda x:json.dumps(x,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
 out=Path("publico" if PUB else "demo"); conf=settings("--exigir-contacto" in sys.argv); brand=conf["nombre"]
@@ -48,7 +49,7 @@ def script(lang):
     if PUB:
         js=js.replace("/*PUBLIC*/false","true").replace("/*INBOX*/false","true" if conf["aportes"] else "false").replace("/*ISSUES*/''",json.dumps(conf["repo"]+"/issues/new/choose" if conf["repo"] else "")).replace("/*CONTACT*/{name:'',mail:''}",dump(dict(name=conf["name"],mail=conf["mail"])))
         js=js.replace("/*DICT*/{}",dump(words)).replace("/*BASE*/''",json.dumps("../" if lang.path else "")).replace("/*LANGS*/[]",dump([dict(code=x.code,name=x.name,offer=x.offer,path=x.path) for x in langs]))
-    return js.replace("/*QR*/",'""' if PUB else json.dumps(qr)).replace("/*CATALOG*/",dump(data))  # el contenido va el último: nada lo reinterpreta
+    return js.replace("/*QR*/",'""' if PUB else json.dumps(qr)).replace("/*CATALOG*/[]",dump(data))  # el contenido va el último: nada lo reinterpreta
 ui=set(i18n.interface({x["period"] for e in pilots for x in e["translations"][e["meta"]["defaultLocale"]]["contexts"]}))
 FACES=[("Barlow",400,"barlow-400"),("Barlow",600,"barlow-600"),("Barlow Condensed",600,"barlow-condensed-600")]
 fonts="".join(f'@font-face{{font-family:"{n}";font-weight:{w};font-display:swap;src:url({f"ROOTfonts/{f}.woff2" if PUB else "data:font/woff2;base64,"+base64.b64encode(Path(f"vendor/fonts/{f}.woff2").read_bytes()).decode()}) format("woff2")}}' for n,w,f in FACES)
@@ -57,6 +58,8 @@ css=re.sub(r"url\(images/.*?\)","none",read("vendor/leaflet.css"))
 leaflet=read("vendor/leaflet.js").split("//# sourceMappingURL")[0]
 def page(lang):
     root="../" if lang.path else ""; shell=read("apps/walk/shell.html")
+    shell=shell.replace("script-src 'unsafe-inline'", "script-src /*SCRIPT-HASHES*/")
+    if not PUB: shell=re.sub(r'^<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*>\n','',shell,flags=re.M)
     for es in SHELL:
         if es not in shell: raise ValueError("La plantilla ha cambiado: "+es)
         shell=shell.replace(es,es.replace(es[1:-1],lang(es[1:-1])))
