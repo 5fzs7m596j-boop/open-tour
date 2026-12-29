@@ -16,11 +16,17 @@ Ningún cambio técnico garantiza la primera página. Esto deja la web en condic
 
 ## Páginas públicas de Freeselftour
 
-La [portada](https://5fzs7m596j-boop.github.io/open-tour/) en seis idiomas, las cuatro guías de ciudad en español y la de Segovia en inglés se publican desde la raíz de `main` en GitHub Pages. El [mapa del sitio](https://5fzs7m596j-boop.github.io/open-tour/sitemap.xml) incluye las direcciones canónicas. Los enlaces a cada paseo abren la beta de Cloudflare, que conserva `noindex` mientras no tenga dominio definitivo.
+La [portada](https://5fzs7m596j-boop.github.io/open-tour/) en seis idiomas, las cuatro guías de ciudad en español, la de Segovia en inglés y el juego del Acueducto en ambos idiomas se publican desde la raíz de `main` en GitHub Pages. El [mapa del sitio](https://5fzs7m596j-boop.github.io/open-tour/sitemap.xml) incluye las direcciones canónicas. Los enlaces a cada paseo abren la beta de Cloudflare, que conserva `noindex` mientras no tenga dominio definitivo.
 
 Al cambiar un paseo, contrasta la guía con el catálogo activo. Ejecuta `npm test` para comprobar los nombres, el orden y los minutos de visita frente a los archivos del repositorio. Revisa también los avisos temporales, en especial las [obras del funicular de Salzburgo](https://www.salzburg.info/en/travel-info/infos/festung-hohensalzburg_az_7955) en invierno de 2027.
 
 Tras comprobar el despliegue, se puede solicitar el rastreo de las páginas nuevas o modificadas con [IndexNow](https://www.indexnow.org/documentation). El archivo de verificación es público. Indica como `keyLocation` la dirección `https://5fzs7m596j-boop.github.io/open-tour/a8798b88e49449ca946cda1d49723b87.txt`. Su ámbito se limita a `/open-tour/`. Incluye solo las URL canónicas afectadas, sin fragmentos, parámetros ni datos de visitantes. Una respuesta 200 o 202 acredita la recepción de la solicitud. Para saber si hay visitas desde buscadores hacen falta datos de tráfico.
+
+## Las marcas del Acueducto
+
+La lectura del Azoguejo en [español](https://5fzs7m596j-boop.github.io/open-tour/segovia/agujeros-acueducto/) e [inglés](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/aqueduct-holes/) enlaza con la primera parada de El viaje del agua. Las dos páginas tienen enlaces recíprocos y completan las trece URL del sitemap.
+
+El dibujo en SVG es un ejemplo de dos letras que admiten los mismos anclajes. Conservar su carácter hipotético y la explicación en texto. Al revisar la pieza, distinguir las muescas de izado de los orificios de la inscripción y contrastar la propuesta de lectura con la evidencia de las cimentaciones. Las tres fuentes municipales están enlazadas junto a cada observación.
 
 ## El plano de Segovia
 
@@ -70,7 +76,7 @@ Las seis portadas sitúan la primera parada con el punto del catálogo. La [guí
 
 En [Workers Observability](https://developers.cloudflare.com/workers/observability/query-builder/) consultar solo agregados. Contar solicitudes de documento al host de la guía con método GET, respuesta 200 y ruta de portada de uno de los seis idiomas. Comparar el total con el subconjunto cuyo agente contiene HeadlessChrome. Excluir las pruebas automatizadas y las franjas de comprobación manual. No exportar registros individuales. Los fragmentos como `#/segovia/agua` solo se conocen en el navegador. Una carga de documento no acredita el inicio de un paseo, y una valoración voluntaria tampoco demuestra una visita física.
 
-Los botones principales de las seis portadas y de las dos guías de Segovia usan `?via=portada` y `?via=guia` respectivamente. El enlace al Azoguejo en las instrucciones de transporte utiliza `?via=llegada`. Son constantes públicas sin identificadores. No se añade código de analítica ni se envía la página de procedencia. El resto de los enlaces y los QR conservan su dirección anterior.
+Los botones principales de las seis portadas y de las dos guías de Segovia usan `?via=portada` y `?via=guia` respectivamente. El enlace al Azoguejo en las instrucciones de transporte utiliza `?via=llegada`. El juego de las letras usa `?via=piedras`. Son constantes públicas sin identificadores. No se añade código de analítica ni se envía la página de procedencia. El resto de los enlaces y los QR conservan su dirección anterior.
 
 Para comparar esos botones, filtrar los recuentos anteriores por `$workers.event.request.url` con cada valor literal de `?via=` y excluir las pruebas. No sumar recargas como personas. Quien copie la dirección de la barra puede arrastrar la etiqueta y quien utilice «Compartir» recibirá el enlace limpio. Para contrastar la búsqueda orgánica, consultar las impresiones y los clics en Search Console por separado.
 

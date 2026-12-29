@@ -76,6 +76,37 @@ test('las guías de ciudad permiten elegir todos los paseos con sus paradas y ti
   assert.equal(titles.size, guideCities.length)
 })
 
+const stonePages = {es: 'segovia/agujeros-acueducto/', en: 'en/segovia/aqueduct-holes/'}
+
+test('los agujeros del Acueducto se explican con fuentes, letras de ejemplo y acceso a la parada en ambos idiomas', () => {
+  const site = 'https://5fzs7m596j-boop.github.io/open-tour/'
+  const sources = ['como-se-hizo', 'noticias/la-cartela-del-acueducto', 'noticias/cambia-la-edad-del-acueducto-de-segovia']
+  for (const [lang, dir] of Object.entries(stonePages)) {
+    const prefix = lang === 'es' ? '' : 'en/'
+    const slug = dir.split('/').at(-2) + '/'
+    const page = read(dir + 'index.html')
+    assert.ok(read(prefix + 'index.html').includes('href="segovia/' + slug + '"'))
+    assert.ok(read(prefix + 'segovia/index.html').includes('href="' + slug + '"'))
+    assert.ok(read('sitemap.xml').includes('<loc>' + site + dir + '</loc>'))
+    assert.ok(page.includes('<html lang="' + lang + '">'))
+    assert.ok(page.includes('<link rel="canonical" href="' + site + dir + '">'))
+    for (const [code, path] of Object.entries({...stonePages, 'x-default': stonePages.es})) {
+      assert.ok(page.includes('<link rel="alternate" hreflang="' + code + '" href="' + site + path + '">'))
+    }
+    const crumbs = JSON.parse(page.match(/<script type="application\/ld\+json">(.+)<\/script>/)[1])
+    assert.deepEqual(crumbs.itemListElement.map(i => i.item), [site + prefix, site + prefix + 'segovia/', site + dir])
+    assert.equal(page.match(/<h1>/g)?.length, 1)
+    assert.doesNotMatch(page, /noindex|<iframe|<form|<script src/i)
+    assert.ok(page.includes('href="https://freeselftour.webs-en-revision.workers.dev/' + prefix + '?via=piedras#/segovia/agua/azoguejo"'))
+    assert.ok(page.includes('href="../#plano"') && page.includes('href="../#llegar"'))
+    for (const source of sources) assert.ok(page.includes('href="https://www.turismodesegovia.com/es/acueducto/' + source + '"'))
+    for (const id of ['holes', 'letter-h', 'letter-n']) {
+      assert.ok(page.includes('type="radio" name="stone" id="' + id + '"'))
+      assert.ok(page.includes('<label for="' + id + '">'))
+    }
+  }
+})
+
 test('Segovia desde Madrid enlaza las dos guías y abre cada parada en inglés', () => {
   const site = 'https://5fzs7m596j-boop.github.io/open-tour/'
   const dir = 'content/pilots/segovia/'
@@ -263,7 +294,7 @@ test('cada portada tiene dirección propia, enlaces recíprocos y cuatro paseos 
   const langs = ['es', ...foreign]
   const prefix = lang => lang === 'es' ? '' : lang + '/'
   const sitemap = read('sitemap.xml')
-  assert.equal(sitemap.match(/<loc>/g).length, langs.length + guideCities.length + 1)
+  assert.equal(sitemap.match(/<loc>/g).length, langs.length + guideCities.length + 1 + Object.keys(stonePages).length)
   const titles = new Set()
   for (const lang of langs) {
     const dir = prefix(lang), page = read(dir + 'index.html')
