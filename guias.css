@@ -90,3 +90,17 @@ li::marker{font-weight:600;color:#914021}
 .downloads a:hover{color:white;background:#184992}
 @media(max-width:800px){.tracks{grid-template-columns:1fr;gap:20px}}
 @media(max-width:450px){.downloads a{flex:1 1 100%}}
+.save{margin-top:10px;scroll-margin-top:16px}
+.save summary{padding:10px 0;line-height:1.45}
+.save>strong{display:block;font:600 1.6rem/1.1 Condensed,sans-serif;margin:8px 0}
+.transfer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.transfer img{max-width:100%;height:auto;margin:auto}
+.transfer p{color:#465b54;flex:1 1 152px}
+.calendar{margin-top:14px;padding-top:16px;border-top:1px solid #d6ddd4}
+.calendar label{font-weight:600;display:block}
+.calendar input,.calendar button{width:100%;min-width:0;min-height:48px;color:inherit;background:white;font:inherit;border:1px solid #607371;border-radius:10px;margin:6px 0;padding:10px}
+.calendar button{border-color:#184992;color:#184992;font-weight:600;cursor:pointer}
+.calendar button:hover{background:#edf3fa}
+.calendar :focus-visible{outline:3px solid #b9481e;outline-offset:3px}
+.calendar small{margin-top:6px}
+.calendar [role=status]:not(:empty){margin-top:12px;background:#e5eee7;font-weight:600;padding:14px;border-radius:10px}

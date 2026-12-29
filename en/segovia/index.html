@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="../../portada.css">
 <link rel="stylesheet" href="../../guias.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Freeselftour","item":"https://5fzs7m596j-boop.github.io/open-tour/en/"},{"@type":"ListItem","position":2,"name":"Segovia on foot","item":"https://5fzs7m596j-boop.github.io/open-tour/en/segovia/"}]}</script>
+<script type="module" src="../../segovia/guardar.js"></script>
 </head>
 <body>
 <header>
@@ -63,6 +64,14 @@
 <li>Postigo del Consuelo</li>
 </ol>
 <a class="start" href="https://freeselftour.webs-en-revision.workers.dev/en/#/segovia/huellas">Start this walk <span aria-hidden="true">→</span></a>
+<details class="save" id="guardar-huellas">
+<summary aria-label="Save for later · Marks in the stone">Save for later</summary>
+<strong>Marks in the stone</strong>
+<div class="transfer">
+<img src="qr-huellas.svg" width="135" height="135" loading="lazy" alt="QR · Marks in the stone">
+<p>Scan with your phone or <a href="https://freeselftour.webs-en-revision.workers.dev/en/#/segovia/huellas">open the walk</a> and bookmark it. The link opens the route without your progress.</p>
+</div>
+</details>
 </div>
 </article>
 <article id="agua">
@@ -81,6 +90,14 @@
 <li>Plaza Mayor</li>
 </ol>
 <a class="start" href="https://freeselftour.webs-en-revision.workers.dev/en/#/segovia/agua">Start this walk <span aria-hidden="true">→</span></a>
+<details class="save" id="guardar-agua">
+<summary aria-label="Save for later · The journey of the water">Save for later</summary>
+<strong>The journey of the water</strong>
+<div class="transfer">
+<img src="../segovia-qr.svg" width="135" height="135" loading="lazy" alt="QR · The journey of the water">
+<p>Scan with your phone or <a href="https://freeselftour.webs-en-revision.workers.dev/en/#/segovia/agua">open the walk</a> and bookmark it. The link opens the route without your progress.</p>
+</div>
+</details>
 </div>
 </article>
 <article id="paseo-alcazar">
@@ -103,9 +120,25 @@
 <li>Alcázar of Segovia</li>
 </ol>
 <a class="start" href="https://freeselftour.webs-en-revision.workers.dev/en/#/segovia/paseo-alcazar">Start this walk <span aria-hidden="true">→</span></a>
+<details class="save" id="guardar-paseo-alcazar">
+<summary aria-label="Save for later · From the water to the rock">Save for later</summary>
+<strong>From the water to the rock</strong>
+<div class="transfer">
+<img src="qr-paseo-alcazar.svg" width="135" height="135" loading="lazy" alt="QR · From the water to the rock">
+<p>Scan with your phone or <a href="https://freeselftour.webs-en-revision.workers.dev/en/#/segovia/paseo-alcazar">open the walk</a> and bookmark it. The link opens the route without your progress.</p>
+</div>
+</details>
 <a class="back" href="#plano">See the route map</a>
 </div>
 </article>
+<template id="agenda">
+<div class="calendar">
+<label>Date of your walk<input type="date" required></label>
+<button type="button">Download calendar file <span aria-hidden="true">↓</span></button>
+<small>The .ics file includes the starting point and the walk link. The all-day event keeps your time free. Freeselftour never receives your date.</small>
+<p role="status"></p>
+</div>
+</template>
 <section class="map-sheet" id="plano" aria-labelledby="map-title">
 <div>
 <h2 id="map-title">Segovia walking map</h2>
