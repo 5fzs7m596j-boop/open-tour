@@ -116,13 +116,57 @@ async function submitAuth(mode){
   }catch{out.textContent=t('No se pudo entrar')}
 }
 
+// Bound the whole public response, including JSON, even on a stalled connection.
+// Keep the request side-effect free until every response has passed validation.
+async function guideData(lang){
+  const controller=new AbortController()
+  let timer
+  async function get(path){
+    const res=await fetch('/api/v1/'+path,{signal:controller.signal})
+    if(!res.ok)throw Error(res.status)
+    return res.json()
+  }
+  try{
+    const locale=encodeURIComponent(lang)
+    const requests=Promise.all([get('config'),get('i18n?locale='+locale),get('cities?locale='+locale)])
+    const [cfg,dict,cities]=await Promise.race([requests,new Promise((_,reject)=>{
+      timer=setTimeout(()=>reject(Error('timeout')),12000)
+    })])
+    if(!Array.isArray(cfg.languages)||dict.locale!==lang||!dict.strings||
+       typeof dict.strings!=='object'||Array.isArray(dict.strings)||
+       !Array.isArray(cities.cities)||!cities.cities.length||
+       !cities.cities.every(c=>c.id&&c.name))throw Error('catalogue')
+    return [cfg,dict,cities]
+  }catch(error){
+    controller.abort()
+    throw error
+  }finally{clearTimeout(timer)}
+}
+
+async function startGuide(){
+  const page=$('startPage')
+  $('home').disabled=true
+  page.innerHTML=$('bootPending').innerHTML
+  try{
+    await bootLive()
+  }catch{
+    page.innerHTML=$('bootError').innerHTML
+    const retry=$('retryGuide')
+    retry.onclick=()=>{
+      if(!retry.isConnected||retry.disabled)return
+      retry.disabled=true
+      return startGuide()
+    }
+    showWaterClues()
+    return
+  }
+  $('home').disabled=false
+  keepOffline()
+}
+
 async function bootLive(){
   const lang=document.documentElement.lang||'es'
-  const [cfg, dict, cities]=await Promise.all([
-    fetch('/api/v1/config').then(r=>r.json()),
-    fetch('/api/v1/i18n?locale='+encodeURIComponent(lang)).then(r=>r.json()),
-    fetch('/api/v1/cities?locale='+encodeURIComponent(lang)).then(r=>r.json())
-  ])
+  const [cfg,dict,cities]=await guideData(lang)
   window.OT_BRAND=cfg.brand||'Freeselftour'
   window.OT_INVITE_ONLY=!!cfg.inviteOnly
   contact.name=cfg.name||''
@@ -207,7 +251,4 @@ async function refreshWalkCopy(){
   }
 }
 
-// The message comes translated in the page itself: the dictionary may be what failed to load.
-bootLive().catch(()=>{
-  $('startPage').innerHTML='<div class="intro">'+$('bootError').innerHTML+'</div>'
-}).finally(keepOffline)
+startGuide()

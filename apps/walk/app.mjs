@@ -143,7 +143,7 @@ function selectPin(id){
  else{selected=id;render();detail(id)}
 }
 // Preview never records a stop. At the end, offer the list instead of looping back.
-function walkControls(order,id,next,pending){
+function walkControls(order,id,next,pending,ref,owner){
  const words={
    es:['Marcar visita y avanzar','Ver sin marcar la visita','Revisar paradas pendientes','Has omitido todas las paradas'],
    en:['Mark as visited and continue','Preview without marking a visit','Review remaining stops','You skipped every stop'],
@@ -154,11 +154,21 @@ function walkControls(order,id,next,pending){
  }
  const [advance,peek,review,empty]=words[LANG]||words.es
  const ahead=next&&order.indexOf(next)>order.indexOf(id)
- const visit=pending?btn('visit',(ahead?advance:t('Marcar visita'))+'　✓',id,'primary'):btn('restore',t('Recuperar parada'),id,'primary')
+ const first=ref&&owner==='visitor'&&pending&&id==='azoguejo'&&next==='postigo'
+ const departure=first&&{
+   es:['Desde el Azoguejo, sube por las escaleras de Santa Columba hasta el Postigo del Consuelo.','Marcar visita y seguir al Postigo'],
+   en:['From the Azoguejo, climb the Santa Columba steps to the Postigo del Consuelo.','Mark as visited and continue to the Postigo'],
+   fr:['Depuis l’Azoguejo, montez les marches de Santa Columba jusqu’au Postigo del Consuelo.','Valider la visite et aller au Postigo'],
+   de:['Geh von der Plaza del Azoguejo die Treppe Santa Columba hinauf zum Postigo del Consuelo.','Als besucht markieren und weiter zum Postigo'],
+   it:['Dalla plaza del Azoguejo, sali la scalinata di Santa Columba fino al Postigo del Consuelo.','Segna la visita e prosegui verso il Postigo'],
+   pt:['A partir da Plaza del Azoguejo, suba as escadas de Santa Columba até ao Postigo del Consuelo.','Marcar a visita e seguir para o Postigo']
+ }[LANG]
+ const label=departure?departure[1]:ahead?advance:t('Marcar visita')
+ const visit=pending?btn('visit',label+'　✓',id,'primary'):btn('restore',t('Recuperar parada'),id,'primary')
  let preview=''
  if(ahead)preview=btn('select','<small>'+peek+'</small><strong>'+nameOf(next)+'　→</strong>',next,'next')
  else if(next)preview=btn('list',review,'','next')
- return {visit,preview,empty,review}
+ return {visit,preview,empty,review,hint:departure?.[0]}
 }
 function render(reset=false){
  const focused=focusMark()
@@ -170,7 +180,8 @@ function render(reset=false){
  const planned=order.map(k=>w.stops[k])
  let markers=planned
  if(view==='walk'){
- const controls=walkControls(order,id,next,pending.includes(id))
+ const controls=walkControls(order,id,next,pending.includes(id),ref,w.owner)
+ const visitAction=`<div class="actions">${controls.visit}</div>`
  const earlier=pub&&hasEarlierStops(state,pending)
  navigate(where(),true)
  $('live').textContent=st.place.name+'. '+t('{0} de {1} vistas',seen,order.length)
@@ -183,6 +194,7 @@ function render(reset=false){
  <div class="art">${artwork(id)}</div>
  <div class="eyebrow">${t('Parada {0} de {1}, {2} min',n,order.length,st.dwellMin)}</div>
  <h1 class="plate" tabindex="-1">${nameOf(id)}</h1>
+ ${controls.hint?`<p>${controls.hint}</p>${visitAction}`:''}
  ${data.meta.fictional?'':lensOptions(id,st.story)}
  <small><span class="kind ${st.story.kind}">${esc(certainty(st.story))}</span>, ${esc(t(st.story.period))}</small>
  <p dir="auto" lang="${esc(st.story.locale)}">${esc(st.story.short)}</p>
@@ -190,7 +202,7 @@ function render(reset=false){
  <div class="line">${btn('detail',t('Leer más y fuentes →'),id,'link')}${account?btn('plan',t('Personalizar'),'','link'):''}</div>
  ${ref?streetGuide(ref,LANG):''}
  ${wayTo(id)}
-  <div class="actions">${controls.visit}</div>
+ ${controls.hint?'':visitAction}
  <div class="line">${pending.includes(id)?btn('skip',t('Omitir'),id,'link'):'<span>'+label(id)+'</span>'}${previous&&(!pub||pending.length)?btn('undo',t('Deshacer'),'','link'):''}${btn('timeline',t('Cronología'),'','link')}</div>
  ${earlier?'':legNote(id,next)}
  ${earlier?'':controls.preview}
@@ -430,4 +442,8 @@ function perform(op,id,b){
    guide()
  }}}
 watchEdition()
-window.addEventListener('popstate',()=>{if(!dlg.open)return openAddress();closeModal();navigate(where())}) // Back closes the window first
+window.addEventListener('popstate',()=>{
+ if(pub&&!opened)return // bootLive reads the latest address when the catalogue is ready.
+ if(!dlg.open)return openAddress()
+ closeModal();navigate(where())
+}) // Back closes the window first

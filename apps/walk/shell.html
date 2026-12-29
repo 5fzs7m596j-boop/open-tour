@@ -28,7 +28,9 @@
 <div id="update" role="status" hidden><span>Hay una edición corregida de esta guía.</span><button id="updateNow">Actualizar</button></div>
 <div role="status" id="notice" aria-live="polite"></div>
 <noscript>Activa JavaScript para abrir la guía interactiva.</noscript>
-<template id="bootError"><h1>No se ha podido abrir la guía</h1><p>Comprueba la conexión y recarga.</p></template>
+<template id="bootPending"><div class="intro" role="status"><h1>Cargando…</h1></div></template>
+<template id="bootError"><div class="intro"><h1 role="alert">No se ha podido abrir la guía</h1><p>Comprueba la conexión y vuelve a intentarlo.</p><button id="retryGuide" class="primary">Reintentar</button></div></template>
+<!--WATER_CLUES-->
 <script>/*LEAFLET*/</script>
 <script>/*APP*/</script>
 </body></html>

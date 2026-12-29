@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import vm from 'node:vm'
 import {readFileSync} from 'node:fs'
 import {segoviaReference,streetGuide} from '../apps/walk/segovia.mjs'
 
@@ -39,6 +40,52 @@ test('El plano reproduce los recorridos originales y distingue la bifurcación d
     assert.equal(w.legs.size,0)
   }
 })
+function firstControls(){
+  const app=readFileSync('apps/walk/app.mjs','utf8')
+  const ctx=vm.createContext({LANG:'es',t:key=>key,nameOf:id=>id,btn:(op,label,id)=>({op,label,id})})
+  vm.runInContext(app.slice(app.indexOf('function walkControls('),app.indexOf('function render(')),ctx)
+  return {ctx,panel:app.slice(app.indexOf('function render('))}
+}
+test('El primer paso del Azoguejo precede a la navegación en los tres paseos y seis idiomas',()=>{
+  const {ctx,panel}=firstControls()
+  for(const id of ['agua','huellas','paseo-alcazar']){
+    const w=model(id)
+    const ref=segoviaReference(meta,w,w.preset,paths)
+    const hints=new Set(),labels=new Set()
+    for(const lang of ['es','fr','de','it','en','pt']){
+      ctx.LANG=lang
+      const {hint,visit,preview}=ctx.walkControls(w.preset,'azoguejo','postigo',true,ref,'visitor')
+      assert.match(hint,/Santa Columba/)
+      assert.match(hint,/Postigo del Consuelo/)
+      assert.equal(visit.op,'visit')
+      assert.equal(visit.id,'azoguejo')
+      assert.match(visit.label,/Postigo/)
+      assert.equal(preview.op,'select')
+      assert.equal(preview.id,'postigo')
+      hints.add(hint)
+      labels.add(visit.label)
+    }
+    assert.equal(hints.size,6)
+    assert.equal(labels.size,6)
+  }
+  assert.match(panel,/controls\.hint.*visitAction[\s\S]*wayTo\(id\)[\s\S]*controls\.hint\?'':visitAction/)
+})
+
+test('El primer paso del Azoguejo respeta las pendientes, las vistas previas y los planes personales',()=>{
+  const {ctx}=firstControls()
+  const w=model('agua'),ref=segoviaReference(meta,w,w.preset,paths)
+  for(const args of [
+    ['azoguejo','postigo',false,ref,'visitor'],['azoguejo','mayor',true,ref,'visitor'],
+    ['postigo','mayor',true,ref,'visitor'],['azoguejo','postigo',true,null,'visitor'],
+    ['azoguejo','postigo',true,ref,'personal']
+  ]){
+    const {hint,visit}=ctx.walkControls(w.preset,...args)
+    assert.ok(!hint)
+    assert.equal(visit.op,args[2]?'visit':'restore')
+    assert.doesNotMatch(visit.label,/Postigo/)
+  }
+})
+
 test('El plano no inventa conexiones para rutas personalizadas, nuevas o con indicaciones verificadas',()=>{
   const w=model('agua')
   for(const city of [{key:'toledo'},{...meta,fictional:true}])assert.equal(segoviaReference(city,w,w.preset,paths),null)

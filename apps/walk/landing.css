@@ -100,3 +100,13 @@ body.landing header{height:auto;min-height:60px;padding:0 18px}
 .leg{background:#eef1f0;border-radius:12px;padding:2px 12px;margin:14px 0 0;font-size:15px}.leg summary{font-weight:600;line-height:1.4;padding:10px 0}.leg p{font-size:15px}.leg small{display:block;padding-bottom:10px}
 /* A sideways phone must keep room to scroll past the map. */
 @media(max-width:800px) and (max-height:450px){#board,#board:has(.coordinateGrid),body[data-view="browse"] #board{height:clamp(170px,55dvh,250px)}}
+
+.water-clues{max-width:38rem;padding:4px 0 16px}
+.water-clues h2{font-size:clamp(25px,4vw,36px);margin-bottom:16px}
+.water-clues ol{list-style:none;padding:0;margin:0}
+.water-clues li{border-top:1px solid var(--line);padding:16px 0}
+.water-clues li[aria-current]{background:#edf5ff;border-left:4px solid var(--green);padding-inline:12px}
+.water-clues h3{margin:0 0 4px;font-size:19px}
+.water-clues summary{line-height:1.4;padding:8px 0;color:var(--green);font-weight:600;min-height:44px}
+.water-clues p{line-height:1.45;margin:4px 0 12px}
+.water-clues a{color:var(--green)}

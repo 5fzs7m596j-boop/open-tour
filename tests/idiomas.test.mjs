@@ -592,8 +592,13 @@ test('Reintentar conserva la parada enlazada y descarta intentos de otra pantall
     state:{order:['azoguejo','postigo','picos'],selected:'azoguejo'},
     changeDestination:(key,id)=>opened.push([key,id]), action:(op,id)=>opened.push([op,id]),
     homePage:()=>opened.push('home'), tours:()=>opened.push('city'),
-    fetch: async () => ++requests === 1 ? {ok:false,status:503} : {
-      ok:true, json:async()=>({locale:'es-ES',collections:[{id:'paseo-alcazar'}]})
+    fetch: async () => {
+      requests++
+      if(requests===1)return Response.json({error:'temporal'},{status:503})
+      if(requests===2)return Response.json({locale:'es-ES'})
+      if(requests===3)return Response.json({meta:{key:'madrid'},locale:'es-ES',collections:[]})
+      if(requests===4)return Response.json({meta:{key:'segovia'},locale:'fr',collections:[]})
+      return Response.json({meta:{key:'segovia'},locale:'es-ES',collections:[{id:'paseo-alcazar'}]})
     }
   })
   vm.runInContext([
@@ -604,11 +609,17 @@ test('Reintentar conserva la parada enlazada y descarta intentos de otra pantall
   await sleep(0)
   assert.match(ui.startPage.innerHTML,/id="retryCity"[^>]*>Reintentar<\/button>/)
   const retry = ui.retryCity.onclick
-  await retry()
+  for(let i=2;i<=4;i++){
+    await ui.retryCity.onclick()
+    assert.equal(requests,i)
+    assert.deepEqual(opened,[])
+    assert.deepEqual(context.atlas[0].translations,{})
+  }
+  await ui.retryCity.onclick()
   assert.deepEqual(opened,[['segovia','paseo-alcazar'],['select','picos']])
   assert.equal(context.location.hash,hash)
   await retry()
-  assert.equal(requests,2)
+  assert.equal(requests,5)
 })
 
 test('el QR guarda el catálogo aunque el primer arranque termine antes de recibir la ciudad', async () => {
@@ -625,7 +636,7 @@ test('el QR guarda el catálogo aunque el primer arranque termine antes de recib
     })
     const request = vm.runInContext('async ' + built('fetchCity') + '\nfetchCity(entry,then)', context)
     serviceWorker.controller = active
-    finish({ok: true, json: async () => ({locale})})
+    finish({ok: true, json: async () => ({locale,meta:{key:'segovia'},collections:[]})})
     await request
     await sleep(0)
     assert.ok(opened)
