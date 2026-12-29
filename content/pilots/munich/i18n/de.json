@@ -13,6 +13,398 @@
   "city.country": {
    "t": "Deutschland",
    "o": "7630decd"
+  },
+  "place.asamkirche.name": {
+   "t": "Asamkirche",
+   "o": "e037ac2f"
+  },
+  "place.asamkirche.access": {
+   "t": "Hier finden regelmäßig Gottesdienste statt. Bitte besichtige die Kirche nicht während eines Gottesdienstes.",
+   "o": "04b138e7"
+  },
+  "place.viktualienmarkt.name": {
+   "t": "Viktualienmarkt",
+   "o": "584b752a"
+  },
+  "place.viktualienmarkt.access": {
+   "t": "Die Stände sind montags bis samstags von 8 bis 20 Uhr geöffnet. Einige bleiben montags geschlossen.",
+   "o": "29e5a5f6"
+  },
+  "place.alter-peter.name": {
+   "t": "Alter Peter",
+   "o": "6878c57a"
+  },
+  "place.alter-peter.access": {
+   "t": "Zur Aussichtsplattform führen 306 Stufen. Für diesen Spaziergang musst du nicht hinaufsteigen.",
+   "o": "6b3cb499"
+  },
+  "place.marienplatz.name": {
+   "t": "Marienplatz",
+   "o": "fc00f05a"
+  },
+  "place.marienplatz.access": {
+   "t": "Das Glockenspiel erklingt um 11 und 12 Uhr, von März bis Oktober auch um 17 Uhr. Am Karfreitag bleibt es stumm.",
+   "o": "0e91e7f9"
+  },
+  "place.frauenkirche.name": {
+   "t": "Frauenkirche",
+   "o": "b7c19b0a"
+  },
+  "place.frauenkirche.access": {
+   "t": "Auf den Südturm gelangst du über 89 Stufen und anschließend mit dem Aufzug. Der Aufstieg kostet Eintritt.",
+   "o": "c05fe3c1"
+  },
+  "place.residenz.name": {
+   "t": "Residenz",
+   "o": "797bb216"
+  },
+  "place.residenz.access": {
+   "t": "Bei diesem Spaziergang ist nur die Außenbesichtigung vorgesehen. Das Museum kostet Eintritt und du solltest mindestens zwei Stunden dafür einplanen.",
+   "o": "0ea56071"
+  },
+  "place.odeonsplatz.name": {
+   "t": "Odeonsplatz",
+   "o": "eca5242c"
+  },
+  "place.hofgarten.name": {
+   "t": "Hofgarten",
+   "o": "ba97de70"
+  },
+  "walk.mercado.title": {
+   "t": "Glaube, Markt und Glocken",
+   "o": "691f383d"
+  },
+  "walk.mercado.focus": {
+   "t": "Geschichte und Alltag",
+   "o": "edf739ac"
+  },
+  "walk.mercado.tip": {
+   "t": "Vier Stationen dicht beieinander im ältesten Teil der Innenstadt.",
+   "o": "c1b966cb"
+  },
+  "walk.wittelsbach.title": {
+   "t": "Die Stadt der Herzöge",
+   "o": "b3fed6ab"
+  },
+  "walk.wittelsbach.focus": {
+   "t": "Architektur und Geschichte",
+   "o": "97d8cdad"
+  },
+  "walk.wittelsbach.tip": {
+   "t": "Ein Schloss, ein Platz und ein Garten zeigen dir, wer hier das Sagen hatte.",
+   "o": "73e9ba2c"
+  },
+  "walk.capilla-jardin.title": {
+   "t": "Von der Kapelle zum Garten",
+   "o": "07090358"
+  },
+  "walk.capilla-jardin.focus": {
+   "t": "Geschichte, Architektur und Legenden",
+   "o": "eded5924"
+  },
+  "walk.capilla-jardin.tip": {
+   "t": "Acht Stationen von Süden nach Norden durch die Innenstadt, ohne Umwege zurück.",
+   "o": "0bae1498"
+  },
+  "story.vecinos.title": {
+   "t": "Die Kapelle, die dank der Nachbarn geöffnet wurde",
+   "o": "a450cdc9"
+  },
+  "story.vecinos.short": {
+   "t": "Zwei Künstlerbrüder bauten sich neben ihrem Wohnhaus eine eigene Kapelle. Die Nachbarn drängten so lange darauf, bis die Brüder sie öffneten.",
+   "o": "6d935b3b"
+  },
+  "story.vecinos.long": {
+   "t": "Cosmas Damian und Egid Quirin Asam bauten sie zwischen 1733 und 1746. Sie heißt St. Johann Nepomuk, doch kaum jemand nennt sie so. Egid Quirin wollte in der Gruft bestattet werden, fand seine letzte Ruhe aber in Mannheim.",
+   "o": "5dfcb986"
+  },
+  "story.tres-luces.title": {
+   "t": "Vom Schatten ins Licht",
+   "o": "b2c0df90"
+  },
+  "story.tres-luces.short": {
+   "t": "Lass deinen Blick vom Eingang aus langsam nach oben wandern. Unten ist es dunkel, oben fällt Licht herein.",
+   "o": "8a961c0e"
+  },
+  "story.tres-luces.long": {
+   "t": "Das ist Absicht. Der untere Teil steht für das Leid des menschlichen Lebens, der mittlere war dem Landesherrn vorbehalten, und der obere steht für die Ewigkeit. All das passt in ein Gebäude, das nur 8 Meter breit und 22 Meter lang ist.",
+   "o": "83e9933b"
+  },
+  "story.tacui.title": {
+   "t": "Fünf Sterne für ein Schweigen",
+   "o": "c278a3ec"
+  },
+  "story.tacui.short": {
+   "t": "Am Altar siehst du eine Zunge und fünf Sterne. Jeder Stern steht für einen Buchstaben.",
+   "o": "7b5a4145"
+  },
+  "story.tacui.long": {
+   "t": "Zusammen ergeben sie TACUI, lateinisch für „Ich habe geschwiegen“. Das ist eine Würdigung des Kirchenpatrons. Die Holzschnitzereien an der Tür erzählen von seinem Märtyrertod. Du kannst also schon mit der Geschichte beginnen, ohne hineinzugehen.",
+   "o": "9d7b9fe0"
+  },
+  "story.vituallas.title": {
+   "t": "Ein Markt, dem der Platz ausging",
+   "o": "dc4bb7da"
+  },
+  "story.vituallas.short": {
+   "t": "Der Markt fand auf dem Marienplatz statt, bis dort kein Platz mehr war.",
+   "o": "b7bd55e4"
+  },
+  "story.vituallas.long": {
+   "t": "1807 ließ König Maximilian I. Joseph ihn hierher verlegen. Zunächst hieß der Ort einfach Marktplatz. „Viktualien“ kommt aus dem Lateinischen und bedeutet Lebensmittel. 1890 erreichte der Markt seine heutige Größe.",
+   "o": "cb92bd31"
+  },
+  "story.mayo.title": {
+   "t": "Der Baum, der kein Baum ist",
+   "o": "de9cc4aa"
+  },
+  "story.mayo.short": {
+   "t": "Halte Ausschau nach der hohen Stange mit den Figuren. Das ist ein Maibaum, wie er für die Dörfer in Bayern typisch ist.",
+   "o": "fda0e5df"
+  },
+  "story.mayo.long": {
+   "t": "Ein Oberbürgermeister meinte, München sei ein Millionendorf und habe deshalb auch einen Maibaum verdient. Die Brauereien stifteten 1962 den ersten. Unter den Figuren sind Bierfuhrwerke, Schäffler und Musikanten.",
+   "o": "cd50b294"
+  },
+  "story.comicos.title": {
+   "t": "Brunnen für Münchner Originale",
+   "o": "81725f72"
+  },
+  "story.comicos.short": {
+   "t": "Zwischen den Marktständen stehen Brunnen, die beliebten Komikern und Volkssängern gewidmet sind.",
+   "o": "b49453fb"
+  },
+  "story.comicos.long": {
+   "t": "Einer davon ist Karl Valentin, eine andere Liesl Karlstadt. Merk dir den Namen Valentin, denn er taucht bei der nächsten Station wieder auf. Es gibt rund hundert Stände. Da kann man sich am besten ein bisschen treiben lassen.",
+   "o": "4622bc60"
+  },
+  "story.ocho-relojes.title": {
+   "t": "Warum hat der Turm acht Uhren?",
+   "o": "75fbd174"
+  },
+  "story.ocho-relojes.short": {
+   "t": "Zähl die Uhren am Turm. Es sind acht.",
+   "o": "c98d1979"
+  },
+  "story.ocho-relojes.long": {
+   "t": "Der Komiker Karl Valentin hatte dafür eine Erklärung: So können acht Leute gleichzeitig auf die Uhr schauen. Die andere Version ist ernster. Die Häuser ringsum wurden immer höher, verdeckten die unteren Uhren und deshalb musste man weiter oben neue anbringen. Keine der beiden Erklärungen ist bestätigt.",
+   "o": "d295c6c6"
+  },
+  "story.campana.title": {
+   "t": "Die Glocke der Verurteilten",
+   "o": "1b9522bb"
+  },
+  "story.campana.short": {
+   "t": "Im Erdgeschoss des Turms hängt hinter einem Gitter eine Glocke mit einem schrecklichen Namen.",
+   "o": "5871508b"
+  },
+  "story.campana.long": {
+   "t": "Es ist die Armesünderglocke. Sie wurde nach dem Brand von 1327 gegossen und läutete, wenn auf dem Marienplatz gleich um die Ecke eine Hinrichtung stattfand. Auch die Kirche, die du hier siehst, geht im Wesentlichen auf den damaligen Wiederaufbau zurück.",
+   "o": "aff2546c"
+  },
+  "story.tiara.title": {
+   "t": "Der heilige Petrus nimmt seine Krone ab",
+   "o": "4bb9d6ab"
+  },
+  "story.tiara.short": {
+   "t": "BRAUCH. Die vergoldete Petrusfigur trägt eine abnehmbare Tiara.",
+   "o": "64c259ba"
+  },
+  "story.tiara.long": {
+   "t": "Man erzählt, dass sie abgenommen wird, wenn ein Papst stirbt, und erst wieder aufgesetzt wird, wenn es einen neuen gibt. Erasmus Grasser hat die Figur geschnitzt. Sie steht drinnen auf dem Hochaltar. Wenn du hineingehst und Petrus mit unbedecktem Haupt siehst, weißt du, was passiert ist.",
+   "o": "d1b7f3d9"
+  },
+  "story.boda.title": {
+   "t": "Die Hochzeit im Glockenspiel",
+   "o": "095a587a"
+  },
+  "story.boda.short": {
+   "t": "Am Rathausturm siehst du einen Balkon mit Figuren. Oben findet ein Ritterturnier statt.",
+   "o": "c6057915"
+  },
+  "story.boda.long": {
+   "t": "Es erinnert an das Turnier, das 1568 hier auf dem Platz zur Hochzeit von Wilhelm V. und Renata von Lothringen ausgetragen wurde. Das Glockenspiel erklingt seit 1908 und hat 43 Glocken. Der Ritter aus Lothringen verliert jedes Mal. Bleibt er beim Fallen hängen, richtet ihn nach der Vorstellung jemand von Hand wieder auf.",
+   "o": "6b2010d1"
+  },
+  "story.toneleros.title": {
+   "t": "Der Tanz nach der Pest",
+   "o": "44831f06"
+  },
+  "story.toneleros.short": {
+   "t": "ÜBERLIEFERUNG. Die Tänzer auf der unteren Ebene sind die Schäffler.",
+   "o": "a4121cb8"
+  },
+  "story.toneleros.long": {
+   "t": "Es heißt, sie seien nach der Pest von 1517 auf die Straße gegangen, um mit ihrem Tanz den Menschen die Angst davor zu nehmen, ihre Häuser zu verlassen. Der echte Schäfflertanz findet bis heute alle sieben Jahre statt. Die Figuren tanzen jeden Tag außer am Karfreitag.",
+   "o": "3d014331"
+  },
+  "story.falso-medieval.title": {
+   "t": "Es sieht älter aus, als es ist",
+   "o": "b49c4ec1"
+  },
+  "story.falso-medieval.short": {
+   "t": "Das Neue Rathaus sieht mittelalterlich aus. Ist es aber nicht.",
+   "o": "bdb0b78e"
+  },
+  "story.falso-medieval.long": {
+   "t": "Das Tourismusbüro scherzt, es sei vielleicht das schönste scheinbar mittelalterliche Gebäude nördlich der Alpen. Vergleiche es mit dem Alten Peter, den du gerade gesehen hast, und schau, woran du den Altersunterschied erkennst.",
+   "o": "0c0a3fb1"
+  },
+  "story.huella.title": {
+   "t": "Der Teufelstritt",
+   "o": "5b8ccec7"
+  },
+  "story.huella.short": {
+   "t": "LEGENDE. Gleich am Eingang ist ein Fußabdruck im Boden. Er soll vom Teufel stammen.",
+   "o": "1e7e5377"
+  },
+  "story.huella.long": {
+   "t": "Der Teufel kam in die gerade fertiggestellte Kirche und konnte von dieser Stelle aus kein einziges Fenster sehen. Über das Versehen des Baumeisters freute er sich so, dass er einen Freudensprung machte. Einen Schritt weiter kamen alle Fenster zum Vorschein. Vor Wut entfesselte er einen Sturm, und es heißt, dieser Wind wehe noch heute durch die umliegenden Straßen.",
+   "o": "1e0eb6d2"
+  },
+  "story.nada-mas-alto.title": {
+   "t": "Höher als das geht nichts",
+   "o": "167e1130"
+  },
+  "story.nada-mas-alto.short": {
+   "t": "Die Türme sind etwas über 98 Meter hoch. Einer ist 12 Zentimeter höher als der andere.",
+   "o": "29aace01"
+  },
+  "story.nada-mas-alto.long": {
+   "t": "2004 stimmten die Münchner dafür, dass kein Neubau in der Stadt die beiden Türme überragen darf. Sie haben sogar Spitznamen: Der Südturm heißt Stasi, der Nordturm Blasi. Die Namen gehen auf einen Vorschlag von Zeitungslesern in den Fünfzigerjahren zurück.",
+   "o": "cc2a6295"
+  },
+  "story.cupulas.title": {
+   "t": "Zwei Kuppeln aus Jerusalem",
+   "o": "b2b6f9cd"
+  },
+  "story.cupulas.short": {
+   "t": "Jahrelang hatten die Türme keinen Abschluss. Die Kuppeln stammen aus dem Jahr 1525.",
+   "o": "a7010590"
+  },
+  "story.cupulas.long": {
+   "t": "Die Kirche stammt aus dem 15. Jahrhundert und wurde aus Ziegeln gebaut, weil es in der Nähe keinen Steinbruch gab. Die Kuppeln sind dem Felsendom in Jerusalem nachempfunden, den man damals für den Tempel Salomos hielt. Solange die Türme oben offen waren, standen zeitweise sogar Kanonen darin.",
+   "o": "07fecd06"
+  },
+  "story.tesoro.title": {
+   "t": "Verkauf verboten",
+   "o": "5a6dca7a"
+  },
+  "story.tesoro.short": {
+   "t": "1565 verfügte Herzog Albrecht V., dass der Familienschatz niemals verkauft werden durfte.",
+   "o": "b243cfa7"
+  },
+  "story.tesoro.long": {
+   "t": "Deshalb ist er noch hier: rund 1.500 Stücke in zehn Räumen. Die Wittelsbacher regierten von 1508 bis 1918 von diesem Schloss aus. Es ist das größte Stadtschloss Deutschlands, auch wenn man ihm das von der Straße aus nicht ansieht.",
+   "o": "f30484f1"
+  },
+  "story.florencia.title": {
+   "t": "Ein Stück Florenz",
+   "o": "fdb0f333"
+  },
+  "story.florencia.short": {
+   "t": "Schau dir die Fassade zum Max-Joseph-Platz hin an, dem Platz vor dem Theater. Sie ist italienischen Palästen nachempfunden.",
+   "o": "c151bd46"
+  },
+  "story.florencia.long": {
+   "t": "Ludwig I. bestieg 1825 den Thron und war schon damals in Italien verliebt. Sein Architekt Leo von Klenze ließ sich vom Palazzo Pitti und vom Palazzo Rucellai inspirieren. An der nächsten Station siehst du eine weitere Kopie aus Florenz, die noch leichter zu erkennen ist.",
+   "o": "2f16f33d"
+  },
+  "story.reconstruida.title": {
+   "t": "Was wiederaufgebaut wurde",
+   "o": "81778689"
+  },
+  "story.reconstruida.short": {
+   "t": "Die Räume wurden 1944 zerstört und später wiederhergestellt.",
+   "o": "54ad3910"
+  },
+  "story.reconstruida.long": {
+   "t": "Heute kannst du mehr als 150 davon besichtigen. Ein Großteil der Einrichtung orientiert sich an den Originalen. Vor dem Krieg war die Hofkirche reich verziert. Heute ist sie ein Konzertsaal.",
+   "o": "dca73b8b"
+  },
+  "story.putsch.title": {
+   "t": "Der 9. November 1923",
+   "o": "d8922db7"
+  },
+  "story.putsch.short": {
+   "t": "Vor diesen drei Bögen stoppte die Polizei den Putsch Hitlers.",
+   "o": "65364d48"
+  },
+  "story.putsch.long": {
+   "t": "Der Marsch bewegte sich auf die Feldherrnhalle zu, und die Landespolizei stoppte ihn hier. Das Gebäude stammte von 1844 und war zu Ehren der bayerischen Truppen errichtet worden. Der Platz ist schön und ruhig, und es lohnt sich, beides zu wissen.",
+   "o": "612e29d4"
+  },
+  "story.loggia.title": {
+   "t": "Die andere Kopie aus Florenz",
+   "o": "df9449cf"
+  },
+  "story.loggia.short": {
+   "t": "Die Feldherrnhalle ist der Loggia dei Lanzi an der Piazza della Signoria nachempfunden.",
+   "o": "90262852"
+  },
+  "story.loggia.long": {
+   "t": "Friedrich von Gärtner hat sie entworfen. Auf diesem Platz orientiert sich fast alles an Italien: Das Leuchtenbergpalais im Westen hat ein Vorbild in Rom. Schuld daran ist Ludwig I., der von seinen Reisen zurückkam und am liebsten alles mitgebracht hätte.",
+   "o": "0d12caee"
+  },
+  "story.promesa.title": {
+   "t": "Eine Kirche für einen Sohn",
+   "o": "1609b52c"
+  },
+  "story.promesa.short": {
+   "t": "Die gelbe Kirche ist ein Zeichen des Dankes.",
+   "o": "ec01833b"
+  },
+  "story.promesa.long": {
+   "t": "Henriette Adelaide von Savoyen ließ sie nach der Geburt des Thronfolgers errichten. Sie übergab sie den Theatinern, daher der Name: Theatinerkirche. Sie war die erste Kirche im Stil des italienischen Spätbarocks nördlich der Alpen.",
+   "o": "ce061d90"
+  },
+  "story.templete.title": {
+   "t": "Ein Tempel mit acht Eingängen",
+   "o": "f85dae22"
+  },
+  "story.templete.short": {
+   "t": "Geh in den kleinen Tempel in der Mitte. Durch jeden Bogen siehst du einen anderen Ausschnitt des Gartens.",
+   "o": "64fc79f5"
+  },
+  "story.templete.long": {
+   "t": "Es ist der Dianatempel von 1615. Er hat zwölf Seiten und acht offene Bögen. Die Bronzefigur auf dem Dach verkörpert Bayern mit Wasser, Getreide, Salz und Jagd. Sie ist eine Kopie, das Original steht in der Residenz.",
+   "o": "6762fcbe"
+  },
+  "story.publico-1780.title": {
+   "t": "Als man noch nicht hinein durfte",
+   "o": "bacfdfd8"
+  },
+  "story.publico-1780.short": {
+   "t": "Über anderthalb Jahrhunderte lang war dieser Garten allein den Herrschenden vorbehalten.",
+   "o": "20ee0430"
+  },
+  "story.publico-1780.long": {
+   "t": "Maximilian I. ließ ihn zwischen 1613 und 1617 nach italienischem Vorbild anlegen. Karl Theodor öffnete ihn 1780 für die Öffentlichkeit. Seit dem 17. Jahrhundert hat er dieselbe Größe.",
+   "o": "f930b07d"
+  },
+  "story.petanca.title": {
+   "t": "Boule und Tango",
+   "o": "58c16a01"
+  },
+  "story.petanca.short": {
+   "t": "Auf den Kieswegen an den Seiten wird Boule gespielt.",
+   "o": "5e285adc"
+  },
+  "story.petanca.long": {
+   "t": "An Sommernachmittagen wird hier Tango getanzt, und im Tempel erklingt manchmal ganz unangekündigt klassische Musik. Ein schöner Ort für den Abschluss: Setz dich hin und schau, wie die Stadt den Garten der Herzöge heute nutzt.",
+   "o": "6ddea6d3"
+  },
+  "story.ciudad.title": {
+   "t": "Zwei Städte auf einem Spaziergang",
+   "o": "e327a4ce"
+  },
+  "story.ciudad.short": {
+   "t": "Zuerst gehst du durch die Stadt der Bürger, danach durch die Stadt der Herzöge.",
+   "o": "72e0a804"
+  },
+  "story.ciudad.long": {
+   "t": "Rund um den Markt geben Glocken, Marktstände und Witze den Ton an. Ab der Residenz wird alles großzügiger und erinnert zunehmend an Italien. Achte auf den Moment, in dem sich das Straßenbild verändert.",
+   "o": "7df0912d"
   }
  }
 }
