@@ -13,7 +13,7 @@ const segoviaStreets={
  corpus:'Juan Bravo → Plaza del Corpus',
  mayor:'Isabel la Católica → Plaza Mayor',
  catedral:'Plaza Mayor → Marqués del Arco → Puerta de San Frutos',
- alcazar:'Marqués del Arco → Daoíz → Plaza de la Merced → Plazuela de Juan Guas → Plaza de la Reina Victoria Eugenia'
+ alcazar:'Marqués del Arco → Plaza de la Merced → Daoíz → Plazuela de Juan Guas → Plaza de la Reina Victoria Eugenia'
 }
 const segoviaPaths=/*SEGOVIA_PATHS*/null
 export function segoviaReference(meta,w,order,paths=segoviaPaths){

@@ -35,7 +35,7 @@ test('El plano reproduce los recorridos originales y distingue la bifurcación d
       assert.equal(html.includes('Conde Gazzola'),id==='agua')
       assert.doesNotMatch(html,/class="leg"|class="chosen"|undefined|<a |<button/)
       if(id==='agua')assert.ok(html.includes('Adolfo Suárez')&&html.includes('Domingo de Soto'))
-      if(id==='paseo-alcazar')assert.ok(html.indexOf('Daoíz')<html.indexOf('Plaza de la Merced'))
+      if(id==='paseo-alcazar')assert.match(html,/Marqués del Arco → Plaza de la Merced → Daoíz → Plazuela de Juan Guas/)
       labels.add(html.match(/<summary>(.+?)<\/summary>/)[1])
     }
     assert.equal(labels.size,6)
@@ -148,6 +148,7 @@ test('el lector apunta a la calle del GPX y prepara la vuelta sin cambiar el mon
       assert.ok(html.includes('Azoguejo')&&html.includes(minutes+' min'))
       assert.ok(html.includes('/img/segovia-centro.svg')&&html.includes('OpenStreetMap'))
       assert.equal(html.includes('Daoíz'),last==='alcazar')
+      if(last==='alcazar')assert.match(html,/Juan Guas[^<]+Daoíz[^<]+Merced[^<]+Marqués del Arco/)
       assert.equal(html.includes('Juan Bravo'),last!=='postigo')
       assert.equal(html.includes('Santa Columba'),last==='postigo')
       assert.doesNotMatch(html,/undefined|NaN|https?:|<button|<script/)
@@ -156,6 +157,24 @@ test('el lector apunta a la calle del GPX y prepara la vuelta sin cambiar el mon
     assert.equal(labels.size,6)
   }
   assert.equal(places.find(p=>p.id==='alcazar').point[0],-4.1325)
+})
+
+test('las referencias del plano llevan al escudo, al libro, al patio y al frontón',()=>{
+  assert.match(full.stops.picos.source,/PATIOS.*\.pdf#page=3$/)
+  assert.match(full.stops['san-martin'].source,/segovia_SEGOVIA_II\.pdf#page=49$/)
+  assert.match(full.stops.corpus.source,/sefarad\.revistas\.csic\.es\/.*\/655\/758\/0#page=15$/)
+  assert.match(full.stops.alcazar.source,/casa-de-la-quimica.*\.pdf#page=69$/)
+})
+
+test('las pistas descargables distinguen el patio del Corpus y el edificio de las taquillas',()=>{
+  for(const [lang,yard,tickets] of [
+    ['es','patio','taquillas'],['en','courtyard','ticket office'],['fr','cour','guichets']
+  ]){
+    assert.ok(full.stops.corpus[lang].includes(yard))
+    const clue=full.stops.alcazar[lang]
+    assert.ok(clue.includes('Casa de la Química')&&clue.includes(tickets))
+    assert.doesNotMatch(clue,/frente a|opposite|face aux/i)
+  }
 })
 
 test('las tres guías ofrecen ida y regreso juntos y explican el acceso a los jardines',()=>{
@@ -203,4 +222,10 @@ test('el aviso del Alcázar se puede leer al salir de la Catedral, también sin 
     }
   }
   assert.ok(readFileSync('apps/walk/app.mjs','utf8').includes('streetGuide(ref,LANG,id)'))
+})
+
+test('la pista exterior de la torre pide buscar el cambio de forma',()=>{
+  assert.match(full.stops.catedral.es,/cuadrada/)
+  assert.match(full.stops.catedral.en,/square/)
+  assert.match(full.stops.catedral.fr,/carrée/)
 })

@@ -207,6 +207,8 @@ npm test
 
 Las pruebas cubren el hash de contraseñas, el esquema y el seed de las 4 ciudades, la API pública, las cuentas, los tours personales, `/admin`, el buzón, las rutas y la seguridad (cabeceras, CORS, 404, redirección a HTTPS, límites de acceso, herramientas sin HTML interpretado y cifrado de la lista de espera). `tests/ux.test.mjs` cubre la preferencia de calles, `/cuenta/`, la sincronización de favoritos y planes, las fuentes en las páginas de lugar y las fotos. `tests/idiomas.test.mjs` cubre los textos traducidos, `/llms.txt`, el sitemap sin `OT_SITE`, los iconos, el manifiesto y el service worker. `tests/routes.test.mjs` recorre los enlaces, el sitemap y los `hreflang` de las 4 ciudades en los 6 idiomas, y las direcciones de `content/urls.json`.
 
+La migración `0014_segovia_editorial.sql` contrasta el estado anterior de cada relato, sus fuentes, las traducciones y los vínculos a los paseos antes de actualizarlo. Si encuentra una edición, una referencia distinta o un borrador, omite ese grupo. Mantiene la revisión de la ciudad y las visitas. La prueba `tests/segovia-editorial-migracion.test.mjs` incluye una base vacía, ediciones manuales y la repetición de la migración.
+
 La migración `0013_segovia_picos.sql` comprueba el relato y sus cinco traducciones antes de actualizar la pista del escudo. Omite las versiones editadas y los relatos con borrador. El catálogo conserva la revisión 5. El navegador recibe el texto actualizado por la huella del contenido.
 
 ## Derechos

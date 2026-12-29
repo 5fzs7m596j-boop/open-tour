@@ -179,16 +179,16 @@
    "o": "a80780af"
   },
   "story.espacio.title": {
-   "t": "Zwei Straßen und eine Linie",
-   "o": "4f3ce17f"
+   "t": "Von der Uhr zum Balkon",
+   "o": "6226a045"
   },
   "story.espacio.short": {
-   "t": "Schau dich von deinem Standort aus am Rand des Platzes nach zwei Straßennamen um. Entdeckst du Cronista Lecea und Marqués del Arco?",
-   "o": "5e2452a2"
+   "t": "Such die Rathausuhr zwischen den beiden Türmen. Lass den Blick zum Balkon hinunterwandern und folge ihm von einem Ende zum anderen. Wie viel von der Fassade nimmt er ein?",
+   "o": "067c892f"
   },
   "story.espacio.long": {
-   "t": "Verbinde mit den Augen die beiden Stellen, an denen die Straßen auf den Platz münden. Schau jetzt, wie die Menschen über den Platz gehen. Folgt jemand, ohne es zu wissen, dem Wasser diagonal über den Platz?",
-   "o": "10c18405"
+   "t": "Bevor der Stadtrat hier einen festen Sitz bekam, tagte er auf dem Vorplatz der alten Kirche San Miguel. Pedro de Brizuela baute dieses Rathaus Anfang des 17. Jahrhunderts. Vergleiche den Granit der Fassade mit dem Schiefer auf den beiden Turmdächern.",
+   "o": "1106c696"
   },
   "story.ciudad.title": {
    "t": "Die Stadt unter den Füßen",
@@ -211,8 +211,8 @@
    "o": "81e26553"
   },
   "story.romana.long": {
-   "t": "Die Rinne maß etwa 25 mal 30 Zentimeter. Durch diese Öffnung konnten pro Sekunde bis zu dreißig Liter Wasser fließen. Schau noch einmal, wie hoch die Bögen sind. So viel Granit für ein schmales Band aus Wasser, das zwischen deine Hände passen würde.",
-   "o": "a3b56efe"
+   "t": "So breit ist etwa die Granitrinne oben auf den Bögen. Nach Angaben von Turismo de Segovia konnten dort 20 bis 30 Liter Wasser pro Sekunde fließen. War die römische Rinne genauso breit? 1973 stießen Archäologen über der Plaza de Día Sanz auf mehrere übereinanderliegende Rinnen. Keine ließ sich mit Sicherheit der Römerzeit zuordnen.",
+   "o": "f6150ce0"
   },
   "story.picos-fachada.title": {
    "t": "Eine Wand mit Spitzen",
@@ -243,12 +243,12 @@
    "o": "3d5b90ba"
   },
   "story.picos-patio.short": {
-   "t": "In der Casa de los Picos ist eine Kunstschule untergebracht. Wenn gerade eine Ausstellung für die Öffentlichkeit zugänglich ist, such in der Eingangshalle nach den Fliesen aus Talavera.",
-   "o": "3d41255b"
+   "t": "Die Kunstschule in der Casa de los Picos bietet keine touristischen Besichtigungen an. Die Fliesen aus Talavera in der Eingangshalle und im Innenhof zeigen Gebäude aus Segovia.",
+   "o": "cadffb2d"
   },
   "story.picos-patio.long": {
-   "t": "Auf den Fliesen in der Eingangshalle und im Innenhof sind Gebäude aus Segovia zu sehen. Such dir eines aus und präge dir die Dachlinie, die Fenster oder einen Turm ein. Erkennst du es draußen auf der Straße in voller Größe wieder?",
-   "o": "0e3a2632"
+   "t": "Stell dir hier in der Calle Juan Bravo vor, du solltest die Casa de los Picos auf eine einzige Fliese malen. Woran würde man das Haus erkennen? Wie würdest du die Spitzen mit nur zwei Farben darstellen? Schau, welche Seiten der Granitspitzen im Schatten liegen.",
+   "o": "05aff2b7"
   },
   "story.martin-galeria.title": {
    "t": "Dreizehn Öffnungen zum langsamen Schauen",
@@ -279,12 +279,12 @@
    "o": "c90582a5"
   },
   "story.corpus-dos-vidas.short": {
-   "t": "Such auf der Plaza del Corpus den gotischen Bogen aus Kalkstein. Er führt zur heutigen Kirche Corpus Christi, der früheren Hauptsynagoge von Segovia.",
-   "o": "89adbc7d"
+   "t": "Such an der Plaza del Corpus 7 den gotischen Kalksteinbogen. Er führt in den Hof der heutigen Kirche Corpus Christi. Sie war einst die Hauptsynagoge von Segovia.",
+   "o": "b6125f5c"
   },
   "story.corpus-dos-vidas.long": {
-   "t": "Stell dir vor, du sollst die Lage eines Hauses gegenüber beschreiben. Genau so taucht die Hauptsynagoge zum ersten Mal in den Rechnungsbüchern der Kathedrale für 1372-1373 auf. Im Rechnungsjahr 1419-1420 dient bereits die „eglesia nueva“, die neue Kirche, als Orientierungspunkt. Zwischen diesen beiden Einträgen wurde der jüdischen Gemeinde von Segovia ihre Synagoge genommen. Das genaue Datum der Enteignung ist unbekannt.",
-   "o": "d652545e"
+   "t": "Wie würdest du die Lage eines Hauses ohne Hausnummer beschreiben? In den Rechnungsbüchern der Kathedrale für 1372-1373 diente die Hauptsynagoge als Orientierungspunkt für ein Wohnhaus. Für 1419-1420 heißt es, dasselbe Haus liege gegenüber der „eglesia nueva“, der neuen Kirche. Der jüdischen Gemeinde war ihre Synagoge genommen worden. Das genaue Datum der Enteignung ist unbekannt. Die erste urkundliche Erwähnung der Kirche unter dem Namen Corpus Christi stammt vom 25. November 1421.",
+   "o": "1c9c2835"
   },
   "story.corpus-dibujos.title": {
    "t": "Was ein Zeichner rettete",
@@ -363,12 +363,12 @@
    "o": "3a389789"
   },
   "story.alcazar-quimica.short": {
-   "t": "Such gegenüber den Kassen nach einem Wappen über dem Dreiecksgiebel des Eingangs. Es ist das Wappen von Karl III. Du hast die Casa de la Química gefunden.",
-   "o": "dc8c098c"
+   "t": "Such das Gebäude mit den Kassen des Alcázar. Über dem Dreiecksgiebel des Haupteingangs siehst du das Wappen von Karl III. Du stehst vor der Casa de la Química.",
+   "o": "3bf68b16"
   },
   "story.alcazar-quimica.long": {
-   "t": "Im Februar 1792 begann Louis Proust hier zu unterrichten. Die Artilleriekadetten lernten, wie sich Metalle verhalten, und die Vorlesungen standen allen offen. Über zweihundert Menschen kamen zusammen, darunter der Bischof und der königliche Stadtverwalter. Schau dir das Haus noch einmal an und stell dir vor, wie alle nach dem Unterricht herausströmten. Dreimal in der Woche, mittags um zwölf.",
-   "o": "8e772164"
+   "t": "Am 1. Februar 1792 begann Louis Proust hier zu unterrichten. Wer Chemie lernen wollte, konnte sich zu den Artilleriekadetten setzen. Über zweihundert Menschen kamen, darunter der Bischof und der königliche Stadtverwalter. Der Unterricht fand dreimal pro Woche von zehn bis zwölf Uhr statt. Stell dir vor, was hier am Eingang mittags los war.",
+   "o": "0f77a8b6"
   },
   "story.alcazar-isabel.title": {
    "t": "Sie ging als Prinzessin und kam als Königin zurück",
@@ -391,8 +391,8 @@
    "o": "4d16c79d"
   },
   "story.letras.long": {
-   "t": "Kleine Stifte hielten jeden Buchstaben am Stein. Die Buchstaben, vermutlich aus vergoldeter Bronze, sind verschwunden. Doch die Lage und der Winkel der Löcher geben Hinweise auf ihre Form. Eine mögliche Lesart nennt zwei Magistrate, Mummius Mummianus und Fabius Taurus. Auf Trajans Befehl sollen sie die Wasserleitung repariert haben. Repariert. Wie lange war sie damals schon in Betrieb?",
-   "o": "ba3b3fd9"
+   "t": "Kleine Stifte hielten die Metallbuchstaben am Stein. Lässt sich die Inschrift allein aus den Löchern entziffern? 1992 vermutete Géza Alföldy, der Text erinnere an eine Reparatur im Jahr 98. Doch in der Verfüllung der Fundamentgrube fand sich eine Münze Trajans, geprägt zwischen 112 und 116. Die Daten passen nicht zusammen. Der Wortlaut bleibt ein Rätsel.",
+   "o": "d483630e"
   }
  }
 }

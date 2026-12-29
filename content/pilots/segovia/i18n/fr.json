@@ -179,16 +179,16 @@
    "o": "a80780af"
   },
   "story.espacio.title": {
-   "t": "Deux rues et une ligne",
-   "o": "4f3ce17f"
+   "t": "De l’horloge au balcon",
+   "o": "6226a045"
   },
   "story.espacio.short": {
-   "t": "De là où vous êtes, cherchez deux noms de rue en bordure de la place. Voyez-vous Cronista Lecea et Marqués del Arco ?",
-   "o": "5e2452a2"
+   "t": "Repérez l’horloge de l’hôtel de ville entre les deux tours. Baissez les yeux vers le balcon et suivez-le du regard d’un bout à l’autre. Quelle part de la façade occupe-t-il ?",
+   "o": "067c892f"
   },
   "story.espacio.long": {
-   "t": "Reliez du regard les deux endroits où ces rues débouchent sur la place. Observez maintenant le trajet des passants. Quelqu’un suit-il, sans le savoir, la diagonale de l’eau ?",
-   "o": "10c18405"
+   "t": "Avant de s’installer ici, le conseil municipal se réunissait sur le parvis de l’ancienne église de San Miguel. Pedro de Brizuela a construit cet hôtel de ville au début du XVIIᵉ siècle. Observez le contraste entre le granit de la façade et l’ardoise des toits des deux tours.",
+   "o": "1106c696"
   },
   "story.ciudad.title": {
    "t": "La ville sous les pieds",
@@ -211,8 +211,8 @@
    "o": "81e26553"
   },
   "story.romana.long": {
-   "t": "Le canal mesurait environ 25 centimètres sur 30. Jusqu’à trente litres d’eau pouvaient passer par cette ouverture chaque seconde. Regardez encore la hauteur des arches. Tout ce granit pour porter un filet d’eau qui tiendrait entre vos mains.",
-   "o": "a3b56efe"
+   "t": "C’est à peu près la largeur du canal de granit qui surmonte les arches. Selon Turismo de Segovia, il pouvait transporter entre 20 et 30 litres d’eau par seconde. Le canal romain était-il aussi large ? En 1973, au-dessus de la Plaza de Día Sanz, les archéologues ont découvert plusieurs canaux superposés. Ils n’ont pu en dater aucun de l’époque romaine avec certitude.",
+   "o": "f6150ce0"
   },
   "story.picos-fachada.title": {
    "t": "Un mur qui pique",
@@ -243,12 +243,12 @@
    "o": "3d5b90ba"
   },
   "story.picos-patio.short": {
-   "t": "La Casa de los Picos abrite une école d’art. Si une exposition est ouverte au public, cherchez les carreaux de faïence de Talavera dans le vestibule.",
-   "o": "3d41255b"
+   "t": "Cette école d’art est fermée aux visites touristiques. Dans le vestibule et le patio, des carreaux de faïence de Talavera représentent des édifices de Ségovie.",
+   "o": "cadffb2d"
   },
   "story.picos-patio.long": {
-   "t": "Les carreaux du vestibule et du patio représentent des édifices de Ségovie. Choisissez-en un et observez la silhouette du toit, les fenêtres ou une tour. Une fois dans la rue, essayez de le reconnaître grandeur nature.",
-   "o": "0e3a2632"
+   "t": "Depuis la calle Juan Bravo, imaginez que vous devez peindre la Casa de los Picos sur un seul carreau. Quel détail permettrait de la reconnaître ? Comment représenter les pointes avec deux couleurs seulement ? Repérez les faces du granit qui restent dans l’ombre.",
+   "o": "05aff2b7"
   },
   "story.martin-galeria.title": {
    "t": "Treize ouvertures à regarder lentement",
@@ -279,12 +279,12 @@
    "o": "c90582a5"
   },
   "story.corpus-dos-vidas.short": {
-   "t": "Sur la plaza del Corpus, cherchez l’arc gothique en pierre calcaire. Il mène à l’actuelle église du Corpus Christi, autrefois la Grande Synagogue de Ségovie.",
-   "o": "89adbc7d"
+   "t": "Au nº 7 de la plaza del Corpus, cherchez l’arc gothique en pierre calcaire. Il donne accès à la cour de l’actuelle église du Corpus Christi. Cet édifice était autrefois la Grande Synagogue de Ségovie.",
+   "o": "b6125f5c"
   },
   "story.corpus-dos-vidas.long": {
-   "t": "Imaginez que vous deviez indiquer où se trouve une maison d’en face. C’est ainsi que la Grande Synagogue apparaît pour la première fois dans les comptes de la cathédrale, en 1372-1373. Dans ceux de 1419-1420, le repère est désormais l’« eglesia nueva », la nouvelle église. Entre ces deux mentions, la communauté juive de Ségovie a été dépossédée de sa synagogue. On ignore la date exacte de l’expropriation.",
-   "o": "d652545e"
+   "t": "Comment indiqueriez-vous où se trouve une maison sans numéro ? Dans les comptes de la cathédrale de 1372-1373, la Grande Synagogue servait de repère pour situer une maison. En 1419-1420, cette même maison se trouvait face à l’« eglesia nueva », la nouvelle église. La communauté juive avait été dépossédée de sa synagogue. On ignore la date exacte de l’expropriation. La première mention écrite connue de l’église sous le nom de Corpus Christi date du 25 novembre 1421.",
+   "o": "1c9c2835"
   },
   "story.corpus-dibujos.title": {
    "t": "Ce qu'un dessinateur a sauvé",
@@ -363,12 +363,12 @@
    "o": "3a389789"
   },
   "story.alcazar-quimica.short": {
-   "t": "En face des guichets, cherchez un blason au-dessus du fronton triangulaire de la porte. Ce sont les armes de Charles III. Vous avez trouvé la Casa de la Química.",
-   "o": "dc8c098c"
+   "t": "Repérez le bâtiment qui abrite les guichets de l’Alcázar. Au-dessus du fronton triangulaire de la porte principale, vous verrez les armoiries de Charles III. Vous êtes devant la Casa de la Química.",
+   "o": "3bf68b16"
   },
   "story.alcazar-quimica.long": {
-   "t": "Les cours de Louis Proust ont commencé ici en février 1792. Les élèves officiers de l’artillerie étudiaient le comportement des métaux et tout le monde pouvait assister aux leçons. Plus de deux cents personnes s’y retrouvaient, dont l’évêque et le premier magistrat de la ville. Regardez à nouveau le bâtiment et imaginez la sortie des cours. C’était à midi, trois fois par semaine.",
-   "o": "8e772164"
+   "t": "Louis Proust a commencé à enseigner ici le 1ᵉʳ février 1792. Quiconque souhaitait apprendre la chimie pouvait se joindre aux élèves officiers de l’artillerie. Plus de deux cents personnes assistaient aux cours, dont l’évêque et le premier magistrat de la ville. Les cours avaient lieu de dix heures à midi, trois jours par semaine. Imaginez cette porte à la sortie des cours.",
+   "o": "0f77a8b6"
   },
   "story.alcazar-isabel.title": {
    "t": "Partie princesse, revenue reine",
@@ -391,8 +391,8 @@
    "o": "4d16c79d"
   },
   "story.letras.long": {
-   "t": "De petites pattes fixaient chaque lettre à la pierre. Les lettres, probablement en bronze doré, ont disparu. Mais la position et l’inclinaison des trous donnent des indices sur leur forme. L’une des lectures proposées mentionne deux magistrats, Mummius Mummianus et Fabius Taurus. Sur ordre de Trajan, ils auraient réparé la conduite. Réparé. Depuis combien de temps servait-elle déjà ?",
-   "o": "ba3b3fd9"
+   "t": "De petites pattes maintenaient les lettres métalliques en place. Peut-on déchiffrer l’inscription à partir des seuls trous ? En 1992, Géza Alföldy a émis l’hypothèse qu’elle commémorait une réparation en l’an 98. Or, dans le remblai d’une tranchée de fondation, les archéologues ont trouvé une monnaie de Trajan frappée entre 112 et 116. Les dates ne concordent pas. Le texte reste une énigme.",
+   "o": "d483630e"
   }
  }
 }

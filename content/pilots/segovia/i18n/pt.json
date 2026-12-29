@@ -179,16 +179,16 @@
    "o": "a80780af"
   },
   "story.espacio.title": {
-   "t": "Duas ruas e uma linha",
-   "o": "4f3ce17f"
+   "t": "Do relógio à varanda",
+   "o": "6226a045"
   },
   "story.espacio.short": {
-   "t": "Do sítio onde está, procure dois nomes de rua à volta da praça. Consegue ver Cronista Lecea e Marqués del Arco?",
-   "o": "5e2452a2"
+   "t": "Procure o relógio dos Paços do Concelho entre as duas torres. Baixe os olhos até à varanda e siga-a de uma ponta à outra. Que parte da fachada ocupa?",
+   "o": "067c892f"
   },
   "story.espacio.long": {
-   "t": "Una com o olhar os pontos onde as duas ruas dão para a praça. Agora repare nos caminhos que as pessoas fazem pela praça. Haverá alguém a seguir, sem o saber, a diagonal da água?",
-   "o": "10c18405"
+   "t": "Antes de ter aqui uma sede permanente, o concelho reunia-se no adro da antiga igreja de San Miguel. Pedro de Brizuela construiu estes Paços do Concelho no início do século XVII. Repare no contraste entre o granito da fachada e a ardósia dos telhados das duas torres.",
+   "o": "1106c696"
   },
   "story.ciudad.title": {
    "t": "A cidade debaixo dos pés",
@@ -211,8 +211,8 @@
    "o": "81e26553"
   },
   "story.romana.long": {
-   "t": "O canal media cerca de 25 por 30 centímetros. Por aquela abertura podiam passar até trinta litros de água por segundo. Volte a olhar para a altura dos arcos. Tanto granito para sustentar um fio de água que caberia entre as suas mãos.",
-   "o": "a3b56efe"
+   "t": "É essa, aproximadamente, a largura do canal de granito que passa por cima dos arcos. Segundo o Turismo de Segóvia, por ali podiam passar entre 20 e 30 litros de água por segundo. Seria essa a largura do canal romano? Em 1973, por cima da Plaza de Día Sanz, os arqueólogos encontraram vários canais sobrepostos. Não conseguiram atribuir nenhum deles à época romana com certeza.",
+   "o": "f6150ce0"
   },
   "story.picos-fachada.title": {
    "t": "Uma parede com bicos",
@@ -243,12 +243,12 @@
    "o": "3d5b90ba"
   },
   "story.picos-patio.short": {
-   "t": "A Casa de los Picos alberga uma escola de arte. Se houver uma exposição aberta ao público, procure os azulejos de Talavera no átrio.",
-   "o": "3d41255b"
+   "t": "Esta escola de arte está fechada a visitas turísticas. No átrio e no pátio, os azulejos de Talavera retratam edifícios de Segóvia.",
+   "o": "cadffb2d"
   },
   "story.picos-patio.long": {
-   "t": "Nos azulejos do átrio e do pátio estão pintados edifícios de Segóvia. Escolha um e repare no recorte do telhado, nas janelas ou numa torre. De volta à rua, tente reconhecê-lo em tamanho real.",
-   "o": "0e3a2632"
+   "t": "Na rua Juan Bravo, imagine que tem de pintar a Casa de los Picos num único azulejo. Escolha um pormenor que permita reconhecer a casa. Como pintaria as pontas com apenas duas cores? Repare nas faces do granito que ficam à sombra.",
+   "o": "05aff2b7"
   },
   "story.martin-galeria.title": {
    "t": "Treze vãos para ver com calma",
@@ -279,12 +279,12 @@
    "o": "c90582a5"
   },
   "story.corpus-dos-vidas.short": {
-   "t": "Na praça do Corpus, procure o arco gótico de pedra calcária. Dá acesso à atual igreja do Corpus Christi, que foi a Sinagoga Maior de Segóvia.",
-   "o": "89adbc7d"
+   "t": "No número 7 da praça do Corpus, procure o arco gótico de pedra calcária. Dá acesso ao pátio da atual igreja do Corpus Christi. O edifício foi em tempos a Sinagoga Maior de Segóvia.",
+   "o": "b6125f5c"
   },
   "story.corpus-dos-vidas.long": {
-   "t": "Imagine que tem de explicar onde fica uma casa em frente. É assim que a Sinagoga Maior surge pela primeira vez nas contas da catedral, em 1372-1373. Nas de 1419-1420, a referência já é a «eglesia nueva», a igreja nova. Entre os dois registos, a comunidade judaica de Segóvia foi despojada da sua sinagoga. Desconhece-se a data exata da expropriação.",
-   "o": "d652545e"
+   "t": "Como explicaria onde fica uma casa sem número? Nas contas da catedral de 1372-1373, a Sinagoga Maior servia de referência para localizar uma casa. Nas de 1419-1420, a mesma casa já ficava em frente à «eglesia nueva», a igreja nova. A comunidade judaica tinha sido privada da sua sinagoga. Desconhece-se a data exata da expropriação. A primeira referência documentada à igreja com o nome de Corpus Christi data de 25 de novembro de 1421.",
+   "o": "1c9c2835"
   },
   "story.corpus-dibujos.title": {
    "t": "O que um desenhador salvou",
@@ -363,12 +363,12 @@
    "o": "3a389789"
   },
   "story.alcazar-quimica.short": {
-   "t": "Em frente às bilheteiras, procure um brasão por cima do frontão triangular da porta. São as armas de Carlos III. Encontrou a Casa de la Química.",
-   "o": "dc8c098c"
+   "t": "Procure o edifício onde ficam as bilheteiras do Alcázar. Por cima do frontão triangular da porta principal verá o brasão de Carlos III. Está diante da Casa de la Química.",
+   "o": "3bf68b16"
   },
   "story.alcazar-quimica.long": {
-   "t": "As aulas de Louis Proust começaram aqui em fevereiro de 1792. Os cadetes de Artilharia estudavam o comportamento dos metais e qualquer pessoa podia assistir às aulas. Juntavam-se mais de duzentas pessoas, entre elas o bispo e o corregedor. Volte a olhar para a casa e imagine a saída das aulas. Era ao meio-dia, três vezes por semana.",
-   "o": "8e772164"
+   "t": "Louis Proust começou a dar aulas aqui a 1 de fevereiro de 1792. Quem quisesse aprender química podia juntar-se aos cadetes de artilharia. Assistiam às aulas mais de duzentas pessoas, entre elas o bispo e o corregedor. As aulas decorriam das dez ao meio-dia, três dias por semana. Imagine o movimento àquela porta ao meio-dia.",
+   "o": "0f77a8b6"
   },
   "story.alcazar-isabel.title": {
    "t": "Saiu princesa e voltou rainha",
@@ -391,8 +391,8 @@
    "o": "4d16c79d"
   },
   "story.letras.long": {
-   "t": "Cada letra estava presa à pedra por pequenos espigões. As letras, provavelmente de bronze dourado, desapareceram. Mas a posição e a inclinação dos furos dão pistas sobre a sua forma. Uma das leituras propostas menciona dois magistrados, Múmio Mumiano e Fábio Tauro. Por ordem de Trajano, terão reparado a conduta. Reparado. Há quanto tempo estaria já em uso?",
-   "o": "ba3b3fd9"
+   "t": "Pequenos espigões prendiam as letras de metal à pedra. Será possível decifrar a inscrição apenas pelos furos? Em 1992, Géza Alföldy sugeriu que o texto recordava uma reparação no ano 98. Mas no enchimento de uma vala de fundação os arqueólogos encontraram uma moeda de Trajano cunhada entre 112 e 116. As datas não batem certo. O texto continua a ser um enigma.",
+   "o": "d483630e"
   }
  }
 }
