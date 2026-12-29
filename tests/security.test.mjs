@@ -290,14 +290,18 @@ test('ninguna herramienta interpreta texto como HTML', () => {
 
 test('el correo de la lista de espera se cifra y solo se abre con su clave y su fila', async () => {
   const env = {OT_SESSION_SECRET: 'test-session-secret-32chars!'}
-  const first = await sealContact(env, 'ana@example.com', 'fila-1')
+  // Tres letras como «ana» pueden aparecer por azar en el texto codificado.
+  // El guion del nombre de prueba no pertenece al alfabeto base64 del formato v1.
+  const user = 'ana-de-prueba'
+  const address = user + '@example.com'
+  const first = await sealContact(env, address, 'fila-1')
   assert.match(first, /^v1\.[\w+/=]+\.[\w+/=]+$/)
-  assert.ok(!first.includes('ana'))
-  assert.notEqual(await sealContact(env, 'ana@example.com', 'fila-1'), first)
-  assert.equal(await openContact(env, first, 'fila-1'), 'ana@example.com')
+  assert.ok(!first.includes(user))
+  assert.notEqual(await sealContact(env, address, 'fila-1'), first)
+  assert.equal(await openContact(env, first, 'fila-1'), address)
   assert.equal(await openContact(env, first, 'fila-2'), null)
   assert.equal(await openContact({OT_SESSION_SECRET: 'otro-secreto-de-32-caracteres!!'}, first, 'fila-1'), null)
-  await assert.rejects(sealContact({}, 'ana@example.com', 'fila-1'), {status: 503})
+  await assert.rejects(sealContact({}, address, 'fila-1'), {status: 503})
 })
 
 test('el aviso de privacidad es el mismo hecho en los 6 idiomas', () => {
