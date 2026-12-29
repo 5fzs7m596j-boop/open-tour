@@ -44,6 +44,36 @@ test('la portada de GitHub Pages lleva a paseos del catálogo y conserva el idio
   assert.doesNotMatch(html, /<script|<iframe|<form/i)
 })
 
+test('cada portada tiene dirección propia, enlaces recíprocos y cuatro paseos en su idioma', () => {
+  const site = 'https://5fzs7m596j-boop.github.io/open-tour/'
+  const app = 'https://freeselftour.webs-en-revision.workers.dev/'
+  const langs = ['es', ...foreign]
+  const prefix = lang => lang === 'es' ? '' : lang + '/'
+  const sitemap = read('sitemap.xml')
+  assert.equal(sitemap.match(/<loc>/g).length, langs.length)
+  const titles = new Set()
+  for (const lang of langs) {
+    const dir = prefix(lang), page = read(dir + 'index.html')
+    assert.ok(page.includes('<html lang="' + lang + '">'))
+    assert.ok(page.includes('<link rel="canonical" href="' + site + dir + '">'))
+    assert.ok(sitemap.includes('<loc>' + site + dir + '</loc>'))
+    for (const other of langs) {
+      assert.ok(page.includes('<link rel="alternate" hreflang="' + other + '" href="' + site + prefix(other) + '">'))
+      assert.ok(page.includes('<a lang="' + other + '" href="' + site + prefix(other) + '"'))
+    }
+    for (const route of ['segovia/agua','madrid/austrias','salzburgo/miradas','munich/mercado']) {
+      assert.ok(page.includes('href="' + app + dir + '#/' + route + '"'), lang + ' ' + route)
+    }
+    const title = page.match(/<title>(.+?)<\/title>/)[1]
+    titles.add(title)
+    assert.ok(page.includes('class="start" href="' + app + dir + '#/segovia/agua"'))
+    assert.doesNotMatch(page, /<script|<iframe|<form|noindex/i)
+    for (const [,path] of page.matchAll(/src="([^"]+)"/g)) assert.ok(read(dir + path).length, path)
+    assert.match(read(dir + 'segovia-qr.svg'), /<svg /)
+  }
+  assert.equal(titles.size, langs.length)
+})
+
 test('el diálogo de cuenta sale traducido en los 6 idiomas', () => {
   const form = built('accountForm')
   const render = (lang, mode, invite) => {
