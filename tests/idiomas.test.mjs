@@ -145,7 +145,7 @@ test('el mapa del canal distingue las placas del paseo turístico y permite volv
     assert.ok(page.split('<article id="agua">')[1].split('</article>')[0].includes('href="#acueducto-soterrado"'))
     const section = page.match(/<section [^>]*id="acueducto-soterrado"[^>]*>([\s\S]*?)<\/section>/)?.[1]
     assert.ok(section)
-    for (const name of ['Adolfo Suárez','Domingo de Soto','Cronista Lecea','Marqués del Arco','Juan Guas','Juan Bravo']) {
+    for (const name of ['Adolfo Suárez','Domingo de Soto','Cronista Lecea','Marqués del Arco','Juan Guas','Reina Victoria Eugenia','Juan Bravo']) {
       assert.ok(section.includes(name), name)
     }
     assert.ok(section.includes('href="#plano"'))
