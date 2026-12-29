@@ -215,8 +215,8 @@
    "o": "d1b7f3d9"
   },
   "story.boda.title": {
-   "t": "A wedding repeated every day",
-   "o": "f8dae4dd"
+   "t": "The Glockenspiel wedding",
+   "o": "095a587a"
   },
   "story.boda.short": {
    "t": "On the town hall tower is a balcony with figures. On the upper level, a tournament is taking place.",
@@ -235,8 +235,8 @@
    "o": "a4121cb8"
   },
   "story.toneleros.long": {
-   "t": "It is said that after the plague of 1517 they took to the streets to dance, so people would no longer be afraid to leave their homes. The real dance is still performed every seven years. The figures dance every day.",
-   "o": "64700718"
+   "t": "It is said that after the plague of 1517 they took to the streets to dance, so people would no longer be afraid to leave their homes. The real dance is still performed every seven years. The figures dance every day except on Good Friday.",
+   "o": "3d014331"
   },
   "story.falso-medieval.title": {
    "t": "It looks older than it is",

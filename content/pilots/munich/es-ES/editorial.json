@@ -254,7 +254,7 @@
     },
     {
       "id": "boda",
-      "title": "Una boda que se repite cada día",
+      "title": "La boda del carillón",
       "topic": "Historia",
       "period": "Siglo XVI",
       "year": 1568,
@@ -276,7 +276,7 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-27",
+      "updatedOn": "2026-12-29",
       "verifiedOn": "2026-12-27",
       "license": "Texto original privado · difusión pendiente"
     },
@@ -288,7 +288,7 @@
       "year": 1517,
       "kind": "legend",
       "short": "TRADICIÓN. Los que bailan en el piso de abajo son los toneleros.",
-      "long": "Se dice que, tras la peste de 1517, salieron a la calle a bailar para que la gente perdiera el miedo a salir de casa. El baile de verdad se sigue haciendo cada siete años. El de las figuras, todos los días.",
+      "long": "Se dice que, tras la peste de 1517, salieron a la calle a bailar para que la gente perdiera el miedo a salir de casa. El baile de verdad se sigue haciendo cada siete años. El de las figuras, todos los días salvo el Viernes Santo.",
       "sourceIds": [
         "carillon"
       ],
@@ -304,7 +304,7 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-27",
+      "updatedOn": "2026-12-29",
       "verifiedOn": "2026-12-27",
       "license": "Texto original privado · difusión pendiente"
     },

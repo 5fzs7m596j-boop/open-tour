@@ -215,8 +215,8 @@
    "o": "d1b7f3d9"
   },
   "story.boda.title": {
-   "t": "Eine Hochzeit, die sich jeden Tag wiederholt",
-   "o": "f8dae4dd"
+   "t": "Die Hochzeit im Glockenspiel",
+   "o": "095a587a"
   },
   "story.boda.short": {
    "t": "Am Rathausturm siehst du einen Balkon mit Figuren. Oben findet ein Ritterturnier statt.",
@@ -235,8 +235,8 @@
    "o": "a4121cb8"
   },
   "story.toneleros.long": {
-   "t": "Es heißt, sie seien nach der Pest von 1517 auf die Straße gegangen, um mit ihrem Tanz den Menschen die Angst davor zu nehmen, ihre Häuser zu verlassen. Der echte Schäfflertanz findet bis heute alle sieben Jahre statt. Die Figuren tanzen jeden Tag.",
-   "o": "64700718"
+   "t": "Es heißt, sie seien nach der Pest von 1517 auf die Straße gegangen, um mit ihrem Tanz den Menschen die Angst davor zu nehmen, ihre Häuser zu verlassen. Der echte Schäfflertanz findet bis heute alle sieben Jahre statt. Die Figuren tanzen jeden Tag außer am Karfreitag.",
+   "o": "3d014331"
   },
   "story.falso-medieval.title": {
    "t": "Es sieht älter aus, als es ist",
