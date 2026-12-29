@@ -67,8 +67,8 @@
    "o": "b0ce90ca"
   },
   "place.hohensalzburg.access": {
-   "t": "Terrasse und Innenhof sind mit der Festungsbahn erreichbar. Innenräume nicht barrierefrei zugänglich. Festungsbahn vom 11.01. bis 14.03.2027 geschlossen.",
-   "o": "f4697e22"
+   "t": "Vom 11. Januar bis 14. März 2027 ist die Festungsbahn geschlossen. Der Aufstieg ist dann nur zu Fuß möglich. Bei Betrieb sind Terrasse und Innenhof mit der Bahn erreichbar. Nicht alle Innenräume sind barrierefrei.",
+   "o": "9bc01b0e"
   },
   "walk.miradas.title": {
    "t": "Die Stadt als Bühne",

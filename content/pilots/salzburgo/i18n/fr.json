@@ -67,8 +67,8 @@
    "o": "b0ce90ca"
   },
   "place.hohensalzburg.access": {
-   "t": "Terrasse et cour accessibles par le funiculaire. Intérieurs non accessibles. Funiculaire fermé du 11/01 au 14/03/2027.",
-   "o": "f4697e22"
+   "t": "Du 11 janvier au 14 mars 2027, le funiculaire sera fermé. Il faudra monter à pied. En service, il donne accès à la terrasse et à la cour. Toutes les salles ne sont pas accessibles.",
+   "o": "9bc01b0e"
   },
   "walk.miradas.title": {
    "t": "La ville comme décor de théâtre",
