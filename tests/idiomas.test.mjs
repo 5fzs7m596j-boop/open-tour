@@ -99,6 +99,28 @@ function serviceWorker() {
   return {get, send, net, stores, calls}
 }
 
+test('el QR guarda el catálogo aunque el primer arranque termine antes de recibir la ciudad', async () => {
+  for (const locale of ['es-ES','de']) {
+    let finish, opened = false
+    const saved = [], entry = {meta: {key:'segovia'}, translations: {}}
+    const active = {postMessage: m => saved.push(...m.urls)}
+    const serviceWorker = {controller: null, ready: Promise.resolve({active})}
+    const context = vm.createContext({
+      fetch: () => new Promise(resolve => {finish = resolve}),
+      navigator: {serviceWorker}, AbortSignal, entry, pub:true, BASE:'/', LANG:locale, wanted:0,
+      resolveLocale: () => locale, closeModal() {}, document: {body:{classList:{add(){}}}},
+      $: () => ({}), esc: x => x, cityFor: () => 'Segovia', t: x => x, then: () => {opened = true}
+    })
+    const request = vm.runInContext('async ' + built('fetchCity') + '\nfetchCity(entry,then)', context)
+    serviceWorker.controller = active
+    finish({ok: true, json: async () => ({locale})})
+    await request
+    await sleep(0)
+    assert.ok(opened)
+    assert.deepEqual(saved, ['/api/v1/cities/segovia?locale=' + locale])
+  }
+})
+
 test('el service worker no toca cuentas, edición ni otros orígenes', async () => {
   const sw = serviceWorker()
   for (const path of ['/api/v1/auth/me', '/api/v1/auth/login', '/api/v1/me/favorites', '/api/v1/me/tours', '/admin/', '/admin/app.js',
