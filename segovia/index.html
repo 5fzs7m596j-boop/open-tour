@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="../portada.css">
 <link rel="stylesheet" href="../guias.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Freeselftour","item":"https://5fzs7m596j-boop.github.io/open-tour/"},{"@type":"ListItem","position":2,"name":"Segovia a pie","item":"https://5fzs7m596j-boop.github.io/open-tour/segovia/"}]}</script>
+<script type="module" src="../segovia/guardar.js"></script>
 </head>
 <body>
 <header>
@@ -63,6 +64,14 @@
 <li>Postigo del Consuelo</li>
 </ol>
 <a class="start" href="https://freeselftour.webs-en-revision.workers.dev/#/segovia/huellas">Empezar Huellas en la piedra <span aria-hidden="true">→</span></a>
+<details class="save" id="guardar-huellas">
+<summary aria-label="Guardar para otro día · Huellas en la piedra">Guardar para otro día</summary>
+<strong>Huellas en la piedra</strong>
+<div class="transfer">
+<img src="qr-huellas.svg" width="135" height="135" loading="lazy" alt="QR · Huellas en la piedra">
+<p>Escanea el código con el móvil o <a href="https://freeselftour.webs-en-revision.workers.dev/#/segovia/huellas">abre el paseo</a> y guárdalo en favoritos. El enlace conserva la ruta, pero no las visitas.</p>
+</div>
+</details>
 </div>
 </article>
 <article id="agua">
@@ -81,6 +90,14 @@
 <li>Plaza Mayor</li>
 </ol>
 <a class="start" href="https://freeselftour.webs-en-revision.workers.dev/#/segovia/agua">Empezar El viaje del agua <span aria-hidden="true">→</span></a>
+<details class="save" id="guardar-agua">
+<summary aria-label="Guardar para otro día · El viaje del agua">Guardar para otro día</summary>
+<strong>El viaje del agua</strong>
+<div class="transfer">
+<img src="../segovia-qr.svg" width="135" height="135" loading="lazy" alt="QR · El viaje del agua">
+<p>Escanea el código con el móvil o <a href="https://freeselftour.webs-en-revision.workers.dev/#/segovia/agua">abre el paseo</a> y guárdalo en favoritos. El enlace conserva la ruta, pero no las visitas.</p>
+</div>
+</details>
 </div>
 </article>
 <article id="paseo-alcazar">
@@ -103,9 +120,25 @@
 <li>Alcázar de Segovia</li>
 </ol>
 <a class="start" href="https://freeselftour.webs-en-revision.workers.dev/#/segovia/paseo-alcazar">Empezar Del agua a la roca <span aria-hidden="true">→</span></a>
+<details class="save" id="guardar-paseo-alcazar">
+<summary aria-label="Guardar para otro día · Del agua a la roca">Guardar para otro día</summary>
+<strong>Del agua a la roca</strong>
+<div class="transfer">
+<img src="qr-paseo-alcazar.svg" width="135" height="135" loading="lazy" alt="QR · Del agua a la roca">
+<p>Escanea el código con el móvil o <a href="https://freeselftour.webs-en-revision.workers.dev/#/segovia/paseo-alcazar">abre el paseo</a> y guárdalo en favoritos. El enlace conserva la ruta, pero no las visitas.</p>
+</div>
+</details>
 <a class="back" href="#plano">Ver el plano del recorrido</a>
 </div>
 </article>
+<template id="agenda">
+<div class="calendar">
+<label>Día del paseo<input type="date" required></label>
+<button type="button">Descargar para el calendario <span aria-hidden="true">↓</span></button>
+<small>El archivo .ics incluye el punto de partida y el enlace al paseo. Ocupa un día sin bloquear tu agenda. Freeselftour no recibe la fecha.</small>
+<p role="status"></p>
+</div>
+</template>
 <section class="map-sheet" id="plano" aria-labelledby="map-title">
 <div>
 <h2 id="map-title">Plano de Segovia a pie</h2>

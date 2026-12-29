@@ -46,6 +46,13 @@ test('la portada de GitHub Pages lleva a paseos del catálogo y conserva el idio
 
 const guideCities = ['segovia', 'madrid', 'salzburgo', 'munich']
 
+function checkGuideScripts(page, calendarPath) {
+  const expected = ['<script type="application/ld+json">']
+  if (calendarPath) expected.push('<script type="module" src="' + calendarPath + '">')
+  assert.deepEqual(page.match(/<script\b[^>]*>/gi), expected)
+  assert.doesNotMatch(page, /noindex|<iframe|<form|\son\w+=/i)
+}
+
 test('las guías de ciudad permiten elegir todos los paseos con sus paradas y tiempos reales del catálogo', () => {
   const home = read('index.html')
   const titles = new Set()
@@ -56,7 +63,7 @@ test('las guías de ciudad permiten elegir todos los paseos con sus paradas y ti
     assert.ok(read('sitemap.xml').includes('<loc>' + url + '</loc>'))
     assert.ok(page.includes('<link rel="canonical" href="' + url + '">'))
     assert.equal(page.match(/<h1>/g)?.length, 1)
-    assert.doesNotMatch(page, /noindex|<iframe|<form|<script src/i)
+    checkGuideScripts(page, city === 'segovia' ? '../segovia/guardar.js' : null)
     titles.add(page.match(/<title>(.+?)<\/title>/)[1])
     const path = 'content/pilots/' + city + '/es-ES/'
     const {collections} = JSON.parse(read(path + 'routes.json'))
@@ -74,6 +81,49 @@ test('las guías de ciudad permiten elegir todos los paseos con sus paradas y ti
     }
   }
   assert.equal(titles.size, guideCities.length)
+})
+
+test('los tres paseos de Segovia se pueden llevar al móvil en el idioma elegido', () => {
+  const {collections} = JSON.parse(read('content/pilots/segovia/es-ES/routes.json'))
+  for (const dir of ['', 'en/']) {
+    const page = read(dir + 'segovia/index.html')
+    assert.ok(read(dir+'index.html').includes('href="segovia/#guardar-agua"'))
+    assert.ok(page.includes('<template id="agenda">'))
+    for (const {id, placeIds} of collections) {
+      assert.equal(placeIds[0], 'azoguejo')
+      const card = page.split('<article id="' + id + '">')[1].split('</article>')[0]
+      const path = id === 'agua' ? '../segovia-qr.svg' : 'qr-' + id + '.svg'
+      assert.ok(card.includes('<details class="save" id="guardar-' + id + '">'))
+      assert.ok(card.includes('src="' + path + '"'))
+      assert.match(read(dir + 'segovia/' + path), /<svg /)
+    }
+  }
+  assert.doesNotMatch(read('segovia/guardar.js'), /fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|document\.cookie|navigator\.|location\.search/)
+})
+
+test('el calendario de Segovia conserva el día, idioma e inicio del paseo sin compartir la fecha', async () => {
+  const {calendar} = await import('../segovia/guardar.js')
+  const now = new Date('2026-12-29T22:01:07.283Z')
+  const title = 'Agua, café; Ávila \\ ruta\n' + 'Segovia 🏰 '.repeat(16)
+  const base = {title, stops:['Plaza del Azoguejo','Postigo del Consuelo'], id:'agua', lang:'es', day:'2026-12-31'}
+  const ics = calendar(base, now)
+  assert.ok(ics.endsWith('END:VEVENT\r\nEND:VCALENDAR\r\n'))
+  assert.ok(ics.split('\r\n').every(l => Buffer.byteLength(l) <= 75))
+  assert.doesNotMatch(ics, /(?<!\r)\n|\r(?!\n)|ATTENDEE|ORGANIZER|METHOD:|VALARM|GEO:|RRULE|�/)
+  const list = ics.replace(/\r\n /g, '').split('\r\n')
+  for (const line of ['DTSTAMP:20261229T220107Z','DTSTART;VALUE=DATE:20261231','DTEND;VALUE=DATE:20270101',
+      'TRANSP:TRANSPARENT','LOCATION:Plaza del Azoguejo\\, Segovia',
+      'URL:https://freeselftour.webs-en-revision.workers.dev/?via=agenda#/segovia/agua/azoguejo']) assert.ok(list.includes(line),line)
+  assert.ok(list.find(l=>l.startsWith('SUMMARY:')).includes('Agua\\, café\\; Ávila \\\\ ruta\\n'))
+  assert.ok(list.find(l=>l.startsWith('DESCRIPTION:')).includes('Postigo del Consuelo'))
+  const en = calendar({...base, lang:'en', day:'2028-02-29', id:'paseo-alcazar'}, now).replace(/\r\n /g, '')
+  assert.ok(en.includes('DTEND;VALUE=DATE:20280301'))
+  assert.ok(en.includes('/en/?via=agenda#/segovia/paseo-alcazar/azoguejo'))
+  assert.ok(en.includes('/en/segovia/#llegar'))
+  for (const day of ['2027-02-29','2027-04-31','','2026-12-25\nATTENDEE:test','2027-01-00','9999-12-31']) {
+    assert.throws(() => calendar({...base,day},now), RangeError)
+  }
+  assert.throws(() => calendar({...base,id:'agua\nURL:otro'},now), RangeError)
 })
 
 const stonePages = {es: 'segovia/agujeros-acueducto/', en: 'en/segovia/aqueduct-holes/'}
@@ -128,7 +178,7 @@ test('Segovia desde Madrid enlaza las dos guías y abre cada parada en inglés',
     assert.ok(page.includes('Segovia-Guiomar'))
     const [lon,lat] = places.find(p => p.id === 'azoguejo').point
     assert.ok(page.includes('mlat=' + lat + '&amp;mlon=' + lon))
-    assert.doesNotMatch(page, /noindex|<iframe|<form|<script src/i)
+    checkGuideScripts(page, prefix ? '../../segovia/guardar.js' : '../segovia/guardar.js')
     assert.equal(page.match(/<h1>/g)?.length, 1)
     if (lang !== 'en') continue
     for (const {id, placeIds} of collections) {

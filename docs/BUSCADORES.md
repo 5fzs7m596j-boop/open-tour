@@ -28,6 +28,14 @@ La lectura del Azoguejo en [español](https://5fzs7m596j-boop.github.io/open-tou
 
 El dibujo en SVG es un ejemplo de dos letras que admiten los mismos anclajes. Conservar su carácter hipotético y la explicación en texto. Al revisar la pieza, distinguir las muescas de izado de los orificios de la inscripción y contrastar la propuesta de lectura con la evidencia de las cimentaciones. Las tres fuentes municipales están enlazadas junto a cada observación.
 
+## Guardar un paseo para otro día
+
+En las guías de Segovia en [español](https://5fzs7m596j-boop.github.io/open-tour/segovia/#guardar-agua) e [inglés](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/#guardar-agua), cada ruta se puede abrir en el teléfono con un QR o desde un enlace para guardar en favoritos. El QR reproduce el botón de inicio de esa ruta. Estos accesos funcionan con JavaScript desactivado y sin cuenta. Los lugares visitados solo se conservan en la pestaña del paseo.
+
+El módulo local `segovia/guardar.js` permite elegir una fecha y descargar un archivo [iCalendar](https://www.rfc-editor.org/rfc/rfc5545). Es un evento de día completo que deja libre la agenda y termina al empezar el día siguiente. No hay alarmas, invitados ni peticiones de red para generar el archivo. La fecha solo se incorpora al archivo local. Si el visitante decide importarlo, su aplicación de calendario se encarga de guardarlo. [Google Calendar admite la importación desde un ordenador](https://support.google.com/calendar/answer/37118?hl=es).
+
+Al cambiar la ruta, revisar el nombre, las paradas y el punto de inicio en ambos idiomas. Para Huellas en la piedra y Del agua a la roca se usó `qrencode -t SVG --inline --svg-path --foreground=122d42 -m 4 -l M -o archivo.svg URL` con `shape-rendering="crispEdges"` en el SVG. El viaje del agua comparte el QR de la portada en cada idioma. Leer los seis códigos desde la guía y abrir el evento con un lector independiente. Comprobar la primera parada, el idioma, las escaleras y el enlace de transporte.
+
 ## El plano de Segovia
 
 La [guía española](https://5fzs7m596j-boop.github.io/open-tour/segovia/#plano) y la [inglesa](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/#plano) incluyen una vista previa y un PDF de una hoja. Las portadas enlazan la sección y el PDF abre el paseo largo en el mismo idioma. Mantener los nombres de archivo para que sigan funcionando los enlaces guardados.
@@ -76,7 +84,7 @@ Las seis portadas sitúan la primera parada con el punto del catálogo. La [guí
 
 En [Workers Observability](https://developers.cloudflare.com/workers/observability/query-builder/) consultar solo agregados. Contar solicitudes de documento al host de la guía con método GET, respuesta 200 y ruta de portada de uno de los seis idiomas. Comparar el total con el subconjunto cuyo agente contiene HeadlessChrome. Excluir las pruebas automatizadas y las franjas de comprobación manual. No exportar registros individuales. Los fragmentos como `#/segovia/agua` solo se conocen en el navegador. Una carga de documento no acredita el inicio de un paseo, y una valoración voluntaria tampoco demuestra una visita física.
 
-Los botones principales de las seis portadas y de las dos guías de Segovia usan `?via=portada` y `?via=guia` respectivamente. El enlace al Azoguejo en las instrucciones de transporte utiliza `?via=llegada`. El juego de las letras usa `?via=piedras`. Son constantes públicas sin identificadores. No se añade código de analítica ni se envía la página de procedencia. El resto de los enlaces y los QR conservan su dirección anterior.
+Los botones principales de las seis portadas y de las dos guías de Segovia usan `?via=portada` y `?via=guia` respectivamente. El enlace al Azoguejo en las instrucciones de transporte utiliza `?via=llegada`. El juego de las letras usa `?via=piedras`. El enlace del calendario usa `?via=agenda` y solo permite observar aperturas del paseo. La descarga y la importación quedan fuera del recuento. Son constantes públicas sin identificadores. No se añade código de analítica ni se envía la página de procedencia. El resto de los enlaces y los QR conservan su dirección anterior.
 
 Para comparar esos botones, filtrar los recuentos anteriores por `$workers.event.request.url` con cada valor literal de `?via=` y excluir las pruebas. No sumar recargas como personas. Quien copie la dirección de la barra puede arrastrar la etiqueta y quien utilice «Compartir» recibirá el enlace limpio. Para contrastar la búsqueda orgánica, consultar las impresiones y los clics en Search Console por separado.
 
