@@ -95,8 +95,22 @@ test('public API, auth, personal tours, admin and moderation', async t => {
     const result = await summary({Authorization:'Bearer ' + admin})
     assert.equal(result.headers.get('Cache-Control'), 'no-store')
     assert.deepEqual((await result.json()).ratings, [{tour:'segovia:agua',locale:'es',completion:'all',yes:1,maybe:0,no:0}])
-    for(let i=0;i<20;i++) await send(response)
-    assert.equal((await send(response)).status, 429)
+    // The limit counts requests per fixed ten-minute window. A batch that
+    // straddles the boundary may legitimately fit into two separate windows.
+    const windowId = () => Math.floor(Date.now() / 600_000)
+    const start = windowId()
+    const hitLimit = async () => {
+      for (let i = 0; i <= 20; i++) {
+        const reply = await send(response)
+        if (reply.status === 429) return reply
+        assert.equal(reply.status, 200, 'a repeated rating must not create another row')
+      }
+    }
+    let limited = await hitLimit()
+    if (!limited && windowId() !== start) limited = await hitLimit()
+    assert.equal(limited?.status, 429)
+    const retry = Number(limited.headers.get('Retry-After'))
+    assert.ok(retry > 0 && retry <= 600)
   })
 
   await t.test('no se puede archivar una parada de un paseo publicado', async () => {
