@@ -89,6 +89,18 @@ h1,h2,.start,.places h3{overflow-wrap:anywhere}
 .meet p+p{margin-top:10px}
 .meet>a{display:inline-block;font-weight:600;padding:12px 0}
 .meet strong{font-weight:600}
+.arrival-visual{margin:16px auto 4px;max-width:400px;text-align:center}
+.arrival-visual img{display:block;width:100%;height:auto;border-radius:12px}
+.arrival-visual small{margin-top:8px;font-size:.875rem}
+.meet>a.arrived{display:block;width:fit-content;padding:12px 18px;margin-top:12px;background:#114f40;color:white;border-radius:10px;text-decoration:none}
+.meet>a.arrived:hover{background:#0b3a2f}
+@media(min-width:801px){
+ .hero{position:relative}
+ .meet{position:static}
+ .arrival-visual{position:absolute;inset:0 0 0 46%;z-index:1;max-width:none;padding:20px;margin:0;background:#f4f3ec;display:flex;flex-direction:column;justify-content:center;align-items:center}
+ .arrival-visual img{min-height:0;max-width:535px;object-fit:contain}
+ .hero:has(.meet[open])>figure{visibility:hidden}
+}
 
 .translations{display:flex;align-items:center;gap:14px;font-size:1rem}
 .translations a{padding:11px 0}

@@ -9,6 +9,33 @@ const {places} = json('content/pilots/segovia/es-ES/places.json')
 const locales = ['','en/','fr/']
 const worker = 'https://freeselftour.webs-en-revision.workers.dev/'
 
+test('las seis portadas distinguen caminar y visitar, y permiten empezar al bajar del autobús', async () => {
+  const {estimate} = await import('../segovia/tiempo.js')
+  const {placeIds} = collections.find(c => c.id === 'agua')
+  const dwell = placeIds.reduce((sum,id) => sum + places.find(p => p.id === id).dwellMin,0)
+  const walk = 700 / 1000 / 3 * 60
+  for (const dir of [...locales,'de/','it/','pt/']) {
+    const home = read(dir + 'index.html')
+    const brief = home.split('<div class="meta">')[1].split('class="start"')[0].toLowerCase()
+    for (const duration of [estimate(700,dwell,3),Math.round(walk),dwell]) {
+      assert.ok(brief.includes(duration + ' min'),dir + ' ' + duration + ' min')
+    }
+    assert.ok(brief.includes(placeIds.length+' ') && brief.includes('700 m'))
+    const meet = home.split('<details class="meet">')[1].split('</details>')[0]
+    assert.match(meet,/busStop=17"[^>]*>Acueducto 3 \(017\)[\s\S]*busStop=117"[^>]*>Centro \(117\)/)
+    assert.ok(meet.includes('https://www.turismodesegovia.com/es/contacto'))
+    assert.ok(meet.includes('src="' + (dir ? '../' : '') + 'segovia/llegada.svg"'))
+    assert.ok(meet.includes('https://www.openstreetmap.org/copyright'))
+    assert.ok(meet.includes('href="'+worker+dir+'?via=azoguejo#/segovia/agua/'+placeIds[0]+'"'))
+  }
+  const svg = read('segovia/llegada.svg')
+  assert.doesNotMatch(svg,/<script|<image|<foreignObject|href=|\son\w+=/i)
+  for (const label of ['Acueducto 3','Centro','Azoguejo','Av. del Acueducto','OpenStreetMap']) {
+    assert.ok(svg.includes(label),label)
+  }
+  assert.ok(read('README.md').includes(worker+'?via=repo#/segovia/agua/'+placeIds[0]))
+})
+
 test('desde la llegada se puede abrir la primera parada de cada paseo en el idioma de la guía', () => {
   for (const dir of locales) {
     const page = read(dir + 'segovia/index.html')

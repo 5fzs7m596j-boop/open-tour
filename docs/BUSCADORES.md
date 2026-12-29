@@ -122,11 +122,23 @@ Ejecutar `node scripts/segovia-map.mjs extracto.json > apps/site/img/segovia-cen
 
 Las seis portadas sitúan la primera parada con el punto del catálogo. La [guía de Segovia](https://5fzs7m596j-boop.github.io/open-tour/segovia/#llegar), su [versión inglesa](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/#llegar) y su [versión francesa](https://5fzs7m596j-boop.github.io/open-tour/fr/segovia/#llegar) enlazan las fichas del operador. Revisar de nuevo ante cambios de líneas. Avanza identifica la parada 117 como Centro y el plano de la 12 como Av. Acueducto, distinta de Acueducto 3 (017). Retirar la nota de Nochevieja de las tres guías después del 31 de diciembre de 2026.
 
+Las seis portadas distinguen los 14 minutos de marcha (700 m a 3 km/h) de los 21 minutos de visita. El lector indica solo estos últimos. Para reconocer la plaza, el [Centro de Recepción de Visitantes](https://www.turismodesegovia.com/es/contacto) está en el número 1 del Azoguejo. El punto verde señala la plaza, no una puerta concreta.
+
+El plano de llegada marca un área orientativa para la línea 11. La ubicación de [Acueducto 3 en Avanza](https://segovia.avanzagrupo.com/web/segovia/detalleparada?busStop=17) y la del [nodo 3239511096](https://www.openstreetmap.org/node/3239511096) difieren unos 52 m. Para [Centro](https://segovia.avanzagrupo.com/web/segovia/detalleparada?busStop=117) la diferencia con el [nodo 8263734004](https://www.openstreetmap.org/node/8263734004) es de unos 3 m. La franja verde resalta la avenida del Acueducto. Los cruces peatonales y los postes siguen pendientes de comprobación en la calle.
+
+Datos del 28 de diciembre de 2026 de © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) bajo ODbL 1.0. Guardar la respuesta de esta consulta Overpass en `extract.json` y ejecutar `node scripts/segovia-map.mjs extract.json --llegada > segovia/llegada.svg`. Al cambiar el encuadre o actualizar los datos, revisar las etiquetas, los marcadores y la escala.
+
+```overpass
+[out:json][timeout:35][bbox:40.94315,-4.1225,40.9498,-4.1152];
+(way[highway];way[waterway];way[natural=water];way[leisure~"park|garden"];way[landuse~"grass|forest|meadow"];way[natural~"wood|scrub"];way[historic];way[building];node[highway=bus_stop];node[tourism=information];);
+out geom;
+```
+
 ## Separar pruebas y uso externo
 
 En [Workers Observability](https://developers.cloudflare.com/workers/observability/query-builder/) consultar solo agregados. Contar solicitudes de documento al host de la guía con método GET, respuesta 200 y ruta de portada de uno de los seis idiomas. Comparar el total con el subconjunto cuyo agente contiene HeadlessChrome. Excluir las pruebas automatizadas y las franjas de comprobación manual. No exportar registros individuales. Los fragmentos como `#/segovia/agua` solo se conocen en el navegador. Una carga de documento no acredita el inicio de un paseo, y una valoración voluntaria tampoco demuestra una visita física.
 
-Los botones principales de las seis portadas y de las tres guías de Segovia usan `?via=portada` y `?via=guia` respectivamente. Los tres enlaces al Azoguejo en las instrucciones de transporte utilizan `?via=llegada`. El juego de las letras usa `?via=piedras`. La foto interactiva usa `?via=picos` y la ayuda sin cobertura usa `?via=plano`. El enlace del calendario usa `?via=agenda` y solo permite observar aperturas del paseo. La descarga y la importación quedan fuera del recuento. Son constantes públicas sin identificadores. No se añade código de analítica ni se envía la página de procedencia. El resto de los enlaces y los QR conservan su dirección anterior.
+Los botones principales de las seis portadas y de las tres guías de Segovia usan `?via=portada` y `?via=guia` respectivamente. Los tres enlaces al Azoguejo en las instrucciones de transporte utilizan `?via=llegada`. Quien ya está en la plaza puede ir desde el plano de llegada a la primera parada con `?via=azoguejo`. El acceso directo del README lleva `?via=repo`. El juego de las letras usa `?via=piedras`. La foto interactiva usa `?via=picos` y la ayuda sin cobertura usa `?via=plano`. El enlace del calendario usa `?via=agenda` y solo permite observar aperturas del paseo. La descarga y la importación quedan fuera del recuento. Son constantes públicas sin identificadores. No se añade código de analítica ni se envía la página de procedencia. El resto de los enlaces y los QR conservan su dirección anterior.
 
 Para comparar esos botones, filtrar los recuentos anteriores por `$workers.event.request.url` con cada valor literal de `?via=` y excluir las pruebas. No sumar recargas como personas. Quien copie la dirección de la barra puede arrastrar la etiqueta y quien utilice «Compartir» recibirá el enlace limpio. Para contrastar la búsqueda orgánica, consultar las impresiones y los clics en Search Console por separado.
 
