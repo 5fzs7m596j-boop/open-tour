@@ -4,9 +4,45 @@ import {execFileSync} from 'node:child_process'
 import {mkdtempSync, readdirSync, readFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
+import {DatabaseSync} from 'node:sqlite'
+import {handlePublicApi} from '../src/public-api.js'
 
 const migrations = () => readdirSync(new URL('../migrations', import.meta.url)).sort()
   .map(file => readFileSync(new URL('../migrations/' + file, import.meta.url), 'utf8'))
+
+test('city language notices and cache follow published translations, even without a city revision', async t => {
+  const db = new DatabaseSync(':memory:')
+  t.after(() => db.close())
+  db.exec(migrations().join('\n'))
+  db.exec(readFileSync(new URL('../seed/seed.sql', import.meta.url), 'utf8'))
+  const env = {DB: {prepare(sql) {
+    const stmt = db.prepare(sql)
+    let args = []
+    return {bind(...values) { args = values; return this }, all: () => ({results: stmt.all(...args)})}
+  }}}
+  const list = (lang, etag) => handlePublicApi(env, new Request('https://example.test/api/v1/cities?locale=' + lang,
+    {headers: etag ? {'If-None-Match': etag} : {}}), '/api/v1/cities')
+  const partial = async (response, id) => (await response.json()).cities.find(c => c.id === id).partial
+  const before = await list('en')
+  assert.equal(await partial(before, 'segovia'), false)
+  db.exec("DELETE FROM i18n_fields WHERE city_id='segovia' AND locale='en' AND key='place.postigo.access'")
+  const after = await list('en', before.headers.get('etag'))
+  assert.equal(after.status, 200)
+  assert.equal(await partial(after, 'segovia'), true)
+  assert.equal(await partial(await list('es'), 'segovia'), false)
+  assert.equal(await partial(await list('fr'), 'segovia'), false)
+
+  // A newly translated city must not be whitelisted by name.
+  db.exec(`INSERT INTO cities (id,name,country_code,country_name,description,timezone,status)
+    SELECT 'otra',name,country_code,country_name,description,timezone,'published' FROM cities WHERE id='segovia';
+    INSERT INTO stories (id,city_id,origin_id,title,short_text,long_text,status)
+    SELECT 'otra:' || origin_id,'otra',origin_id,title,short_text,long_text,status FROM stories WHERE city_id='segovia';
+    INSERT INTO i18n_fields SELECT 'otra',locale,key,text,origin_hash FROM i18n_fields WHERE city_id='segovia';
+    INSERT INTO stories (id,city_id,origin_id,title) VALUES ('otra:draft','otra','draft','Borrador');`)
+  assert.equal(await partial(await list('en'), 'otra'), false)
+  db.exec("UPDATE stories SET short_text='Texto corregido' WHERE city_id='otra' AND status='published'")
+  assert.equal(await partial(await list('en'), 'otra'), true)
+})
 
 test('a database seeded with the old privacy notice gets the new one', () => {
   const db = join(mkdtempSync(join(tmpdir(), 'ot-d1-')), 'old.sqlite')

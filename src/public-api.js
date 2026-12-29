@@ -42,8 +42,10 @@ export async function handlePublicApi(env, request, path) {
   }
 
   if (path === '/api/v1/cities' && request.method === 'GET') {
-    const cities = await listPublishedCities(env, locale)
-    const etag = `"cities-${localeCode(locale)}-${cities.map(c => c.id + c.revision).join('.')}"`
+    const cities = await listPublishedCities(env, locale, {checkCoverage: true})
+    // Translations can change independently of the city revision.
+    const version = (await sha256Hex(JSON.stringify(cities))).slice(0, 16)
+    const etag = `"cities-${localeCode(locale)}-${version}"`
     return cached({cities}, etag, request)
   }
 

@@ -18,7 +18,7 @@ function editor(kind,id,title,value,field,saved,archivable){
 
 async function showCities(){
   const {cities}=await api('/api/v1/admin/cities')
-  $('app').replaceChildren(button('Lista de espera',showWaitlist),...cities.map(c=>{
+  $('app').replaceChildren(button('Lista de espera',showWaitlist),button('Valoraciones',showRatings),...cities.map(c=>{
     const box=el('article')
     box.append(el('strong',c.name),el('span',' · '+c.status+' · rev '+c.revision+' '),button('Editar',()=>showCity(c.id)))
     return box
@@ -40,6 +40,19 @@ async function showCity(city){
     el('h3','Tours'),...c.collections.map(t=>editor('tours',id(t),t.title,t.title,'title','Tour guardado')),
     el('h3','Relatos'),...c.contexts.map(s=>editor('stories',id(s),s.title,s.short,'short','Relato guardado')),
     el('h3','Historial'),button('Ver cambios',history),changes)
+}
+
+async function showRatings(){
+  const {ratings}=await api('/api/v1/admin/feedback')
+  $('app').replaceChildren(button('← Ciudades',showCities),el('h2','¿Harías otro paseo así?'),
+    el('p','Últimos 30 días (UTC). Respuestas voluntarias. Las marcas de la guía no verifican visitas físicas ni personas únicas.'),
+    ...ratings.map(r=>{
+      const row=el('article')
+      row.append(el('strong',r.tour+' · '+r.locale),el('p',r.completion==='all'?'Todas las paradas marcadas como vistas':'Con paradas omitidas'),
+        el('p','Sí '+r.yes+' · Quizá '+r.maybe+' · No '+r.no))
+      return row
+    }))
+  say(ratings.length?'Valoraciones por paseo e idioma':'Todavía no hay valoraciones')
 }
 
 async function showWaitlist(){

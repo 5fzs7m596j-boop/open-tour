@@ -109,6 +109,63 @@ test('rutas públicas de las 4 ciudades en los 6 idiomas', async t => {
     }
   })
 
+  await t.test('cada ficha abre su paseo o su parada en el mapa en el mismo idioma', async () => {
+    for (const lang of langs) {
+      const words = lang === 'es' ? {} : JSON.parse(readFileSync(join(root, `content/i18n/${lang}.json`), 'utf8')).strings
+      const word = key => lang === 'es' ? key : words[key]
+      for (const city of cities) {
+        const from = `${homeOf(lang)}${city}/`
+        const catalog = JSON.parse(await ok(`/api/v1/cities/${city}?locale=${lang}`, 'la API'))
+        const links = internal(await ok(from, 'la portada'))
+        const map = async (title, stops) => {
+          const path = links.find(l => l.text === title).href
+          const body = await ok(path, from)
+          const actions = internal(body).filter(l => l.href.includes('#'))
+          assert.equal(actions.length, 1, path)
+          assert.ok(body.includes(word('Sin comprobar en la calle')), path)
+          for (const stop of stops) {
+            if (stop.access?.note) assert.ok(unescape(body).includes(stop.access.note), path)
+          }
+          return actions[0]
+        }
+        for (const tour of catalog.collections) {
+          const stops = catalog.places.filter(p => tour.placeIds.includes(p.id))
+          assert.deepEqual(await map(tour.title, stops), {href: `${homeOf(lang)}#/${city}/${tour.id}`, text: word('Empezar el paseo')}, tour.title)
+        }
+        for (const place of catalog.places) {
+          const {href} = await map(place.name, [place])
+          assert.ok(catalog.collections.some(t => t.placeIds.includes(place.id) && href === `${homeOf(lang)}#/${city}/${t.id}/${place.id}`), href)
+        }
+      }
+    }
+  })
+
+  await t.test('las direcciones anteriores a la traducción siguen abriendo la ficha localizada', async () => {
+    for (const city of cities) {
+      const base = `/${city}/`
+      const original = internal(await ok(base, 'la portada'))
+      const catalog = JSON.parse(await ok(`/api/v1/cities/${city}`, 'la API'))
+      const slugOf = name => original.find(link => link.text === name).href.split('/').at(-2)
+      for (const lang of langs.filter(l => l !== 'es')) {
+        const from = `${homeOf(lang)}${city}/`
+        const links = internal(await ok(from, 'la portada'))
+        const localized = JSON.parse(await ok(`/api/v1/cities/${city}?locale=${lang}`, 'la API'))
+        const check = async (path, title) => {
+          const body = await ok(path, 'la URL previa a la traducción')
+          assert.equal(h1(body), title, path)
+          assert.equal(canonical(body), site + links.find(l => l.text === title).href, path)
+        }
+        for (const place of catalog.places) {
+          await check(`${from}${slugOf(place.name)}/`, localized.places.find(p => p.id === place.id).name)
+        }
+        for (const tour of catalog.collections) {
+          const title = localized.collections.find(t => t.id === tour.id).title
+          for (const prefix of ['', 'paseos/', walkWord[lang] + '/']) await check(`${from}${prefix}${slugOf(tour.title)}/`, title)
+        }
+      }
+    }
+  })
+
   await t.test('título, id y ruta con palabra de paseos llevan al mismo canonical', async () => {
     for (const lang of langs) {
       for (const city of cities) {

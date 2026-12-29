@@ -217,6 +217,7 @@ function publicOptions(){
  <label for="streetsPref">${t('Calles de OpenStreetMap')}</label>${streetsMenu()}
  <a class="way" href="${BASE+langPath()}cuenta/">${t('Mi cuenta y favoritos')}</a>
  ${btn('contribute',t('Añade una historia'),view==='walk'?state.selected:'','primary full')}<a class="way" href="${BASE+langPath()}traducir/">${t('Traduce a tu idioma')}</a>
+ ${data&&!document.body.classList.contains('landing')?btn('sharewalk',ratingWords()[8],'','ghost full'):''}
  ${btn('feedback',t('Cuéntanos qué tal'),'','ghost full')}${btn('privacy',t('Privacidad y aviso'),'','ghost full')}
  <h3>${t('Créditos')}</h3><p>Wikidata (CC0), Wikipedia (CC BY-SA 4.0), © OpenStreetMap contributors (ODbL), routing.openstreetmap.de, Leaflet 1.9.4, Barlow (OFL).</p><details><summary>Leaflet</summary><pre style="white-space:pre-wrap">${esc(license)}</pre></details>`)
  bindLanguage('langHere')

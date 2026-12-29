@@ -3,6 +3,7 @@ import {handleAdmin} from './admin.js'
 import {analyticsTags, clarityScript, withAnalytics} from './analytics.js'
 import {applySiteHeaders, isPrivateApi, siteConfig} from './config.js'
 import {moderate, receiveContribution} from './contributions.js'
+import {receiveRating} from './feedback.js'
 import {fail, json, sha256Hex} from './http.js'
 import {manifest, socialTags, TEXT} from './meta.js'
 import {handlePublicApi} from './public-api.js'
@@ -152,6 +153,7 @@ export default {
         return applySiteHeaders(json(body, 200, {'Content-Type': 'application/manifest+json; charset=utf-8', 'Cache-Control': 'public, max-age=3600'}), env, request)
       }
 
+      if (path === '/api/v1/feedback') return applySiteHeaders(await receiveRating(env, request), env, request)
       if (path === '/api/aportar' || path === '/api/v1/aportar') {
         if (request.method !== 'POST') return applySiteHeaders(fail('Método no válido', 405), env, request)
         return applySiteHeaders(await receiveContribution(env, request), env, request)
