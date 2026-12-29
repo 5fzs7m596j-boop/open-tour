@@ -137,6 +137,43 @@ test('el plano de Segovia se puede guardar en cada idioma y conserva la ruta lar
   }
 })
 
+test('el mapa del canal distingue las placas del paseo turístico y permite volver a la guía', () => {
+  for (const prefix of ['', 'en/']) {
+    const page = read(prefix + 'segovia/index.html')
+    const home = read(prefix + 'index.html')
+    assert.ok(home.split('id="postigo"')[1].split('</li>')[0].includes('href="segovia/#acueducto-soterrado"'))
+    assert.ok(page.split('<article id="agua">')[1].split('</article>')[0].includes('href="#acueducto-soterrado"'))
+    const section = page.match(/<section [^>]*id="acueducto-soterrado"[^>]*>([\s\S]*?)<\/section>/)?.[1]
+    assert.ok(section)
+    for (const name of ['Adolfo Suárez','Domingo de Soto','Cronista Lecea','Marqués del Arco','Juan Guas','Juan Bravo']) {
+      assert.ok(section.includes(name), name)
+    }
+    assert.ok(section.includes('href="#plano"'))
+    assert.ok(section.includes('https://www.openstreetmap.org/copyright'))
+    assert.match(section, /turismodesegovia\.com\/sites\/default\/files\/[^"]+pdf#page=2/)
+    assert.match(section, /segovia\.es\/area\/obras-/)
+    for (const place of ['postigo','mayor']) {
+      assert.ok(section.includes('href="https://freeselftour.webs-en-revision.workers.dev/' + prefix + '#/segovia/agua/' + place + '"'))
+    }
+    assert.equal(section.match(/type="radio" name="layer"/g)?.length, 3)
+    assert.equal(section.match(/ checked/g)?.length, 1)
+    for (const id of ['both','canal','walk']) {
+      assert.ok(section.includes('id="' + id + '"') && section.includes('<label for="' + id + '">'))
+    }
+    const maps = [...section.matchAll(/<img [^>]*src="([^"]+\.svg)"/g)].map(m => join(prefix, 'segovia', m[1]))
+    assert.deepEqual(maps, ['apps/site/img/segovia-centro.svg','segovia/paseo.svg','segovia/canal.svg'])
+    for (const path of maps) {
+      const svg = read(path)
+      assert.match(svg, /viewBox="0 0 1644 996"/)
+      assert.match(svg, /OpenStreetMap contributors/)
+      assert.doesNotMatch(svg, /<script|<foreignObject|href="https?:/)
+    }
+  }
+  assert.equal(read('segovia/paseo.svg').match(/stroke-dasharray=/g)?.length, 2, 'el halo debe dejar ver el canal en los tramos compartidos')
+  assert.equal(read('segovia/paseo.svg').match(/<circle /g)?.length, 8)
+  assert.notEqual(read('segovia/paseo.svg'), read('segovia/canal.svg'))
+})
+
 test('cada portada tiene dirección propia, enlaces recíprocos y cuatro paseos en su idioma', () => {
   const site = 'https://5fzs7m596j-boop.github.io/open-tour/'
   const app = 'https://freeselftour.webs-en-revision.workers.dev/'
