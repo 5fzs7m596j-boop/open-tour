@@ -105,7 +105,7 @@ test('pedir la ubicación detiene Clarity antes de dibujar la posición', () => 
 })
 
 // Synthetic positions only. Keep the route request pending until the test changes stops.
-function walkingPhone() {
+function walkingPhone(waypoint) {
   const calls = [], stops = [], dialogs = [], pins = []
   const boxes = {nav: {contains: () => false}, loc: {setAttribute() {}}, notice: {}}
   const position = name => ({point: [name === 'a' ? 1 : 2, 0], name})
@@ -113,7 +113,7 @@ function walkingPhone() {
     window: {isSecureContext: true}, document: {addEventListener() {}, body: {classList: {remove() {}, toggle() {}}}},
     navigator: {geolocation: {watchPosition: () => 1, clearWatch: id => stops.push(id)}},
     view: 'walk', data: {meta: {}}, state: {selected: 'a'}, w: {stops: {a: {place: position('a')}, b: {place: position('b')}}},
-    place: position, map: {showMe: pin => pins.push(pin)}, $: id => boxes[id],
+    place: position, walkingPlace: waypoint || position, map: {showMe: pin => pins.push(pin)}, $: id => boxes[id],
     dialog: title => dialogs.push(title), dlg: {open: false}, message() {}, t: s => s, esc: s => s,
     done: () => false, btn: (_, text) => text, sayMeters: String, metersBetween: ([x], [y]) => Math.abs(x-y)*1000,
     fetch: url => {calls.push(url); return new Promise(() => {})}, AbortSignal,
@@ -124,6 +124,31 @@ function walkingPhone() {
   const move = (longitude=0, accuracy=10) => run(`moved({coords:{longitude:${longitude}, latitude:0, accuracy:${accuracy}}})`)
   return {run, move, calls, stops, dialogs, pins, boxes}
 }
+
+test('el aviso de llegada y la solicitud de ruta usan el punto a pie, sin mover el monumento', async () => {
+  const phone = walkingPhone(() => ({point: [1.1,0]}))
+  phone.move(1)
+  assert.doesNotMatch(phone.boxes.nav.innerHTML, /Has llegado/)
+  phone.run('routeOk=true; askRoute()')
+  await sleep(0)
+  assert.equal(phone.calls.length, 1)
+  assert.match(phone.calls[0], /;1\.10000,0\.00000\?/)
+  phone.move(1.1)
+  assert.match(phone.boxes.nav.innerHTML, /Has llegado/)
+  assert.equal(phone.run("place('a').point[0]"), 1)
+})
+
+test('editar un paseo invalida también un destino distinto con el mismo identificador', async () => {
+  let x=1.1
+  const phone=walkingPhone(()=>({point:[x,0]}))
+  phone.move(0)
+  phone.run('routeOk=true; askRoute()')
+  x=1
+  phone.run('walkBar(); walkBar()')
+  await sleep(0)
+  assert.equal(phone.calls.length,2)
+  assert.match(phone.calls[1],/;1\.00000,0\.00000\?/)
+})
 
 test('parar borra la autorización de rutas aunque se vuelva a activar el GPS', () => {
   const phone = walkingPhone()

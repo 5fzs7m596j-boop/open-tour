@@ -36,6 +36,27 @@ test('las seis portadas distinguen caminar y visitar, y permiten empezar al baja
   assert.ok(read('README.md').includes(worker+'?via=repo#/segovia/agua/'+placeIds[0]))
 })
 
+test('desde Madrid se distingue la estación del regional de Guiomar en ambos sentidos', () => {
+  for (const dir of locales) {
+    const page = read(dir + 'segovia/index.html')
+    const arrival = page.split('id="llegar"')[1].split('id="volver"')[0]
+    const back = page.split('id="volver"')[1].split('id="guiomar"')[0]
+    assert.ok(arrival.includes('https://www.adif.es/w/08004-segovia-guiomar'),dir+' Guiomar')
+    assert.ok(arrival.includes('https://www.adif.es/w/12100-segovia'),dir+' Regional')
+    assert.ok(arrival.includes('https://www.crtm.es/media/hyhdlchd/moncloa.pdf#page=1'))
+    assert.match(arrival,/Moncloa[\s\S]*?Isla 1[\s\S]*?8, 9 [^<]+14\b/)
+    const regional = arrival.split('id="regional"')[1].split('<h3>')[0]
+    assert.match(regional,/Obispo Quesada[\s\S]*?Estación Renfe \(123\)/)
+    assert.match(regional,/\/008\.pdf[^>]*>[^<]*8[^<]*Colón[\s\S]*?Loba Capitolina \(019\)/)
+    assert.match(regional,/\/009\.pdf[^>]*>[^<]*9[^<]*Zamarramala[\s\S]*?Acueducto \(021\)/)
+    assert.ok(!regional.includes('Estación AVE') && !regional.includes('(017)'))
+    assert.ok(regional.includes('href="#desde-azoguejo"'))
+    assert.match(arrival,/<h3 id="desde-azoguejo">[^<]*Azoguejo[^<]*<\/h3>[\s\S]*class="destinations"/)
+    assert.match(back,/Guiomar[\s\S]*?Acueducto 3 \(017\)/)
+    assert.match(back,/href="#regional"[\s\S]*?Acueducto \(021\)[\s\S]*?8 [^<]*Hontoria[\s\S]*?9 [^<]*Puente de Hierro[\s\S]*?Obispo Quesada[^<]*\(121\)/)
+  }
+})
+
 test('desde la llegada se puede abrir la primera parada de cada paseo en el idioma de la guía', () => {
   for (const dir of locales) {
     const page = read(dir + 'segovia/index.html')
@@ -118,7 +139,36 @@ test('la comparación sin JavaScript parte del trazado peatonal de cada paseo y 
   }
 })
 
-test('la Calle Real evita el Postigo y conecta la guía con Picos y San Martín en cada idioma', () => {
+test('hacia Guiomar se distinguen la última salida y la llegada al AVE según el día',()=>{
+  // Avanza, página 2, columna «Ida: Hacia Estación Ave», consultada el 29/12/2026.
+  const times=[
+    ['21:45','21:59','21:30','21:42'],
+    ['21:20','21:34','21:20','21:32'],
+    ['21:40','21:54','21:40','21:52']
+  ]
+  for(const dir of locales){
+    const page=read(dir+'segovia/index.html')
+    const entry=page.split('id="llegar"')[1].split('id="volver"')[0]
+    assert.ok(entry.includes('href="#guiomar"'),dir+' acceso desde la llegada')
+    const block=page.split('id="guiomar"')[1]?.split('</table>')[0]
+    assert.ok(block?.includes('Segovia-Guiomar')&&block.includes('Acueducto 3')&&block.includes('Centro'))
+    for(const n of [11,12])assert.ok(block.includes('/1566434/0'+n+'.pdf#page=2'))
+    assert.equal((block.match(/scope="col"/g)||[]).length,3)
+    const days=block.split('<tbody>')[1].split('<tr>').slice(1)
+    assert.equal(days.length,3)
+    for(const [i,row] of days.entries()){
+      assert.ok(row.includes('scope="row"'))
+      const matches=[...row.matchAll(/<time datetime="(\d\d:\d\d)">(\d\d:\d\d)<\/time>/g)]
+      assert.deepEqual(matches.map(m=>m[1]),times[i])
+      assert.deepEqual(matches.map(m=>m[2]),times[i])
+    }
+    assert.doesNotMatch(block,/22:25|22:02/)
+    const notice=page.split('class="detail holiday"')[1]?.split('</p>')[0]
+    if(notice)assert.ok(notice.includes('Alcázar')&&notice.includes('2026')&&notice.includes('href="#volver"'))
+  }
+})
+
+test('la Calle Real evita el Postigo y conecta la guía con Picos, San Martín y Plaza Mayor en cada idioma', () => {
   const blockOf = page => page.split('id="calle-real"')[1]?.split('</section>')[0]
   for(const [index,dir] of locales.entries()){
     const page = read(dir+'segovia/index.html')
@@ -129,7 +179,7 @@ test('la Calle Real evita el Postigo y conecta la guía con Picos y San Martín 
       assert.ok(street.includes(text),text)
     }
     assert.ok(street.includes(['sin comprobar a pie','not checked on foot','à vérifier sur place'][index]))
-    for(const spot of ['picos','san-martin']){
+    for(const spot of ['picos','san-martin','mayor']){
       assert.ok(street.includes('href="'+worker+dir+'?via=calle#/segovia/paseo-alcazar/'+spot+'"'),dir+spot)
     }
     assert.ok(!street.includes('/postigo"'))

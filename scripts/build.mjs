@@ -45,7 +45,10 @@ const parts = [
 ]
 const track = JSON.parse(read('scripts/segovia-track.json'))
 const water = JSON.parse(read('scripts/segovia-agua.json'))
-const paths = {full:track.lonLat, water:water.lonLat, postigo:track.stops.postigo.point}
+const back = JSON.parse(read('scripts/segovia-return.json'))
+const indexes = Object.fromEntries(Object.entries(track.stops).map(([id,stop])=>[id,stop.point]))
+const paths = {full:track.lonLat, water:water.lonLat, postigo:indexes.postigo, indexes,
+  back:back.lonLat, square:back.stops.mayor.point}
 let source = joinModules(parts).replace('/*SEGOVIA_PATHS*/null', () => JSON.stringify(paths))
 source = source.replace('/*PUBLIC*/false', 'true').replace('/*INBOX*/false', 'true').replace("/*ISSUES*/''", "''").replace('/*QR*/', '""')
 
@@ -85,7 +88,7 @@ const SHELL = [
   'Mapa. Muévelo con las flechas', 'Ver todo el mapa', 'Acercar', 'Alejar', 'Mostrar mi posición', ['☰　Mi plan', 'Mi plan'],
   'Navegación', 'Plano ficticio · Sin navegación', 'Cuaderno de viaje', 'Buscar lugares', 'Tema', 'Periodo', 'Cerrar',
   'Hay una edición corregida de esta guía.', 'Actualizar', 'Activa JavaScript para abrir la guía interactiva.',
-  'No se ha podido abrir la guía', 'Comprueba la conexión y recarga.'
+  'Cargando…', 'No se ha podido abrir la guía', 'Comprueba la conexión y vuelve a intentarlo.', 'Reintentar'
 ]
 const TOOLS = {
   cuenta: [
@@ -101,10 +104,23 @@ const TOOLS = {
   ]
 }
 
+// Ship only the three sourced riddles in this language. Never embed the landing
+// page's tracking links, navigation, media or scripts in the interactive reader.
+function waterClues(lang) {
+  const page = read((lang === 'es' ? '' : lang + '/') + 'index.html')
+  const title = page.match(/<h2 id="water">([^<]+)<\/h2>/)?.[1]
+  const stops = [...page.matchAll(/<h3 id="(azoguejo|postigo|mayor)">([^<]+)<\/h3>\s*<details>\s*<summary>([^<]+)<\/summary>\s*<p>([^<]+)<\/p>\s*<small>([^<]*)<a href="(https:\/\/www\.(?:turismodesegovia\.com|jcyl\.es)\/[^"<>]+)" hreflang="es" lang="es">([^<]+)<\/a><\/small>\s*<\/details>/g)]
+  if (!title || stops.map(m => m[1]).join('/') !== 'azoguejo/postigo/mayor') throw Error('Pistas de Segovia · ' + lang)
+  const rows = stops.map(([, id, name, question, answer, source, href, author], i) =>
+    `<li data-stop="${id}"><h3 lang="es">${i+1} · ${name}</h3><details><summary>${question}</summary><p>${answer}</p><small>${source}<a href="${href}" target="_blank" rel="noreferrer noopener" hreflang="es" lang="es">${author}</a></small></details></li>`)
+  return `<template id="waterClues"><section class="water-clues"><h2>${title}</h2><ol>${rows.join('')}</ol></section></template>`
+}
+
 function page(lang) {
   const dir = ['ar', 'he', 'fa', 'ur'].includes(lang) ? 'rtl' : 'ltr'
   const shell = withBeta(localize(read('apps/walk/shell.html'), lang, SHELL), lang)
   const html = shell
+    .replace('<!--WATER_CLUES-->', () => waterClues(lang))
     .replace(`<html lang="${lang}"`, `<html lang="${lang}" dir="${dir}"`)
     .replace('href="/manifest.webmanifest"', `href="/manifest.webmanifest${lang === 'es' ? '' : '?lang=' + lang}"`)
     .replace('/*CSS*/', fonts + css + read('apps/walk/style.css') + read('apps/walk/landing.css') + read('apps/walk/marca.css') + BETA_CSS)

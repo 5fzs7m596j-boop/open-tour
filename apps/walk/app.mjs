@@ -74,6 +74,11 @@ const memory=new Map(),expired=sweep(storage,Date.now())
 let streets=readStreets(storage)==='si',asked=false
 let w,state,saved,previous,view='walk',map,selected,timer,focusBack,guideSession
 const place=id=>w.stops[id].place
+const walkingReference=()=>pub&&typeof segoviaReference==='function'?segoviaReference(data.meta,w,state.order):null
+function walkingPlace(id,ref=walkingReference()){
+ const p=place(id),point=ref&&Object.hasOwn(ref.pins,id)?ref.pins[id]:null
+ return point?{...p,point}:p
+}
 const nameOf=id=>esc(place(id).name)
 const done=id=>state.visited.includes(id)
 const skipped=id=>state.skipped.includes(id)
@@ -143,7 +148,7 @@ function selectPin(id){
  else{selected=id;render();detail(id)}
 }
 // Preview never records a stop. At the end, offer the list instead of looping back.
-function walkControls(order,id,next,pending){
+function walkControls(order,id,next,pending,ref,owner){
  const words={
    es:['Marcar visita y avanzar','Ver sin marcar la visita','Revisar paradas pendientes','Has omitido todas las paradas'],
    en:['Mark as visited and continue','Preview without marking a visit','Review remaining stops','You skipped every stop'],
@@ -154,11 +159,21 @@ function walkControls(order,id,next,pending){
  }
  const [advance,peek,review,empty]=words[LANG]||words.es
  const ahead=next&&order.indexOf(next)>order.indexOf(id)
- const visit=pending?btn('visit',(ahead?advance:t('Marcar visita'))+'　✓',id,'primary'):btn('restore',t('Recuperar parada'),id,'primary')
+ const first=ref&&owner==='visitor'&&pending&&id==='azoguejo'&&next==='postigo'
+ const departure=first&&{
+   es:['Desde el Azoguejo, sube por las escaleras de Santa Columba hasta el Postigo del Consuelo.','Marcar visita y seguir al Postigo'],
+   en:['From the Azoguejo, climb the Santa Columba steps to the Postigo del Consuelo.','Mark as visited and continue to the Postigo'],
+   fr:['Depuis l’Azoguejo, montez les marches de Santa Columba jusqu’au Postigo del Consuelo.','Valider la visite et aller au Postigo'],
+   de:['Geh von der Plaza del Azoguejo die Treppe Santa Columba hinauf zum Postigo del Consuelo.','Als besucht markieren und weiter zum Postigo'],
+   it:['Dalla plaza del Azoguejo, sali la scalinata di Santa Columba fino al Postigo del Consuelo.','Segna la visita e prosegui verso il Postigo'],
+   pt:['A partir da Plaza del Azoguejo, suba as escadas de Santa Columba até ao Postigo del Consuelo.','Marcar a visita e seguir para o Postigo']
+ }[LANG]
+ const label=departure?departure[1]:ahead?advance:t('Marcar visita')
+ const visit=pending?btn('visit',label+'　✓',id,'primary'):btn('restore',t('Recuperar parada'),id,'primary')
  let preview=''
  if(ahead)preview=btn('select','<small>'+peek+'</small><strong>'+nameOf(next)+'　→</strong>',next,'next')
  else if(next)preview=btn('list',review,'','next')
- return {visit,preview,empty,review}
+ return {visit,preview,empty,review,hint:departure?.[0]}
 }
 function render(reset=false){
  const focused=focusMark()
@@ -166,11 +181,12 @@ function render(reset=false){
  const {selected:id,order}=state,st={...w.stops[id],story:readingFor(id)},n=order.indexOf(id)+1
  const seen=order.filter(done).length,omitted=order.filter(skipped).length
  
- const ref=pub&&view==='walk'&&typeof segoviaReference==='function'?segoviaReference(data.meta,w,order):null
+ const ref=walkingReference()
  const planned=order.map(k=>w.stops[k])
  let markers=planned
  if(view==='walk'){
- const controls=walkControls(order,id,next,pending.includes(id))
+ const controls=walkControls(order,id,next,pending.includes(id),ref,w.owner)
+ const visitAction=`<div class="actions">${controls.visit}</div>`
  const earlier=pub&&hasEarlierStops(state,pending)
  navigate(where(),true)
  $('live').textContent=st.place.name+'. '+t('{0} de {1} vistas',seen,order.length)
@@ -179,18 +195,20 @@ function render(reset=false){
   <div class="line"><span>${t('{0} de {1} vistas',seen,order.length)}${omitted?', '+t('{0} omitidas',omitted):''}</span><span>${t('{0} min de visita',minutes)}</span></div>
  <div class="progress">${order.map(k=>`<i class="${done(k)?'v':skipped(k)?'s':k===id?'here':''}"></i>`).join('')}</div>
  ${earlier?earlierStops(pending,id,controls.review):''}
- ${!pending.length?`<div class="guest" id="${seen?'finished':'allSkipped'}" tabindex="-1"><strong>${seen?t('Paseo terminado'):controls.empty}</strong><p>${t('{0} de {1} vistas',seen,order.length)}</p>${previous&&pub?btn('undo',t('Deshacer'),'','link full'):''}${pub&&seen?`<div id="rating" role="status" data-clarity-mask="true">${ratingBox()}</div>${btn('sharewalk',ratingWords()[8],'','primary full')}${btn('feedback',t('Cuéntanos qué tal'),'','link full')}`:''}${btn('reset',t('Empezar de nuevo'),'','ghost full')}</div>`:''}
+ ${!pending.length?`<div class="guest" id="${seen?'finished':'allSkipped'}" tabindex="-1"><strong>${seen?t('Paseo terminado'):controls.empty}</strong><p>${t('{0} de {1} vistas',seen,order.length)}</p>${ref&&id===order.at(-1)?returnGuide(ref,LANG):''}${previous&&pub?btn('undo',t('Deshacer'),'','link full'):''}${pub&&seen?`<div id="rating" role="status" data-clarity-mask="true">${ratingBox()}</div>${btn('sharewalk',ratingWords()[8],'','primary full')}${btn('feedback',t('Cuéntanos qué tal'),'','link full')}`:''}${btn('reset',t('Empezar de nuevo'),'','ghost full')}</div>`:''}
  <div class="art">${artwork(id)}</div>
  <div class="eyebrow">${t('Parada {0} de {1}, {2} min',n,order.length,st.dwellMin)}</div>
  <h1 class="plate" tabindex="-1">${nameOf(id)}</h1>
+ ${controls.hint?`<p>${controls.hint}</p>${visitAction}`:''}
  ${data.meta.fictional?'':lensOptions(id,st.story)}
  <small><span class="kind ${st.story.kind}">${esc(certainty(st.story))}</span>, ${esc(t(st.story.period))}</small>
  <p dir="auto" lang="${esc(st.story.locale)}">${esc(st.story.short)}</p>
  ${accessNote(id)}
  <div class="line">${btn('detail',t('Leer más y fuentes →'),id,'link')}${account?btn('plan',t('Personalizar'),'','link'):''}</div>
- ${ref?streetGuide(ref,LANG):''}
+ ${ref?streetGuide(ref,LANG,id):''}
+ ${ref&&pending.length&&id===order.at(-1)?returnGuide(ref,LANG):''}
  ${wayTo(id)}
-  <div class="actions">${controls.visit}</div>
+ ${controls.hint?'':visitAction}
  <div class="line">${pending.includes(id)?btn('skip',t('Omitir'),id,'link'):'<span>'+label(id)+'</span>'}${previous&&(!pub||pending.length)?btn('undo',t('Deshacer'),'','link'):''}${btn('timeline',t('Cronología'),'','link')}</div>
  ${earlier?'':legNote(id,next)}
  ${earlier?'':controls.preview}
@@ -208,7 +226,8 @@ function render(reset=false){
  `<div class="item ${selected===x.id?'chosen':''}"><div class="thumb">${artwork(x.id)}</div>${btn('poi',nameOf(x.id)+'<small>'+x.dwellMin+' min · '+(order.includes(x.id)?(w.owner==='visitor'?t('En el paseo'):t('En mi plan')):t('Fuera del paseo'))+'</small>',x.id,'description')}${wantButton(x.id)}${togglePlace(x.id)}</div>`).join('')||'<p>'+t('No hay coincidencias. Prueba otro tema o periodo.')+'</p>')
  }
  if(view!=='context'){
-    if(map)map.draw(markers,view==='walk'?id:selected,state,reset,ref?.line)
+    if(ref)markers=markers.map(stop=>({...stop,place:walkingPlace(stop.id,ref)}))
+    if(map)map.draw(markers,view==='walk'?id:selected,state,reset,view==='walk'?ref?.line:null)
     else $('map').innerHTML='<div class="fallback"><strong>'+t('Mapa no disponible')+'</strong><p>'+t('Elige un lugar de la lista.')+'</p>'+markers.map(k=>btn(view==='walk'?'select':'poi',nameOf(k.id),k.id,'ghost')).join(' ')+'</div>'
  }
  if(typeof refreshWalkCopy==='function')refreshWalkCopy()
@@ -430,4 +449,8 @@ function perform(op,id,b){
    guide()
  }}}
 watchEdition()
-window.addEventListener('popstate',()=>{if(!dlg.open)return openAddress();closeModal();navigate(where())}) // Back closes the window first
+window.addEventListener('popstate',()=>{
+ if(pub&&!opened)return // bootLive reads the latest address when the catalogue is ready.
+ if(!dlg.open)return openAddress()
+ closeModal();navigate(where())
+}) // Back closes the window first

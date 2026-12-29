@@ -12,9 +12,15 @@ a:focus-visible,summary:focus-visible{outline:3px solid #b9481e;outline-offset:4
 .logo{font:600 1.65rem Condensed,sans-serif;gap:10px;color:inherit;text-decoration:none}
 details{position:relative;font-size:1rem}
 summary{cursor:pointer;min-height:44px;line-height:44px;color:#184992;font-weight:600}
-nav{position:absolute;z-index:2;right:0;min-width:170px;padding:8px;background:white;box-shadow:0 6px 24px #172c2a30;border-radius:12px}
-nav a{display:block;padding:11px 14px;text-decoration:none;border-radius:6px}
-nav a:hover{background:#edf3fa}
+.chooser{position:absolute;z-index:2;right:0;width:min(342px,91vw);padding:10px;background:white;box-shadow:0 6px 24px #172c2a30;border-radius:14px;display:grid;grid-template-columns:34% 1fr;gap:4px 8px}
+.chooser a{display:flex;align-items:center;min-height:44px;padding:8px;line-height:1.2;font-weight:600;overflow-wrap:anywhere;min-width:0;border-radius:7px;text-decoration:none}
+.chooser [aria-current]{background:#e5eee7;color:#114f40}
+.chooser [aria-current]::after{content:"";margin-left:auto;width:6px;height:6px;flex-shrink:0;border-radius:50%;background:currentColor}
+.chooser .direct{justify-content:space-between;gap:6px;font-size:.95rem;background:#f3f6fb;font-weight:400}
+.chooser .direct [aria-hidden]{font-size:1.15rem}
+.chooser a:hover{background:#e2ecfc;text-decoration:underline}
+.chooser a:focus-visible{outline-offset:0}
+.chooser .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .hero{display:grid;grid-template-columns:46% 54%;background:#fff;border-radius:24px;overflow:hidden;border:1px solid #dfdfd5}
 .intro{padding:clamp(24px,3.8vw,52px)}
 .tag{font-size:.84rem;letter-spacing:.13em;text-transform:uppercase;color:#914021;font-weight:600}

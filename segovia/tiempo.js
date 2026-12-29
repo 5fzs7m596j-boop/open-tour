@@ -35,8 +35,10 @@ function setup() {
         setTime(document.getElementById('walking'), estimate(meters,0,speed))
         setTime(document.getElementById('total'), outward)
         setTime(document.getElementById('castle-back'), total)
+        setTime(document.getElementById('return-time'), total-outward)
       } else if (row.hash === '#agua') {
         setTime(document.getElementById('water-back'), total)
+        setTime(document.getElementById('square-time'), total-outward)
       }
     }
   }

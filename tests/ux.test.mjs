@@ -67,7 +67,10 @@ test('el arranque del paseo limita la espera de la sesión sin cambiar de cuenta
       setTimeout(fn, ms) { timers.set(fn, ms); return fn },
       clearTimeout(fn) { timers.delete(fn) },
       fetch: async (url, opts) => {
-        if (url !== '/api/v1/auth/session') return {json: async () => ({})}
+        if (url !== '/api/v1/auth/session') {
+          return Response.json(url.endsWith('/config')?{languages:[]}:url.includes('/i18n')?
+            {locale:'es',strings:{}}:{cities:[{id:'segovia',name:'Segovia'}]})
+        }
         signal = opts.signal
         // Even a transport that ignores abort must not overwrite a later login.
         if (delay === 'headers') await pending
@@ -542,5 +545,106 @@ test('al terminar, una valoración opcional por paseo sin enviar visitas ni cuen
   for(const lang of ['en','de','fr','it','pt']){
     ctx.LANG=lang
     assert.doesNotMatch(ctx.ratingBox(),/¿Harías|Quizá/)
+  }
+})
+
+// Exercise the public bootstrap before a dictionary, a city or a service worker is available.
+function firstVisit(respond) {
+  const script=read('apps/walk/live.mjs')
+  const timers=new Map(), opened=[]
+  const nodes={home:{lastChild:{},setAttribute(){}},startPage:{},bootPending:{innerHTML:'pending'},
+    bootError:{innerHTML:'error'},retryGuide:{isConnected:true},langBox:{}}
+  const location={hash:'#/segovia/agua/postigo',search:'?via=postigo'}
+  const ctx=vm.createContext({
+    AbortController,location,document:{documentElement:{lang:'fr'}},window:{},pub:true,account:null,contact:{},
+    $:id=>nodes[id],brandName:()=> 'Freeselftour',setI18n(){},languageMenu(){return ''},bindLanguage(){},
+    showWaterClues(){nodes.startPage.innerHTML+=' clues'},syncAccount:async()=>{},
+    openAddress:()=>opened.push(location.hash),keepOffline(){},
+    setTimeout(fn,ms){timers.set(fn,ms);return fn},clearTimeout(fn){timers.delete(fn)},
+    fetch:(path,opts)=>respond(path,opts)
+  })
+  const before=script.slice(script.indexOf('async function refreshSession'),script.indexOf('function keepOffline'))
+  vm.runInContext(before,ctx)
+  return {ctx,nodes,opened,location,timers}
+}
+function guideReply(path) {
+  const data={
+    '/api/v1/config':{languages:[]}, '/api/v1/i18n?locale=fr':{locale:'fr',strings:{}},
+    '/api/v1/cities?locale=fr':{cities:[{id:'segovia',name:'Ségovie'}]}, '/api/v1/auth/session':{user:null}
+  }
+  return Response.json(data[path])
+}
+
+test('la primera apertura permite reintentar un error del servidor sin salir de la parada', async()=>{
+  for (const broken of ['/api/v1/config','/api/v1/i18n?locale=fr','/api/v1/cities?locale=fr']){
+    for(const bad of [Response.json({error:'temporal'},{status:503}),Response.json({}),new Response('<html>')]){
+      let brokenFirst=true
+      const {ctx,nodes,opened,location}=firstVisit(async path=>path===broken&&brokenFirst?bad:guideReply(path))
+      await ctx.startGuide()
+      assert.deepEqual(opened,[])
+      assert.equal(nodes.startPage.innerHTML,'error clues')
+      assert.equal(nodes.home.disabled,true)
+      brokenFirst=false
+      await nodes.retryGuide.onclick()
+      assert.deepEqual(opened,['#/segovia/agua/postigo'])
+      assert.equal(nodes.home.disabled,false)
+      assert.equal(location.search,'?via=postigo')
+    }
+  }
+})
+
+test('la espera inicial cubre cabeceras y cuerpo y descarta respuestas tardías tras reintentar',async()=>{
+  for(const phase of ['headers','body']){
+    let release,signal
+    const blocked=new Promise(done=>{release=done})
+    const {ctx,nodes,opened,timers}=firstVisit(async (path,opts)=>{
+      if(signal||path!=='/api/v1/cities?locale=fr')return guideReply(path)
+      signal=opts.signal
+      if(phase==='headers')await blocked
+      return {ok:true,json:async()=>{await blocked;return {cities:[{id:'madrid',name:'Madrid'}]}}}
+    })
+    const first=ctx.startGuide()
+    await sleep(0)
+    assert.equal(nodes.startPage.innerHTML,'pending')
+    const deadline=[...timers].find(([,ms])=>ms>4000&&ms<=15000)
+    assert.ok(deadline)
+    deadline[0]()
+    await first
+    assert.equal(signal.aborted,true)
+    assert.deepEqual(opened,[])
+    assert.equal(nodes.startPage.innerHTML,'error clues')
+    await nodes.retryGuide.onclick()
+    release()
+    await sleep(0)
+    assert.deepEqual(opened,['#/segovia/agua/postigo'])
+    assert.equal(ctx.atlas[0].meta.key,'segovia')
+  }
+})
+
+test('las tres pistas del agua y sus fuentes se pueden leer aunque falle la primera consulta',()=>{
+  const entry=read('apps/walk/entry.mjs')
+  for(const dir of ['','en/','fr/','de/','it/','pt/']){
+    const page=read(dir+'index.html'), app=read('public/'+dir+'index.html')
+    const template=app.match(/<template id="waterClues">([\s\S]*?)<\/template>/)?.[1]
+    assert.ok(template,dir||'es')
+    assert.doesNotMatch(template,/<(?:img|iframe|script|form|button)\b|\s(?:on\w+|src)=|workers\.dev/)
+    assert.equal((template.match(/<details>/g)||[]).length,3)
+    for(const [,part] of page.matchAll(/<h3 id="(?:azoguejo|postigo|mayor)">[^<]+<\/h3>\s*<details>([\s\S]*?)<\/details>/g)){
+      for(const [,text] of part.matchAll(/<(?:summary|p)>([^<]+)<\//g))assert.ok(template.includes(text))
+      assert.ok(template.includes(part.match(/href="[^"]+"/)[0]))
+    }
+    const ctx=vm.createContext({pub:true,location:{},$:id=>id==='waterClues'?{innerHTML:template}:ctx.startPage})
+    vm.runInContext(entry.slice(entry.indexOf('let wanted='),entry.indexOf('function homePage(')),ctx)
+    for(const hash of ['#/segovia/agua','#/segovia/agua/postigo','#/segovia/agua/mayor','#/segovia/huellas','#/madrid/agua','#/segovia/agua-falso','','#/segovia/agua/<img>']){
+      ctx.startPage={innerHTML:'',insertAdjacentHTML(pos,html){this.innerHTML+=html},
+        querySelector(selector){return {setAttribute:(key,value)=>{ctx.current=[selector,key,value]}}}}
+      ctx.current=null
+      ctx.location.hash=hash
+      ctx.showWaterClues()
+      const show=['#/segovia/agua','#/segovia/agua/postigo','#/segovia/agua/mayor'].includes(hash)
+      assert.equal(!!ctx.startPage.innerHTML,show,hash)
+      if(show&&hash!=='#/segovia/agua')assert.deepEqual(ctx.current,['[data-stop="'+hash.split('/').pop()+'"]','aria-current','step'])
+      else assert.equal(ctx.current,null)
+    }
   }
 })

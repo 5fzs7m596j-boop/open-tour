@@ -6,6 +6,17 @@ const brief=entry=>entry.brief[resolveLocale(entry.meta,LANG)]
 const cityFor=entry=>brief(entry).name
 // The public edition ships the index only. A city's texts arrive when somebody opens it, checked against the fingerprint in the index.
 let wanted=0
+// A failed API call need not end the short walk. Only use the static clues for
+// its exact public address. They neither read nor record visits.
+function showWaterClues(){
+ const clues=$('waterClues')
+ if(!pub||!clues)return
+ const match=/^#\/segovia\/agua(?:\/(azoguejo|postigo|mayor))?$/.exec(location.hash)
+ if(!match)return
+ const page=$('startPage')
+ page.insertAdjacentHTML('beforeend',clues.innerHTML)
+ if(match[1])page.querySelector('[data-stop="'+match[1]+'"]')?.setAttribute('aria-current','step')
+}
 const packed=entry=>!entry.translations?.[resolveLocale(entry.meta,LANG)]
 async function fetchCity(entry,then){
  const turn=++wanted,locale=resolveLocale(entry.meta,LANG)
@@ -20,14 +31,16 @@ async function fetchCity(entry,then){
    const reply=await fetch(url,{signal:AbortSignal.timeout?.(20000)})
    if(!reply.ok)throw Error(reply.status)
    const catalog=await reply.json()
+   if(catalog.meta?.key!==entry.meta.key||catalog.locale!==locale||!Array.isArray(catalog.collections))throw Error('catalogue')
    entry.translations={...entry.translations,[locale]:catalog,[catalog.locale]:catalog}
-   if(catalog.meta)entry.meta={...entry.meta,...catalog.meta,key:entry.meta.key}
+   entry.meta={...entry.meta,...catalog.meta}
    if(first)workers.ready.then(reg=>reg.active?.postMessage({type:'keep',urls:[url]})).catch(()=>{})
  }catch{
    if(turn!==wanted)return
    $('startPage').innerHTML=`<div class="intro"><h1>${t('No se ha podido abrir {0}',esc(cityFor(entry)))}</h1><p>${t('Comprueba la conexión y vuelve a intentarlo.')}</p><div class="line"><button id="retryCity" class="primary">${t('Reintentar')}</button>${btn('home',t('← Ciudades'),'','link')}</div></div>`
    // Retry the same walk or city, only while this error is still current.
    $('retryCity').onclick=()=>{if(turn===wanted)return fetchCity(entry,then)}
+   if(entry.meta.key==='segovia'&&then===openAddress)showWaterClues()
    return
  }
  if(turn===wanted)then()
@@ -187,7 +200,7 @@ function artwork(id){
 }
 // Opens the reader's own map application. Straight to the reference point, never a checked route.
 function wayTo(id){
- const p=!data.meta.fictional&&place(id).point
+ const p=!data.meta.fictional&&walkingPlace(id).point
  return p?`<div class="line way-line">${btn('goto',t('Llévame ahí'),id)}<a class="way" target="_blank" rel="noreferrer noopener" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;destination=${p[1]},${p[0]}">${t('Cómo llegar con Google Maps ↗')}</a></div>`:''
 }
 const contact={name:'',mail:''}

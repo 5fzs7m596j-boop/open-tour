@@ -196,6 +196,44 @@ test('los agujeros del Acueducto se explican con fuentes, letras de ejemplo y ac
   }
 })
 
+test('desde las marcas de la piedra se sigue al Postigo y a las placas, sin cambiar de paseo', () => {
+  const hints = {es:/palanca de hierro/,en:/iron (?:lever|bar)/,fr:/levier en fer/}
+  for (const [lang,dir] of Object.entries(stonePages)) {
+    const page = read(dir + 'index.html')
+    const prefix = lang === 'es' ? '' : lang + '/'
+    const next = page.split('id="postigo"')[1]?.split('</section>')[0]
+    assert.ok(next, lang + ' · final del relato')
+    assert.match(page.split('class="story"')[1].split('</section>')[0],hints[lang])
+    assert.match(next,/Santa Columba[\s\S]*Travesía del Mirador[\s\S]*Obispo Gandásegui[\s\S]*Conde Gazzola[\s\S]*Adolfo Suárez[\s\S]*Domingo de Soto[\s\S]*Reina Doña Juana[\s\S]*Cronista Ildefonso Rodríguez/)
+    assert.ok(next.includes('href="https://freeselftour.webs-en-revision.workers.dev/'+prefix+'?via=postigo#/segovia/agua/postigo"'))
+    assert.ok(next.includes('src="'+(prefix?'../../../':'../../')+'segovia/postigo.svg"'))
+    for (const target of ['../#acueducto-soterrado','../#calle-real','https://www.openstreetmap.org/copyright','ESP_0.pdf#page=2']) assert.ok(next.includes(target),target)
+    assert.ok(!next.includes('/paseo-alcazar/'))
+    for (const id of ['calle-real','acueducto-soterrado']) assert.ok(read(prefix+'segovia/index.html').includes('id="'+id+'"'))
+  }
+})
+
+test('el plano de las marcas sigue el paseo del agua desde el Azoguejo hasta Reina Doña Juana', () => {
+  const svg = read('segovia/postigo.svg')
+  assert.doesNotMatch(svg,/<script|<image|<foreignObject|href=|\son\w+=/i)
+  const {lonLat,attribution} = JSON.parse(read('scripts/segovia-agua.json'))
+  const end = lonLat.findIndex(([lon,lat]) => lon === -4.1203551 && lat === 40.9495898)
+  const postigo = JSON.parse(read('scripts/segovia-track.json')).stops.postigo.point
+  assert.ok(postigo>0 && end>postigo)
+  const project = lat => Math.asinh(Math.tan(lat * Math.PI / 180))
+  const points = lonLat.slice(0,end+1).map(([lon,lat])=>[
+    Math.round(720 * (lon + 4.1214) / .00428),
+    Math.round(570 * (project(40.95005)-project(lat)) / (project(40.95005)-project(40.94749)))
+  ])
+  assert.ok(svg.includes(attribution))
+  assert.ok(svg.includes('d="M'+points.join(' ')+'"'))
+  for (const i of [0,postigo,21,end]) {
+    const [x,y] = points[i]
+    assert.ok(svg.includes('cx="'+x+'" cy="'+y+'"'))
+  }
+  for(const name of ['Azoguejo','Postigo','Adolfo Suárez','Reina Doña Juana'])assert.ok(svg.includes(name))
+})
+
 test('Ségovie en francés mantiene transporte, mapa, calendario y vuelta en el idioma de la visita', async () => {
   const page = read('fr/segovia/index.html')
   const base = 'https://5fzs7m596j-boop.github.io/open-tour/'
@@ -448,6 +486,31 @@ test('el mapa del canal distingue las placas del paseo turístico y permite volv
   assert.notEqual(read('segovia/paseo.svg'), read('segovia/canal.svg'))
 })
 
+test('el selector de idioma distingue leer la portada de empezar el paseo en las seis lenguas', () => {
+  const site = 'https://5fzs7m596j-boop.github.io/open-tour/'
+  const app = 'https://freeselftour.webs-en-revision.workers.dev/'
+  const langs = ['es', ...foreign]
+  const prefix = lang => lang === 'es' ? '' : lang + '/'
+  for (const from of langs) {
+    const page = read(prefix(from) + 'index.html')
+    const menu = page.match(/<header>[\s\S]*?<nav\b[^>]*>([\s\S]*?)<\/nav>/)[1]
+    const links = [...menu.matchAll(/<a ([^>]+)>([\s\S]*?)<\/a>/g)]
+    assert.equal(links.length, langs.length * 2, from)
+    for (const lang of langs) {
+      const both = links.filter(([,attrs]) => attrs.includes('hreflang="' + lang + '"'))
+      assert.equal(both.length, 2, from + ' → ' + lang)
+      const [[,home,name],[,start,label]] = both
+      for (const attrs of [home,start]) assert.match(attrs, new RegExp('\\blang="' + lang + '"'))
+      assert.ok(home.includes('href="' + site + prefix(lang) + '"'))
+      assert.equal(home.includes('aria-current="page"'), from === lang)
+      assert.ok(start.includes('href="' + app + prefix(lang) + '#/segovia/agua"'))
+      assert.ok(!start.includes('aria-current'))
+      assert.notEqual(name, label)
+      assert.ok(label.includes(name), 'El enlace al paseo identifica el idioma al leerse solo')
+    }
+  }
+})
+
 test('cada portada tiene dirección propia, enlaces recíprocos y cuatro paseos en su idioma', () => {
   const site = 'https://5fzs7m596j-boop.github.io/open-tour/'
   const app = 'https://freeselftour.webs-en-revision.workers.dev/'
@@ -592,8 +655,13 @@ test('Reintentar conserva la parada enlazada y descarta intentos de otra pantall
     state:{order:['azoguejo','postigo','picos'],selected:'azoguejo'},
     changeDestination:(key,id)=>opened.push([key,id]), action:(op,id)=>opened.push([op,id]),
     homePage:()=>opened.push('home'), tours:()=>opened.push('city'),
-    fetch: async () => ++requests === 1 ? {ok:false,status:503} : {
-      ok:true, json:async()=>({locale:'es-ES',collections:[{id:'paseo-alcazar'}]})
+    fetch: async () => {
+      requests++
+      if(requests===1)return Response.json({error:'temporal'},{status:503})
+      if(requests===2)return Response.json({locale:'es-ES'})
+      if(requests===3)return Response.json({meta:{key:'madrid'},locale:'es-ES',collections:[]})
+      if(requests===4)return Response.json({meta:{key:'segovia'},locale:'fr',collections:[]})
+      return Response.json({meta:{key:'segovia'},locale:'es-ES',collections:[{id:'paseo-alcazar'}]})
     }
   })
   vm.runInContext([
@@ -604,11 +672,17 @@ test('Reintentar conserva la parada enlazada y descarta intentos de otra pantall
   await sleep(0)
   assert.match(ui.startPage.innerHTML,/id="retryCity"[^>]*>Reintentar<\/button>/)
   const retry = ui.retryCity.onclick
-  await retry()
+  for(let i=2;i<=4;i++){
+    await ui.retryCity.onclick()
+    assert.equal(requests,i)
+    assert.deepEqual(opened,[])
+    assert.deepEqual(context.atlas[0].translations,{})
+  }
+  await ui.retryCity.onclick()
   assert.deepEqual(opened,[['segovia','paseo-alcazar'],['select','picos']])
   assert.equal(context.location.hash,hash)
   await retry()
-  assert.equal(requests,2)
+  assert.equal(requests,5)
 })
 
 test('el QR guarda el catálogo aunque el primer arranque termine antes de recibir la ciudad', async () => {
@@ -625,7 +699,7 @@ test('el QR guarda el catálogo aunque el primer arranque termine antes de recib
     })
     const request = vm.runInContext('async ' + built('fetchCity') + '\nfetchCity(entry,then)', context)
     serviceWorker.controller = active
-    finish({ok: true, json: async () => ({locale})})
+    finish({ok: true, json: async () => ({locale,meta:{key:'segovia'},collections:[]})})
     await request
     await sleep(0)
     assert.ok(opened)
