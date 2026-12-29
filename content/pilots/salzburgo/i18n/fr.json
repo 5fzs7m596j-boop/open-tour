@@ -13,6 +13,398 @@
   "city.country": {
    "t": "Autriche",
    "o": "c9cab023"
+  },
+  "place.mirabell.name": {
+   "t": "Jardins de Mirabell",
+   "o": "1c57487a"
+  },
+  "place.mirabell.access": {
+   "t": "Jardin ouvert à partir de 6 h 00 environ jusqu'à la tombée de la nuit, avec des fermetures partielles en hiver.",
+   "o": "6fc7efd8"
+  },
+  "place.residenz.name": {
+   "t": "Residenzplatz",
+   "o": "ae3f6b72"
+  },
+  "place.mozart.name": {
+   "t": "Mozartplatz",
+   "o": "e35d2ee4"
+  },
+  "place.geburtshaus.name": {
+   "t": "Maison natale de Mozart",
+   "o": "76714b95"
+  },
+  "place.geburtshaus.access": {
+   "t": "Le musée n'est pas accessible en fauteuil roulant. La façade est visible depuis la rue.",
+   "o": "8d125d00"
+  },
+  "place.catedral.name": {
+   "t": "Cathédrale de Salzbourg",
+   "o": "5d1f2db4"
+  },
+  "place.catedral.access": {
+   "t": "Accès sans obstacle, sauf à la crypte. Une boucle à induction magnétique est disponible.",
+   "o": "f4200dc4"
+  },
+  "place.kapitelplatz.name": {
+   "t": "Kapitelplatz",
+   "o": "98c08c9e"
+  },
+  "place.kapitelplatz.access": {
+   "t": "Place ouverte au public. Revêtement du sol et dénivelés non confirmés.",
+   "o": "6a169adb"
+  },
+  "place.san-pedro.name": {
+   "t": "Saint-Pierre et son cimetière",
+   "o": "198f3eac"
+  },
+  "place.san-pedro.access": {
+   "t": "Accès au cimetière sans marches par la cour de Saint-Pierre. Église accessible à gauche de l'entrée, avec une Euro-Key. Catacombes non accessibles.",
+   "o": "5ae390f8"
+  },
+  "place.hohensalzburg.name": {
+   "t": "Forteresse de Hohensalzburg",
+   "o": "b0ce90ca"
+  },
+  "place.hohensalzburg.access": {
+   "t": "Du 11 janvier au 14 mars 2027, le funiculaire sera fermé. Il faudra monter à pied. En service, il donne accès à la terrasse et à la cour. Toutes les salles ne sont pas accessibles.",
+   "o": "9bc01b0e"
+  },
+  "walk.miradas.title": {
+   "t": "La ville comme décor de théâtre",
+   "o": "78b1c263"
+  },
+  "walk.miradas.focus": {
+   "t": "Art et architecture",
+   "o": "be53f93c"
+  },
+  "walk.miradas.tip": {
+   "t": "Du jardin baroque aux places qui racontent l'histoire de la ville.",
+   "o": "069e2b74"
+  },
+  "walk.plazas.title": {
+   "t": "Deux places, deux époques",
+   "o": "755b5a32"
+  },
+  "walk.plazas.focus": {
+   "t": "Histoire et culture",
+   "o": "4cb698b5"
+  },
+  "walk.plazas.tip": {
+   "t": "Une statue qui a dû attendre et une fontaine pleine de créatures.",
+   "o": "d6bb8278"
+  },
+  "walk.agua.title": {
+   "t": "Chevaux et eau",
+   "o": "43e23a8b"
+  },
+  "walk.agua.focus": {
+   "t": "Art et curiosités",
+   "o": "a9b5a776"
+  },
+  "walk.agua.tip": {
+   "t": "Un cheval ailé, quatre qui nagent et une rampe pour les vrais chevaux.",
+   "o": "d621b08c"
+  },
+  "walk.ocho.title": {
+   "t": "Du jardin à la forteresse",
+   "o": "4e819e9b"
+  },
+  "walk.ocho.focus": {
+   "t": "Histoire et vie quotidienne",
+   "o": "edf739ac"
+  },
+  "walk.ocho.tip": {
+   "t": "Huit étapes, avec le fleuve et le pouvoir des archevêques en chemin. La dernière demande de monter.",
+   "o": "5374fb74"
+  },
+  "story.eje.title": {
+   "t": "Un jardin avec un horizon",
+   "o": "50b30c84"
+  },
+  "story.eje.short": {
+   "t": "Les lignes du jardin encadrent au loin la cathédrale et la forteresse. Le paysage fait partie de la composition.",
+   "o": "58bbe988"
+  },
+  "story.eje.long": {
+   "t": "Vers 1690, le Mirabellgarten a été réaménagé selon un projet baroque de Johann Bernhard Fischer von Erlach. Observe la différence entre le fait de regarder un parterre seul et celui de prolonger son axe jusqu'à la silhouette de la ville.",
+   "o": "06706d69"
+  },
+  "story.pegaso.title": {
+   "t": "Un cheval qui a déménagé",
+   "o": "ca45a88a"
+  },
+  "story.pegaso.short": {
+   "t": "Le Pégase de la petite fontaine a été réalisé pour Kapitelplatz, de l'autre côté du fleuve.",
+   "o": "6ba5dbc9"
+  },
+  "story.pegaso.long": {
+   "t": "Caspar Gras a créé la figure en 1661 pour un bassin destiné aux chevaux sur cette place. Elle est passée par plusieurs endroits avant de rejoindre le jardin en 1913. L'histoire de cette pièce permet de voir Mirabell comme une collection d'objets déplacés.",
+   "o": "e4b214a6"
+  },
+  "story.musica.title": {
+   "t": "De la musique au palais",
+   "o": "c2fcb321"
+  },
+  "story.musica.short": {
+   "t": "Les deux enfants Mozart ont joué de la musique dans la salle de marbre du palais avec leur père.",
+   "o": "08fcb7bd"
+  },
+  "story.musica.long": {
+   "t": "Wolfgang et Nannerl appartenaient à une famille de musiciens. Imagine combien il devait être différent d'écouter un concert dans cette salle et sur une place en plein air. Ce récit ne nécessite pas d'accéder à l'intérieur.",
+   "o": "fdb52142"
+  },
+  "story.fuente.title": {
+   "t": "Un théâtre d'eau",
+   "o": "09236247"
+  },
+  "story.fuente.short": {
+   "t": "Quatre chevaux marins crachent de l'eau entre les rochers au pied du Residenzbrunnen. Plus haut, l'échelle change.",
+   "o": "b335867b"
+  },
+  "story.fuente.long": {
+   "t": "Des figures humaines soutiennent la première vasque, trois dauphins la deuxième et un triton couronne l'ensemble. Essaie de suivre le mouvement de bas en haut, puis dans le sens inverse. L'archevêque Guidobald Thun a commandé la fontaine, réalisée entre 1656 et 1661. Son attribution à Tommaso di Garona est probable, mais pas certaine.",
+   "o": "dbf0e4cc"
+  },
+  "story.derribo.title": {
+   "t": "Le prix d'une place",
+   "o": "36aba573"
+  },
+  "story.derribo.short": {
+   "t": "Pour ouvrir cet espace, 55 bâtiments médiévaux ont été démolis, selon l'office de tourisme.",
+   "o": "dd7a687e"
+  },
+  "story.derribo.long": {
+   "t": "L'archevêque Wolf Dietrich von Raitenau a lancé l'opération vers 1590, et le cimetière de la cathédrale a lui aussi disparu. Imagine les façades et les passages qui auraient pu occuper cet espace vide. L'ampleur actuelle de la place raconte aussi une histoire de décisions politiques sur l'espace urbain.",
+   "o": "0e962a78"
+  },
+  "story.mosaico.title": {
+   "t": "Mozart a dû attendre",
+   "o": "b9aa915e"
+  },
+  "story.mosaico.short": {
+   "t": "La statue a été inaugurée en 1842, un an plus tard que prévu. Une mosaïque romaine avait été découverte sous la place.",
+   "o": "60707916"
+  },
+  "story.mosaico.long": {
+   "t": "La récupération de la mosaïque a modifié les projets d'hommage. Les fils de Mozart ont assisté à l'inauguration du monument de Ludwig Schwanthaler le 4 septembre.",
+   "o": "86145a2e"
+  },
+  "story.romano.title": {
+   "t": "Deux époques à la fois",
+   "o": "d324cd44"
+  },
+  "story.romano.short": {
+   "t": "L'office de tourisme mentionne une copie de la mosaïque au pied de la statue.",
+   "o": "dd04b3b2"
+  },
+  "story.romano.long": {
+   "t": "Réfléchis à la couche que tu vois d'abord en regardant la place et à celle qui est apparue la première dans le temps. La visibilité actuelle de la reproduction n'a pas été vérifiée sur place.",
+   "o": "d67a2d55"
+  },
+  "story.toro.title": {
+   "t": "Le taureau aux multiples couleurs",
+   "o": "98c537c6"
+  },
+  "story.toro.short": {
+   "t": "LÉGENDE. Pendant un siège, les défenseurs de Salzbourg auraient peint leur dernier taureau d'une couleur différente chaque nuit.",
+   "o": "6f8b0dc4"
+  },
+  "story.toro.long": {
+   "t": "La tradition raconte qu'ils le promenaient sur les remparts à la vue de l'ennemi, un jour tacheté, un autre blanc et un autre noir. Les assiégeants ont cru que les vivres abondaient et sont partis. C'est pour cette raison que les habitants de Salzbourg sont appelés Stierwascher, les laveurs de taureaux. La légende n'est pas liée à Mirabell : elle est racontée ici en raison de la vue sur la forteresse.",
+   "o": "641087cd"
+  },
+  "story.ciudad.title": {
+   "t": "Le regard voyage au loin",
+   "o": "41838e63"
+  },
+  "story.ciudad.short": {
+   "t": "De la géométrie d'un jardin au piédestal d'une statue, la ville invite à changer d'échelle.",
+   "o": "9a63c728"
+  },
+  "story.ciudad.long": {
+   "t": "Les étapes de cette promenade te proposent de regarder l'horizon, une fontaine et le sol d'une place. Tu n'as pas besoin d'entrer dans un bâtiment pour commencer à comparer ces perspectives.",
+   "o": "2c95ef21"
+  },
+  "story.tercer-piso.title": {
+   "t": "Le fils des locataires",
+   "o": "34e959f0"
+  },
+  "story.tercer-piso.short": {
+   "t": "Place-toi devant le numéro 9 de la Getreidegasse et lève les yeux le long de la façade jaune jusqu'au troisième étage. Wolfgang Amadeus Mozart est né dans cette maison le 27 janvier 1756.",
+   "o": "0e9400ed"
+  },
+  "story.tercer-piso.long": {
+   "t": "Ses parents n'en étaient pas propriétaires. Leopold, musicien de la cour, avait loué le logement en 1747 au marchand Lorenz Hagenauer, et la famille a attendu 26 ans avant de partir. D'où l'autre nom du bâtiment, Hagenauerhaus. Avant le génie, il y avait un enfant qui vivait dans un logement loué, dans une rue commerçante.",
+   "o": "2205bef2"
+  },
+  "story.casero.title": {
+   "t": "Un commerce au nom illustre",
+   "o": "e112362b"
+  },
+  "story.casero.short": {
+   "t": "Baisse maintenant les yeux jusqu'au rez-de-chaussée. Cette maison a aussi une histoire commerciale, plus longue que celle des Mozart.",
+   "o": "8269030e"
+  },
+  "story.casero.long": {
+   "t": "Les Hagenauer vendaient des épices et des denrées coloniales, et Lorenz était à la fois le propriétaire et l'ami de la famille. Le magasin a continué de changer de mains. En 1885, deux fondés de pouvoir du commerce l'ont acheté, sous un nom particulièrement bien choisi, Zum Mozart. Le musée avait ouvert en 1880, mais la Fondation Mozarteum n'est devenue propriétaire du bâtiment qu'en 1917. Pendant des décennies, boutique et lieu de pèlerinage ont partagé la même entrée.",
+   "o": "4d89a146"
+  },
+  "story.clavicordio.title": {
+   "t": "Le mot caché dans le clavier",
+   "o": "3259a1cc"
+  },
+  "story.clavicordio.short": {
+   "t": "L'objet le plus intime du musée ferait à peine du bruit dans cette rue. C'est un clavicorde, un instrument à clavier dont la voix est si délicate qu'il servait à jouer en privé.",
+   "o": "a33134f4"
+  },
+  "story.clavicordio.long": {
+   "t": "Il renferme un écrit de Constanze, la veuve de Mozart. Elle affirme que Mozart y a composé La Flûte enchantée, La clemenza di Tito et le Requiem, et avoue qu'elle l'aime deux fois plus tant il l'aimait lui-même. Lis-le comme le témoignage d'une épouse, et non comme une expertise. L'objet se trouve à l'intérieur du musée, dont l'accès est payant. Depuis la rue, il suffit d'imaginer combien il serait peu audible.",
+   "o": "a5cc4e29"
+  },
+  "story.tres-fechas.title": {
+   "t": "Trois dates sur une grille",
+   "o": "b544eea2"
+  },
+  "story.tres-fechas.short": {
+   "t": "Avant de franchir l'entrée du Salzburger Dom, la cathédrale, cherche trois dates sur les grilles : 774, 1628 et 1959. Elles correspondent à ses trois consécrations.",
+   "o": "49e4a32a"
+  },
+  "story.tres-fechas.long": {
+   "t": "La première rappelle l'église de l'évêque Virgile. La deuxième, le bâtiment que tu as devant toi, conçu par Santino Solari après qu'un incendie a détruit le précédent en 1598. La troisième date presque d'hier : en 1944, une bombe aérienne a endommagé la coupole et une partie de la zone de l'autel, et il a fallu attendre quinze ans pour célébrer le retour. La façade semble avoir été réalisée d'un seul jet. Les grilles racontent le contraire.",
+   "o": "dc38b0ca"
+  },
+  "story.cuatro-pistas.title": {
+   "t": "Regarde ce qu'ils tiennent dans leurs mains",
+   "o": "05b12d44"
+  },
+  "story.cuatro-pistas.short": {
+   "t": "Quatre figures immenses veillent sur la façade en marbre de l'Untersberg. Inutile de connaître leurs noms : chacune porte un indice.",
+   "o": "6b8ebbe4"
+  },
+  "story.cuatro-pistas.long": {
+   "t": "Les clés désignent Pierre, et l'épée Paul. Les deux autres sont des saints du lieu. Rupert porte un tonneau de sel, le produit lié au nom de la ville, et Virgile tient une église miniature. Continue de lever les yeux jusqu'au fronton. Tu y verras deux blasons, celui de Markus Sittikus, qui a lancé les travaux, et celui de Paris Lodron, qui a consacré la cathédrale. Une double signature, dans la pierre et à la vue de tous.",
+   "o": "452c45c1"
+  },
+  "story.garabatos.title": {
+   "t": "Des graffitis vieux de près de quatre siècles",
+   "o": "7fae69ec"
+  },
+  "story.garabatos.short": {
+   "t": "Les gens écrivaient déjà sur les murs. Approche-toi du marbre de l'entrée et cherche les griffonnages : l'office de tourisme estime qu'ils ont environ 370 ans.",
+   "o": "28f3917e"
+  },
+  "story.garabatos.long": {
+   "t": "À l'intérieur, une autre trace d'usage quotidien. Les fonts baptismaux en bronze datent de 1311 et reposent sur des lions encore plus anciens, datant d'environ 1200. Mozart et Joseph Mohr, auteur des paroles de Douce nuit, y ont été baptisés. Les fonts ont survécu à la cathédrale pour laquelle ils avaient été réalisés. Les griffonnages se voient mieux avec une lumière latérale. Ne les touche pas et n'ajoute pas le tien.",
+   "o": "581171ff"
+  },
+  "story.rampa.title": {
+   "t": "La fontaine où l'on entrait à cheval",
+   "o": "9617039b"
+  },
+  "story.rampa.short": {
+   "t": "Pourquoi une fontaine a-t-elle besoin d'une rampe ? Parce qu'à la Kapitelschwemme, en bordure de Kapitelplatz, les visiteurs étaient des chevaux et devaient entrer dans l'eau.",
+   "o": "25aff5fa"
+  },
+  "story.rampa.long": {
+   "t": "Place-toi dans l'axe de la descente. Tout conduit à Neptune, qui attend au fond avec son trident et sa couronne, monté sur un cheval marin qui crache de l'eau. Franz Anton Danreiter a conçu l'ensemble en 1732 en s'inspirant des fontaines de Rome, et Josef Anton Pfaffinger a sculpté la figure. Au-dessus de la niche, l'inscription cache une énigme : c'est un chronogramme, un texte dont les lettres, additionnées, donnent une date.",
+   "o": "85784bf0"
+  },
+  "story.rueda.title": {
+   "t": "La rivière qui traverse la roche",
+   "o": "f0ed73d6"
+  },
+  "story.rueda.short": {
+   "t": "À côté de la boulangerie du monastère, la Stiftsbäckerei, tourne une roue de moulin. L'eau qui l'entraîne arrive par l'intérieur de la montagne.",
+   "o": "fadfd8a4"
+  },
+  "story.rueda.long": {
+   "t": "Entre 1137 et 1143, le chapitre de la cathédrale et l'abbaye Saint-Pierre ont fait creuser un tunnel de près de 400 mètres sous le Mönchsberg pour acheminer cette eau. Le canal, l'Almkanal, fournissait de l'eau potable, éteignait les incendies et faisait tourner les moulins. De 1892 à 1959, il a également actionné le funiculaire de la forteresse. Aujourd'hui, il contribue à rafraîchir des bâtiments comme le Festspielhaus. La roue est une reconstruction. Le métier exercé à côté ne l'est pas.",
+   "o": "bc7bb371"
+  },
+  "story.ausente.title": {
+   "t": "Il manque un cheval ici",
+   "o": "30f72e73"
+  },
+  "story.ausente.short": {
+   "t": "Le Pégase de Mirabell a été créé pour cette place. Caspar Gras l'a réalisé en 1661 pour le bassin destiné aux chevaux qui existait ici avant l'actuel.",
+   "o": "bd9a5f00"
+  },
+  "story.ausente.long": {
+   "t": "Il a ensuite changé plusieurs fois d'emplacement, jusqu'à se retrouver en 1913 dans le jardin, de l'autre côté du fleuve. Le bassin médiéval se trouvait au centre de la place, tandis que la fontaine de 1732 a été placée plus à l'écart. Regarde ce centre dégagé. Aujourd'hui, c'est souvent Sphaera, l'œuvre contemporaine de Stephan Balkenhol, qui attire l'attention. Les villes déplacent aussi leurs meubles.",
+   "o": "1f065f86"
+  },
+  "story.katakomben.title": {
+   "t": "Des catacombes qui n'en sont pas",
+   "o": "7585584c"
+  },
+  "story.katakomben.short": {
+   "t": "Depuis le Petersfriedhof, le cimetière Saint-Pierre, regarde vers la paroi rocheuse. Les cavités qui y sont creusées s'appellent Katakomben, mais ce nom est trompeur.",
+   "o": "75b84a48"
+  },
+  "story.katakomben.long": {
+   "t": "Il est fort probable qu'elles n'aient pas été creusées pour y enterrer qui que ce soit, mais pour permettre aux chrétiens de se réunir à la fin de l'époque romaine. Le cimetière est lui aussi plus ancien que ses voisins : ses origines remontent à l'Antiquité tardive, et la première église de l'abbaye, édifiée par l'évêque Rupert, date de 696. Le monastère est arrivé ici alors que le lieu avait déjà une mémoire.",
+   "o": "48c99f72"
+  },
+  "story.regreso.title": {
+   "t": "Le cimetière qui a rouvert",
+   "o": "285b9116"
+  },
+  "story.regreso.short": {
+   "t": "Au milieu des croix en fer forgé, il est facile de croire que tu te trouves dans un décor ancien. Observe les dates : on enterre encore ici.",
+   "o": "749a5a88"
+  },
+  "story.regreso.long": {
+   "t": "Il a bien failli en être autrement. Quand Salzbourg a inauguré son cimetière municipal en 1878, celui-ci a été fermé aux nouvelles inhumations et son avenir s'est trouvé menacé. L'abbaye a insisté jusqu'à obtenir de nouveau l'autorisation, en vigueur depuis 1930. La plus ancienne pierre tombale conservée est celle de l'abbé Dietmar, datant de 1288. Entre elle et les plus récentes, il y a plus de sept siècles d'habitants de la ville. Baisse la voix : pour certaines personnes, il s'agit d'une visite familiale.",
+   "o": "a998986b"
+  },
+  "story.cosquillas.title": {
+   "t": "Les croix des Stumpfögger",
+   "o": "549fedba"
+  },
+  "story.cosquillas.short": {
+   "t": "LÉGENDE. Un groupe de croix très rapprochées a fait couler beaucoup d'encre. On racontait que le maître tailleur de pierre Sebastian Stumpfögger tuait ses épouses en les chatouillant.",
+   "o": "e007a507"
+  },
+  "story.cosquillas.long": {
+   "t": "La rumeur est née d'un fait visible : cinq femmes qui l'avaient épousé sont mortes après des mariages assez courts. L'explication donnée aujourd'hui par l'office de tourisme régional est moins romanesque et plus triste. Beaucoup de femmes mouraient en couches ou peu après. Cherche les croix et lis le récit à l'envers : la rumeur a fait du veuf un monstre et a privé les femmes de leur propre histoire.",
+   "o": "3f9cae9b"
+  },
+  "story.poder.title": {
+   "t": "Construite pour que tu la voies",
+   "o": "eb137604"
+  },
+  "story.poder.short": {
+   "t": "La Festung Hohensalzburg domine presque chaque espace entre les toits. Cette présence insistante faisait partie du projet : outre sa fonction défensive, elle devait rappeler qui détenait le pouvoir.",
+   "o": "89ffbc56"
+  },
+  "story.poder.long": {
+   "t": "L'archevêque Gebhard a commencé à fortifier le rocher en 1077, en plein conflit entre l'empereur Henri IV et le pape Grégoire VII. Salzbourg avait choisi le camp du pape. Ce que tu vois aujourd'hui est surtout dû à Leonhard von Keutschach, qui a rehaussé les tours et agrandi la résidence vers 1500. Les archevêques vivaient pourtant presque toujours en bas, dans la Residenz. La forteresse remplissait sa fonction même vide.",
+   "o": "b952726d"
+  },
+  "story.bramido.title": {
+   "t": "L'orgue qui donnait l'ordre de dormir",
+   "o": "dedf0bc9"
+  },
+  "story.bramido.short": {
+   "t": "Ce taureau ne mugit pas : il joue en fa majeur. Le Salzburger Stier est un grand orgue mécanique commandé en 1502 par l'archevêque Keutschach pour donner l'heure à la ville.",
+   "o": "a81c9c70"
+  },
+  "story.bramido.long": {
+   "t": "Ses plus de 130 tuyaux réveillaient les habitants aux premières heures du matin et leur signalaient le soir qu'il était temps de se retirer. L'accord rappelait un mugissement, et le surnom est resté. Selon les sources officielles, il résonne chaque jour peu après 7 h, 11 h et 18 h, à la fin du carillon. Inutile de monter : écoute depuis Domplatz ou Residenzplatz.",
+   "o": "20026e7f"
+  },
+  "story.nabo.title": {
+   "t": "Un navet sur le blason",
+   "o": "d07965b5"
+  },
+  "story.nabo.short": {
+   "t": "LÉGENDE. Cherche un navet sculpté dans les murs. C'est l'emblème de Leonhard von Keutschach, et on peut en trouver jusqu'à 58 dans la forteresse.",
+   "o": "10fecc99"
+  },
+  "story.nabo.long": {
+   "t": "On raconte que, dans son enfance, il était mauvais élève et encore plus mauvais neveu. Un jour, il a répondu à son oncle avec insolence. Celui-ci a arraché un navet du champ et le lui a lancé en l'avertissant de ne pas revenir avant de s'être amendé. Le garçon s'est appliqué, est devenu archevêque et a gardé le projectile comme blason. L'histoire relève de la tradition. Les blasons, eux, peuvent être comptés.",
+   "o": "0217d558"
   }
  }
 }
