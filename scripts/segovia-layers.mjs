@@ -41,3 +41,14 @@ layer('canal', canal.map(project), '#074a9d')
 const {lonLat, stops} = json('scripts/segovia-return.json')
 const back = lonLat.map(([lon,lat]) => project({lon,lat}))
 layer('vuelta', back, '#156044', Object.values(stops).map(s => back[s.point]), false)
+
+// The first three pins are points shared with the outbound walk.
+const up = back.slice(stops.mayor.point).reverse()
+const streetTrack = json('scripts/segovia-track.json')
+const streetPins = ['azoguejo','picos','san-martin'].map(key=>{
+  const [lon,lat] = streetTrack.lonLat[streetTrack.stops[key].point]
+  const pin = project({lon,lat})
+  if (!up.some(p=>String(p)===String(pin))) throw Error('Revisar el paso por '+key)
+  return pin
+})
+layer('calle-real',up,'#12674c',[...streetPins,up.at(-1)],false)
