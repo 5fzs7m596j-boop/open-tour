@@ -448,6 +448,31 @@ test('el mapa del canal distingue las placas del paseo turístico y permite volv
   assert.notEqual(read('segovia/paseo.svg'), read('segovia/canal.svg'))
 })
 
+test('el selector de idioma distingue leer la portada de empezar el paseo en las seis lenguas', () => {
+  const site = 'https://5fzs7m596j-boop.github.io/open-tour/'
+  const app = 'https://freeselftour.webs-en-revision.workers.dev/'
+  const langs = ['es', ...foreign]
+  const prefix = lang => lang === 'es' ? '' : lang + '/'
+  for (const from of langs) {
+    const page = read(prefix(from) + 'index.html')
+    const menu = page.match(/<header>[\s\S]*?<nav\b[^>]*>([\s\S]*?)<\/nav>/)[1]
+    const links = [...menu.matchAll(/<a ([^>]+)>([\s\S]*?)<\/a>/g)]
+    assert.equal(links.length, langs.length * 2, from)
+    for (const lang of langs) {
+      const both = links.filter(([,attrs]) => attrs.includes('hreflang="' + lang + '"'))
+      assert.equal(both.length, 2, from + ' → ' + lang)
+      const [[,home,name],[,start,label]] = both
+      for (const attrs of [home,start]) assert.match(attrs, new RegExp('\\blang="' + lang + '"'))
+      assert.ok(home.includes('href="' + site + prefix(lang) + '"'))
+      assert.equal(home.includes('aria-current="page"'), from === lang)
+      assert.ok(start.includes('href="' + app + prefix(lang) + '#/segovia/agua"'))
+      assert.ok(!start.includes('aria-current'))
+      assert.notEqual(name, label)
+      assert.ok(label.includes(name), 'El enlace al paseo identifica el idioma al leerse solo')
+    }
+  }
+})
+
 test('cada portada tiene dirección propia, enlaces recíprocos y cuatro paseos en su idioma', () => {
   const site = 'https://5fzs7m596j-boop.github.io/open-tour/'
   const app = 'https://freeselftour.webs-en-revision.workers.dev/'
