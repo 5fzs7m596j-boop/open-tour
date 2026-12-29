@@ -167,7 +167,7 @@ Después, si la lista de espera ya tenía correos de antes del cifrado, ábrela 
 
 Las fichas de paseo abren su recorrido con el idioma de la página. Las de lugar lo sitúan en el paseo más largo que lo incluye. Por ejemplo, `/segovia/paseos/agua/` lleva a `/#/segovia/agua`. Desde el menú o al terminar se puede compartir el paseo preparado. El enlace omite el progreso, la ubicación y el plan personal.
 
-En el arranque, la consulta de sesión espera un máximo de cuatro segundos antes de continuar como visitante. En cada parada se puede marcar la visita o consultar la siguiente sin marcar. Al llegar al final, la vista previa permite revisar las pendientes. Si se omiten todas, el resumen permite volver a empezar.
+En el arranque, la consulta de sesión espera un máximo de cuatro segundos antes de continuar como visitante. En cada parada se puede marcar la visita o consultar la siguiente sin marcar. Al llegar al final, la vista previa permite revisar las pendientes. Si empiezas a mitad de camino, al marcar la última parada puedes volver a las anteriores o terminar ahí. Terminar las deja como omitidas, conserva las visitas y detiene la ubicación. Deshacer recupera las pendientes sin reactivar la ubicación. Si se omiten todas, el resumen permite volver a empezar.
 
 Tras marcar al menos una visita y resolver todas las paradas, se ofrece una pregunta opcional. Al pulsar una respuesta se llama a `POST /api/v1/feedback` sin cookies. Requiere la migración `0010_walk_feedback.sql` y la clave de sesión para el límite de intentos. El resto del paseo funciona sin enviar nada a ese endpoint.
 

@@ -116,12 +116,13 @@ function action(type,id,order){
  if(type==='undo'){if(!previous)return;state=previous;previous=null}
  else{
    if(type!=='select')previous=state
-   state=reduce(w,state,{type,id,order})
-   if(watching!==null&&(type==='visit'||type==='skip')&&!progress(w,state).pending.length)stopWalking()
+   const change={type,id,order}
+   state=pub?walkStep(w,state,change):reduce(w,state,change)
+   if(watching!==null&&['visit','skip','finishHere'].includes(type)&&!progress(w,state).pending.length)stopWalking()
  }
  persist();render(type==='edit'||type==='reset'||type==='undo')
- if(view==='walk'&&['visit','skip','select'].includes(type)){
-   const target=(type!=='select'&&($('finished')||$('allSkipped')))||$('walk').querySelector('h1')
+ if(view==='walk'&&['visit','skip','finishHere','select','undo'].includes(type)){
+   const target=(type!=='select'&&($('finished')||$('allSkipped')||$('earlier')))||$('walk').querySelector('h1')
    target.focus({preventScroll:true})
    // A link to a specific stop should reveal the map controls as well as the story.
    if(type==='select'&&restoring)window.scrollTo(0,0)
@@ -157,7 +158,7 @@ function walkControls(order,id,next,pending){
  let preview=''
  if(ahead)preview=btn('select','<small>'+peek+'</small><strong>'+nameOf(next)+'　→</strong>',next,'next')
  else if(next)preview=btn('list',review,'','next')
- return {visit,preview,empty}
+ return {visit,preview,empty,review}
 }
 function render(reset=false){
  const focused=focusMark()
@@ -170,13 +171,15 @@ function render(reset=false){
  let markers=planned
  if(view==='walk'){
  const controls=walkControls(order,id,next,pending.includes(id))
+ const earlier=pub&&hasEarlierStops(state,pending)
  navigate(where(),true)
  $('live').textContent=st.place.name+'. '+t('{0} de {1} vistas',seen,order.length)
  $('walk').innerHTML=`<div class="eyebrow line"><span>${esc(city)}${pub?'':' · '+(data.meta.fictional?'Ficción':draft())+' · '+(w.owner==='visitor'?'Tour libre':'Simulación · '+profileName(account))}</span>${typeof refreshWalkCopy==='function'?'<span id="walkCopy" role="status"></span>':''}</div>
  ${btn('tours',esc(w.route.title)+'<span>⌄</span>','','change')}
   <div class="line"><span>${t('{0} de {1} vistas',seen,order.length)}${omitted?', '+t('{0} omitidas',omitted):''}</span><span>${t('{0} min de visita',minutes)}</span></div>
  <div class="progress">${order.map(k=>`<i class="${done(k)?'v':skipped(k)?'s':k===id?'here':''}"></i>`).join('')}</div>
- ${!pending.length?`<div class="guest" id="${seen?'finished':'allSkipped'}" tabindex="-1"><strong>${seen?t('Paseo terminado'):controls.empty}</strong><p>${t('{0} de {1} vistas',seen,order.length)}</p>${pub&&seen?`<div id="rating" role="status" data-clarity-mask="true">${ratingBox()}</div>${btn('sharewalk',ratingWords()[8],'','primary full')}${btn('feedback',t('Cuéntanos qué tal'),'','link full')}`:''}${btn('reset',t('Empezar de nuevo'),'','ghost full')}</div>`:''}
+ ${earlier?earlierStops(pending,id,controls.review):''}
+ ${!pending.length?`<div class="guest" id="${seen?'finished':'allSkipped'}" tabindex="-1"><strong>${seen?t('Paseo terminado'):controls.empty}</strong><p>${t('{0} de {1} vistas',seen,order.length)}</p>${previous&&pub?btn('undo',t('Deshacer'),'','link full'):''}${pub&&seen?`<div id="rating" role="status" data-clarity-mask="true">${ratingBox()}</div>${btn('sharewalk',ratingWords()[8],'','primary full')}${btn('feedback',t('Cuéntanos qué tal'),'','link full')}`:''}${btn('reset',t('Empezar de nuevo'),'','ghost full')}</div>`:''}
  <div class="art">${artwork(id)}</div>
  <div class="eyebrow">${t('Parada {0} de {1}, {2} min',n,order.length,st.dwellMin)}</div>
  <h1 class="plate" tabindex="-1">${nameOf(id)}</h1>
@@ -188,9 +191,9 @@ function render(reset=false){
  ${ref?streetGuide(ref,LANG):''}
  ${wayTo(id)}
   <div class="actions">${controls.visit}</div>
- <div class="line">${pending.includes(id)?btn('skip',t('Omitir'),id,'link'):'<span>'+label(id)+'</span>'}${previous?btn('undo',t('Deshacer'),'','link'):''}${btn('timeline',t('Cronología'),'','link')}</div>
- ${legNote(id,next)}
- ${controls.preview}
+ <div class="line">${pending.includes(id)?btn('skip',t('Omitir'),id,'link'):'<span>'+label(id)+'</span>'}${previous&&(!pub||pending.length)?btn('undo',t('Deshacer'),'','link'):''}${btn('timeline',t('Cronología'),'','link')}</div>
+ ${earlier?'':legNote(id,next)}
+ ${earlier?'':controls.preview}
  ${pub?btn('contribute',t('¿Sabes algo de este sitio? Cuéntalo'),id,'link full'):''}${btn('presets',t('Cambiar de paseo'),'','link full')}`
  }else{
  const args=[$('query').value,$('topic').value,$('period').value]
@@ -379,6 +382,7 @@ function perform(op,id,b){
  }
  dialog('Cronología',data.contexts.filter(x=>Number.isInteger(x.year)&&x.collectionIds.includes(w.route.id)).sort((a,b)=>a.year-b.year).map(x=>btn('select',esc(x.period)+' · '+esc(x.title),x.placeIds.find(k=>state.order.includes(k))||'','card')).join('')||'Sin hitos');break
  case 'select':if(!id){dialog(t('Fuera de tu plan'),btn('browse',t('Explorar todos los lugares')));break}closeModal();action('select',id);if(view!=='walk')tab('walk');break
+ case 'finishHere':if(pub)action(op,id);break
  case 'visit':case 'skip':case 'restore':case 'undo':action(op,id||undefined);break
  case 'plan':plan();break
  case 'detail':detail(id);break

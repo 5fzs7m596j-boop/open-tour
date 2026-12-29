@@ -7,6 +7,7 @@ import {join} from 'node:path'
 import {setTimeout as sleep} from 'node:timers/promises'
 import vm from 'node:vm'
 import worker from '../src/index.js'
+import {progress,reduce,start} from '../packages/core/walk.mjs'
 
 const root = new URL('..', import.meta.url).pathname
 const read = path => readFileSync(join(root, path), 'utf8')
@@ -171,14 +172,29 @@ test('un enlace directo muestra el mapa entero y el avance normal centra la lect
     focus: opts => { if (opts.preventScroll) calls.push('focus') },
     scrollIntoView: () => calls.push('read')
   }
+  const ids = ['azoguejo','postigo','mayor']
+  const w = {ids,stops:Object.fromEntries(ids.map(id=>[id,{dwellMin:5}]))}
   const context = vm.createContext({
-    view:'walk', state:{}, w:{}, watching:null, restoring:true, previous:null,
-    reduce: state => state, persist(){}, render(){}, window:{scrollTo: (x,y) => calls.push([x,y])},
+    view:'walk', pub:true, state:start(w), w, watching:1, restoring:true, previous:null,
+    reduce, progress, stopWalking(){calls.push('stop');context.watching=null}, persist(){}, render(){}, window:{scrollTo: (x,y) => calls.push([x,y])},
     $: id => id === 'walk' ? {querySelector: () => heading} : null
   })
   const code = read('apps/walk/app.mjs').match(/function action\(type,id,order\)\{[\s\S]*?\n\}/)[0]
+  vm.runInContext(read('apps/walk/finish.mjs'),context)
   vm.runInContext(code + "\naction('select','postigo'); restoring=false; action('visit','postigo')", context)
   assert.deepEqual(calls, ['focus',[0,0],'focus','read'])
+  assert.equal(context.state.selected,'mayor')
+  context.action('visit','mayor')
+  assert.equal(context.state.selected,'mayor')
+  assert.equal(context.watching,1)
+  context.action('finishHere','mayor')
+  assert.equal(context.watching,null)
+  assert.deepEqual(Array.from(context.state.skipped),['azoguejo'])
+  context.action('undo')
+  assert.deepEqual(context.state.skipped,[])
+  assert.deepEqual(context.state.visited,['postigo','mayor'])
+  assert.equal(context.watching,null)
+  assert.equal(calls.filter(s=>s==='stop').length,1)
 })
 
 test('el plano local de Segovia respeta el consentimiento y vuelve sin red', async () => {
