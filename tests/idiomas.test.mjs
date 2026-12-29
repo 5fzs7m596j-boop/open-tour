@@ -131,6 +131,42 @@ test('el calendario de Segovia conserva el día, idioma e inicio del paseo sin c
 
 const stonePages = {es: 'segovia/agujeros-acueducto/', en: 'en/segovia/aqueduct-holes/', fr: 'fr/segovia/trous-aqueduc/'}
 
+test('La visita a los Picos distingue el recuento en la foto de las cifras de toda la fachada', () => {
+  const site='https://5fzs7m596j-boop.github.io/open-tour/'
+  const dir='segovia/casa-de-los-picos/'
+  const page=read(dir+'index.html')
+  assert.ok(read('index.html').includes('href="'+dir+'"'))
+  assert.ok(read('segovia/index.html').includes('href="casa-de-los-picos/"'))
+  assert.ok(read('sitemap.xml').includes('<loc>'+site+dir+'</loc>'))
+  assert.ok(page.includes('<link rel="canonical" href="'+site+dir+'">'))
+  assert.equal(page.match(/<h1>/g)?.length,1)
+  assert.doesNotMatch(page,/noindex|<iframe|<script src|<form/i)
+  const crumbs=JSON.parse(page.match(/<script type="application\/ld\+json">(.+)<\/script>/)[1])
+  assert.deepEqual(crumbs.itemListElement.map(i=>i.item),[site,site+'segovia/',site+dir])
+  assert.ok(page.includes('href="https://freeselftour.webs-en-revision.workers.dev/?via=picos#/segovia/paseo-alcazar/picos"'))
+  assert.ok(page.includes('href="https://freeselftour.webs-en-revision.workers.dev/?via=picos#/segovia/paseo-alcazar/san-martin"'))
+  for (const clue of ['606','617','24','eladelantado.com','turismodesegovia.com','spain.info','Bernard Gagnon','creativecommons.org/licenses/by-sa/3.0/','commons.wikimedia.org/wiki/File:Casa_de_los_Picos'])assert.ok(page.includes(clue),clue)
+  for(const id of ['fachada','ampliar','contar']){
+    assert.ok(page.includes('type="radio" name="vista" id="'+id+'"'))
+    assert.ok(page.includes('<label for="'+id+'">'))
+  }
+  assert.deepEqual([...page.matchAll(/<text[^>]*>(\d)<\/text>/g)].map(m=>Number(m[1])),[1,2,3,4,5,6,7,8,9])
+  const jpg=readFileSync(join(root,dir,'fachada.jpg'))
+  assert.equal(jpg.readUInt16BE(0),0xffd8)
+  assert.ok(jpg.length<500000)
+})
+
+test('La historia de la Casa de los Picos localiza el escudo sin dar por cerrado el número de balcones',()=>{
+  const base='content/pilots/segovia/'
+  const es=JSON.parse(read(base+'es-ES/editorial.json')).contexts.find(c=>c.id==='picos-fachada')
+  assert.ok(es.sourceIds.includes('picos-patios')&&es.sourceIds.includes('spain-picos'))
+  const sentences=[es.long,...foreign.map(lang=>JSON.parse(read(base+'i18n/'+lang+'.json')).strings['story.picos-fachada.long'].t)]
+  for(const s of sentences){
+    assert.doesNotMatch(s,/\b(cinco|seis|five|six|cinq|cinque|sei|fünf|sechs|four|cuatro|quatre|quatro|vier|quattro)\b/i)
+    assert.match(s,/de la Hoz/i)
+  }
+})
+
 test('los agujeros del Acueducto se explican con fuentes, letras de ejemplo y acceso a la parada en tres idiomas', () => {
   const site = 'https://5fzs7m596j-boop.github.io/open-tour/'
   const sources = ['como-se-hizo', 'noticias/la-cartela-del-acueducto', 'noticias/cambia-la-edad-del-acueducto-de-segovia']
@@ -418,7 +454,7 @@ test('cada portada tiene dirección propia, enlaces recíprocos y cuatro paseos 
   const langs = ['es', ...foreign]
   const prefix = lang => lang === 'es' ? '' : lang + '/'
   const sitemap = read('sitemap.xml')
-  assert.equal(sitemap.match(/<loc>/g).length, langs.length + guideCities.length + 2 + Object.keys(stonePages).length)
+  assert.equal(sitemap.match(/<loc>/g).length, langs.length + guideCities.length + 2 + Object.keys(stonePages).length + 1)
   const titles = new Set()
   for (const lang of langs) {
     const dir = prefix(lang), page = read(dir + 'index.html')

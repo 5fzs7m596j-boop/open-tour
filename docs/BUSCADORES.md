@@ -16,7 +16,7 @@ Ningún cambio técnico garantiza la primera página. Esto deja la web en condic
 
 ## Páginas públicas de Freeselftour
 
-La [portada](https://5fzs7m596j-boop.github.io/open-tour/) en seis idiomas, las cuatro guías de ciudad en español, las de Segovia en inglés y francés y el juego del Acueducto en los tres idiomas se publican desde la raíz de `main` en GitHub Pages. El [mapa del sitio](https://5fzs7m596j-boop.github.io/open-tour/sitemap.xml) incluye las direcciones canónicas. Los enlaces a cada paseo abren la beta de Cloudflare, que conserva `noindex` mientras no tenga dominio definitivo.
+La [portada](https://5fzs7m596j-boop.github.io/open-tour/) en seis idiomas, las cuatro guías de ciudad en español, las de Segovia en inglés y francés, el juego del Acueducto en los tres idiomas y la visita a la Casa de los Picos en español se publican desde la raíz de `main` en GitHub Pages. El [mapa del sitio](https://5fzs7m596j-boop.github.io/open-tour/sitemap.xml) incluye las direcciones canónicas. Los enlaces a cada paseo abren la beta de Cloudflare, que conserva `noindex` mientras no tenga dominio definitivo.
 
 Al cambiar un paseo, contrasta la guía con el catálogo activo. Ejecuta `npm test` para comprobar los nombres, el orden y los minutos de visita frente a los archivos del repositorio. Revisa también los avisos temporales, en especial las [obras del funicular de Salzburgo](https://www.salzburg.info/en/travel-info/infos/festung-hohensalzburg_az_7955) en invierno de 2027.
 
@@ -29,6 +29,14 @@ La [guía de Ségovie](https://5fzs7m596j-boop.github.io/open-tour/fr/segovia/) 
 La lectura del Azoguejo en [español](https://5fzs7m596j-boop.github.io/open-tour/segovia/agujeros-acueducto/), [inglés](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/aqueduct-holes/) y [francés](https://5fzs7m596j-boop.github.io/open-tour/fr/segovia/trous-aqueduc/) enlaza con la primera parada de El viaje del agua. Las tres páginas tienen enlaces recíprocos y completan las quince URL del sitemap.
 
 El dibujo en SVG es un ejemplo de dos letras que admiten los mismos anclajes. Conservar su carácter hipotético y la explicación en texto. Al revisar la pieza, distinguir las muescas de izado de los orificios de la inscripción y contrastar la propuesta de lectura con la evidencia de las cimentaciones. Las tres fuentes municipales están enlazadas junto a cada observación.
+
+## Casa de los Picos
+
+La [visita de Juan Bravo, 33](https://5fzs7m596j-boop.github.io/open-tour/segovia/casa-de-los-picos/) propone comprobar una sola hilada desde la calle. La foto de Bernard Gagnon de 2009 permite distinguir nueve puntas a la izquierda de la puerta. En `segovia/casa-de-los-picos/index.html` los círculos usan coordenadas de la fotografía de 1280 × 1217. Mantener el crédito y la licencia. Si se cambia de foto, comprobar de nuevo cada marca.
+
+Dos recuentos se citan por separado. [José María Martín Sánchez](https://eladelantado.com/opinion/tribuna/2021/10/07/cuantos-picos-tiene-la-casa-de-los-picos/) publicó 606 y contabilizó aparte los 24 soportes. [Wikipedia](https://es.wikipedia.org/w/index.php?title=Casa_de_los_Picos&oldid=166426617) recoge 617. Ninguno se presenta como inventario oficial. Comprobar la hilada desde la calle y localizar el escudo sobre el arco antes de documentar cualquier recuento nuevo.
+
+El [folleto municipal, página 3](https://www.turismodesegovia.com/sites/default/files/Media/Files/2022-10/POR%20LOS%20PATIOS%20DE%20LA%20CIUDAD.pdf#page=3) describe cinco balcones y el [estudio de rejería de la Real Academia de San Quirce, página 61](https://realacademiadesanquirce.es/wp-content/uploads/2023/03/SAP-15-Rejas-de-Segovia-eddig.pdf#page=61) menciona cuatro. El relato invita a encontrar el escudo, sin fijar cuántas veces aparece. La corrección afecta solo al texto largo y mantiene la revisión de los paseos para conservar las visitas de sesión.
 
 ## Tiempo de ida y vuelta en Segovia
 
@@ -110,7 +118,7 @@ Las seis portadas sitúan la primera parada con el punto del catálogo. La [guí
 
 En [Workers Observability](https://developers.cloudflare.com/workers/observability/query-builder/) consultar solo agregados. Contar solicitudes de documento al host de la guía con método GET, respuesta 200 y ruta de portada de uno de los seis idiomas. Comparar el total con el subconjunto cuyo agente contiene HeadlessChrome. Excluir las pruebas automatizadas y las franjas de comprobación manual. No exportar registros individuales. Los fragmentos como `#/segovia/agua` solo se conocen en el navegador. Una carga de documento no acredita el inicio de un paseo, y una valoración voluntaria tampoco demuestra una visita física.
 
-Los botones principales de las seis portadas y de las tres guías de Segovia usan `?via=portada` y `?via=guia` respectivamente. Los tres enlaces al Azoguejo en las instrucciones de transporte utilizan `?via=llegada`. El juego de las letras usa `?via=piedras`. El enlace del calendario usa `?via=agenda` y solo permite observar aperturas del paseo. La descarga y la importación quedan fuera del recuento. Son constantes públicas sin identificadores. No se añade código de analítica ni se envía la página de procedencia. El resto de los enlaces y los QR conservan su dirección anterior.
+Los botones principales de las seis portadas y de las tres guías de Segovia usan `?via=portada` y `?via=guia` respectivamente. Los tres enlaces al Azoguejo en las instrucciones de transporte utilizan `?via=llegada`. El juego de las letras usa `?via=piedras`. La foto interactiva usa `?via=picos` y la ayuda sin cobertura usa `?via=plano`. El enlace del calendario usa `?via=agenda` y solo permite observar aperturas del paseo. La descarga y la importación quedan fuera del recuento. Son constantes públicas sin identificadores. No se añade código de analítica ni se envía la página de procedencia. El resto de los enlaces y los QR conservan su dirección anterior.
 
 Para comparar esos botones, filtrar los recuentos anteriores por `$workers.event.request.url` con cada valor literal de `?via=` y excluir las pruebas. No sumar recargas como personas. Quien copie la dirección de la barra puede arrastrar la etiqueta y quien utilice «Compartir» recibirá el enlace limpio. Para contrastar la búsqueda orgánica, consultar las impresiones y los clics en Search Console por separado.
 

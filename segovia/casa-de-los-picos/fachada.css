@@ -1,0 +1,28 @@
+header>a:last-child,.directions{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.directions{margin-top:8px}
+.lead .start{margin-bottom:10px}
+.lead>div>small{font-size:1rem}
+.lead fieldset{width:100%;margin:0 auto}
+fieldset legend{margin-bottom:6px}
+#hint{font-size:1rem;margin-bottom:12px}
+.viewer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px}
+.viewer input{position:absolute;width:1px;height:1px;opacity:0}
+.viewer label{padding:10px 3px;text-align:center;align-content:center;min-height:46px;color:#163f38;background:#fff;border:1px solid #879d96;border-radius:10px;cursor:pointer;font-size:1rem;font-weight:600;overflow-wrap:anywhere}
+.viewer input:checked+label{background:#173f39;color:white;border-color:#173f39;text-decoration:underline;text-underline-offset:4px}
+.viewer input:focus-visible+label{outline:3px solid #b9481e;outline-offset:2px}
+.window{grid-column:1/-1;aspect-ratio:1280/1217;position:relative;overflow:hidden;border-radius:12px;background:#ece9e1;isolation:isolate}
+.picture,.picture img,.picture svg{position:absolute;inset:0;width:100%;height:100%}
+.picture{transform-origin:top left}
+.picture svg{pointer-events:none}
+.numbers,.result{display:none}
+.numbers path{stroke:#fffacc;stroke-width:1.75;filter:drop-shadow(0 0 1px #142c26)}
+.numbers circle{fill:#12352c;stroke:#fffacc;stroke-width:1.5}
+.numbers text{font:600 14px Barlow,sans-serif;fill:white;text-anchor:middle}
+.result{grid-column:1/-1;font-size:1rem;color:#173f39;background:#e5eee7;padding:10px 14px;border-radius:10px}
+#contar:checked~.result,#contar:checked~.window .numbers{display:block}
+#fachada:not(:checked)~.window .target{display:none}
+/* Zoom into a 360px-wide part of the unmodified photo, starting at (380,794). */
+#fachada:not(:checked)~.window .picture{transform:scale(3.55555556) translate(-29.6875%,-65.2424%)}
+.story p+small{margin-top:14px}
+@media(max-width:390px){.lead{padding:16px}.logo{font-size:1.4rem;gap:6px}header>a:last-child{font-size:1rem}}
+@media(forced-colors:active){.viewer input:checked+label{outline:2px solid Highlight}.numbers,.target{forced-color-adjust:none}}

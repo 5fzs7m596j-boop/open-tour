@@ -202,6 +202,10 @@ npm test
 
 Las pruebas cubren el hash de contraseñas, el esquema y el seed de las 4 ciudades, la API pública, las cuentas, los tours personales, `/admin`, el buzón, las rutas y la seguridad (cabeceras, CORS, 404, redirección a HTTPS, límites de acceso, herramientas sin HTML interpretado y cifrado de la lista de espera). `tests/ux.test.mjs` cubre la preferencia de calles, `/cuenta/`, la sincronización de favoritos y planes, las fuentes en las páginas de lugar y las fotos. `tests/idiomas.test.mjs` cubre los textos traducidos, `/llms.txt`, el sitemap sin `OT_SITE`, los iconos, el manifiesto y el service worker. `tests/routes.test.mjs` recorre los enlaces, el sitemap y los `hreflang` de las 4 ciudades en los 6 idiomas, y las direcciones de `content/urls.json`.
 
+La migración `0013_segovia_picos.sql` comprueba el relato y sus cinco traducciones antes de actualizar la pista del escudo. Omite las versiones editadas y los relatos con borrador. El catálogo conserva la revisión 5. El navegador recibe el texto actualizado por la huella del contenido.
+
 ## Derechos
 
 Código, textos e ilustraciones: todos los derechos reservados mientras no se añada una licencia. Leaflet 1.9.4 conserva la suya. Las fotografías de Múnich son de Wikimedia Commons; autor y licencia van en cada ficha. Las posiciones mantienen la de su fuente.
+
+La [foto de la Casa de los Picos](https://commons.wikimedia.org/wiki/File:Casa_de_los_Picos,_Segovia.jpg) es de Bernard Gagnon (2009), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Se conserva la copia de Wikimedia Commons de 1280 × 1217 píxeles. La ampliación y la numeración superpuestas en la [visita de Segovia](https://5fzs7m596j-boop.github.io/open-tour/segovia/casa-de-los-picos/) se ofrecen con la misma licencia.
