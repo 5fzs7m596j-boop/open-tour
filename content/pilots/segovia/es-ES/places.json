@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0",
   "locale": "es-ES",
-  "revision": 4,
+  "revision": 5,
   "destinations": [
     {
       "id": "country",
