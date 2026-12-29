@@ -60,3 +60,21 @@ test('Los seis lectores llevan los dos trazados en la copia local',()=>{
     for(const line of [paths.full,paths.water])assert.ok(html.includes(JSON.stringify(line)))
   }
 })
+
+test('El plano de la guía lleva a la copia local del lector y reproduce sus avisos reales',()=>{
+  const texts=[
+    ['','Textos y plano sin conexión','Calles del paseo sin GPS'],
+    ['en/','Text and map saved offline','Streets along the walk · No GPS'],
+    ['fr/','Textes et plan hors ligne','Les rues du parcours sans GPS']
+  ]
+  for(const [dir,confirmation,menu] of texts){
+    const page=readFileSync(dir+'segovia/index.html','utf8')
+    const block=page.split('id="sin-red"')[1]?.split('</aside>')[0]
+    assert.ok(block,'Faltan instrucciones sin conexión en '+(dir||'es'))
+    const href='https://freeselftour.webs-en-revision.workers.dev/'+dir+'?via=plano#/segovia/paseo-alcazar/azoguejo'
+    assert.ok(block.includes('href="'+href+'"'))
+    assert.ok(block.includes('✓ '+confirmation)&&block.includes(menu))
+    const shell=readFileSync('public/'+dir+'index.html','utf8')
+    assert.ok(shell.includes(confirmation)&&shell.includes(menu))
+  }
+})

@@ -82,6 +82,11 @@ li::marker{font-weight:600;color:#914021}
 .arrival .holiday{font-size:1rem}
 @media(max-width:640px){.bus-options{grid-template-columns:1fr;gap:10px}}
 
+#sin-red{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px 4%;border-block:1px solid #d6ddd4;padding:22px 0}
+#sin-red h3{margin:0 0 10px;text-wrap:balance}
+#sin-red p{font-size:1rem;max-width:70ch}
+#sin-red .start{margin:0;justify-self:start}
+@media(max-width:800px){#sin-red{grid-template-columns:1fr}}
 .tracks{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:4%;border-radius:16px;background:#e5eee7;padding:clamp(18px,3vw,30px)}
 .tracks h3{margin:0 0 10px;text-wrap:balance}
 .tracks p{font-size:1rem}
