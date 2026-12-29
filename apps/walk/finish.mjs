@@ -1,3 +1,38 @@
+// A visitor entering mid-walk can reach the last stop with earlier stops still open.
+// Keep the reader at the destination until they choose to go back or finish.
+function hasEarlierStops(s,pending){
+ const i=s.order.indexOf(s.selected)
+ return pending.length>0&&pending.every(id=>s.order.indexOf(id)<i)
+}
+function walkStep(w,s,change){
+ const id=change.id??s.selected
+ if(change.type==='finishHere'){
+   const {pending}=progress(w,s)
+   if(id!==s.selected||!hasEarlierStops(s,pending))return s
+   return {...s,skipped:[...s.skipped,...pending]}
+ }
+ const result=reduce(w,s,change)
+ if((change.type==='visit'||change.type==='skip')&&s.order.indexOf(result.selected)<s.order.indexOf(id)){
+   return {...result,selected:id}
+ }
+ return result
+}
+
+function earlierStops(pending,id,review){
+ const count=pending.length
+ const labels={
+   es:['¿Terminas aquí?','Terminar y omitir 1 parada','Terminar y omitir '+count+' paradas'],
+   en:['Finish here?','Finish and skip 1 stop','Finish and skip '+count+' stops'],
+   de:['Hier aufhören?','Beenden und 1 Station auslassen','Beenden und '+count+' Stationen auslassen'],
+   fr:['Terminer ici ?','Terminer et passer 1 étape','Terminer et passer '+count+' étapes'],
+   it:['Finisci qui?','Termina e salta 1 tappa','Termina e salta '+count+' tappe'],
+   pt:['Terminar aqui?','Terminar e saltar 1 paragem','Terminar e saltar '+count+' paragens']
+ }
+ const [heading,one,many]=labels[LANG]||labels.es
+ return '<div class="guest" id="earlier" tabindex="-1"><strong>'+heading+'</strong><p>'+pending.slice(0,3).map(nameOf).join(' · ')+(count>3?' …':'')+'</p>'+
+   btn('finishHere',count===1?one:many,id,'primary full')+btn('list',review,'','link full')+'</div>'
+}
+
 // Fixed interface copy bundled with the guide, available offline even with an older D1 dictionary.
 const ratingCopy={
  es:['¿Harías otro paseo así?', 'Sí','Quizá','No','Gracias por tu opinión.','No se pudo enviar. Vuelve a intentarlo.','Enviando…','Al pulsar envías tu respuesta, paseo, idioma y si omitiste paradas. Sin cuenta ni GPS. Usamos un código derivado de tu IP para limitar abusos.','Compartir paseo','Enlace copiado'],

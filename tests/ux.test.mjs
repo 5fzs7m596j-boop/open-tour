@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {setTimeout as sleep} from 'node:timers/promises'
 import vm from 'node:vm'
+import {reduce, progress, start, validateState} from '../packages/core/walk.mjs'
 import {photoAt} from '../packages/core/photos.mjs'
 import {readStreets, streetsKey, writeStreets} from '../packages/io/prefs.mjs'
 import {readWants, releaseWants, syncWants, toggleWantStored, wantSender} from '../packages/io/favorites.mjs'
@@ -438,6 +439,70 @@ test('la vista previa no marca visitas ni da la vuelta al paseo sin avisar', () 
     assert.notEqual(preview.label,first.preview.label)
     assert.notEqual(empty,first.empty)
   }
+})
+
+test('empezar a mitad de camino permite terminar en destino o volver a las pendientes', () => {
+  const order = ['azoguejo','postigo','picos','san-martin','corpus','mayor','catedral','alcazar']
+  const w = {ids:order, stops:Object.fromEntries(order.map(id=>[id,{dwellMin:5}]))}
+  const ctx = vm.createContext({reduce,progress})
+  vm.runInContext(read('apps/walk/finish.mjs'),ctx)
+  let state = reduce(w,start(w),{type:'select',id:'picos'})
+  const step = (type,id=state.selected)=>ctx.walkStep(w,state,{type,id})
+  for(const id of order.slice(2)){
+    assert.equal(state.selected,id)
+    state = step('visit')
+  }
+  assert.equal(state.selected,'alcazar')
+  assert.deepEqual(state.visited,order.slice(2))
+  assert.deepEqual(state.skipped,[])
+  const pending = progress(w,state).pending
+  assert.deepEqual(pending,['azoguejo','postigo'])
+  assert.ok(ctx.hasEarlierStops(state,pending))
+  const finished = step('finishHere')
+  assert.equal(finished.selected,'alcazar')
+  assert.deepEqual(finished.visited,state.visited)
+  assert.deepEqual(Array.from(finished.skipped),pending)
+  assert.ok(validateState(w,finished))
+  assert.deepEqual(progress(w,finished).pending,[])
+  assert.deepEqual(state.skipped,[]) // Deshacer usa la instantánea anterior.
+  assert.equal(step('finishHere','picos'),state)
+  state = step('select','postigo')
+  assert.equal(step('finishHere'),state)
+  state = step('skip')
+  assert.equal(state.selected,'postigo')
+  const done = step('finishHere')
+  assert.deepEqual(Array.from(done.skipped),['postigo','azoguejo'])
+  assert.deepEqual(done.visited,order.slice(2))
+})
+
+test('la vista previa, las visitas completas y los planes a medida respetan su orden', () => {
+  const ids = ['a','b','c','d'], w = {ids,preset:ids,stops:Object.fromEntries(ids.map(id=>[id,{dwellMin:2}]))}
+  const ctx = vm.createContext({reduce,progress})
+  vm.runInContext(read('apps/walk/finish.mjs'),ctx)
+  let s = start(w)
+  const step = (type,id=s.selected)=>ctx.walkStep(w,s,{type,id})
+  assert.equal(step('finishHere'),s)
+  s = step('select','d')
+  assert.equal(step('finishHere'),s)
+  assert.deepEqual(s.visited,[])
+  s = step('select','a')
+  for(const id of ids){
+    assert.equal(s.selected,id)
+    s = step('visit')
+  }
+  assert.deepEqual(s.visited,ids)
+  assert.deepEqual(s.skipped,[])
+  assert.equal(step('finishHere'),s)
+  s = {...start(w),order:['c','b','a'],visited:['d'],selected:'b'}
+  s = step('visit')
+  assert.equal(s.selected,'a')
+  assert.equal(step('finishHere'),s)
+  s = step('skip')
+  assert.ok(ctx.hasEarlierStops(s,progress(w,s).pending))
+  s = step('finishHere')
+  assert.deepEqual(Array.from(s.skipped),['a','c'])
+  assert.deepEqual(s.visited,['d','b'])
+  assert.ok(validateState(w,s))
 })
 
 test('al terminar, una valoración opcional por paseo sin enviar visitas ni cuenta', async () => {
