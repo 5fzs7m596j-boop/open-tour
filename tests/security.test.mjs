@@ -25,6 +25,7 @@ function fakePage() {
     constructor(tag) { this.tag = tag; this.children = []; this.text = ''; this.value = ''; this.dataset = {} }
     set textContent(v) { this.text = String(v ?? ''); this.children = [] }
     get textContent() { return this.text + this.children.map(c => c.textContent).join('') }
+    setAttribute(name, value) { this[name] = String(value) }
     set innerHTML(v) { assert.fail('innerHTML con ' + v) }
     set outerHTML(v) { assert.fail('outerHTML con ' + v) }
     insertAdjacentHTML(_, v) { assert.fail('insertAdjacentHTML con ' + v) }
@@ -140,16 +141,145 @@ test('/admin/ pinta el contenido editorial como texto y conserva sus acciones', 
   assert.deepEqual(app.children.slice(2).map(c => c.textContent), [`hoy · ${EVIL} · pending`, 'ayer · no se puede descifrar · pending'])
 })
 
-test('/traducir/ pinta las frases como texto', async () => {
+function translator(storage = new Map(), send = async () => ({ok: true, json: async () => ({ok: true})})) {
   const {document} = fakePage()
+  const field = id => document.getElementById(id)
+  const city = {segovia: 'Segovia', madrid: 'Madrid'}
+  const sent = []
+  const load = async (pack = 'segovia', lang = 'en') => {
+    field('pack').value = pack
+    field('lang').value = lang
+    await field('start').onclick()
+  }
+  const area = () => field('list').children[1]
+  const type = value => { area().value = value; area().oninput() }
   vm.runInNewContext(read('public/traducir/app.js'), {
     document,
-    fetch: async () => ({json: async () => ({destinations: [{id: 'segovia', name: EVIL}], places: [], contexts: []})})
+    localStorage: {getItem: k => storage.get(k) ?? null, setItem: (k, v) => storage.set(k, v), removeItem: k => storage.delete(k)},
+    fetch: async (url, opts) => {
+      if (url === '/api/aportar') {
+        sent.push(JSON.parse(opts.body))
+        return send()
+      }
+      const id = url.split('/').pop()
+      const name = await city[id]
+      return {ok: true, json: async () => ({destinations: [{id, name}], places: [], contexts: []})}
+    }
   })
-  document.getElementById('pack').value = 'segovia'
-  await document.getElementById('start').onclick()
-  const [text, area] = document.getElementById('list').children
+  return {field, city, load, area, type, sent}
+}
+
+test('/traducir/ pinta las frases como texto', async () => {
+  const page = translator()
+  page.city.segovia = EVIL
+  await page.load()
+  const [text, area] = page.field('list').children
   assert.deepEqual([text.textContent, area.dataset.key], [EVIL, 'city.name'])
+})
+
+test('/traducir/ recupera el borrador solo para la misma ciudad, idioma y frase original', async () => {
+  const storage = new Map()
+  const first = translator(storage)
+  await first.load('segovia', 'en-gb')
+  first.type(EVIL)
+  assert.equal(first.sent.length, 0)
+  const page = translator(storage)
+  await page.load('madrid', 'en-GB')
+  assert.equal(page.area().value, '')
+  await page.load('segovia', 'de')
+  assert.equal(page.area().value, '')
+  page.city.segovia = 'Otra frase'
+  await page.load('segovia', 'en-GB')
+  assert.equal(page.area().value, '')
+  page.city.segovia = 'Segovia'
+  await page.load('segovia', 'en-GB')
+  assert.equal(page.area().value, EVIL)
+  page.type('')
+  assert.equal(storage.size, 0)
+})
+
+test('/traducir/ descarta cargas tardías y no permite enviar tras cambiar de idioma o ciudad', async () => {
+  const page = translator()
+  let finish
+  page.city.segovia = new Promise(resolve => { finish = resolve })
+  const slow = page.load()
+  await Promise.resolve()
+  await page.load('madrid')
+  finish('Segovia')
+  await slow
+  assert.equal(page.field('list').children[0].textContent, 'Madrid')
+  page.type('Madrid')
+  page.field('ok').checked = true
+  page.field('lang').value = 'fr'
+  page.field('lang').oninput()
+  assert.equal(page.field('ok').checked, false)
+  assert.equal(page.field('go').disabled, true)
+  await page.load('madrid', 'en')
+  page.field('pack').value = 'segovia'
+  page.field('pack').onchange()
+  assert.equal(page.field('list').children.length, 0)
+  assert.equal(page.sent.length, 0)
+})
+
+test('/traducir/ conserva el texto tras errores y solo borra lo enviado con éxito', async () => {
+  const storage = new Map()
+  const page = translator(storage, async () => { throw Error('sin red') })
+  await page.load('interfaz', 'fr')
+  page.type('Autre')
+  await page.load('interfaz', 'it')
+  page.type('Scegli')
+  await page.field('go').onclick()
+  assert.equal(page.sent.length, 0)
+  page.field('ok').checked = true
+  await page.field('go').onclick()
+  assert.equal(page.sent[0].textos['city.help'], 'Scegli')
+  assert.equal(page.sent[0].idioma, 'it')
+  assert.equal(page.area().value, 'Scegli')
+  assert.equal(page.field('go').disabled, false)
+  const retry = translator(storage)
+  await retry.load('interfaz', 'it')
+  assert.equal(retry.area().value, 'Scegli')
+  retry.field('ok').checked = true
+  await retry.field('go').onclick()
+  assert.equal(retry.field('ok').checked, false)
+  assert.equal(retry.area().value, '')
+  await retry.load('interfaz', 'it')
+  assert.equal(retry.area().value, '')
+  await retry.load('interfaz', 'fr')
+  assert.equal(retry.area().value, 'Autre')
+})
+
+test('/traducir/ un fallo del almacenamiento no impide escribir ni confirmar el envío', async () => {
+  const blocked = () => { throw Error('sin espacio') }
+  const page = translator({get: blocked, set: blocked})
+  await page.load()
+  page.type('A mano')
+  await page.load()
+  assert.equal(page.area().value, 'A mano')
+  assert.match(page.field('storage').textContent, /memoria/)
+  page.field('ok').checked = true
+  await page.field('go').onclick()
+  assert.match(page.field('status').textContent, /Gracias/)
+})
+
+test('/traducir/ una confirmación tardía conserva los cambios de otra pestaña', async () => {
+  const storage = new Map()
+  let finish
+  const first = translator(storage, () => new Promise(resolve => { finish = resolve }))
+  await first.load()
+  first.type('Primero')
+  first.field('ok').checked = true
+  const sending = first.field('go').onclick()
+  assert.equal(first.field('go').disabled, true)
+  await first.field('go').onclick()
+  assert.equal(first.sent.length, 1)
+  const other = translator(storage)
+  await other.load()
+  other.type('Corrección')
+  finish({ok: true, json: async () => ({ok: true})})
+  await sending
+  await other.load()
+  assert.equal(other.area().value, 'Corrección')
 })
 
 test('ninguna herramienta interpreta texto como HTML', () => {
