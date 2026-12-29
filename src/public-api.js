@@ -1,4 +1,4 @@
-import {cityEtag, listPublishedCities, loadCityCatalog, localeCode} from './catalog.js'
+import {listPublishedCities, loadCityCatalog, localeCode} from './catalog.js'
 import {siteConfig} from './config.js'
 import {fail, json, sha256Hex} from './http.js'
 import {publishedStories} from './contributions.js'
@@ -12,6 +12,13 @@ function cached(body, etag, request) {
     ...(etag ? {ETag: etag} : {}),
     'Access-Control-Allow-Origin': '*'
   })
+}
+
+// A translation can change without a new walk revision. Only invalidate the
+// responses whose published content changed, including individual tours.
+async function cachedCatalog(body, request) {
+  const version = (await sha256Hex(JSON.stringify(body))).slice(0, 16)
+  return cached(body, `"catalog-${version}"`, request)
 }
 
 export async function handlePublicApi(env, request, path) {
@@ -53,7 +60,7 @@ export async function handlePublicApi(env, request, path) {
   if (city && request.method === 'GET') {
     const catalog = await loadCityCatalog(env, city[1], locale)
     if (!catalog) return fail('No existe', 404)
-    return cached(catalog, await cityEtag(env, city[1], locale), request)
+    return cachedCatalog(catalog, request)
   }
 
   const tour = path.match(/^\/api\/v1\/tours\/([a-z0-9:-]+)$/)
@@ -66,14 +73,18 @@ export async function handlePublicApi(env, request, path) {
     const catalog = await loadCityCatalog(env, row.city_id, locale)
     const found = catalog.collections.find(c => c.id === row.origin_id)
     if (!found) return fail('No existe', 404)
-    return cached({tour: found, city: catalog.meta, places: catalog.places.filter(p => found.placeIds.includes(p.id)), stories: catalog.contexts.filter(s => s.collectionIds.includes(found.id))}, await cityEtag(env, row.city_id, locale), request)
+    return cachedCatalog({
+      tour: found, city: catalog.meta,
+      places: catalog.places.filter(p => found.placeIds.includes(p.id)),
+      stories: catalog.contexts.filter(s => s.collectionIds.includes(found.id))
+    }, request)
   }
 
   const exp = path.match(/^\/api\/v1\/export\/([a-z0-9-]+)$/)
   if (exp && request.method === 'GET') {
     const catalog = await loadCityCatalog(env, exp[1], locale)
     if (!catalog) return fail('No existe', 404)
-    return cached(catalog, await cityEtag(env, exp[1], locale), request)
+    return cachedCatalog(catalog, request)
   }
 
   if ((path === '/api/aportes' || path === '/api/v1/aportes') && request.method === 'GET') {

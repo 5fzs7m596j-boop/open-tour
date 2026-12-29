@@ -237,11 +237,4 @@ export async function loadCityCatalog(env, cityId, locale, {includeDrafts = fals
   }
 }
 
-export async function cityEtag(env, cityId, locale) {
-  const city = await env.DB.prepare('SELECT revision, updated_at FROM cities WHERE id = ?').bind(cityId).first()
-  if (!city) return null
-  // The last figure is the shape of the answer: raise it when the same data is served differently.
-  return `"${cityId}-${localeCode(locale)}-${city.revision}-${city.updated_at}-2"`
-}
-
 export {LOCALES}
