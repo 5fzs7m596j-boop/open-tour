@@ -85,7 +85,7 @@ test('las guías de ciudad permiten elegir todos los paseos con sus paradas y ti
 
 test('los tres paseos de Segovia se pueden llevar al móvil en el idioma elegido', () => {
   const {collections} = JSON.parse(read('content/pilots/segovia/es-ES/routes.json'))
-  for (const dir of ['', 'en/']) {
+  for (const dir of ['', 'en/', 'fr/']) {
     const page = read(dir + 'segovia/index.html')
     assert.ok(read(dir+'index.html').includes('href="segovia/#guardar-agua"'))
     assert.ok(page.includes('<template id="agenda">'))
@@ -126,13 +126,13 @@ test('el calendario de Segovia conserva el día, idioma e inicio del paseo sin c
   assert.throws(() => calendar({...base,id:'agua\nURL:otro'},now), RangeError)
 })
 
-const stonePages = {es: 'segovia/agujeros-acueducto/', en: 'en/segovia/aqueduct-holes/'}
+const stonePages = {es: 'segovia/agujeros-acueducto/', en: 'en/segovia/aqueduct-holes/', fr: 'fr/segovia/trous-aqueduc/'}
 
-test('los agujeros del Acueducto se explican con fuentes, letras de ejemplo y acceso a la parada en ambos idiomas', () => {
+test('los agujeros del Acueducto se explican con fuentes, letras de ejemplo y acceso a la parada en tres idiomas', () => {
   const site = 'https://5fzs7m596j-boop.github.io/open-tour/'
   const sources = ['como-se-hizo', 'noticias/la-cartela-del-acueducto', 'noticias/cambia-la-edad-del-acueducto-de-segovia']
   for (const [lang, dir] of Object.entries(stonePages)) {
-    const prefix = lang === 'es' ? '' : 'en/'
+    const prefix = lang === 'es' ? '' : lang + '/'
     const slug = dir.split('/').at(-2) + '/'
     const page = read(dir + 'index.html')
     assert.ok(read(prefix + 'index.html').includes('href="segovia/' + slug + '"'))
@@ -157,15 +157,39 @@ test('los agujeros del Acueducto se explican con fuentes, letras de ejemplo y ac
   }
 })
 
-test('Segovia desde Madrid enlaza las dos guías y abre cada parada en inglés', () => {
+test('Ségovie en francés mantiene transporte, mapa, calendario y vuelta en el idioma de la visita', async () => {
+  const page = read('fr/segovia/index.html')
+  const base = 'https://5fzs7m596j-boop.github.io/open-tour/'
+  const url = base + 'fr/segovia/'
+  assert.ok(page.includes('<html lang="fr">') && page.includes('<link rel="canonical" href="' + url + '">'))
+  assert.ok(read('sitemap.xml').includes('<loc>' + url + '</loc>'))
+  assert.doesNotMatch(read('fr/index.html'), /prends le bus|descends à|te dépose|Remonte ensuite|en anglais\)/i)
+  for (const tag of ['#llegar','#plano','#guardar-agua','#acueducto-soterrado']) assert.ok(read('fr/index.html').includes('href="segovia/' + tag + '"'))
+  for (const dir of ['','en/','fr/']) {
+    const guide = read(dir + 'segovia/index.html')
+    const links = {es:'', en:'en/', fr:'fr/', 'x-default':''}
+    for (const [lang, prefix] of Object.entries(links)) {
+      assert.ok(guide.includes('<link rel="alternate" hreflang="' + lang + '" href="' + base + prefix + 'segovia/">'))
+    }
+  }
+  assert.ok(page.includes('href="plan-segovie.pdf" download'))
+  assert.ok(page.includes('href="#volver"'))
+  assert.ok(page.includes('href="trous-aqueduc/"'))
+  for (const [, path] of page.matchAll(/workers\.dev\/([^"]*)"/g)) assert.ok(path.startsWith('fr/'),path)
+  const {calendar} = await import('../segovia/guardar.js')
+  const ics = calendar({title:'Le voyage de l’eau', stops:['Plaza del Azoguejo'], day:'2028-04-04', id:'agua', lang:'fr'}).replace(/\r\n /g, '')
+  assert.ok(ics.includes('/fr/?via=agenda#/segovia/agua/azoguejo') && ics.includes('/fr/segovia/#llegar'))
+  assert.ok(ics.includes('Ouvrir la première étape') && ics.includes('escaliers'))
+})
+
+test('Segovia desde Madrid enlaza las tres guías y abre las paradas en el idioma de la visita', () => {
   const site = 'https://5fzs7m596j-boop.github.io/open-tour/'
   const dir = 'content/pilots/segovia/'
-  const {strings} = JSON.parse(read(dir + 'i18n/en.json'))
   const {collections} = JSON.parse(read(dir + 'es-ES/routes.json'))
   const {places} = JSON.parse(read(dir + 'es-ES/places.json'))
-  const urls = {es: site + 'segovia/', en: site + 'en/segovia/'}
+  const urls = {es: site + 'segovia/', en: site + 'en/segovia/', fr: site + 'fr/segovia/'}
   for (const [lang, url] of Object.entries(urls)) {
-    const prefix = lang === 'en' ? 'en/' : ''
+    const prefix = lang === 'es' ? '' : lang + '/'
     const page = read(prefix + 'segovia/index.html')
     assert.ok(page.includes('<html lang="' + lang + '">'))
     assert.ok(page.includes('<link rel="canonical" href="' + url + '">'))
@@ -180,13 +204,14 @@ test('Segovia desde Madrid enlaza las dos guías y abre cada parada en inglés',
     assert.ok(page.includes('mlat=' + lat + '&amp;mlon=' + lon))
     checkGuideScripts(page, prefix ? '../../segovia/guardar.js' : '../segovia/guardar.js')
     assert.equal(page.match(/<h1>/g)?.length, 1)
-    if (lang !== 'en') continue
+    if (lang === 'es') continue
+    const {strings} = JSON.parse(read(dir + 'i18n/' + lang + '.json'))
     for (const {id, placeIds} of collections) {
       const card = page.split('<article id="' + id + '">')[1].split('</article>')[0]
       assert.deepEqual([...card.matchAll(/<li>(.*?)<\/li>/g)].map(m => m[1]), placeIds.map(k => escape(strings['place.' + k + '.name'].t)))
       assert.ok(card.includes(escape(strings['walk.' + id + '.title'].t)))
-      assert.ok(card.includes(placeIds.reduce((sum,k) => sum + places.find(p => p.id === k).dwellMin,0) + ' min at the stops'))
-      assert.ok(card.includes('href="https://freeselftour.webs-en-revision.workers.dev/en/#/segovia/' + id + '"'))
+      assert.ok(card.includes(placeIds.reduce((sum,k) => sum + places.find(p => p.id === k).dwellMin,0) + (lang === 'fr' ? ' min de visite, hors marche' : ' min at the stops')))
+      assert.ok(card.includes('href="https://freeselftour.webs-en-revision.workers.dev/' + prefix + '#/segovia/' + id + '"'))
     }
   }
 })
@@ -205,14 +230,14 @@ test('las seis portadas sitúan el Azoguejo y distinguen la avenida de los arcos
     assert.ok(meet.includes('Segovia-Guiomar') && meet.includes('Acueducto 3') && meet.includes('Av. Acueducto'))
     assert.ok(meet.includes('busStop=145') && meet.includes('busStop=17"'))
     assert.match(meet, /11[\s\S]*?Acueducto 3[\s\S]*?12[\s\S]*?Av\. Acueducto/)
-    const guide = ['es','en'].includes(lang) ? 'segovia/' : '../en/segovia/'
+    const guide = ['es','en','fr'].includes(lang) ? 'segovia/' : '../en/segovia/'
     assert.ok(meet.includes('href="' + guide + '#llegar"'))
     assert.ok(home.includes('<meta name="referrer" content="no-referrer">'))
   }
 })
 
 test('la guía identifica cada parada de Avanza y abre el inicio del paseo en su idioma', () => {
-  for (const dir of ['', 'en/']) {
+  for (const dir of ['', 'en/', 'fr/']) {
     const page = read(dir + 'segovia/index.html')
     const arrival = page.match(/<section [^>]*id="llegar"[^>]*>([\s\S]*?)<\/section>/)?.[1]
     assert.ok(arrival)
@@ -235,7 +260,7 @@ test('el plano de Segovia se puede guardar en cada idioma y conserva la ruta lar
   const route = collections.find(x => x.id === 'paseo-alcazar')
   assert.deepEqual(route.placeIds, ['azoguejo','postigo','picos','san-martin','corpus','mayor','catedral','alcazar'],
     'si cambian las paradas, revisar el trazado y las pistas impresas')
-  for (const [prefix, file] of [['','plano-segovia.pdf'],['en/','segovia-walking-map.pdf']]) {
+  for (const [prefix, file] of [['','plano-segovia.pdf'],['en/','segovia-walking-map.pdf'],['fr/','plan-segovie.pdf']]) {
     const dir = prefix + 'segovia/'
     const page = read(dir + 'index.html')
     const home = read(prefix + 'index.html')
@@ -281,7 +306,7 @@ test('la vuelta a pie del Alcázar al Azoguejo sigue la Calle Real y es independ
   assert.equal(path, lonLat.map(([lon,lat]) => [Math.round(1644*(lon+4.1353)/.0195),
     Math.round(996*(top-mercator(lat))/(top-mercator(40.9457)))].join(',')).join(' '))
   const {render} = await import('../scripts/segovia-tracks.mjs')
-  for (const [lang,dir,stem] of [['es','segovia/','segovia-alcazar-acueducto'],['en','en/segovia/','segovia-alcazar-aqueduct']]) {
+  for (const [lang,dir,stem] of [['es','segovia/','segovia-alcazar-acueducto'],['en','en/segovia/','segovia-alcazar-aqueduct'],['fr','fr/segovia/','segovie-alcazar-aqueduc']]) {
     const page = read(dir + 'index.html')
     const block = page.split('id="volver"')[1].split('class="detail holiday"')[0]
     assert.ok(page.includes('href="#volver"') && block.includes('vuelta.svg'))
@@ -311,7 +336,7 @@ test('el GPX y el KML de Segovia conservan las ocho pistas y el recorrido del pl
   const top = mercator(40.95465)
   const project = ([lon,lat]) => [Math.round(1644 * (lon + 4.1353) / .0195),
     Math.round(996 * (top - mercator(lat)) / (top - mercator(40.9457)))].join(',')
-  for (const [lang,dir,stem] of [['es','segovia/','segovia-acueducto-alcazar'],['en','en/segovia/','segovia-aqueduct-alcazar']]) {
+  for (const [lang,dir,stem] of [['es','segovia/','segovia-acueducto-alcazar'],['en','en/segovia/','segovia-aqueduct-alcazar'],['fr','fr/segovia/','segovie-aqueduc-alcazar']]) {
     const page = read(dir + 'index.html')
     const block = page.match(/<section [^>]*id="plano"[^>]*>([\s\S]+?)<\/section>/)[1]
     assert.ok(block.includes('organicmaps.app/') && block.includes('alcazardesegovia.com/'))
@@ -336,7 +361,7 @@ test('el GPX y el KML de Segovia conservan las ocho pistas y el recorrido del pl
         const pos = path.findIndex((p,j) => j > previous && p.join() === point.join())
         assert.ok(pos > previous)
         previous = pos
-        const url = 'https://freeselftour.webs-en-revision.workers.dev/' + (lang === 'es' ? '' : 'en/') + '?via=' + ext + '#/segovia/paseo-alcazar/' + ids[i]
+        const url = 'https://freeselftour.webs-en-revision.workers.dev/' + (lang === 'es' ? '' : lang + '/') + '?via=' + ext + '#/segovia/paseo-alcazar/' + ids[i]
         assert.ok(body.includes(url))
         assert.ok(body.includes('<name>' + String(i+1).padStart(2,'0') + ' · '))
       }
@@ -348,7 +373,7 @@ test('el GPX y el KML de Segovia conservan las ocho pistas y el recorrido del pl
 })
 
 test('el mapa del canal distingue las placas del paseo turístico y permite volver a la guía', () => {
-  for (const prefix of ['', 'en/']) {
+  for (const prefix of ['', 'en/', 'fr/']) {
     const page = read(prefix + 'segovia/index.html')
     const home = read(prefix + 'index.html')
     assert.ok(home.split('id="postigo"')[1].split('</li>')[0].includes('href="segovia/#acueducto-soterrado"'))
@@ -390,7 +415,7 @@ test('cada portada tiene dirección propia, enlaces recíprocos y cuatro paseos 
   const langs = ['es', ...foreign]
   const prefix = lang => lang === 'es' ? '' : lang + '/'
   const sitemap = read('sitemap.xml')
-  assert.equal(sitemap.match(/<loc>/g).length, langs.length + guideCities.length + 1 + Object.keys(stonePages).length)
+  assert.equal(sitemap.match(/<loc>/g).length, langs.length + guideCities.length + 2 + Object.keys(stonePages).length)
   const titles = new Set()
   for (const lang of langs) {
     const dir = prefix(lang), page = read(dir + 'index.html')

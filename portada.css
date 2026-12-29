@@ -89,3 +89,10 @@ h1,h2,.start,.places h3{overflow-wrap:anywhere}
 .meet p+p{margin-top:10px}
 .meet>a{display:inline-block;font-weight:600;padding:12px 0}
 .meet strong{font-weight:600}
+
+.translations{display:flex;align-items:center;gap:14px;font-size:1rem}
+.translations a{padding:11px 0}
+@media(max-width:400px){
+ header:has(.translations){height:auto;min-height:80px;flex-wrap:wrap;gap:0 12px;padding-top:10px}
+ .translations{gap:12px;margin-left:auto}
+}
