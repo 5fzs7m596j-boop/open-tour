@@ -41,9 +41,12 @@ const parts = [
   'packages/io/store.mjs', 'packages/io/prefs.mjs', 'packages/io/favorites.mjs', 'packages/io/plans.mjs',
   'packages/core/photos.mjs', 'apps/walk/art.mjs', 'apps/walk/cover.mjs', 'packages/core/access.mjs',
   'packages/core/beta.mjs', 'packages/core/route.mjs', 'packages/maps/geo.mjs', 'apps/walk/entry.mjs',
-  'apps/walk/finish.mjs', 'apps/walk/people.mjs', 'apps/walk/nav.mjs', 'packages/maps/map.mjs', 'apps/walk/app.mjs', 'apps/walk/live.mjs'
+  'apps/walk/finish.mjs', 'apps/walk/people.mjs', 'apps/walk/nav.mjs', 'packages/maps/map.mjs', 'apps/walk/segovia.mjs', 'apps/walk/app.mjs', 'apps/walk/live.mjs'
 ]
-let source = joinModules(parts)
+const track = JSON.parse(read('scripts/segovia-track.json'))
+const water = JSON.parse(read('scripts/segovia-agua.json'))
+const paths = {full:track.lonLat, water:water.lonLat, postigo:track.stops.postigo.point}
+let source = joinModules(parts).replace('/*SEGOVIA_PATHS*/null', () => JSON.stringify(paths))
 source = source.replace('/*PUBLIC*/false', 'true').replace('/*INBOX*/false', 'true').replace("/*ISSUES*/''", "''").replace('/*QR*/', '""')
 
 const faces = [['Barlow', 400, 'barlow-400'], ['Barlow', 600, 'barlow-600'], ['Barlow Condensed', 600, 'barlow-condensed-600']]

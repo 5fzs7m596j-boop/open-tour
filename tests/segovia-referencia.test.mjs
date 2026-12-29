@@ -1,0 +1,62 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {segoviaReference,streetGuide} from '../apps/walk/segovia.mjs'
+
+const read=path=>JSON.parse(readFileSync(path,'utf8'))
+const base='content/pilots/segovia/es-ES/'
+const {places}=read(base+'places.json')
+const {collections}=read(base+'routes.json')
+const full=read('scripts/segovia-track.json')
+const water=read('scripts/segovia-agua.json')
+const paths={full:full.lonLat,water:water.lonLat,postigo:full.stops.postigo.point}
+const meta={key:'segovia',fictional:false}
+const model=id=>{
+  const route=collections.find(r=>r.id===id)
+  return {route,preset:route.placeIds,legs:new Map(),stops:Object.fromEntries(places.map(place=>[place.id,{place}]))}
+}
+
+test('El plano reproduce los recorridos originales y distingue la bifurcación del Postigo',()=>{
+  const short=paths.full.slice(0,paths.postigo+1)
+  assert.deepEqual(short,paths.water.slice(0,short.length))
+  for(const [id,line,clue] of [['agua',paths.water,'Conde Gazzola'],['huellas',short,'Santa Columba'],['paseo-alcazar',paths.full,'Daoíz']]){
+    const w=model(id)
+    const ref=segoviaReference(meta,w,w.preset,paths)
+    assert.deepEqual(ref.line,line)
+    assert.equal(ref.rows.length,w.preset.length-1)
+    const labels=new Set()
+    for(const lang of ['es','fr','de','it','en','pt']){
+      const html=streetGuide(ref,lang,'postigo')
+      assert.ok(html.includes(clue)&&html.includes('Santa Columba'))
+      assert.equal(html.includes('Juan Bravo'),id==='paseo-alcazar')
+      assert.equal(html.includes('Conde Gazzola'),id==='agua')
+      assert.doesNotMatch(html,/class="leg"|class="chosen"|undefined|<a |<button/)
+      if(id==='agua')assert.ok(html.includes('Adolfo Suárez')&&html.includes('Domingo de Soto'))
+      if(id==='paseo-alcazar')assert.ok(html.indexOf('Daoíz')<html.indexOf('Plaza de la Merced'))
+      labels.add(html.match(/<summary>(.+?)<\/summary>/)[1])
+    }
+    assert.equal(labels.size,6)
+    assert.equal(w.legs.size,0)
+  }
+})
+test('El plano no inventa conexiones para rutas personalizadas, nuevas o con indicaciones verificadas',()=>{
+  const w=model('agua')
+  for(const city of [{key:'toledo'},{...meta,fictional:true}])assert.equal(segoviaReference(city,w,w.preset,paths),null)
+  for(const order of [w.preset.slice(1),[...w.preset].reverse(),[...w.preset,'alcazar']]){
+    assert.equal(segoviaReference(meta,w,order,paths),null)
+    assert.equal(segoviaReference(meta,{...w,preset:order},w.preset,paths),null)
+  }
+  assert.equal(segoviaReference(meta,{...w,route:{...w.route,id:'nuevo'}},w.preset,paths),null)
+  assert.equal(segoviaReference(meta,w,w.preset),null)
+  w.legs.set('azoguejo>postigo',{})
+  assert.equal(segoviaReference(meta,w,w.preset,paths),null)
+  w.legs.clear()
+  w.stops.mayor.place={point:[-4.1,40.95]}
+  assert.equal(segoviaReference(meta,w,w.preset,paths),null)
+})
+test('Los seis lectores llevan los dos trazados en la copia local',()=>{
+  for(const prefix of ['','fr/','de/','it/','en/','pt/']){
+    const html=readFileSync('public/'+prefix+'index.html','utf8')
+    for(const line of [paths.full,paths.water])assert.ok(html.includes(JSON.stringify(line)))
+  }
+})

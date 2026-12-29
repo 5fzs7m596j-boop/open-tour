@@ -12,6 +12,13 @@ main{height:calc(100dvh - 78px - var(--beta-h));display:grid;grid-template-colum
 #board{grid-area:map;min-width:0;position:relative;background:#e9eceb}
 #map{position:absolute;inset:0;background:#e9eceb;z-index:0;isolation:isolate}
 #panel{grid-area:panel;overflow:auto;padding:clamp(20px,2vw,36px);box-shadow:4px 0 26px #17211e12;z-index:1}
+.street-guide{border-block:1px solid var(--line);margin:6px 0 12px}
+.street-guide summary{color:#17614b;font-weight:600;cursor:pointer;min-height:44px;padding:11px 0}
+.street-guide summary::after{content:"";display:inline-block;width:25px;border-top:3px dashed currentColor;vertical-align:middle;margin-left:9px}
+.street-guide ol{margin:8px 0 12px;list-style:none;padding:0}
+.street-guide li{display:grid;grid-template-columns:3em 1fr;padding:8px;font-size:15px;line-height:1.45}
+.street-guide li:nth-child(odd){background:#f0f6f3;border-radius:8px}.street-guide b{color:#17614b}
+#walk .street-guide p{font-size:15px;margin:8px 0}
 #walk,#explore{max-width:580px;margin:auto}
 #controls{position:absolute;right:16px;top:16px;display:grid;background:white;border-radius:21px;box-shadow:0 3px 14px #153d3e21}
 #controls button{font-size:23px;width:46px;height:46px;padding:0;border-radius:18px}

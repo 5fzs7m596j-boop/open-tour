@@ -9,7 +9,7 @@
     "db:seed:local": "wrangler d1 execute open-tour --local --file seed/seed.sql",
     "db:reset:local": "rm -rf .wrangler/state && npm run db:migrate:local && npm run seed:generate && npm run db:seed:local",
     "dev": "npm run build && wrangler dev --local --port 8787",
-    "test": "npm run build && node --test --test-concurrency=1 tests/unit.test.mjs tests/schema.test.mjs tests/api.test.mjs tests/routes.test.mjs tests/security.test.mjs tests/ux.test.mjs tests/idiomas.test.mjs tests/segovia-tiempo.test.mjs tests/analytics.test.mjs",
+    "test": "npm run build && node --test --test-concurrency=1 tests/unit.test.mjs tests/schema.test.mjs tests/api.test.mjs tests/routes.test.mjs tests/security.test.mjs tests/ux.test.mjs tests/idiomas.test.mjs tests/segovia-tiempo.test.mjs tests/segovia-referencia.test.mjs tests/analytics.test.mjs",
     "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {
