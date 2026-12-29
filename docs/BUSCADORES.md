@@ -14,12 +14,20 @@ Ningún cambio técnico garantiza la primera página. Esto deja la web en condic
 
 `llms.txt` es una convención reciente. No está demostrado que mejore la posición en ningún asistente. Cuesta poco y sirve a los agentes.
 
-## Hay que hacerlo fuera
+## Páginas públicas de Freeselftour
 
-1. Dominio propio y `site` configurado. Sin esto la web pide no ser indexada.
+La [portada](https://5fzs7m596j-boop.github.io/open-tour/) en seis idiomas y las cuatro guías de ciudad en español se publican desde la raíz de `main` en GitHub Pages. El [mapa del sitio](https://5fzs7m596j-boop.github.io/open-tour/sitemap.xml) incluye las direcciones canónicas. Los enlaces a cada paseo abren la beta de Cloudflare, que conserva `noindex` mientras no tenga dominio definitivo.
+
+Al cambiar un paseo, contrasta la guía con el catálogo activo. Ejecuta `npm test` para comprobar los nombres, el orden y los minutos de visita frente a los archivos del repositorio. Revisa también los avisos temporales, en especial las [obras del funicular de Salzburgo](https://www.salzburg.info/en/travel-info/infos/festung-hohensalzburg_az_7955) en invierno de 2027.
+
+Tras comprobar el despliegue, se puede solicitar el rastreo de las páginas nuevas o modificadas con [IndexNow](https://www.indexnow.org/documentation). El archivo de verificación es público. Indica como `keyLocation` la dirección `https://5fzs7m596j-boop.github.io/open-tour/a8798b88e49449ca946cda1d49723b87.txt`. Su ámbito se limita a `/open-tour/`. Incluye solo las URL canónicas afectadas, sin fragmentos, parámetros ni datos de visitantes. Una respuesta 200 o 202 acredita la recepción de la solicitud. Para saber si hay visitas desde buscadores hacen falta datos de tráfico.
+
+## Pendiente en la aplicación
+
+1. Dominio propio y `site` configurado en la aplicación de Cloudflare. Antes de indexarla, revisar los enlaces y consolidar las páginas equivalentes con GitHub Pages.
 2. Alta en Google Search Console y Bing Webmaster Tools, y envío del sitemap. Bing alimenta a varios asistentes.
 3. Comprobar los paseos en la calle, con fotos propias. Es lo que más distingue a esta web de otras mil guías.
-4. Enlaces: oficinas de turismo, blogs locales, asociaciones y prensa de cada ciudad.
+4. Mantener enlaces entre las guías, el catálogo y el README del proyecto.
 5. Mirar cada mes en Search Console qué búsquedas traen visitas y ampliar esas páginas.
 
 ## Dónde competir primero
