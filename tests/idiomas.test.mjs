@@ -257,6 +257,52 @@ test('el plano de Segovia se puede guardar en cada idioma y conserva la ruta lar
   }
 })
 
+test('la vuelta a pie del Alcázar al Azoguejo sigue la Calle Real y es independiente del aviso de fiestas', async () => {
+  const {lonLat, stops} = JSON.parse(read('scripts/segovia-return.json'))
+  const outbound = JSON.parse(read('scripts/segovia-track.json')).lonLat
+  assert.deepEqual(lonLat[0], outbound.at(-1))
+  assert.deepEqual(lonLat.at(-1), outbound[0])
+  assert.deepEqual(Object.keys(stops), ['alcazar','mayor','azoguejo'])
+  const ids = Object.values(stops).map(s => s.point)
+  assert.ok(ids[0] === 0 && ids[1] > 0 && ids[1] < ids[2] && ids[2] === lonLat.length-1)
+  const dist = ([lon,lat],[x,y]) => Math.hypot((lon-x)*84190, (lat-y)*111050)
+  const length = lonLat.slice(1).reduce((sum,p,i) => sum + dist(p,lonLat[i]), 0)
+  assert.ok(length > 1250 && length < 1350)
+  const {places} = JSON.parse(read('content/pilots/segovia/es-ES/places.json'))
+  const point = id => places.find(x=>x.id===id).point
+  assert.ok(dist(point('mayor'),lonLat[ids[1]]) < 45)
+  assert.ok(lonLat.every(p => dist(point('postigo'),p) > 40))
+  const svg = read('segovia/vuelta.svg')
+  assert.match(svg,/OpenStreetMap contributors/)
+  assert.equal(svg.match(/<circle /g)?.length, 3)
+  const path = svg.match(/<path id="line" d="M([^"]+)"/)[1]
+  const mercator = lat => Math.asinh(Math.tan(lat * Math.PI / 180))
+  const top = mercator(40.95465)
+  assert.equal(path, lonLat.map(([lon,lat]) => [Math.round(1644*(lon+4.1353)/.0195),
+    Math.round(996*(top-mercator(lat))/(top-mercator(40.9457)))].join(',')).join(' '))
+  const {render} = await import('../scripts/segovia-tracks.mjs')
+  for (const [lang,dir,stem] of [['es','segovia/','segovia-alcazar-acueducto'],['en','en/segovia/','segovia-alcazar-aqueduct']]) {
+    const page = read(dir + 'index.html')
+    const block = page.split('id="volver"')[1].split('class="detail holiday"')[0]
+    assert.ok(page.includes('href="#volver"') && block.includes('vuelta.svg'))
+    assert.ok(block.includes('https://www.turismodesegovia.com/es/paseo-del-acueducto-al-alcazar'))
+    assert.match(block,/Daoíz[\s\S]+Marqués del Arco[\s\S]+Plaza Mayor[\s\S]+Isabel la Católica[\s\S]+Corpus[\s\S]+Juan Bravo[\s\S]+Cervantes[\s\S]+Azoguejo/)
+    assert.ok(block.includes('Acueducto 3') && block.includes('Estación AVE'))
+    for (const ext of ['gpx','kml']) {
+      const file = stem + '.' + ext
+      assert.ok(block.includes('href="' + file + '" download'))
+      const xml = read(dir+file)
+      assert.equal(xml,render(lang,ext,true))
+      assert.ok(xml.includes('segovia/#volver'))
+      assert.ok(xml.includes('OpenStreetMap contributors') && xml.includes('ODbL'))
+      const geometry = ext === 'gpx' ? [...xml.matchAll(/<trkpt lat="([^"]+)" lon="([^"]+)"\/>/g)].map(m=>[+m[2],+m[1]]) :
+        xml.match(/<LineString>[^]*?<coordinates>([^<]+)<\/coordinates>/)[1].trim().split(/\s+/).map(v=>v.split(',').map(Number))
+      assert.deepEqual(geometry,lonLat)
+      assert.equal((xml.match(ext==='gpx'?/<wpt /g:/<Point>/g)||[]).length,3)
+    }
+  }
+})
+
 test('el GPX y el KML de Segovia conservan las ocho pistas y el recorrido del plano', async () => {
   const {collections} = JSON.parse(read('content/pilots/segovia/es-ES/routes.json'))
   const ids = collections.find(x => x.id === 'paseo-alcazar').placeIds

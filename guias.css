@@ -104,3 +104,16 @@ li::marker{font-weight:600;color:#914021}
 .calendar :focus-visible{outline:3px solid #b9481e;outline-offset:3px}
 .calendar small{margin-top:6px}
 .calendar [role=status]:not(:empty){margin-top:12px;background:#e5eee7;font-weight:600;padding:14px;border-radius:10px}
+#volver{scroll-margin-top:16px;border-top:1px solid #d6ddd4;padding-top:26px;font-size:clamp(1.85rem,3.8vw,2.4rem)}
+.return{display:grid;grid-template-columns:1fr 1fr;gap:12px 4%;margin-top:20px;align-items:start}
+.arrival #volver~h4,.return h4{text-wrap:balance;font:600 1.5rem/1.1 Condensed,sans-serif;margin:20px 0 10px}
+.return h4:first-child{margin-top:0}
+.return p+p,#volver~p+p{margin-top:12px}
+.return small{margin-top:8px}
+.return .overlay img{width:110%;height:110%;top:-5%;left:-5%}
+.return .castle{left:17.35%;bottom:83.8%}
+.return .square{left:58.45%;bottom:56%}
+.return .end{bottom:28%;right:2%;color:#114c37}
+.return .end::after{left:auto;right:5.85cqw;height:4cqw}
+.return .downloads a{font-size:1rem}
+@media(max-width:850px){.return{grid-template-columns:1fr;gap:18px}}

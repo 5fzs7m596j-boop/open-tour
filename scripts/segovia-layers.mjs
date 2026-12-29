@@ -21,9 +21,9 @@ for (let i=1; i<walk.length; i++) {
   if (String(walk[i-1].at(-1)) !== String(walk[i][0])) throw Error('Tramo discontinuo')
 }
 
-function layer(name, points, color, stops=[]) {
+function layer(name, points, color, stops=[], dashed=stops.length>0) {
   const d = 'M' + points.map(p => p.join(',')).join(' ')
-  const dash = stops.length ? ' stroke-dasharray="15 37"' : ''
+  const dash = dashed ? ' stroke-dasharray="15 37"' : ''
   const svg = [
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1644 996" fill="none" stroke-linecap="round" stroke-linejoin="round">',
     '<desc>© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright</desc>',
@@ -37,3 +37,7 @@ function layer(name, points, color, stops=[]) {
 }
 layer('paseo', walk.flat(), '#a33a15', [walk[0][0], ...walk.map(leg => leg.at(-1))])
 layer('canal', canal.map(project), '#074a9d')
+
+const {lonLat, stops} = json('scripts/segovia-return.json')
+const back = lonLat.map(([lon,lat]) => project({lon,lat}))
+layer('vuelta', back, '#156044', Object.values(stops).map(s => back[s.point]), false)
