@@ -117,6 +117,11 @@ function action(type,id,order){
    state=reduce(w,state,{type,id,order})
  }
  persist();render(type==='edit'||type==='reset'||type==='undo')
+ if(view==='walk'&&(type==='visit'||type==='skip')){
+   const target=$('finished')||$('walk').querySelector('h1')
+   target.focus({preventScroll:true})
+   target.scrollIntoView({block:'center'})
+ }
 }
 function tab(mode){
  message('')
@@ -146,7 +151,7 @@ function render(reset=false){
  ${btn('tours',esc(w.route.title)+'<span>⌄</span>','','change')}
   <div class="line"><span>${t('{0} de {1} vistas',seen,order.length)}${omitted?', '+t('{0} omitidas',omitted):''}</span><span>${t('{0} min de visita',minutes)}</span></div>
  <div class="progress">${order.map(k=>`<i class="${done(k)?'v':skipped(k)?'s':k===id?'here':''}"></i>`).join('')}</div>
- ${!pending.length?`<div class="guest"><strong>${t('Paseo terminado')}</strong><p>${t('{0} de {1} vistas',seen,order.length)}</p>${btn('reset',t('Empezar de nuevo'))}${pub?btn('feedback',t('Cuéntanos qué tal'),'','primary'):''}</div>`:''}
+ ${!pending.length?`<div class="guest" id="finished" tabindex="-1"><strong>${t('Paseo terminado')}</strong><p>${t('{0} de {1} vistas',seen,order.length)}</p>${pub?`<div id="rating" role="status" data-clarity-mask="true">${ratingBox()}</div>${btn('sharewalk',ratingWords()[8],'','primary full')}${btn('feedback',t('Cuéntanos qué tal'),'','link full')}`:''}${btn('reset',t('Empezar de nuevo'),'','ghost full')}</div>`:''}
  <div class="art">${artwork(id)}</div>
  <div class="eyebrow">${t('Parada {0} de {1}, {2} min',n,order.length,st.dwellMin)}</div>
  <h1 class="plate" tabindex="-1">${nameOf(id)}</h1>
@@ -291,6 +296,8 @@ function perform(op,id,b){
    if(op==='all')tab('browse')
    if(pub&&op==='begin'&&!streets&&!asked&&!readStreets(storage)&&streetsAllowed(location)){asked=true;$('base').click()}
    break
+ case 'rate':rateWalk(id);break
+ case 'sharewalk':shareWalk();break
  case 'feedback':feedback();break
  case 'sendmail':case 'sendshare':sendFeedback(op);break
  case 'privacy':privacy();break

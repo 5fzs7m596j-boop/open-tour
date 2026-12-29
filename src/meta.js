@@ -8,6 +8,7 @@ export const TEXT = {
     cityTitle: city => `Qué ver en ${city} a pie`,
     counts: (walks, places) => `${walks} paseos, ${places} lugares. Gratis y sin registro.`,
     walks: 'Paseos', places: 'Lugares', openMap: 'Abrir el mapa', onMap: 'Ver en el mapa', sources: 'Fuentes',
+    startWalk: 'Empezar el paseo', unchecked: 'Sin comprobar en la calle',
     legend: 'Leyenda', observation: 'Para mirar', history: 'Historia',
     aboutTitle: 'Cómo se hace esta guía',
     aboutBody: 'Los textos citan sus fuentes. El recorrido no se ha comprobado todavía en la calle.'
@@ -18,6 +19,7 @@ export const TEXT = {
     cityTitle: city => `What to see in ${city} on foot`,
     counts: (walks, places) => `${walks} walks, ${places} places. Free, no sign-up.`,
     walks: 'Walks', places: 'Places', openMap: 'Open the map', onMap: 'See it on the map', sources: 'Sources',
+    startWalk: 'Start the walk', unchecked: 'Not checked on foot',
     legend: 'Legend', observation: 'Something to look at', history: 'History',
     aboutTitle: 'How this guide is made',
     aboutBody: 'The texts cite their sources. The route has not been checked on foot yet.'
@@ -28,6 +30,7 @@ export const TEXT = {
     cityTitle: city => `Que voir à ${city} à pied`,
     counts: (walks, places) => `${walks} promenades, ${places} lieux. Gratuit et sans inscription.`,
     walks: 'Promenades', places: 'Lieux', openMap: 'Ouvrir la carte', onMap: 'Voir sur la carte', sources: 'Sources',
+    startWalk: 'Commencer la promenade', unchecked: 'Non vérifié sur place',
     legend: 'Légende', observation: 'À observer', history: 'Histoire',
     aboutTitle: 'Comment ce guide est fait',
     aboutBody: 'Les textes citent leurs sources. Le parcours n’a pas encore été vérifié sur place.'
@@ -38,6 +41,7 @@ export const TEXT = {
     cityTitle: city => `${city} zu Fuß: Was es zu sehen gibt`,
     counts: (walks, places) => `${walks} Spaziergänge, ${places} Orte. Kostenlos und ohne Anmeldung.`,
     walks: 'Spaziergänge', places: 'Orte', openMap: 'Karte öffnen', onMap: 'Auf der Karte ansehen', sources: 'Quellen',
+    startWalk: 'Spaziergang starten', unchecked: 'Nicht vor Ort geprüft',
     legend: 'Legende', observation: 'Zum Hinschauen', history: 'Geschichte',
     aboutTitle: 'So entsteht dieser Stadtführer',
     aboutBody: 'Die Texte nennen ihre Quellen. Der Weg wurde noch nicht vor Ort geprüft.'
@@ -48,6 +52,7 @@ export const TEXT = {
     cityTitle: city => `Cosa vedere a ${city} a piedi`,
     counts: (walks, places) => `${walks} passeggiate, ${places} luoghi. Gratis e senza registrazione.`,
     walks: 'Passeggiate', places: 'Luoghi', openMap: 'Apri la mappa', onMap: 'Vedi sulla mappa', sources: 'Fonti',
+    startWalk: 'Inizia la passeggiata', unchecked: 'Non verificato sul posto',
     legend: 'Leggenda', observation: 'Da guardare', history: 'Storia',
     aboutTitle: 'Come nasce questa guida',
     aboutBody: 'I testi citano le fonti. Il percorso non è ancora stato controllato sul posto.'
@@ -58,6 +63,7 @@ export const TEXT = {
     cityTitle: city => `O que ver em ${city} a pé`,
     counts: (walks, places) => `${walks} passeios, ${places} lugares. Grátis e sem registo.`,
     walks: 'Passeios', places: 'Lugares', openMap: 'Abrir o mapa', onMap: 'Ver no mapa', sources: 'Fontes',
+    startWalk: 'Começar o passeio', unchecked: 'Não verificado no local',
     legend: 'Lenda', observation: 'Para observar', history: 'História',
     aboutTitle: 'Como é feito este guia',
     aboutBody: 'Os textos citam as fontes. O percurso ainda não foi verificado no terreno.'
@@ -74,8 +80,8 @@ export const BETA_CSS = ':root{--beta-h:28px}html{scroll-padding-top:var(--beta-
   + '.beta-banner strong{color:#1d4e9e;font-weight:600}'
 
 // Cities with their own picture for link previews in apps/site/img; any other uses the general one.
-const PICTURED = new Set(['segovia', 'salzburgo', 'madrid', 'munich'])
-export const shareImage = cityId => `/img/og${PICTURED.has(cityId) ? '-' + cityId : ''}.jpg`
+const PICTURED = new Map([['segovia','arches'], ['salzburgo','alps'], ['madrid','madrid'], ['munich','munich']])
+export const shareImage = cityId => `/img/${PICTURED.get(cityId) || 'neutral'}.jpg`
 
 export const manifestPath = lang => lang === 'es' ? '/manifest.webmanifest' : `/manifest.webmanifest?lang=${lang}`
 

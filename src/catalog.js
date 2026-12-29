@@ -1,3 +1,5 @@
+import {createHash} from 'node:crypto'
+
 const LOCALES = ['es', 'en', 'fr', 'de', 'it', 'pt']
 
 export function localeCode(want, fallback = 'es') {
@@ -6,19 +8,45 @@ export function localeCode(want, fallback = 'es') {
   return LOCALES.includes(short) ? short : fallback
 }
 
-async function sha8(text) {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
-  return [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 8)
+function sha8(text) {
+  return createHash('sha256').update(text).digest('hex').slice(0, 8)
 }
 
 // A translation counts only while the Spanish text it was made from is unchanged.
 export async function translatedText(row, spanish, fallback) {
-  if (!row) return fallback
-  if (row.origin_hash && row.origin_hash !== await sha8(spanish || '')) return fallback
+  if (!row?.text?.trim()) return fallback
+  if (row.origin_hash && row.origin_hash !== sha8(spanish || '')) return fallback
   return row.text
 }
 
-export async function listPublishedCities(env, locale) {
+// Check the fields the reader will see, not raw row counts. Extra translations for
+// archived places cannot stand in for missing or stale ones on a published walk.
+async function partialCities(env, lang) {
+  const {results} = await env.DB.prepare(`
+    WITH required(city_id, prefix, fields) AS (
+      SELECT city_id, 'place.' || origin_id || '.', json_object('name',name,'access',access_note)
+        FROM pois WHERE status='published'
+      UNION ALL SELECT city_id, 'walk.' || origin_id || '.', json_object('title',title,'focus',focus,'tip',tip)
+        FROM tours WHERE status='published'
+      UNION ALL SELECT city_id, 'story.' || origin_id || '.', json_object('title',title,'short',short_text,'long',long_text)
+        FROM stories WHERE status='published'
+    )
+    SELECT r.city_id, field.value AS original, f.origin_hash, f.key IS NULL AS missing
+    FROM required r JOIN cities c ON c.id=r.city_id AND c.status='published'
+    JOIN json_each(r.fields) field
+    LEFT JOIN i18n_fields f ON f.city_id=r.city_id AND f.key=r.prefix || field.key AND f.locale=? AND trim(f.text)!=''
+    WHERE field.value IS NOT NULL AND field.value!=''
+  `).bind(lang).all()
+  const partial = new Set(results.filter(r => r.missing).map(r => r.city_id))
+  for (const row of results) {
+    if (!partial.has(row.city_id) && row.origin_hash && row.origin_hash !== sha8(row.original)) {
+      partial.add(row.city_id)
+    }
+  }
+  return partial
+}
+
+export async function listPublishedCities(env, locale, {checkCoverage = false} = {}) {
   const lang = localeCode(locale)
   const cities = await env.DB.prepare(
     `SELECT id, name, country_code, country_name, description, art, revision, default_locale, timezone, bbox_json
@@ -36,26 +64,29 @@ export async function listPublishedCities(env, locale) {
     if (!byCity.has(row.city_id)) byCity.set(row.city_id, new Map())
     byCity.get(row.city_id).set(row.key, row)
   }
+  const partial = checkCoverage && lang !== 'es' ? await partialCities(env, lang) : new Set()
   const out = []
   for (const c of cities.results || []) {
     const map = byCity.get(c.id) || new Map()
     const nameRow = map.get('city.name')
     const descRow = map.get('city.description')
     const countryRow = map.get('city.country')
-    const nameOk = lang === 'es' || (nameRow && nameRow.origin_hash === await sha8(c.name))
-    const descOk = lang === 'es' || (descRow && descRow.origin_hash === await sha8(c.description || ''))
-    const countryOk = lang === 'es' || (countryRow && countryRow.origin_hash === await sha8(c.country_name || ''))
+    const name = await translatedText(nameRow, c.name, null)
+    const description = await translatedText(descRow, c.description, null)
+    const country = await translatedText(countryRow, c.country_name, null)
+    const localized = name && (!c.description || description)
+    const complete = localized && (!c.country_name || country) && !partial.has(c.id)
     out.push({
       id: c.id,
-      name: nameOk && nameRow ? nameRow.text : c.name,
-      country: countryOk && countryRow ? countryRow.text : c.country_name,
+      name: name ?? c.name,
+      country: country ?? c.country_name,
       countryCode: c.country_code,
-      description: descOk && descRow ? descRow.text : c.description,
+      description: description ?? c.description,
       art: c.art,
       revision: c.revision,
       tours: counts[c.id] || 0,
-      locale: lang === 'es' || (nameOk && descOk) ? (lang === 'es' ? 'es-ES' : lang) : 'es-ES',
-      partial: lang !== 'es' && c.id !== 'segovia'
+      locale: lang !== 'es' && localized ? lang : 'es-ES',
+      ...(checkCoverage ? {partial: lang !== 'es' && !complete} : {})
     })
   }
   return out
@@ -204,13 +235,6 @@ export async function loadCityCatalog(env, cityId, locale, {includeDrafts = fals
       labels: [city.id, city.country_name, city.timezone, city.art]
     }
   }
-}
-
-export async function cityEtag(env, cityId, locale) {
-  const city = await env.DB.prepare('SELECT revision, updated_at FROM cities WHERE id = ?').bind(cityId).first()
-  if (!city) return null
-  // The last figure is the shape of the answer: raise it when the same data is served differently.
-  return `"${cityId}-${localeCode(locale)}-${city.revision}-${city.updated_at}-2"`
 }
 
 export {LOCALES}

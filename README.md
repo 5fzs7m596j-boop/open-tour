@@ -39,7 +39,7 @@ npx wrangler login
 npx wrangler d1 create open-tour
 ```
 
-3. Pega ese identificador en `wrangler.jsonc`, en `d1_databases[0].database_id`. El valor actual es solo un marcador para el desarrollo local.
+3. Pega ese identificador en `wrangler.jsonc`, en `d1_databases[0].database_id`. La configuración del repositorio ya contiene un identificador. Usa siempre `--local` para pruebas y verifica la cuenta y la base antes de cualquier operación remota.
 
 4. Aplica el esquema y el seed inicial (4 ciudades, 6 idiomas y créditos de fotos de Múnich):
 
@@ -130,6 +130,18 @@ Después, si la lista de espera ya tenía correos de antes del cifrado, ábrela 
 - La guía, `/cuenta/`, `/traducir/` y las páginas para buscadores responden en el idioma de la dirección (`/de/cuenta/`, por ejemplo). `/admin` y `/moderar/` están en español.
 - `/llms.txt` y `/sitemap.xml` usan `OT_SITE` y, si está vacío, la dirección desde la que se piden.
 - `/favicon.ico`, `/apple-touch-icon.png`, `/manifest.webmanifest` y las etiquetas OpenGraph sirven para pestañas, pantalla de inicio y enlaces compartidos.
+
+### Del enlace a la última parada
+
+Las fichas de paseo abren su recorrido con el idioma de la página. Las de lugar lo sitúan en el paseo más largo que lo incluye. Por ejemplo, `/segovia/paseos/agua/` lleva a `/#/segovia/agua`. Desde el menú o al terminar se puede compartir el paseo preparado. El enlace omite el progreso, la ubicación y el plan personal.
+
+Tras marcar al menos una visita y resolver todas las paradas, se ofrece una pregunta opcional. Al pulsar una respuesta se llama a `POST /api/v1/feedback` sin cookies. Requiere la migración `0010_walk_feedback.sql` y la clave de sesión para el límite de intentos. El resto del paseo funciona sin enviar nada a ese endpoint.
+
+- D1 guarda paseo, idioma, día UTC, respuesta, si se omitieron paradas y un hash de un código aleatorio de reintento. El navegador conserva el estado del envío durante la pestaña. Tras un error se puede reintentar a mano.
+- El límite de 20 intentos en 10 minutos usa un contador separado con un hash de la IP. Las respuestas no incluyen cuenta, coordenadas ni texto libre.
+- En `/admin`, **Valoraciones** muestra el agregado de 30 días por paseo, idioma y omisiones. La ventana del informe no borra filas anteriores. Son respuestas voluntarias y no sirven para calcular visitantes únicos ni confirmar que recorrieron la ciudad.
+
+Las pruebas de API usan una base temporal separada de la sesión de desarrollo y claves de prueba pasadas a Wrangler.
 
 ## Sin conexión
 

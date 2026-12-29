@@ -41,7 +41,7 @@ const parts = [
   'packages/io/store.mjs', 'packages/io/prefs.mjs', 'packages/io/favorites.mjs', 'packages/io/plans.mjs',
   'packages/core/photos.mjs', 'apps/walk/art.mjs', 'apps/walk/cover.mjs', 'packages/core/access.mjs',
   'packages/core/beta.mjs', 'packages/core/route.mjs', 'packages/maps/geo.mjs', 'apps/walk/entry.mjs',
-  'apps/walk/people.mjs', 'apps/walk/nav.mjs', 'packages/maps/map.mjs', 'apps/walk/app.mjs', 'apps/walk/live.mjs'
+  'apps/walk/finish.mjs', 'apps/walk/people.mjs', 'apps/walk/nav.mjs', 'packages/maps/map.mjs', 'apps/walk/app.mjs', 'apps/walk/live.mjs'
 ]
 let source = joinModules(parts)
 source = source.replace('/*PUBLIC*/false', 'true').replace('/*INBOX*/false', 'true').replace("/*ISSUES*/''", "''").replace('/*QR*/', '""')

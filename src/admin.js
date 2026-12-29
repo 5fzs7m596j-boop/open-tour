@@ -1,5 +1,6 @@
 import {adminAllowed, openContact, sealContact} from './auth.js'
 import {loadCityCatalog} from './catalog.js'
+import {ratingSummary} from './feedback.js'
 import {fail, json, nowIso, readJson} from './http.js'
 
 const TYPES = {
@@ -11,6 +12,7 @@ export async function handleAdmin(env, request, path) {
   if (!await adminAllowed(env, request)) return fail('Clave no válida', 401)
   const url = new URL(request.url)
 
+  if (path === '/api/v1/admin/feedback' && request.method === 'GET') return ratingSummary(env)
   if (path === '/api/v1/admin/cities' && request.method === 'GET') {
     const rows = await env.DB.prepare('SELECT id, name, status, revision, updated_at FROM cities ORDER BY name').all()
     return json({cities: rows.results || []}, 200, {'Cache-Control': 'no-store'})
@@ -110,6 +112,13 @@ export async function handleAdmin(env, request, path) {
     const id = decodeURIComponent(archive[2])
     const current = await getEntity(env, kind, id)
     if (!current) return fail('No existe', 404)
+    if (kind === 'poi') {
+      const used = await env.DB.prepare(
+        `SELECT 1 FROM tour_stops s JOIN tours t ON t.id=s.tour_id
+         WHERE s.poi_id=? AND t.status='published' LIMIT 1`
+      ).bind(id).first()
+      if (used) return fail('Quita primero esta parada de los paseos publicados que la incluyen.', 409)
+    }
     await setStatus(env, kind, id, 'archived')
     await log(env, kind, id, 'archive', JSON.stringify(current), null)
     return json({ok: true, status: 'archived'}, 200, {'Cache-Control': 'no-store'})

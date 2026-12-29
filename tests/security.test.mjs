@@ -91,6 +91,7 @@ test('/admin/ pinta el contenido editorial como texto y conserva sus acciones', 
     '/api/v1/admin/cities': {cities: [{id: 'segovia', name: EVIL, status: EVIL, revision: 3}]},
     '/api/v1/admin/cities/segovia': {catalog},
     '/api/v1/admin/changes': {changes: [{id: 1, action: EVIL, entity_type: EVIL, entity_id: EVIL}]},
+    '/api/v1/admin/feedback': {ratings: [{tour:EVIL,locale:'es',completion:'all',yes:1,maybe:2,no:0}]},
     '/api/v1/admin/waitlist': {requests: [{createdAt: 'hoy', email: EVIL, status: 'pending'}, {createdAt: 'ayer', email: null, status: 'pending'}]}
   }
   const calls = []
@@ -106,7 +107,7 @@ test('/admin/ pinta el contenido editorial como texto y conserva sus acciones', 
   const app = document.getElementById('app')
   const status = document.getElementById('status')
   await document.getElementById('open').onclick()
-  const [waitlist, city] = app.children
+  const [waitlist, ratings, city] = app.children
   assert.equal(city.children[0].textContent, EVIL)
 
   await press(city, 'Editar')
@@ -132,6 +133,9 @@ test('/admin/ pinta el contenido editorial como texto y conserva sus acciones', 
   await press(app, 'Ver cambios')
   assert.equal(app.children.at(-1).textContent, `1 · ${EVIL} · ${EVIL} ${EVIL}`)
 
+  await ratings.onclick()
+  assert.equal(app.children.at(-1).children[0].textContent, EVIL + ' · es')
+  assert.match(app.textContent, /Sí 1 · Quizá 2 · No 0/)
   await waitlist.onclick()
   assert.deepEqual(app.children.slice(2).map(c => c.textContent), [`hoy · ${EVIL} · pending`, 'ayer · no se puede descifrar · pending'])
 })

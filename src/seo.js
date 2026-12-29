@@ -21,6 +21,20 @@ const walkPath = (lang, cityId, id, title) => `${cityPath(lang, cityId)}${WALKS[
 const findBySlug = (list, key, field) => list.find(x => slug(x[field]) === key)
 const findById = (list, key) => list.find(x => x.id === key)
 
+// Until a translation arrives, the language-specific URL uses the Spanish name.
+// Resolve those old links by id, keeping the localized page and its current canonical.
+async function spanishAlias(env, cityId, key, walkOnly, catalog) {
+  const {results} = await env.DB.prepare(
+    `SELECT 'place' AS kind, origin_id, name FROM pois WHERE city_id = ? AND status = 'published'
+     UNION ALL SELECT 'tour', origin_id, title FROM tours WHERE city_id = ? AND status = 'published'`
+  ).bind(cityId, cityId).all()
+  const match = results.find(row => (!walkOnly || row.kind === 'tour') && slug(row.name) === key)
+  if (!match) return {}
+  return match.kind === 'place'
+    ? {place: findById(catalog.places, match.origin_id)}
+    : {tour: findById(catalog.collections, match.origin_id)}
+}
+
 function webUrl(url) {
   try {
     const parsed = new URL(url)
@@ -69,6 +83,10 @@ h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif}
 .plate{display:inline-block;background:#1d4e9e;color:#fff;border-radius:9px;padding:.3em .55em}
 img{max-width:100%;height:auto;display:block;border-radius:10px}figure{margin:1em 0}figcaption{font-size:14px;color:#566560}
 a{color:#1d4e9e}.legend{color:#9b2c4a}.observation{color:#1e6b52}
+.start{display:inline-block;padding:12px 18px;border-radius:10px;background:#1d4e9e;color:white;font-weight:600;text-decoration:none}
+.start:hover,.start:focus-visible{text-decoration:underline}
+.access{display:block;color:#4a3a06;background:#fff4d1;border-radius:8px;padding:8px 12px;margin:6px 0 16px}
+.unchecked{display:block;margin-bottom:6px;color:#566560}
 article{margin:2em 0}.sources{border-top:1px solid #d5dbd8;font-size:15px;color:#566560;overflow-wrap:anywhere}.sources h3{margin:.6em 0 .2em;font:600 15px/1.4 Barlow,system-ui,sans-serif}.sources ul{margin:0;padding-left:1.2em}
 
 ${BETA_CSS}
@@ -157,7 +175,19 @@ export async function handleSeo(env, request, path) {
   if (!catalog) return null
   const toPlace = p => placePath(lang, city.id, p.id, p.name)
   const toWalk = t => walkPath(lang, city.id, t.id, t.title)
-  const mapLink = `${homePath(lang)}#/${city.id}`
+  const mapLink = `${homePath(lang)}#/${encodeURIComponent(city.id)}`
+  const openWalk = (walk, stop) => {
+    const url = walk ? mapLink + '/' + encodeURIComponent(walk.id) + (stop ? '/' + encodeURIComponent(stop.id) : '') : mapLink
+    const label = !walk ? text.openMap : stop ? text.onMap : text.startWalk
+    return `<p><small class="unchecked">${text.unchecked}</small><a class="start" href="${url}">${label}</a></p>`
+  }
+  const access = stop => {
+    if (!stop.access?.note) return ''
+    const source = findById(catalog.sources, stop.access.sourceId)
+    const url = webUrl(source?.url)
+    const credit = url ? ` <a href="${escapeHtml(url)}" rel="noopener noreferrer">${escapeHtml(source.title || url)}</a>` : ''
+    return `<small class="access">${escapeHtml(stop.access.note)}${credit}</small>`
+  }
 
   if (parts.length === 1) {
     const items = catalog.collections.map(t => `<li><a href="${toWalk(t)}">${escapeHtml(t.title)}</a>: ${escapeHtml(t.tip || '')}</li>`).join('')
@@ -186,9 +216,17 @@ export async function handleSeo(env, request, path) {
     }
   } else if (parts[1] === WALKS[lang] || parts[1] === WALKS.es) {
     tour = findBySlug(catalog.collections, parts[2], 'title') || findById(catalog.collections, parts[2])
+  } else return null
+
+  if (!place && !tour && lang !== 'es') {
+    const alias = await spanishAlias(env, city.id, parts.at(-1), parts.length === 3, catalog)
+    place = alias.place
+    tour = alias.tour
   }
 
   if (place) {
+    // Prefer the most complete walk through the stop, as in the original guide.
+    const walk = catalog.collections.filter(t => t.placeIds.includes(place.id)).sort((a, b) => b.placeIds.length - a.placeIds.length)[0]
     const stories = catalog.contexts.filter(s => s.placeIds.includes(place.id))
     const photos = (place.photos || []).map(photoFigure).join('')
     const blocks = stories.map(s => `<article><p class="${s.kind}">${s.kind === 'legend' ? text.legend : s.kind === 'observation' ? text.observation : text.history}</p><h2>${escapeHtml(s.title)}</h2><p>${escapeHtml(s.short)}</p><p>${escapeHtml(s.long)}</p>${sourceList(s, catalog.sources, lang)}</article>`).join('')
@@ -197,18 +235,19 @@ export async function handleSeo(env, request, path) {
       alternates: await alternatesFor(env, cfg, city.id, 'place', place),
       title: `${place.name} · ${city.name} | ${cfg.brand}`,
       description: stories[0]?.short || place.name,
-      body: `<h1 class="plate">${escapeHtml(place.name)}</h1>${photos}${blocks}<p><a href="${mapLink}">${text.onMap}</a></p>`
+      body: `<h1 class="plate">${escapeHtml(place.name)}</h1>${access(place)}${openWalk(walk, place)}${photos}${blocks}`
     })
   }
 
   if (tour) {
     const stops = tour.placeIds.map(id => findById(catalog.places, id)).filter(Boolean)
+    const items = stops.map(p => `<li><a href="${toPlace(p)}">${escapeHtml(p.name)}</a>${access(p)}</li>`).join('')
     return page({
       cfg, lang, base, image: shareImage(city.id), path: toWalk(tour),
       alternates: await alternatesFor(env, cfg, city.id, 'walk', tour),
       title: `${tour.title} · ${city.name} | ${cfg.brand}`,
       description: tour.tip || tour.title,
-      body: `<h1>${escapeHtml(tour.title)}</h1><p>${escapeHtml(tour.tip || '')}</p><ol>${stops.map(p => `<li><a href="${toPlace(p)}">${escapeHtml(p.name)}</a></li>`).join('')}</ol>`
+      body: `<h1>${escapeHtml(tour.title)}</h1><p>${escapeHtml(tour.tip || '')}</p>${openWalk(tour)}<ol>${items}</ol>`
     })
   }
   return null

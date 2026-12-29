@@ -368,3 +368,43 @@ test('cuentas, planes, fuentes y fotos en el Worker', async t => {
     }
   })
 })
+
+test('al terminar, una valoración opcional por paseo sin enviar visitas ni cuenta', async () => {
+  const script = read('apps/walk/finish.mjs')
+  const store = memory()()
+  const box = {innerHTML:'',set textContent(text){this.innerHTML=text}}, calls = []
+  const ctx = vm.createContext({
+    crypto, sessionStorage:store, AbortSignal, LANG:'es', $:()=>box,
+    btn:(op,label,id)=>op+' '+label+' '+id, t:x=>x,
+    w:{route:{id:'agua'}}, data:{meta:{key:'segovia'}},
+    state:{order:['uno','dos'],visited:['uno'],skipped:['dos']},
+    fetch:async (url,opt)=>{
+      calls.push({url,opt})
+      if (calls.length===1) throw Error('offline')
+      return {ok:true,json:async()=>({ok:true})}
+    }
+  })
+  vm.runInContext(script,ctx)
+  assert.match(ctx.ratingBox(),/¿Harías otro paseo así\?/)
+  assert.equal(calls.length,0)
+  await ctx.rateWalk('yes')
+  assert.match(box.innerHTML,/No se pudo enviar/)
+  await ctx.rateWalk('yes')
+  assert.match(box.innerHTML,/Gracias/)
+  assert.equal(calls[0].opt.body,calls[1].opt.body)
+  const sent = JSON.parse(calls[1].opt.body)
+  assert.deepEqual(sent,{nonce:sent.nonce,tour:'segovia:agua',locale:'es',rating:'yes',completion:'some'})
+  assert.equal(calls[1].opt.credentials,'omit')
+  const reloaded=vm.createContext({...ctx})
+  vm.runInContext(script,reloaded)
+  assert.doesNotMatch(reloaded.ratingBox(),/¿Harías/)
+  ctx.w.route.id='otra'
+  ctx.state.visited=[]
+  assert.equal(ctx.ratingBox(),'')
+  ctx.state.visited=['uno','dos']
+  assert.match(ctx.ratingBox(),/¿Harías/)
+  for(const lang of ['en','de','fr','it','pt']){
+    ctx.LANG=lang
+    assert.doesNotMatch(ctx.ratingBox(),/¿Harías|Quizá/)
+  }
+})

@@ -147,3 +147,10 @@ test('a mistyped page is corrected before analytics decides whether to add its t
     assert.match(await res.text(), /beacon\.min\.js.*<\/body>$/, path)
   }
 })
+
+test('los enlaces compartidos usan imágenes de ciudad sin la marca anterior', async () => {
+  const {shareImage} = await import('../src/meta.js')
+  for(const [city,file] of Object.entries({segovia:'arches',salzburgo:'alps',madrid:'madrid',munich:'munich',otra:'neutral'})){
+    assert.equal(shareImage(city), '/img/'+file+'.jpg')
+  }
+})

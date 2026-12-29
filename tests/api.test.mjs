@@ -1,7 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {spawn} from 'node:child_process'
-import {writeFileSync} from 'node:fs'
+import {mkdtempSync, rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
 import {setTimeout as sleep} from 'node:timers/promises'
 
 const root = new URL('..', import.meta.url).pathname
@@ -32,32 +34,19 @@ async function waitFor() {
 }
 
 test('public API, auth, personal tours, admin and moderation', async t => {
-  await run('rm', ['-rf', '.wrangler/state'])
-  await run('npx', ['wrangler', 'd1', 'migrations', 'apply', 'open-tour', '--local'])
-  await run('npx', ['wrangler', 'd1', 'execute', 'open-tour', '--local', '--file', 'seed/seed.sql'])
-  // Wrangler lee los secretos locales desde .dev.vars, no desde el entorno del proceso.
-  writeFileSync(root + '.dev.vars', [
-    `OT_ADMIN_TOKEN=${admin}`,
-    `OT_SESSION_SECRET=${session}`,
-    'OT_MODERAR=moderation-key-32chars!!!!',
-    ''
-  ].join('\n'))
-  const dev = spawn('npx', ['wrangler', 'dev', '--local', '--port', String(port), '--ip', '127.0.0.1'], {
+  const state = mkdtempSync(join(tmpdir(), 'ot-api-'))
+  await run('npx', ['wrangler', 'd1', 'migrations', 'apply', 'open-tour', '--local', '--persist-to', state])
+  await run('npx', ['wrangler', 'd1', 'execute', 'open-tour', '--local', '--persist-to', state, '--file', 'seed/seed.sql'])
+  const dev = spawn('npx', ['wrangler', 'dev', '--local', '--port', String(port), '--ip', '127.0.0.1',
+    '--inspector-port', '9231', '--persist-to', state, '--var', 'OT_ADMIN_TOKEN:' + admin,
+    '--var', 'OT_SESSION_SECRET:' + session, '--var', 'OT_MODERAR:moderation-key-32chars!!!!'], {
     cwd: root,
-    env: {
-      ...process.env,
-      OT_ADMIN_TOKEN: admin,
-      OT_SESSION_SECRET: session,
-      OT_MODERAR: 'moderation-key-32chars!!!!',
-      OT_BETA_INVITE_ONLY: 'false',
-      OT_BRAND_NAME: 'Freeselftour',
-      OT_SITE: ''
-    },
     stdio: ['ignore', 'pipe', 'pipe'],
     detached: true
   })
   t.after(() => {
     try { process.kill(-dev.pid, 'SIGTERM') } catch { try { dev.kill('SIGTERM') } catch {} }
+    rmSync(state, {recursive:true, force:true, maxRetries:5, retryDelay:200})
   })
   await waitFor()
 
@@ -83,6 +72,41 @@ test('public API, auth, personal tours, admin and moderation', async t => {
 
   const tour = await fetch(base + '/api/v1/tours/segovia:agua')
   assert.equal(tour.status, 200)
+
+  await t.test('valoración voluntaria sin cuenta, reintentos y resumen privado', async () => {
+    const path = base + '/api/v1/feedback'
+    const response = {tour: 'segovia:agua', locale: 'es', rating: 'yes', completion: 'all', nonce: crypto.randomUUID()}
+    const send = (payload, headers = {}) => fetch(path, {
+      method: 'POST', headers: {'Content-Type':'application/json', ...headers}, body: JSON.stringify(payload)
+    })
+    const summary = headers => fetch(base + '/api/v1/admin/feedback', {headers})
+    assert.equal((await send(response)).status, 201)
+    assert.equal((await send(response)).status, 200)
+    assert.equal((await send({...response, rating:'other'})).status, 400)
+    assert.equal((await send({...response, completion:'other'})).status, 400)
+    assert.equal((await send({...response, locale:'xx'})).status, 400)
+    assert.equal((await send({...response, email:'none'})).status, 400)
+    assert.equal((await send({...response, nonce:'abc'})).status, 400)
+    assert.equal((await send({...response, tour:'segovia:inventado'})).status, 404)
+    assert.equal((await send(response, {'Content-Type':'text/plain'})).status, 415)
+    assert.equal((await send(response, {Origin:'https://example.org'})).status, 403)
+    assert.equal((await fetch(path)).status, 405)
+    assert.equal((await summary({})).status, 401)
+    const result = await summary({Authorization:'Bearer ' + admin})
+    assert.equal(result.headers.get('Cache-Control'), 'no-store')
+    assert.deepEqual((await result.json()).ratings, [{tour:'segovia:agua',locale:'es',completion:'all',yes:1,maybe:0,no:0}])
+    for(let i=0;i<20;i++) await send(response)
+    assert.equal((await send(response)).status, 429)
+  })
+
+  await t.test('no se puede archivar una parada de un paseo publicado', async () => {
+    const r = await fetch(base + '/api/v1/admin/pois/segovia:azoguejo/archive', {
+      method:'POST', headers:{Authorization:'Bearer ' + admin}
+    })
+    assert.equal(r.status,409)
+    const city = await (await fetch(base + '/api/v1/cities/segovia')).json()
+    assert.ok(city.places.some(p => p.id === 'azoguejo'))
+  })
 
   const email = `viajero-${Date.now()}@example.com`
   const register = await fetch(base + '/api/v1/auth/register', {

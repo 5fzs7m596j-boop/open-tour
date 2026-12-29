@@ -4,9 +4,71 @@ import {execFileSync} from 'node:child_process'
 import {mkdtempSync, readdirSync, readFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
+import {DatabaseSync} from 'node:sqlite'
+import {handlePublicApi} from '../src/public-api.js'
 
 const migrations = () => readdirSync(new URL('../migrations', import.meta.url)).sort()
   .map(file => readFileSync(new URL('../migrations/' + file, import.meta.url), 'utf8'))
+
+function seededApi(t) {
+  const db = new DatabaseSync(':memory:')
+  t.after(() => db.close())
+  db.exec(migrations().join('\n'))
+  db.exec(readFileSync(new URL('../seed/seed.sql', import.meta.url), 'utf8'))
+  const env = {DB: {batch: queries => queries.map(q => q.all()), prepare(sql) {
+    const stmt = db.prepare(sql)
+    let args = []
+    return {bind(...values) { args = values; return this }, first: () => stmt.get(...args), all: () => ({results: stmt.all(...args)})}
+  }}}
+  const get = (path, lang, etag) => handlePublicApi(env, new Request('https://example.test' + path + '?locale=' + lang,
+    {headers: etag ? {'If-None-Match': etag} : {}}), path)
+  return {db, get}
+}
+
+test('catalog, export and tour ETags follow corrected texts without changing the walk revision', async t => {
+  const {db, get} = seededApi(t)
+  const paths = ['/api/v1/cities/segovia', '/api/v1/export/segovia', '/api/v1/tours/segovia:agua']
+  const before = await Promise.all(paths.map(path => get(path, 'en')))
+  const revision = (await before[0].json()).revision
+  const spanish = await get(paths[0], 'es')
+  const other = await get('/api/v1/tours/segovia:huellas', 'en')
+  db.exec("UPDATE i18n_fields SET text='Updated walk title' WHERE city_id='segovia' AND locale='en' AND key='walk.agua.title'")
+  for (const [i, path] of paths.entries()) {
+    const changed = await get(path, 'en', before[i].headers.get('etag'))
+    assert.equal(changed.status, 200, path)
+    const body = await changed.json()
+    if (body.collections) assert.equal(body.revision, revision)
+    assert.equal((body.tour || body.collections.find(t => t.id === 'agua')).title, 'Updated walk title')
+    assert.equal((await get(path, 'en', changed.headers.get('etag'))).status, 304, path)
+  }
+  assert.equal((await get(paths[0], 'es', spanish.headers.get('etag'))).status, 304)
+  assert.equal((await get('/api/v1/tours/segovia:huellas', 'en', other.headers.get('etag'))).status, 304)
+})
+
+test('city language notices and cache follow published translations, even without a city revision', async t => {
+  const {db, get} = seededApi(t)
+  const list = (lang, etag) => get('/api/v1/cities', lang, etag)
+  const partial = async (response, id) => (await response.json()).cities.find(c => c.id === id).partial
+  const before = await list('en')
+  assert.equal(await partial(before, 'segovia'), false)
+  db.exec("DELETE FROM i18n_fields WHERE city_id='segovia' AND locale='en' AND key='place.postigo.access'")
+  const after = await list('en', before.headers.get('etag'))
+  assert.equal(after.status, 200)
+  assert.equal(await partial(after, 'segovia'), true)
+  assert.equal(await partial(await list('es'), 'segovia'), false)
+  assert.equal(await partial(await list('fr'), 'segovia'), false)
+
+  // A newly translated city must not be whitelisted by name.
+  db.exec(`INSERT INTO cities (id,name,country_code,country_name,description,timezone,status)
+    SELECT 'otra',name,country_code,country_name,description,timezone,'published' FROM cities WHERE id='segovia';
+    INSERT INTO stories (id,city_id,origin_id,title,short_text,long_text,status)
+    SELECT 'otra:' || origin_id,'otra',origin_id,title,short_text,long_text,status FROM stories WHERE city_id='segovia';
+    INSERT INTO i18n_fields SELECT 'otra',locale,key,text,origin_hash FROM i18n_fields WHERE city_id='segovia';
+    INSERT INTO stories (id,city_id,origin_id,title) VALUES ('otra:draft','otra','draft','Borrador');`)
+  assert.equal(await partial(await list('en'), 'otra'), false)
+  db.exec("UPDATE stories SET short_text='Texto corregido' WHERE city_id='otra' AND status='published'")
+  assert.equal(await partial(await list('en'), 'otra'), true)
+})
 
 test('a database seeded with the old privacy notice gets the new one', () => {
   const db = join(mkdtempSync(join(tmpdir(), 'ot-d1-')), 'old.sqlite')
