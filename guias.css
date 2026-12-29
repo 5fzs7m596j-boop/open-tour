@@ -26,3 +26,8 @@ li::marker{font-weight:600;color:#914021}
  .choices{margin:16px 0;gap:8px}
  .choices a{padding:10px 14px}
 }
+.jumps{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;margin-top:8px;font-size:1rem}
+.jumps a,.back{display:inline-block;padding:11px 0}
+.arrival{padding-bottom:18px}
+.arrival h3{margin-top:24px}
+.back{margin-top:8px}

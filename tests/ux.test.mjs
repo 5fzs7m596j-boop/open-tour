@@ -53,6 +53,52 @@ test('la elección de calles se recuerda, también la de no cargarlas', () => {
   assert.ok(app.includes('id="streetsPref"'), 'el menú permite cambiarla')
 })
 
+test('el arranque del paseo limita la espera de la sesión sin cambiar de cuenta después', async () => {
+  const live = read('apps/walk/live.mjs')
+  const script = live.slice(live.indexOf('async function refreshSession'), live.indexOf('function keepOffline'))
+  for (const delay of ['headers', 'body', 'withinBudget']) {
+    const calls = [], timers = new Map()
+    let reply, signal
+    const pending = new Promise(resolve => { reply = resolve })
+    const ctx = vm.createContext({
+      AbortController, window: {}, document: {documentElement: {lang: 'es'}}, account: null,
+      contact: {}, setI18n() {}, brandName: () => 'Freeselftour', $: () => null, pub: false,
+      setTimeout(fn, ms) { timers.set(fn, ms); return fn },
+      clearTimeout(fn) { timers.delete(fn) },
+      fetch: async (url, opts) => {
+        if (url !== '/api/v1/auth/session') return {json: async () => ({})}
+        signal = opts.signal
+        // Even a transport that ignores abort must not overwrite a later login.
+        if (delay === 'headers') await pending
+        return {json: async () => { await pending; return {user: {id: 'ana'}} }}
+      },
+      syncAccount: async () => { if (ctx.account) calls.push('sync ' + ctx.account) },
+      openAddress: () => calls.push('open ' + ctx.account)
+    })
+    vm.runInContext(script, ctx)
+    const boot = ctx.bootLive()
+    await new Promise(setImmediate)
+    assert.deepEqual(calls, [], 'la consulta de sesión tiene margen para responder')
+    if (delay === 'withinBudget') reply()
+    else for (const [fn, ms] of timers) if (ms <= 4000) fn()
+    await new Promise(setImmediate)
+    if (delay === 'withinBudget') {
+      assert.deepEqual(calls, ['sync ana', 'open ana'])
+    } else {
+      assert.deepEqual(calls, ['open null'], delay)
+      assert.ok(signal.aborted)
+      ctx.fetch = async () => ({json: async () => ({user: {id: 'leo'}})})
+      await ctx.refreshSession()
+      reply()
+      await new Promise(setImmediate)
+      assert.equal(ctx.account, 'leo')
+      assert.equal(ctx.window.OT_USER.id, 'leo')
+      assert.deepEqual(calls, ['open null'])
+    }
+    await boot
+  }
+})
+
 test('los favoritos se fusionan una vez y después viajan solo los cambios', async () => {
   const server = fakeServer('segovia:mayor')
   const phone = memory(), laptop = memory()
@@ -367,6 +413,31 @@ test('cuentas, planes, fuentes y fotos en el Worker', async t => {
       assert.match(figure, /<figcaption>[^<]+ · [^<]+ · (CC|Public)[^<]*<\/figcaption>/)
     }
   })
+})
+
+test('la vista previa no marca visitas ni da la vuelta al paseo sin avisar', () => {
+  const script = read('apps/walk/app.mjs')
+  const controls = script.slice(script.indexOf('function walkControls('), script.indexOf('function render('))
+  const ctx = vm.createContext({LANG:'es', t:key=>key, nameOf:id=>id, btn:(op,label,id)=>({op,label,id})})
+  vm.runInContext(controls,ctx)
+  const order = ['azoguejo','postigo','mayor']
+  const first = ctx.walkControls(order,'azoguejo','postigo',true)
+  assert.equal(first.visit.op,'visit')
+  assert.match(first.visit.label,/Marcar visita y avanzar/)
+  assert.equal(first.preview.op,'select')
+  assert.equal(first.preview.id,'postigo')
+  assert.match(first.preview.label,/sin marcar/)
+  assert.equal(ctx.walkControls(order,'mayor','azoguejo',true).preview.op,'list')
+  assert.equal(ctx.walkControls(order,'mayor',undefined,true).preview,'')
+  assert.equal(ctx.walkControls(order,'mayor',undefined,false).visit.op,'restore')
+  assert.match(ctx.walkControls(order,'mayor','azoguejo',false).preview.label,/pendientes/)
+  for(const lang of ['en','de','fr','it','pt']){
+    ctx.LANG=lang
+    const {visit,preview,empty} = ctx.walkControls(order,'azoguejo','postigo',true)
+    assert.notEqual(visit.label,first.visit.label)
+    assert.notEqual(preview.label,first.preview.label)
+    assert.notEqual(empty,first.empty)
+  }
 })
 
 test('al terminar, una valoración opcional por paseo sin enviar visitas ni cuenta', async () => {

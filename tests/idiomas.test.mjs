@@ -76,13 +76,47 @@ test('las guías de ciudad permiten elegir todos los paseos con sus paradas y ti
   assert.equal(titles.size, guideCities.length)
 })
 
+test('Segovia desde Madrid enlaza las dos guías y abre cada parada en inglés', () => {
+  const site = 'https://5fzs7m596j-boop.github.io/open-tour/'
+  const dir = 'content/pilots/segovia/'
+  const {strings} = JSON.parse(read(dir + 'i18n/en.json'))
+  const {collections} = JSON.parse(read(dir + 'es-ES/routes.json'))
+  const {places} = JSON.parse(read(dir + 'es-ES/places.json'))
+  const urls = {es: site + 'segovia/', en: site + 'en/segovia/'}
+  for (const [lang, url] of Object.entries(urls)) {
+    const prefix = lang === 'en' ? 'en/' : ''
+    const page = read(prefix + 'segovia/index.html')
+    assert.ok(page.includes('<html lang="' + lang + '">'))
+    assert.ok(page.includes('<link rel="canonical" href="' + url + '">'))
+    assert.ok(read('sitemap.xml').includes('<loc>' + url + '</loc>'))
+    assert.ok(read(prefix + 'index.html').includes('href="segovia/"'))
+    for (const [other, href] of Object.entries(urls)) {
+      assert.ok(page.includes('<link rel="alternate" hreflang="' + other + '" href="' + href + '">'))
+    }
+    assert.ok(page.includes('href="#llegar"') && page.includes('id="llegar"'))
+    assert.ok(page.includes('Segovia-Guiomar'))
+    const [lon,lat] = places.find(p => p.id === 'azoguejo').point
+    assert.ok(page.includes('mlat=' + lat + '&amp;mlon=' + lon))
+    assert.doesNotMatch(page, /noindex|<iframe|<form|<script src/i)
+    assert.equal(page.match(/<h1>/g)?.length, 1)
+    if (lang !== 'en') continue
+    for (const {id, placeIds} of collections) {
+      const card = page.split('<article id="' + id + '">')[1].split('</article>')[0]
+      assert.deepEqual([...card.matchAll(/<li>(.*?)<\/li>/g)].map(m => m[1]), placeIds.map(k => escape(strings['place.' + k + '.name'].t)))
+      assert.ok(card.includes(escape(strings['walk.' + id + '.title'].t)))
+      assert.ok(card.includes(placeIds.reduce((sum,k) => sum + places.find(p => p.id === k).dwellMin,0) + ' min at the stops'))
+      assert.ok(card.includes('href="https://freeselftour.webs-en-revision.workers.dev/en/#/segovia/' + id + '"'))
+    }
+  }
+})
+
 test('cada portada tiene dirección propia, enlaces recíprocos y cuatro paseos en su idioma', () => {
   const site = 'https://5fzs7m596j-boop.github.io/open-tour/'
   const app = 'https://freeselftour.webs-en-revision.workers.dev/'
   const langs = ['es', ...foreign]
   const prefix = lang => lang === 'es' ? '' : lang + '/'
   const sitemap = read('sitemap.xml')
-  assert.equal(sitemap.match(/<loc>/g).length, langs.length + guideCities.length)
+  assert.equal(sitemap.match(/<loc>/g).length, langs.length + guideCities.length + 1)
   const titles = new Set()
   for (const lang of langs) {
     const dir = prefix(lang), page = read(dir + 'index.html')

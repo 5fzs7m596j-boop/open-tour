@@ -58,10 +58,16 @@ document.addEventListener('click',e=>{
   b.outerHTML=wantButton(b.dataset.want)
 },true)
 
-async function refreshSession(){
+async function refreshSession(timeoutMs){
+  let timer
   try{
-    const r=await fetch('/api/v1/auth/session',{credentials:'include'})
-    const j=await r.json()
+    const controller=timeoutMs?new AbortController():null
+    // Race the data only. A late response must never change the active account.
+    const pending=fetch('/api/v1/auth/session',{credentials:'include',signal:controller?.signal}).then(r=>r.json())
+    const j=controller?await Promise.race([pending,new Promise(done=>{
+      timer=setTimeout(()=>{controller.abort();done(null)},timeoutMs)
+    })]):await pending
+    if(!j)return
     window.OT_USER=j.user||null
     account=j.user?j.user.id:null
     window.OT_INVITE_ONLY=!!j.inviteOnly
@@ -70,6 +76,7 @@ async function refreshSession(){
       $('profileExit').textContent=account?signedAs(j.user):' '
     }
   }catch{account=null}
+  finally{clearTimeout(timer)}
 }
 
 function accountForm(mode){
@@ -139,7 +146,7 @@ async function bootLive(){
     translations:{},
     people:[]
   }))
-  await refreshSession()
+  await refreshSession(4000)
   // Before the first walk opens, so a plan made on another device is already there. A slow network does not hold the guide.
   await Promise.race([syncAccount(),new Promise(done=>setTimeout(done,4000))])
   if(pub){$('langBox').innerHTML=languageMenu('lang');bindLanguage('lang')}
