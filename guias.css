@@ -30,6 +30,10 @@ li::marker{font-weight:600;color:#914021}
 .jumps a,.back{display:inline-block;padding:11px 0}
 .arrival{padding-bottom:18px}
 .arrival h3{margin-top:24px}
+.arrival>p+p{margin-top:12px}
+.regional-lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px;max-width:76ch;padding:0;list-style:none}
+.regional-lines li{margin:0;padding:0 12px 12px 16px;border-left:3px solid #347260;background:white}
+.regional-lines a{display:flex;align-items:center;width:fit-content;min-height:44px;font-weight:600}
 .back{margin-top:8px}
 .map-sheet{display:grid;grid-template-columns:38% 1fr;gap:24px 4%;align-items:center;border-top:1px solid #d6ddd4;padding:clamp(26px,4vw,48px) 0}
 .map-sheet p+p{margin-top:12px;color:#465b54;font-size:1rem}

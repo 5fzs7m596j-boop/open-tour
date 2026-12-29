@@ -120,7 +120,7 @@ Ejecutar `node scripts/segovia-map.mjs extracto.json > apps/site/img/segovia-cen
 
 ## De la estación al Azoguejo
 
-Las seis portadas sitúan la primera parada con el punto del catálogo. La [guía de Segovia](https://5fzs7m596j-boop.github.io/open-tour/segovia/#llegar), su [versión inglesa](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/#llegar) y su [versión francesa](https://5fzs7m596j-boop.github.io/open-tour/fr/segovia/#llegar) enlazan las fichas del operador. Revisar de nuevo ante cambios de líneas. Avanza identifica la parada 117 como Centro y el plano de la 12 como Av. Acueducto, distinta de Acueducto 3 (017). Retirar la nota de Nochevieja de las tres guías después del 31 de diciembre de 2026.
+Las seis portadas sitúan la primera parada con el punto del catálogo. La [guía de Segovia](https://5fzs7m596j-boop.github.io/open-tour/segovia/#llegar), su [versión inglesa](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/#llegar) y su [versión francesa](https://5fzs7m596j-boop.github.io/open-tour/fr/segovia/#llegar) enlazan las fichas del operador. Revisar de nuevo ante cambios de líneas. Avanza identifica la parada 117 como Centro y el plano de la 12 como Av. Acueducto, distinta de Acueducto 3 (017). Retirar la nota de Nochevieja y Año Nuevo de las tres guías después del 1 de enero de 2027.
 
 Las seis portadas distinguen los 14 minutos de marcha (700 m a 3 km/h) de los 21 minutos de visita. El lector indica solo estos últimos. Para reconocer la plaza, el [Centro de Recepción de Visitantes](https://www.turismodesegovia.com/es/contacto) está en el número 1 del Azoguejo. El punto verde señala la plaza, no una puerta concreta.
 
@@ -133,6 +133,12 @@ Datos del 28 de diciembre de 2026 de © [OpenStreetMap contributors](https://www
 (way[highway];way[waterway];way[natural=water];way[leisure~"park|garden"];way[landuse~"grass|forest|meadow"];way[natural~"wood|scrub"];way[historic];way[building];node[highway=bus_stop];node[tourism=information];);
 out geom;
 ```
+
+## Las dos estaciones de tren de Segovia
+
+Adif distingue [Segovia Guiomar](https://www.adif.es/w/08004-segovia-guiomar) de [Segovia](https://www.adif.es/w/12100-segovia) en la calle Obispo Quesada. Para la segunda, contrastar en la primera página de los planos de las líneas [8](https://segovia.avanzagrupo.com/documents/1496625/1566434/008.pdf) y [9](https://segovia.avanzagrupo.com/documents/1496625/1566434/009.pdf) las paradas de ida desde Estación Renfe (123) y vuelta desde Acueducto (021). La 9 usa la 021 en ambas direcciones. En la vuelta, comprobar que el autobús va hacia Puente de Hierro. La parada de regreso al tren es la 121. La 017 conecta con Guiomar por la 11.
+
+El [plano del intercambiador de Moncloa](https://www.crtm.es/media/hyhdlchd/moncloa.pdf#page=1) agrupa Segovia y Salamanca en las dársenas 8, 9 y 14. Consultar las pantallas para cada salida.
 
 ## Últimos autobuses hacia Segovia-Guiomar
 

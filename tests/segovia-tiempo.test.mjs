@@ -36,6 +36,27 @@ test('las seis portadas distinguen caminar y visitar, y permiten empezar al baja
   assert.ok(read('README.md').includes(worker+'?via=repo#/segovia/agua/'+placeIds[0]))
 })
 
+test('desde Madrid se distingue la estación del regional de Guiomar en ambos sentidos', () => {
+  for (const dir of locales) {
+    const page = read(dir + 'segovia/index.html')
+    const arrival = page.split('id="llegar"')[1].split('id="volver"')[0]
+    const back = page.split('id="volver"')[1].split('id="guiomar"')[0]
+    assert.ok(arrival.includes('https://www.adif.es/w/08004-segovia-guiomar'),dir+' Guiomar')
+    assert.ok(arrival.includes('https://www.adif.es/w/12100-segovia'),dir+' Regional')
+    assert.ok(arrival.includes('https://www.crtm.es/media/hyhdlchd/moncloa.pdf#page=1'))
+    assert.match(arrival,/Moncloa[\s\S]*?Isla 1[\s\S]*?8, 9 [^<]+14\b/)
+    const regional = arrival.split('id="regional"')[1].split('<h3>')[0]
+    assert.match(regional,/Obispo Quesada[\s\S]*?Estación Renfe \(123\)/)
+    assert.match(regional,/\/008\.pdf[^>]*>[^<]*8[^<]*Colón[\s\S]*?Loba Capitolina \(019\)/)
+    assert.match(regional,/\/009\.pdf[^>]*>[^<]*9[^<]*Zamarramala[\s\S]*?Acueducto \(021\)/)
+    assert.ok(!regional.includes('Estación AVE') && !regional.includes('(017)'))
+    assert.ok(regional.includes('href="#desde-azoguejo"'))
+    assert.match(arrival,/<h3 id="desde-azoguejo">[^<]*Azoguejo[^<]*<\/h3>[\s\S]*class="destinations"/)
+    assert.match(back,/Guiomar[\s\S]*?Acueducto 3 \(017\)/)
+    assert.match(back,/href="#regional"[\s\S]*?Acueducto \(021\)[\s\S]*?8 [^<]*Hontoria[\s\S]*?9 [^<]*Puente de Hierro[\s\S]*?Obispo Quesada[^<]*\(121\)/)
+  }
+})
+
 test('desde la llegada se puede abrir la primera parada de cada paseo en el idioma de la guía', () => {
   for (const dir of locales) {
     const page = read(dir + 'segovia/index.html')
