@@ -20,6 +20,8 @@ El recorrido largo va del Acueducto al Alcázar. La hoja incluye ocho pistas, no
 
 ¿Por dónde sigue el agua cuando desaparecen los arcos del Acueducto? Empieza en el Azoguejo, sube por las escaleras del Postigo del Consuelo y termina en la Plaza Mayor. Son tres paradas y unos 21 minutos de visita, más los desplazamientos. El recorrido está en beta y falta comprobarlo a pie.
 
+Para [volver a pie del Alcázar al Acueducto](https://5fzs7m596j-boop.github.io/open-tour/segovia/#volver), sigue la Calle Real desde la Plaza Mayor. La guía incluye un plano de vuelta, las conexiones con Madrid y archivos GPX y KML en [español](https://5fzs7m596j-boop.github.io/open-tour/segovia/#volver) e [inglés](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/#volver).
+
 **¿Vas otro día?** Abre [Guardar para otro día](https://5fzs7m596j-boop.github.io/open-tour/segovia/#guardar-agua) o [Save for later](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/#guardar-agua). Cada paseo de Segovia tiene su propio QR. También puedes elegir una fecha y descargar un archivo de calendario con la primera parada, el itinerario y el transporte. Para añadirlo, abre el archivo y confirma la importación.
 
 Abre el paseo con conexión. Cuando aparezca **✓ Textos y plano sin conexión** junto a Segovia, el navegador habrá guardado los relatos y el [plano orientativo del centro](docs/BUSCADORES.md#plano-interactivo-de-segovia). En las demás ciudades el aviso solo confirma los textos. Si no aparece, mantén abierta la pestaña. Borrar los datos del sitio elimina la copia. La línea ocre señala los arcos del Acueducto. Las calles detalladas y el cálculo de rutas necesitan red. Puedes avanzar sin activar la ubicación y, al terminar, indicar si harías otro paseo así.
