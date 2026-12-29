@@ -39,12 +39,23 @@ const segoviaCopy={
  it:['Le vie del percorso senza GPS','Tracciato indicativo, non verificato a piedi. Segui la segnaletica sul posto.','In Plaza de Adolfo Suárez, cerca una targa di bronzo sul selciato all’inizio di calle Domingo de Soto.','La linea termina ai giardini dell’Alcázar. Controlla gli orari di apertura prima di partire.'],
  pt:['Ruas do passeio sem GPS','Traçado aproximado, ainda sem verificação a pé. Siga a sinalização local.','Na Plaza de Adolfo Suárez, procure uma placa de bronze no chão, no início da rua Domingo de Soto.','A linha termina nos jardins do Alcázar. Consulte os horários antes de sair.']
 }
-export function streetGuide(ref,lang){
+// The last marker is inside the gardens. Give the alternative before the final leg.
+const gardenAccess={
+ es:'El Alcázar no tiene consigna. En los jardines no se admiten mascotas, salvo perros guía. Si no entras, vuelve desde la plazuela de Juan Guas por Daoíz.',
+ en:'There is no luggage storage at the Alcázar. Pets are not allowed in the gardens, except for guide dogs. If you stay outside, head back from Plazuela de Juan Guas along Daoíz.',
+ fr:'Pas de consigne à l’Alcázar. Les animaux de compagnie ne sont pas admis dans les jardins, à l’exception des chiens guides. Si vous restez à l’extérieur, repartez de la Plazuela de Juan Guas par la rue Daoíz.',
+ de:'Im Alcázar gibt es keine Gepäckaufbewahrung. Im Garten sind Haustiere nicht erlaubt. Blindenführhunde dürfen mit hinein. Wenn du draußen bleibst, geh von der Plazuela de Juan Guas über die Calle Daoíz zurück.',
+ it:'All’Alcázar non c’è un deposito bagagli. Nei giardini non sono ammessi animali domestici, tranne i cani guida. Se resti fuori, torna dalla Plazuela de Juan Guas lungo la calle Daoíz.',
+ pt:'O Alcázar não tem depósito de bagagem. Os jardins não admitem animais de companhia, exceto cães-guia. Se ficar no exterior, regresse a partir da Plazuela de Juan Guas pela rua Daoíz.'
+}
+export function streetGuide(ref,lang,current){
  const [title,note,water,gate]=segoviaCopy[lang]||segoviaCopy.es
  const tip=ref.id==='agua'?water:ref.id==='paseo-alcazar'?gate:''
  const list=ref.rows.map((streets,i)=>
    `<li><b>${i+1} → ${i+2}</b><span lang="es">${streets}</span></li>`).join('')
- return `<details class="street-guide"><summary>${title}</summary><small>${note}</small>${tip?'<p>'+tip+'</p>':''}<ol>${list}</ol></details>`
+ const outside=ref.id==='paseo-alcazar'&&(current==='catedral'||current==='alcazar')
+ const access=outside?`<p class="access">${gardenAccess[lang]||gardenAccess.es} <a href="https://www.alcazardesegovia.com/" hreflang="es" target="_blank" rel="noopener noreferrer">Alcázar de Segovia ↗</a></p>`:''
+ return access+`<details class="street-guide"><summary>${title}</summary><small>${note}</small>${tip?'<p>'+tip+'</p>':''}<ol>${list}</ol></details>`
 }
 
 

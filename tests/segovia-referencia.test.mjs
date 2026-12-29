@@ -123,3 +123,37 @@ test('las tres guías ofrecen ida y regreso juntos y explican el acceso a los ja
     assert.ok(end.includes('id="return-time" datetime="PT30M"')&&end.includes('id="square-time" datetime="PT15M"'))
   }
 })
+
+test('las guías avisan del acceso con perro y de la consigna antes de elegir el paseo largo',()=>{
+  const locker='https://segoviagoodlockers.com/condiciones-generales-de-uso/'
+  for(const [dir,guideDog,storage] of [['','perros guía','consigna'],['en/','guide dogs','luggage'],['fr/','chiens guides','consigne']]){
+    const page=readFileSync(dir+'segovia/index.html','utf8')
+    const walk=page.split('<article id="paseo-alcazar">')[1].split('</article>')[0]
+    assert.match(walk,/href="#jardines"/)
+    const gate=page.split('id="jardines"')[1].split('</section>')[0]
+    for(const text of ['https://www.alcazardesegovia.com/',guideDog,'Juan Guas','Daoíz','08:00','22:00',storage,locker,'San Francisco','href="#volver"']){
+      assert.ok(gate.includes(text),dir+' '+text)
+    }
+    assert.equal((page.match(/id="jardines"/g)||[]).length,1)
+  }
+})
+
+test('el aviso del Alcázar se puede leer al salir de la Catedral, también sin conexión',()=>{
+  const words={es:'perros guía',en:'guide dogs',fr:'chiens guides',de:'Blindenführhunde',it:'cani guida',pt:'cães-guia'}
+  for(const route of ['paseo-alcazar','huellas','agua']){
+    const w=model(route),ref=segoviaReference(meta,w,w.preset,paths)
+    for(const [lang,exception] of Object.entries(words)){
+      for(const stop of w.preset){
+        const html=streetGuide(ref,lang,stop)
+        const show=route==='paseo-alcazar'&&['catedral','alcazar'].includes(stop)
+        assert.equal(html.includes(exception),show,lang+' '+stop)
+        if(show){
+          assert.match(html,/class="access"[^>]*>[^<]+Juan Guas[^<]+Daoíz/)
+          assert.ok(html.includes('https://www.alcazardesegovia.com/'))
+          assert.ok(html.indexOf(exception)<html.indexOf('<details'))
+        }
+      }
+    }
+  }
+  assert.ok(readFileSync('apps/walk/app.mjs','utf8').includes('streetGuide(ref,LANG,id)'))
+})

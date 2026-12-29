@@ -193,7 +193,7 @@ function render(reset=false){
  <p dir="auto" lang="${esc(st.story.locale)}">${esc(st.story.short)}</p>
  ${accessNote(id)}
  <div class="line">${btn('detail',t('Leer más y fuentes →'),id,'link')}${account?btn('plan',t('Personalizar'),'','link'):''}</div>
- ${ref?streetGuide(ref,LANG):''}
+ ${ref?streetGuide(ref,LANG,id):''}
  ${ref&&pending.length&&id===order.at(-1)?returnGuide(ref,LANG):''}
  ${wayTo(id)}
   <div class="actions">${controls.visit}</div>
