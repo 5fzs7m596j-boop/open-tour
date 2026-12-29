@@ -81,10 +81,24 @@ export function pilotMap(root,select,notify,onDrag){
  const cred=$('credit')
  cred.hidden=false
  cred.innerHTML='<a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a target="_blank" rel="noopener" href="https://www.wikidata.org/wiki/Wikidata:Licensing">Wikidata</a>'
+ // A static itinerary belongs to the local drawing only. Never mix it with GPS.
+ let sketch,guidePoints,planVisible=false
+ function paintSketch(){
+   const visible=planVisible&&guidePoints&&!dot&&!trailLine
+   if(!visible){sketch?.remove();sketch=null;return}
+   if(sketch)return
+   const line=guidePoints.map(ll)
+   const opts={interactive:false,smoothFactor:0}
+   sketch=L.layerGroup([
+     L.polyline(line,{...opts,color:'#fff',weight:7,opacity:.9}),
+     L.polyline(line,{...opts,color:'#17614b',weight:4,dashArray:'6 7',className:'walk-guide'})
+   ]).addTo(map)
+ }
  const plan=data.meta.key==='segovia'&&pub&&streetsAllowed(location)?segoviaPlan(map,paintBase):null
  function paintBase(){
    const label=plan?.show(loaded)
    $('caption').textContent=tiles&&!loaded?t('Cargando…'):label||t('Posiciones aproximadas')
+   planVisible=!!label;paintSketch()
    if(plan)spacePins()
  }
  paintBase()
@@ -100,7 +114,11 @@ export function pilotMap(root,select,notify,onDrag){
    if(tracking&&dot){map.panTo(dot.getLatLng(),{animate:false});return}
    map.fitBounds(items.length?items.map(x=>xy(x.place)):bounds,{...padding(),maxZoom:17,animate:false})
  }
- function draw(stops,current,s,reset){
+ function draw(stops,current,s,reset,points){
+   if(points!==guidePoints){
+     sketch?.remove();sketch=null;guidePoints=points
+     paintSketch()
+   }
    items=stops;layer.clearLayers()
    if(reset)fit()
    for(const {id,place:p} of stops){
@@ -167,7 +185,7 @@ export function pilotMap(root,select,notify,onDrag){
  map.on('dragstart',()=>{tracking=false;onDrag?.()})
  function showMe(me,track=false){
    tracking=!!(me&&track)
-   if(!me){dot?.remove();halo?.remove();dot=halo=null;return}
+   if(!me){dot?.remove();halo?.remove();dot=halo=null;paintSketch();return}
    const at=ll(me.point)
    map.setMaxBounds(bounds.pad(.5).extend(at))
    if(!dot){
@@ -176,14 +194,16 @@ export function pilotMap(root,select,notify,onDrag){
      dot.getElement().setAttribute('aria-label',t('Tu posición'))
      if(track)map.setView(at,Math.max(16.5,map.getZoom()),{animate:false})
    }
+   paintSketch()
    dot.setLatLng(at);halo.setLatLng(at).setRadius(Math.min(me.accuracy,400))
    const cone=dot.getElement().querySelector('i');cone.hidden=me.heading===null;cone.style.rotate=(me.heading||0)+'deg'
    if(track)map.panTo(at,{animate:false})
  }
  function showTrail(line){
    trailLine?.remove();trailLine=null
-   if(!line)return
+   if(!line){paintSketch();return}
    trailLine=L.layerGroup([L.polyline(line.map(ll),{color:'#fff',weight:9,opacity:.95,interactive:false}),L.polyline(line.map(ll),{color:'#1d4e9e',weight:5,interactive:false})]).addTo(map)
+   paintSketch()
  }
  function stopTiles(fail=false){
    clearTimeout(timeout)

@@ -165,6 +165,7 @@ function render(reset=false){
  const {selected:id,order}=state,st={...w.stops[id],story:readingFor(id)},n=order.indexOf(id)+1
  const seen=order.filter(done).length,omitted=order.filter(skipped).length
  
+ const ref=pub&&view==='walk'&&typeof segoviaReference==='function'?segoviaReference(data.meta,w,order):null
  const planned=order.map(k=>w.stops[k])
  let markers=planned
  if(view==='walk'){
@@ -183,7 +184,9 @@ function render(reset=false){
  <small><span class="kind ${st.story.kind}">${esc(certainty(st.story))}</span>, ${esc(t(st.story.period))}</small>
  <p dir="auto" lang="${esc(st.story.locale)}">${esc(st.story.short)}</p>
  ${accessNote(id)}
- <div class="line">${btn('detail',t('Leer más y fuentes →'),id,'link')}${account?btn('plan',t('Personalizar'),'','link'):''}</div>${wayTo(id)}
+ <div class="line">${btn('detail',t('Leer más y fuentes →'),id,'link')}${account?btn('plan',t('Personalizar'),'','link'):''}</div>
+ ${ref?streetGuide(ref,LANG):''}
+ ${wayTo(id)}
   <div class="actions">${controls.visit}</div>
  <div class="line">${pending.includes(id)?btn('skip',t('Omitir'),id,'link'):'<span>'+label(id)+'</span>'}${previous?btn('undo',t('Deshacer'),'','link'):''}${btn('timeline',t('Cronología'),'','link')}</div>
  ${legNote(id,next)}
@@ -202,7 +205,7 @@ function render(reset=false){
  `<div class="item ${selected===x.id?'chosen':''}"><div class="thumb">${artwork(x.id)}</div>${btn('poi',nameOf(x.id)+'<small>'+x.dwellMin+' min · '+(order.includes(x.id)?(w.owner==='visitor'?t('En el paseo'):t('En mi plan')):t('Fuera del paseo'))+'</small>',x.id,'description')}${wantButton(x.id)}${togglePlace(x.id)}</div>`).join('')||'<p>'+t('No hay coincidencias. Prueba otro tema o periodo.')+'</p>')
  }
  if(view!=='context'){
-    if(map)map.draw(markers,view==='walk'?id:selected,state,reset)
+    if(map)map.draw(markers,view==='walk'?id:selected,state,reset,ref?.line)
     else $('map').innerHTML='<div class="fallback"><strong>'+t('Mapa no disponible')+'</strong><p>'+t('Elige un lugar de la lista.')+'</p>'+markers.map(k=>btn(view==='walk'?'select':'poi',nameOf(k.id),k.id,'ghost')).join(' ')+'</div>'
  }
  if(typeof refreshWalkCopy==='function')refreshWalkCopy()
