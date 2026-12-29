@@ -7,8 +7,8 @@
       "period": "Época romana",
       "year": null,
       "kind": "history",
-      "short": "Desde el Azoguejo, sigue con la vista la línea superior de los arcos. Por allí viajaba el agua.",
-      "long": "Imagina que se tapan los huecos y queda un muro continuo. Los arcos sostienen el canal muy por encima de la plaza y dejan pasar a la gente por debajo. El folleto municipal cuenta 167 arcos y 28,10 metros en el punto más alto, aunque otras páginas oficiales dan cifras algo distintas. Los bloques van sin argamasa. Lo de arriba tiene truco: el canal de granito que hoy se conserva se colocó a finales del siglo XV, en una reparación de tiempos de los Reyes Católicos.",
+      "short": "Sigue con la vista el borde superior del Acueducto. Parece horizontal. ¿Cómo avanzaba el agua?",
+      "long": "Por cada metro de puente, el canal bajaba apenas tres milímetros. Bastaba para que el agua corriera. Ahora mira las juntas entre los bloques de granito. Los romanos los encajaron en seco, sin argamasa. Y arriba, sobre los arcos romanos, hay una obra mucho más joven. El canal de granito que se conserva se colocó a finales del siglo XV.",
       "sourceIds": [
         "folleto",
         "paseo",
@@ -26,8 +26,8 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-27",
-      "verifiedOn": "2026-12-27",
+      "updatedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
       "license": "Texto original privado · difusión pendiente"
     },
     {
@@ -37,8 +37,8 @@
       "period": "Tradición oral",
       "year": null,
       "kind": "legend",
-      "short": "Una aguadora, cansada de subir cántaros por las cuestas, hizo un trato con el diablo. El trato tenía un plazo.",
-      "long": "Según la tradición, él se quedaría con su alma si el agua llegaba hasta la puerta de su casa antes de que cantara el gallo. La muchacha se arrepintió y pasó la noche rezando. El gallo cantó cuando al diablo le faltaba una sola piedra. Es un relato popular sobre la obra, sin valor de explicación histórica.",
+      "short": "Cuenta la leyenda que una aguadora, harta de subir estas cuestas con el cántaro, le pidió al diablo que le llevara el agua a casa.",
+      "long": "Si el agua llegaba a su puerta antes de que cantara el gallo, el diablo se quedaría con su alma. Estalló una tormenta. Mientras él levantaba los arcos, la muchacha, arrepentida, rezaba. Ya solo le quedaba una piedra por colocar cuando cantó el gallo. Dicen que los hoyos de los bloques son las huellas de sus pezuñas.",
       "sourceIds": [
         "diablo"
       ],
@@ -54,8 +54,8 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-27",
-      "verifiedOn": "2026-12-27",
+      "updatedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
       "license": "Texto original privado · difusión pendiente"
     },
     {
@@ -66,7 +66,7 @@
       "year": null,
       "kind": "observation",
       "short": "Baja un momento la mirada. ¿Reconoces los cambios de pavimento de la plaza?",
-      "long": "La ficha municipal distingue zonas de losetas y otras de piedra irregular. Contrastar las superficies ayuda a apreciar la escala de los bloques del acueducto. El estado del suelo puede haber cambiado.",
+      "long": "Busca el borde donde las losetas lisas dan paso al empedrado irregular. Imagina que pasas por ahí con una maleta de ruedas. ¿En qué momento cambiaría el sonido?",
       "sourceIds": [
         "plaza"
       ],
@@ -82,19 +82,19 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-26",
-      "verifiedOn": "2026-12-26",
+      "updatedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
       "license": "Texto original privado · difusión pendiente"
     },
     {
       "id": "arca",
-      "title": "El punto de cambio",
+      "title": "Donde se pierde de vista el agua",
       "topic": "Historia",
       "period": "Edad Media y Moderna",
       "year": null,
       "kind": "history",
-      "short": "Cerca de aquí el agua dejaba de ir por el aire y se metía bajo las calles.",
-      "long": "El cambio se hacía en el Arca del Seminario, que ya no se conserva. Las fuentes municipales no la sitúan igual: una la pone en el Postigo del Consuelo y el folleto de 2025 lleva el final del tramo aéreo hasta la plaza de Adolfo Suárez. Mira a los dos lados. A uno tienes el Acueducto que todos conocen. Al otro, una ciudad que bebía de un canal que no se ve.",
+      "short": "En el Azoguejo mirabas hacia arriba para seguir el agua. Desde el Postigo, busca con la vista el punto en que los arcos se quedan sin altura.",
+      "long": "El terreno sube hasta alcanzar el canal. Por esta zona, en una construcción llamada Arca del Seminario, el agua empezaba a circular bajo las calles. El arca ha desaparecido. Del otro lado de la muralla, el canal seguía hasta el Alcázar. Desde la Edad Media se le conoce como la Madre del Agua.",
       "sourceIds": [
         "agua",
         "folleto"
@@ -111,8 +111,8 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-27",
-      "verifiedOn": "2026-12-27",
+      "updatedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
       "license": "Texto original privado · difusión pendiente"
     },
     {
@@ -122,8 +122,8 @@
       "period": "Actualidad",
       "year": null,
       "kind": "observation",
-      "short": "Busca en el suelo una placa pequeña de bronce con el dibujo del Acueducto. Debajo pasa el canal.",
-      "long": "Hay más de veinte, de 10 × 15 cm, entre la plaza de Adolfo Suárez y la entrada del Alcázar. Señalan el trazado que los arqueólogos han ido localizando desde 2002, al abrir las calles para renovar las redes. Desde el Postigo, la primera queda un poco más adelante. Puede que hoy no todas estén a la vista.",
+      "short": "Otra vez el Acueducto, pero esta vez cabe en la palma de tu mano. Busca su silueta en las pequeñas placas de bronce del suelo.",
+      "long": "Entre la plaza de Adolfo Suárez y la entrada del Alcázar se colocaron más de veinte placas de 10 × 15 centímetros. Si encuentras una, imagina qué había que hacer para saber dónde ponerla. Desde 2002, los arqueólogos han aprovechado las obras en las calles para localizar el canal tramo a tramo.",
       "sourceIds": [
         "agua",
         "folleto"
@@ -141,8 +141,8 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-27",
-      "verifiedOn": "2026-12-27",
+      "updatedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
       "license": "Texto original privado · difusión pendiente"
     },
     {
@@ -152,8 +152,8 @@
       "period": "Edad Media y Moderna",
       "year": null,
       "kind": "history",
-      "short": "Bajo la Plaza Mayor, el canal seguía una diagonal. El agua no tenía por qué rodear la plaza como lo haría un peatón.",
-      "long": "Imagina el canal como una capa de la ciudad y las fachadas como otra. ¿Qué direcciones distintas descubrirías al superponerlas? La referencia municipal describe la dirección histórica, no el paso peatonal actual.",
+      "short": "Bajo la Plaza Mayor, el canal cruzaba en diagonal. Aquí el agua que había pasado por encima del Azoguejo se repartía entre los vecinos.",
+      "long": "El canal llegaba por la calle de Cronista Lecea y seguía por la de Marqués del Arco hacia la plaza de la Merced. Parte del agua se desviaba aquí por conductos más pequeños. Podía acabar en una iglesia, en el aljibe de una casa o en una fuente pública. Imagina el último tramo del viaje, de la fuente a casa, en el cántaro de la aguadora.",
       "sourceIds": [
         "agua"
       ],
@@ -168,19 +168,19 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-26",
-      "verifiedOn": "2026-12-26",
+      "updatedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
       "license": "Texto original privado · difusión pendiente"
     },
     {
       "id": "espacio",
-      "title": "Contornos de una plaza",
+      "title": "Dos calles y una línea",
       "topic": "Arquitectura",
       "period": "Lectura urbana",
       "year": null,
       "kind": "observation",
-      "short": "Dibuja mentalmente el borde de la plaza y luego cruza ese dibujo en diagonal.",
-      "long": "Es una manera de comparar el espacio que vemos con la infraestructura que quedó oculta. No es una propuesta para cruzar por un punto concreto.",
+      "short": "Desde donde estás, busca dos nombres en los bordes de la plaza. Cronista Lecea y Marqués del Arco.",
+      "long": "Une con la mirada las dos bocacalles. Ahora fíjate en cómo se mueve la gente por la plaza. ¿Hay alguien que siga, sin saberlo, la diagonal del agua?",
       "sourceIds": [
         "agua"
       ],
@@ -195,8 +195,8 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-26",
-      "verifiedOn": "2026-12-26",
+      "updatedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
       "license": "Texto original privado · difusión pendiente"
     },
     {
@@ -234,10 +234,11 @@
       "period": "Época romana",
       "year": null,
       "kind": "history",
-      "short": "La obra elevada forma solo una parte del sistema de abastecimiento.",
-      "long": "El gran tamaño de los arcos del Azoguejo contrasta con la discreción del canal. Mirar ambas escalas permite entender la función del conjunto.",
+      "short": "¿Cuánto espacio necesitaba el agua allá arriba? Separa las manos unos treinta centímetros.",
+      "long": "El canal medía unos 25 por 30 centímetros. Por ese hueco podían pasar hasta treinta litros de agua por segundo. Mira otra vez la altura de los arcos. Todo ese granito para sostener un hilo de agua que cabría entre tus manos.",
       "sourceIds": [
-        "agua"
+        "agua",
+        "folleto"
       ],
       "placeIds": [
         "azoguejo",
@@ -252,8 +253,8 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-26",
-      "verifiedOn": "2026-12-26",
+      "updatedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
       "license": "Texto original privado · difusión pendiente"
     },
     {
@@ -263,13 +264,14 @@
       "period": "Edad Media y Moderna",
       "year": null,
       "kind": "history",
-      "short": "No la mires de frente. Ponte pegado a un lado y deja que la vista resbale por la fachada: cada bloque saca su punta.",
-      "long": "Son sillares de granito tallados en punta de diamante y cubren el muro entero. Busca luego las grandes piedras que forman el arco de la puerta y, en la fachada, el escudo de los De la Hoz, la familia propietaria. La casa figura entre las fortificadas de la ciudad y tenía un vecino importante: la puerta de San Martín, una de las entradas de la muralla. La puerta ya no existe. La recuerda una placa cercana.",
+      "short": "Mira la fachada de lado. ¿Ves cómo cada punta proyecta su propia sombra? Las piedras de granito están talladas en punta de diamante.",
+      "long": "Busca la piedra que cierra el arco justo en lo alto. Lleva el escudo de los De la Hoz. Ahora mira encima de los cinco balcones y verás repetirse el mismo dibujo. La familia dejó su nombre escrito en piedra seis veces. ¿Cuántas habías visto al pasar?",
       "sourceIds": [
         "spain-picos",
         "jcyl-picos",
         "muralla",
-        "paseo"
+        "paseo",
+        "picos-patios"
       ],
       "placeIds": [
         "picos"
@@ -282,21 +284,22 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-27",
-      "verifiedOn": "2026-12-27",
+      "updatedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
       "license": "Texto original privado · difusión pendiente"
     },
     {
       "id": "picos-mote",
-      "title": "El mote que había que tapar",
+      "title": "¿Quién le puso nombre a la casa?",
       "topic": "Leyendas",
       "period": "Tradición oral",
       "year": null,
       "kind": "legend",
-      "short": "Dicen que los picos nacieron para borrar un nombre. A esta casa la llamaban la del judío, o la del verdugo.",
-      "long": "El relato cuenta que Juan de la Hoz, su dueño, estaba harto del apodo y mandó llenar la fachada de puntas para que se hablara de otra cosa. Si fue así, le salió bien: hoy todo el mundo la conoce como Casa de los Picos. Quédate con ella como tradición. La recoge el portal de turismo de Castilla y León, pero no hemos encontrado un documento de la época que la respalde.",
+      "short": "Cuentan que Juan de la Hoz quiso cambiar el apodo de su casa. En vez de ponerle un letrero, la llenó de puntas.",
+      "long": "Según la versión, la llamaban «casa del judío» o «casa del verdugo». Son nombres que transmite el cuento. Lo que sí sabemos es que la fachada se reformó hacia 1500, cuando Juan de la Hoz compró la casa. Mira el quiebro de la calle. Aquí la casa hacía esquina con la puerta de San Martín, por donde se entraba en la ciudad.",
       "sourceIds": [
-        "jcyl-picos"
+        "jcyl-picos",
+        "picos-escuela"
       ],
       "placeIds": [
         "picos"
@@ -309,19 +312,19 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-27",
-      "verifiedOn": "2026-12-27",
+      "updatedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
       "license": "Texto original privado · difusión pendiente"
     },
     {
       "id": "picos-patio",
-      "title": "Si la puerta está abierta",
+      "title": "Una ciudad en los azulejos",
       "topic": "Vida cotidiana",
       "period": "Actualidad",
       "year": null,
       "kind": "observation",
-      "short": "Asómate si hay exposición. Detrás de tanta piedra afilada hay una escuela de arte.",
-      "long": "El zaguán y el patio funcionan como sala de exposiciones, juntos o por separado. Fíjate en los azulejos de Talavera: lo que representan son edificios de Segovia, así que puedes jugar a reconocer los que ya has visto en el paseo y los que te quedan. Es un centro de enseñanza, de modo que el acceso depende de que haya muestra abierta. No des por hecho que podrás entrar.",
+      "short": "La Casa de los Picos alberga una escuela de arte. Si hay una exposición abierta al público, busca en el zaguán los azulejos de Talavera.",
+      "long": "En los azulejos del zaguán y del patio aparecen edificios de Segovia. Elige uno y fíjate en el perfil del tejado, en las ventanas o en una torre. Cuando vuelvas a la calle, prueba a reconocerlo a tamaño real.",
       "sourceIds": [
         "paseo",
         "easd",
@@ -339,8 +342,8 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-27",
-      "verifiedOn": "2026-12-27",
+      "updatedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
       "license": "Texto original privado · difusión pendiente"
     },
     {
@@ -350,11 +353,12 @@
       "period": "Edad Media y Moderna",
       "year": null,
       "kind": "history",
-      "short": "Antes de buscar la puerta, sigue los arcos. Una galería abraza la iglesia por tres de sus lados.",
-      "long": "El templo es del siglo XII. Colócate en el costado sur y cuenta los vanos: son trece, sobre columnas dobles. Acércate a los capiteles. Verás animales por parejas, plantas y escenas de los Evangelios que conviven con otras nada religiosas. Después da la vuelta hasta el norte. Allí los arcos siguen a la vista, pero están tapiados, porque ese lado se cerró para ganar capillas y habitaciones. El mismo pórtico te enseña cómo era y en qué lo convirtieron.",
+      "short": "Cuenta los arcos de la galería sur. Son trece. Ahora fíjate en las columnas que los sostienen. ¿Ves que van de dos en dos?",
+      "long": "Donde acaban las columnas empieza un pequeño bestiario. Busca dos aves que se dan la espalda y vuelven el pico una hacia otra. En el siglo XIX se rehízo parte de esta galería. Sabemos incluso dónde faltaban dos arcos para dejar paso a una escalera. Los grabados de José María Avrial muestran cómo era antes de las obras.",
       "sourceIds": [
         "jcyl-martin",
-        "romanico"
+        "romanico",
+        "romanico-san-martin"
       ],
       "placeIds": [
         "san-martin"
@@ -367,22 +371,23 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-27",
-      "verifiedOn": "2026-12-27",
+      "updatedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
       "license": "Texto original privado · difusión pendiente"
     },
     {
       "id": "martin-figuras",
-      "title": "Cuatro que hacen de columna",
+      "title": "Un libro, un rollo y unas tablas",
       "topic": "Arquitectura",
       "period": "Edad Media y Moderna",
       "year": null,
       "kind": "history",
-      "short": "Ve a la portada oeste. Donde esperarías columnas hay cuatro figuras de pie.",
-      "long": "¿Quiénes son? La Junta habla de profetas. El folleto municipal duda entre profetas y apóstoles. Encima se abren cinco grandes arcos concéntricos con dibujos geométricos. Merece la pena pararse porque la escultura con tanto bulto es rara en el románico de Segovia, que solía gastar el esfuerzo en cornisas y capiteles. Rodea después la iglesia hasta la cabecera y busca a San Martín, encajado en el ábside central, en gesto de bendecir.",
+      "short": "Busca la gran portada del oeste. A cada lado hay dos figuras de piedra que hacen de columnas. Fíjate en las manos.",
+      "long": "Una figura sujeta un rollo con las dos manos. Otra señala un libro abierto. La que lleva corona apunta con el índice a unas tablas. ¿Será Moisés? Es una de las interpretaciones. Se ha propuesto que estas figuras sean profetas o apóstoles. Puedes ver qué lleva cada una y aun así quedarte con la duda de quién es.",
       "sourceIds": [
         "jcyl-martin",
-        "romanico"
+        "romanico",
+        "romanico-san-martin"
       ],
       "placeIds": [
         "san-martin"
@@ -395,23 +400,25 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-27",
-      "verifiedOn": "2026-12-27",
+      "updatedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
       "license": "Texto original privado · difusión pendiente"
     },
     {
       "id": "corpus-dos-vidas",
-      "title": "Dos religiones, un edificio",
+      "title": "La sinagoga que daba las señas",
       "topic": "Historia",
       "period": "Edad Media y Moderna",
       "year": 1373,
       "kind": "history",
-      "short": "Busca el arco gótico de la plaza del Corpus. Detrás hay una iglesia que antes fue la sinagoga mayor de Segovia.",
-      "long": "El primer papel que la menciona es de 1373. En 1419 otro documento ya llama iglesia nueva a lo que había en ese lugar. La comunidad judía perdió el edificio a comienzos del siglo XV, décadas antes de la expulsión de 1492. Si entras, fíjate en los arcos de herradura y en los pilares de ocho lados que separan las tres naves. Son la huella de su primera vida y recuerdan a Santa María la Blanca, en Toledo.",
+      "short": "Busca en la plaza del Corpus el arco gótico de piedra caliza. Da paso a la actual iglesia del Corpus Christi, que fue la Sinagoga Mayor de Segovia.",
+      "long": "Imagina que tienes que dar las señas de una casa de enfrente. Así aparece la Sinagoga Mayor por primera vez en las cuentas de la catedral, en 1372-1373. En las de 1419-1420, la referencia ya es la «eglesia nueva». Entre ambos apuntes, la comunidad judía de Segovia fue despojada de su sinagoga. Se desconoce la fecha exacta de la expropiación.",
       "sourceIds": [
         "sinagogas",
         "corpus-ficha",
-        "juderia"
+        "juderia",
+        "corpus-cuentas",
+        "corpus-arco"
       ],
       "placeIds": [
         "corpus"
@@ -424,8 +431,8 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-27",
-      "verifiedOn": "2026-12-27",
+      "updatedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
       "license": "Texto original privado · difusión pendiente"
     },
     {
@@ -435,11 +442,12 @@
       "period": "Siglos XIX a XXI",
       "year": 1899,
       "kind": "history",
-      "short": "Levanta la vista hacia los capiteles con forma de piñas. Parecen medievales, pero son de 2004.",
-      "long": "La noche del 2 al 3 de agosto de 1899 ardió el convento. El fuego se llevó el techo de madera y los yesos de la antigua sinagoga, y de los capiteles originales quedan seis fragmentos pequeños. ¿Cómo se supo rehacerlos? José María Avrial había dibujado el interior antes del incendio, y sus dibujos sirvieron de guía. Recorre la sala con esa pregunta en la cabeza: qué resistió y qué se volvió a hacer.",
+      "short": "Si entras, cuenta los lados de un pilar. Son ocho. Encima, justo donde arrancan los arcos de herradura, busca las formas vegetales de los capiteles.",
+      "long": "¿Cómo se reconstruye una talla de yeso después de un incendio? El fuego de 1899 dañó la antigua sinagoga. En 1903 terminaron las primeras obras, pero los grandes capiteles tuvieron que esperar un siglo más. En 2004 se hicieron las réplicas que ves. Sirvieron de guía los dibujos de José María Avrial, el mismo artista que retrató la galería de San Martín.",
       "sourceIds": [
         "sinagogas",
-        "corpus-ficha"
+        "corpus-ficha",
+        "romanico-san-martin"
       ],
       "placeIds": [
         "corpus"
@@ -452,8 +460,8 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-27",
-      "verifiedOn": "2026-12-27",
+      "updatedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
       "license": "Texto original privado · difusión pendiente"
     },
     {
@@ -463,8 +471,8 @@
       "period": "Edad Media y Moderna",
       "year": null,
       "kind": "history",
-      "short": "Entra en la calle Judería Vieja. Fue la calle Mayor de un barrio que se organizaba por su cuenta.",
-      "long": "Los documentos hablan de dos escuelas religiosas, un hospital, dos carnicerías, un horno y baños. Hubo cinco sinagogas a lo largo del tiempo, aunque nunca funcionaron todas a la vez. Al cementerio se iba fuera de la muralla, al otro lado del valle del Clamores. Muchos de esos edificios han desaparecido, así que mira el trazado: calles estrechas que se tuercen. Aquí vivió Abraham Seneor, financiero de los Reyes Católicos. Su casa es hoy el Centro Didáctico de la Judería.",
+      "short": "Busca la placa de la calle Judería Vieja. Aunque hoy te parezca estrecha, esta era la calle Mayor del barrio judío.",
+      "long": "¿Dónde se hacía el pan? ¿Dónde aprendían los niños? Los documentos hablan de un horno, dos escuelas religiosas y hasta un hospital. De muchos edificios se perdió la pista. De la calle queda el trazado. Si sigues por Judería Vieja, encontrarás la casa de Abraham Seneor, hoy Centro Didáctico de la Judería.",
       "sourceIds": [
         "juderia",
         "sinagogas"
@@ -480,8 +488,8 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-27",
-      "verifiedOn": "2026-12-27",
+      "updatedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
       "license": "Texto original privado · difusión pendiente"
     },
     {
@@ -491,8 +499,8 @@
       "period": "Edad Media y Moderna",
       "year": 1525,
       "kind": "history",
-      "short": "Esta catedral es la segunda. La anterior estaba frente al Alcázar, y una guerra decidió la mudanza.",
-      "long": "En la guerra de las Comunidades el templo viejo sirvió de defensa y quedó dañado. Carlos I quiso alejar la iglesia del castillo, y en 1525 se puso aquí la primera piedra. Se eligió el gótico cuando en Europa ya dominaba el Renacimiento. Desde la plaza Mayor ves la cabecera, con sus pináculos. Es la parte más tardía: las obras empezaron por el extremo contrario y el crucero no se cerró hasta 1685.",
+      "short": "Desde la plaza Mayor, fíjate en la curva de la cabecera. En ese mismo sitio, las monjas de Santa Clara tenían un convento.",
+      "long": "La catedral anterior estaba donde hoy están los jardines del Alcázar. Durante la guerra de las Comunidades sirvió de defensa y quedó dañada. Carlos I mandó levantar la nueva lejos del castillo. El 8 de junio de 1525 pusieron la primera piedra al otro extremo del edificio. Mientras crecían los muros, los segovianos seguían oyendo misa en la iglesia del convento. La demolieron al avanzar las obras.",
       "sourceIds": [
         "cat-historia",
         "cat-ficha"
@@ -508,8 +516,8 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-27",
-      "verifiedOn": "2026-12-27",
+      "updatedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
       "license": "Texto original privado · difusión pendiente"
     },
     {
@@ -519,8 +527,8 @@
       "period": "Edad Media y Moderna",
       "year": 1614,
       "kind": "history",
-      "short": "Mira cómo termina la torre: en una cúpula, no en una aguja. La aguja ardió en 1614.",
-      "long": "Era de madera de pino de Valsaín, forrada de plomo. El 18 de septiembre cayó un rayo y, según el historiador Diego de Colmenares, el metal corrió derretido durante tres horas. Con ella la torre subía a 108 metros. Hoy se le dan 88. Pedro de Brizuela diseñó el cuerpo de ocho lados y la media naranja que la sustituyen. Un último dato para mirar arriba con otros ojos: ahí vivió un campanero hasta mediados del siglo XX.",
+      "short": "Busca las campanas y sigue subiendo con la vista hasta la cúpula. Imagina en su lugar una aguja de madera de 25 metros.",
+      "long": "Era de pino de Valsaín y llevaba una piel de plomo. El 18 de septiembre de 1614 le cayó un rayo. El cronista Diego de Colmenares cuenta que el metal derretido corrió durante tres horas. ¿Y las campanas, justo debajo? Apenas sufrieron daños. Al reconstruir la torre, Pedro de Brizuela dibujó el remate que ves hoy, de ocho lados y cubierto por una media naranja.",
       "sourceIds": [
         "cat-rayo",
         "paseo",
@@ -538,22 +546,24 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-27",
-      "verifiedOn": "2026-12-27",
+      "updatedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
       "license": "Texto original privado · difusión pendiente"
     },
     {
       "id": "catedral-claustro",
-      "title": "Un claustro de segunda mano",
+      "title": "La mudanza empezó por el tejado",
       "topic": "Curiosidades",
       "period": "Edad Media y Moderna",
       "year": null,
       "kind": "history",
-      "short": "Dentro hay un claustro más viejo que la catedral que lo rodea. Llegó de otro sitio, piedra a piedra.",
-      "long": "Lo diseñó Juan Guas en el siglo XV para la catedral anterior, la que estaba junto al Alcázar. Cuando tocó empezar de nuevo, aprovechar lo que servía abarataba la obra. El coro hizo el mismo viaje. Es de nogal y conserva los asientos de Enrique IV y de Juana de Portugal. Si entras, compara las dos edades del edificio: primero el claustro, después las naves. Lo antiguo está metido dentro de lo nuevo.",
+      "short": "En junio de 1524 empezaron a desmontar el claustro de la vieja catedral. Aún faltaba un año para poner la primera piedra de esta.",
+      "long": "El claustro de Juan Guas llegó piedra a piedra desde la catedral vieja. La portada que había pagado Isabel la Católica estuvo a punto de quedarse atrás. Si entras, busca los racimos de uvas tallados entre las hojas. Cruza al claustro y vuelve la vista. Por este lado, en las escenas de la Virgen, fíjate en qué partes de las figuras se libraron del blanqueo. Las caras y las manos.",
       "sourceIds": [
         "cat-historia",
-        "cat-ficha"
+        "cat-ficha",
+        "claustro-traslado",
+        "claustro-portada"
       ],
       "placeIds": [
         "catedral"
@@ -566,8 +576,8 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-27",
-      "verifiedOn": "2026-12-27",
+      "updatedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
       "license": "Texto original privado · difusión pendiente"
     },
     {
@@ -577,10 +587,11 @@
       "period": "Siglo XIX",
       "year": 1862,
       "kind": "history",
-      "short": "Levanta la vista hacia los tejados. Los que había aquí se quemaron el 6 de marzo de 1862.",
-      "long": "El fuego destruyó también los interiores y gran parte de lo que guardaban el archivo y la biblioteca. Para entonces aquí no había corte, había cadetes: el Colegio de Artillería se instaló en 1764. Antes el edificio fue fortaleza, residencia de reyes y prisión de Estado. Ahora baja la vista a la roca. Está en la punta donde se juntan los valles del Eresma y el Clamores, y por eso el conjunto recuerda a la proa de un barco.",
+      "short": "Sigue la silueta de los tejados. El 6 de marzo de 1862 ardieron las cubiertas del Alcázar. Aquí estudiaban entonces los cadetes de Artillería.",
+      "long": "Entre lo que se perdió había buena parte del archivo y de la biblioteca. ¿Cómo averiguar qué aspecto tenían las salas? ¿Te acuerdas de José María Avrial, el dibujante de la antigua sinagoga? También había pasado por aquí. Su cuaderno ayudó a reconstruir las salas del Alcázar. En sus dibujos se permitió un truco de teatro. Hizo más pequeñas a las personas para que los salones parecieran enormes.",
       "sourceIds": [
-        "alcazar-web"
+        "alcazar-web",
+        "avrial"
       ],
       "placeIds": [
         "alcazar"
@@ -593,21 +604,22 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-27",
-      "verifiedOn": "2026-12-27",
+      "updatedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
       "license": "Texto original privado · difusión pendiente"
     },
     {
       "id": "alcazar-quimica",
-      "title": "Química para artilleros",
+      "title": "El obispo en clase de química",
       "topic": "Curiosidades",
       "period": "Siglo XVIII",
       "year": 1792,
       "kind": "history",
-      "short": "Frente a las taquillas está la Casa de la Química. Aquí aprendían ciencia los futuros oficiales de Artillería.",
-      "long": "El laboratorio se inauguró en febrero de 1792. Lo dirigía el francés Louis Proust, que reclamó tantos medios que en su lección de apertura lo presentó como el mejor de Europa. Al Colegio le interesaba sobre todo la metalurgia. En este laboratorio investigó Proust y dio forma definitiva a su ley de las proporciones definidas. Antes de cruzar el puente, dedícale una mirada: es una casa discreta al lado de un castillo que se lleva todas las fotos.",
+      "short": "Frente a las taquillas, busca un escudo sobre el triángulo de la puerta. Son las armas de Carlos III. Has encontrado la Casa de la Química.",
+      "long": "En febrero de 1792 empezaron aquí las clases de Louis Proust. Los cadetes de Artillería estudiaban cómo se comportan los metales y cualquiera podía acudir a las lecciones. Se juntaban más de doscientas personas, entre ellas el obispo y el corregidor. Vuelve a mirar la casa e imagina la salida de clase. Era a mediodía, tres veces por semana.",
       "sourceIds": [
-        "alcazar-web"
+        "alcazar-web",
+        "proust"
       ],
       "placeIds": [
         "alcazar"
@@ -620,23 +632,25 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-27",
-      "verifiedOn": "2026-12-27",
+      "updatedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
       "license": "Texto original privado · difusión pendiente"
     },
     {
       "id": "alcazar-isabel",
-      "title": "La mañana en que Isabel salió de aquí",
+      "title": "Salió princesa y volvió reina",
       "topic": "Historia",
       "period": "Edad Media y Moderna",
       "year": 1474,
       "kind": "history",
-      "short": "El 13 de diciembre de 1474 Isabel salió de este castillo para que la proclamaran reina de Castilla.",
-      "long": "El acto fue en la iglesia de San Miguel, en la actual plaza Mayor. Si has venido desde la plaza, acabas de unir esos dos puntos en sentido contrario. No tenemos una fuente que diga por qué calles pasó, así que no tomes tu paseo por el suyo. Lo que sí puedes comparar es la distancia entre los dos lugares: el castillo en la punta de la roca y la plaza en medio de la ciudad. Dentro, una pintura de Carlos Muñoz de Pablos recuerda la escena.",
+      "short": "Isabel salió de aquí el 13 de diciembre de 1474. La proclamaron reina de Castilla junto a la puerta de la antigua iglesia de San Miguel.",
+      "long": "Si vienes de la plaza, has unido los dos puntos en sentido contrario. Imagina San Miguel unos metros más hacia el centro de la plaza. Aquella iglesia se derrumbó en 1532. Si entras en el Alcázar, busca la proclamación en la sala de la Galera. Mira de dónde viene la luz que ilumina a los personajes. Carlos Muñoz de Pablos la pintó como si entrara por las ventanas de la sala.",
       "sourceIds": [
         "alcazar-web",
         "cat-historia",
-        "paseo"
+        "paseo",
+        "san-miguel",
+        "galera"
       ],
       "placeIds": [
         "alcazar"
@@ -649,19 +663,19 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-27",
-      "verifiedOn": "2026-12-27",
+      "updatedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
       "license": "Texto original privado · difusión pendiente"
     },
     {
       "id": "letras",
-      "title": "Los agujeros del diablo",
+      "title": "Cómo leer unas letras que ya no están",
       "topic": "Historia",
       "period": "Época romana",
       "year": null,
       "kind": "history",
-      "short": "La leyenda ve pezuñas del diablo en los agujeros de la piedra. Mira los de la franja que separa las dos filas de arcos.",
-      "long": "Ahí iba el rótulo del monumento. Los agujeros sujetaban letras de metal, probablemente de bronce dorado, que se han perdido. Los especialistas han usado su posición para intentar leer el texto. La lectura que recoge el folleto institucional nombra a dos magistrados locales, Mummio Mummiano y Fabio Tauro, que habrían reparado la conducción por orden de Trajano. Si repararon, algo había antes. Por eso la fecha exacta del Acueducto sigue abierta, entre finales del siglo I y comienzos del II.",
+      "short": "Busca la franja de piedra entre las dos filas de arcos, sobre el Azoguejo. Ahí hubo una inscripción. De las letras quedaron los agujeros.",
+      "long": "Cada letra se sujetaba a la piedra con pequeñas patillas. Las letras, probablemente de bronce dorado, desaparecieron. Pero la posición y la inclinación de los agujeros dan pistas sobre su forma. Una de las lecturas propuestas menciona a dos magistrados, Mummio Mummiano y Fabio Tauro. Por orden de Trajano habrían reparado la conducción. Reparado. ¿Cuánto tiempo llevaría ya en uso?",
       "sourceIds": [
         "diablo",
         "jcyl-acueducto",
@@ -680,8 +694,8 @@
       ],
       "locale": "es-ES",
       "status": "draft",
-      "updatedOn": "2026-12-27",
-      "verifiedOn": "2026-12-27",
+      "updatedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
       "license": "Texto original privado · difusión pendiente"
     }
   ],
@@ -823,6 +837,72 @@
       "title": "Patronato del Alcázar de Segovia · Web oficial",
       "url": "https://www.alcazardesegovia.com/",
       "date": "2026-12-27"
+    },
+    {
+      "id": "picos-patios",
+      "title": "Turismo de Segovia · Por los patios de la ciudad, p. 4",
+      "url": "https://www.turismodesegovia.com/sites/default/files/Media/Files/2022-10/POR%20LOS%20PATIOS%20DE%20LA%20CIUDAD.pdf#page=4",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "picos-escuela",
+      "title": "Turismo de Segovia · Casa de los Picos y Escuela de Arte",
+      "url": "https://www.turismodesegovia.com/es/monumentos/edificios-militares/casa-de-los-picos-escuela-de-arte-y-superior-de-diseno",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "romanico-san-martin",
+      "title": "Enciclopedia del Románico · San Martín de Segovia, galería y portada",
+      "url": "https://www.romanicodigital.com/sites/default/files/pdfs/files/segovia_SEGOVIA_II.pdf#page=46",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "corpus-cuentas",
+      "title": "Bonifacio Bartolomé Herrero · La Sinagoga Mayor, Sefarad, CSIC (2012)",
+      "url": "https://sefarad.revistas.csic.es/index.php/sefarad/article/download/655/758/0",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "corpus-arco",
+      "title": "Turismo de Segovia · Acceso al antiguo convento del Corpus",
+      "url": "https://turismodesegovia.com/fr/node/6798",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "claustro-traslado",
+      "title": "Catedral de Segovia · Historia del claustro",
+      "url": "https://catedralsegovia.es/historia-del-claustro/",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "claustro-portada",
+      "title": "Catedral de Segovia · Estructura del claustro",
+      "url": "https://catedralsegovia.es/estructura-del-claustro/",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "avrial",
+      "title": "Patronato del Alcázar · José María Avrial y las salas del Alcázar",
+      "url": "https://www.alcazardesegovia.com/wp-content/uploads/2015/12/avrial-2014.pdf#page=29",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "proust",
+      "title": "Patronato del Alcázar · La plazuela del Alcázar y la Casa de la Química",
+      "url": "https://www.alcazardesegovia.com/wp-content/uploads/2021/03/la-plazuela-del-alcazar-y-la-casa-de-la-quimica.-publicacion-digital.pdf",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "san-miguel",
+      "title": "Turismo de Segovia · Iglesia de San Miguel",
+      "url": "https://turismodesegovia.com/en/node/13481",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "galera",
+      "title": "Patronato del Alcázar · Carlos Muñoz de Pablos y sus pinturas",
+      "url": "https://www.alcazardesegovia.com/notas-de-prensa/carlos-munoz-de-pablos-muestra-su-obra-en-el-alcazar.html",
+      "date": "2026-12-29"
     }
   ]
 }

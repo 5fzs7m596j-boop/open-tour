@@ -70,6 +70,28 @@ test('city language notices and cache follow published translations, even withou
   assert.equal(await partial(await list('en'), 'otra'), true)
 })
 
+test('Segovia enlaza la obra de Avrial, distingue la leyenda y conserva los seis idiomas', async t => {
+  const {db, get} = seededApi(t)
+  const city = "SELECT * FROM stories WHERE city_id='segovia' AND status='published'"
+  const stories = db.prepare(city).all()
+  assert.equal(stories.length, 24)
+  const story = id => stories.find(s => s.origin_id === id)
+  for (const id of ['martin-galeria', 'corpus-dibujos', 'alcazar-fuego']) {
+    assert.match(story(id).long_text, /Avrial/, id)
+  }
+  for (const id of ['aguadora', 'picos-mote']) assert.equal(story(id).kind, 'legend')
+  const sources = db.prepare(`SELECT url FROM story_sources ss JOIN sources s ON ss.source_id=s.id
+    WHERE ss.story_id=? AND s.status='published'`)
+  for (const s of stories) {
+    assert.ok(sources.all(s.id).some(r => r.url.startsWith('https://')), s.id)
+  }
+  assert.ok(sources.all(story('corpus-dos-vidas').id).some(r => r.url.includes('csic.es/')))
+  for (const lang of ['en', 'fr', 'it', 'pt', 'de']) {
+    const list = await (await get('/api/v1/cities', lang)).json()
+    assert.equal(list.cities.find(c => c.id === 'segovia').partial, false, lang)
+  }
+})
+
 test('a database seeded with the old privacy notice gets the new one', () => {
   const db = join(mkdtempSync(join(tmpdir(), 'ot-d1-')), 'old.sqlite')
   const [init, ...later] = migrations()

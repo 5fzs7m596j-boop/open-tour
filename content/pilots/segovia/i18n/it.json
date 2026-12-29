@@ -111,24 +111,24 @@
    "o": "08b164ec"
   },
   "story.arcos.short": {
-   "t": "Dall'Azoguejo segui con lo sguardo la linea più alta degli archi. Di lì viaggiava l'acqua.",
-   "o": "f1fcada7"
+   "t": "Segui con lo sguardo il bordo superiore dell’Acquedotto. Sembra orizzontale. Come faceva l’acqua a scorrere?",
+   "o": "e22deb3d"
   },
   "story.arcos.long": {
-   "t": "Immagina di riempire i vuoti e di avere un lungo muro. Gli archi reggono il canale molto sopra la piazza e lasciano passare la gente di sotto. Il pieghevole comunale conta 167 archi e 28,10 metri nel punto più alto, anche se altre pagine ufficiali danno cifre un po' diverse. I blocchi sono posati senza malta. In alto c'è un trucco: il canale di granito che si vede oggi fu messo alla fine del XV secolo, in una riparazione al tempo dei Re Cattolici.",
-   "o": "c355035d"
+   "t": "Sul ponte il canale scendeva di appena tre millimetri al metro. Tanto bastava per far scorrere l’acqua. Ora guarda le giunture tra i blocchi di granito. I Romani li incastrarono a secco, senza malta. Lassù, sugli archi romani, poggia un’opera molto più recente. Il canale di granito che si conserva ancora oggi fu posato alla fine del Quattrocento.",
+   "o": "3bbde204"
   },
   "story.aguadora.title": {
    "t": "La pietra che mancava",
    "o": "db5df7fd"
   },
   "story.aguadora.short": {
-   "t": "Una portatrice d'acqua, stanca di salire le brocche su per le salite, fece un patto col diavolo. Il patto aveva una scadenza.",
-   "o": "2384c46e"
+   "t": "Narra la leggenda che un’acquaiola, stanca di arrampicarsi per queste salite con la brocca, chiese al diavolo di portarle l’acqua a casa.",
+   "o": "97ed2084"
   },
   "story.aguadora.long": {
-   "t": "Secondo la tradizione, lui avrebbe avuto la sua anima se l'acqua fosse arrivata alla porta di casa prima del canto del gallo. La ragazza si pentì e passò la notte a pregare. Il gallo cantò quando al diavolo mancava una sola pietra. È un racconto popolare sulla costruzione, senza valore di spiegazione storica.",
-   "o": "3d4925e0"
+   "t": "Se l’acqua fosse arrivata alla sua porta prima del canto del gallo, il diavolo avrebbe avuto la sua anima. Scoppiò un temporale. Mentre lui innalzava gli archi, la ragazza, pentita, pregava. Gli restava da posare una sola pietra quando il gallo cantò. Si dice che gli incavi nei blocchi siano le impronte dei suoi zoccoli.",
+   "o": "8fc213a3"
   },
   "story.detalle.title": {
    "t": "Un pavimento, due superfici",
@@ -139,56 +139,56 @@
    "o": "fc912cb5"
   },
   "story.detalle.long": {
-   "t": "La scheda comunale distingue zone di lastre e altre di pietra irregolare. Confrontare le superfici aiuta a capire la grandezza dei blocchi dell'acquedotto. Lo stato del suolo può essere cambiato.",
-   "o": "4bf531e7"
+   "t": "Cerca il punto in cui le lastre lisce lasciano il posto all’acciottolato irregolare. Immagina di passarci trascinando una valigia con le rotelle. In che momento cambierebbe il rumore?",
+   "o": "2582be12"
   },
   "story.arca.title": {
-   "t": "Il punto di passaggio",
-   "o": "6be92aad"
+   "t": "Dove l’acqua sparisce alla vista",
+   "o": "3594739d"
   },
   "story.arca.short": {
-   "t": "Qui vicino l'acqua smetteva di viaggiare nell'aria e si infilava sotto le strade.",
-   "o": "460e44cd"
+   "t": "All’Azoguejo alzavi gli occhi per seguire l’acqua. Dal Postigo cerca con lo sguardo il punto in cui gli archi si fanno sempre più bassi, fino a scomparire.",
+   "o": "3c2f018b"
   },
   "story.arca.long": {
-   "t": "Il passaggio avveniva nell'Arca del Seminario, che non esiste più. Le fonti comunali non la collocano nello stesso posto: una la mette al Postigo del Consuelo e il pieghevole del 2025 porta la fine del tratto aereo fino a Plaza de Adolfo Suárez. Guarda da entrambe le parti. Da una c'è l'Acquedotto che tutti conoscono. Dall'altra, una città che beveva da un canale che non si vede.",
-   "o": "663d563f"
+   "t": "Il terreno sale fino a raggiungere il canale. Qui nei dintorni, in una struttura chiamata Arca del Seminario, l’acqua cominciava a scorrere sotto le strade. L’Arca è scomparsa. Oltre le mura, il canale proseguiva fino all’Alcázar. Fin dal Medioevo lo chiamano la Madre del Agua, la Madre dell’acqua.",
+   "o": "e73c4911"
   },
   "story.placa.title": {
    "t": "Un indizio di bronzo",
    "o": "06abf102"
   },
   "story.placa.short": {
-   "t": "Cerca per terra una piccola targa di bronzo con il disegno dell'Acquedotto. Sotto passa il canale.",
-   "o": "20956ccb"
+   "t": "Ecco di nuovo l’Acquedotto, ma stavolta sta nel palmo della mano. Cerca la sua sagoma sulle piccole targhe di bronzo incastonate nel selciato.",
+   "o": "abf19f86"
   },
   "story.placa.long": {
-   "t": "Ce ne sono più di venti, di 10 × 15 cm, tra Plaza de Adolfo Suárez e l'ingresso dell'Alcázar. Segnano il tracciato che gli archeologi individuano dal 2002, quando si aprono le strade per rinnovare le reti. Dal Postigo, la prima è un po' più avanti. Forse oggi non sono tutte visibili.",
-   "o": "af9e1e08"
+   "t": "Tra plaza de Adolfo Suárez e l’ingresso dell’Alcázar sono state collocate più di venti targhe di 10 × 15 centimetri. Se ne trovi una, immagina quanto lavoro c’è voluto per capire dove metterla. Dal 2002 gli archeologi approfittano dei lavori stradali per individuare il canale tratto dopo tratto.",
+   "o": "8e8b0b09"
   },
   "story.diagonal.title": {
    "t": "Una diagonale invisibile",
    "o": "499c0463"
   },
   "story.diagonal.short": {
-   "t": "Sotto Plaza Mayor il canale seguiva una diagonale. L'acqua non doveva girare intorno alla piazza come farebbe un pedone.",
-   "o": "20c1ac81"
+   "t": "Il canale passava in diagonale sotto la Plaza Mayor. Qui l’acqua che era passata sopra l’Azoguejo veniva distribuita agli abitanti.",
+   "o": "89cd9210"
   },
   "story.diagonal.long": {
-   "t": "Immagina il canale come uno strato della città e le facciate come un altro. Quali direzioni diverse scopriresti sovrapponendoli? La fonte comunale descrive il tracciato storico, non il passaggio pedonale di oggi.",
-   "o": "ff509b6d"
+   "t": "Il canale arrivava da calle de Cronista Lecea e proseguiva lungo calle de Marqués del Arco verso plaza de la Merced. Qui parte dell’acqua veniva deviata in condotti più piccoli. Poteva finire in una chiesa, nella cisterna di una casa o in una fontana pubblica. Immagina l’ultimo tratto del viaggio, dalla fontana a casa, nella brocca dell’acquaiola.",
+   "o": "a80780af"
   },
   "story.espacio.title": {
-   "t": "Contorni di una piazza",
-   "o": "47b2d802"
+   "t": "Due vie e una linea",
+   "o": "4f3ce17f"
   },
   "story.espacio.short": {
-   "t": "Disegna mentalmente il bordo della piazza e poi attraversa quel disegno in diagonale.",
-   "o": "829ea108"
+   "t": "Da dove ti trovi, cerca i nomi di due vie ai margini della piazza. Riesci a trovare Cronista Lecea e Marqués del Arco?",
+   "o": "5e2452a2"
   },
   "story.espacio.long": {
-   "t": "È un modo per confrontare lo spazio che vediamo con l'opera rimasta nascosta. Non è un invito ad attraversare in un punto preciso.",
-   "o": "b9493d4d"
+   "t": "Unisci con lo sguardo i punti in cui le due vie sboccano sulla piazza. Ora osserva come si muovono i passanti. C’è qualcuno che segue, senza saperlo, la diagonale dell’acqua?",
+   "o": "10c18405"
   },
   "story.ciudad.title": {
    "t": "La città sotto i piedi",
@@ -207,192 +207,192 @@
    "o": "eeeb8f1f"
   },
   "story.romana.short": {
-   "t": "L'opera sopraelevata è solo una parte del sistema di rifornimento.",
-   "o": "e94a9654"
+   "t": "Di quanto spazio aveva bisogno l’acqua lassù? Tieni le mani a una trentina di centimetri l’una dall’altra.",
+   "o": "81e26553"
   },
   "story.romana.long": {
-   "t": "La grandezza degli archi dell'Azoguejo contrasta con la discrezione del canale. Guardare entrambe le scale aiuta a capire a che cosa serviva l'insieme.",
-   "o": "5e2792b6"
+   "t": "Il canale misurava circa 25 per 30 centimetri. Da quell’apertura potevano passare fino a trenta litri d’acqua al secondo. Guarda di nuovo quanto sono alti gli archi. Tutto quel granito per sostenere un filo d’acqua che starebbe tra le tue mani.",
+   "o": "a3b56efe"
   },
   "story.picos-fachada.title": {
    "t": "Una parete con le punte",
    "o": "5436a5b3"
   },
   "story.picos-fachada.short": {
-   "t": "Non guardarla di fronte. Mettiti contro un lato e lascia scivolare lo sguardo sulla facciata: ogni blocco mostra la sua punta.",
-   "o": "0253e113"
+   "t": "Guarda la facciata di lato. Vedi come ogni punta proietta la sua ombra? I blocchi di granito sono scolpiti a punta di diamante.",
+   "o": "4214efc3"
   },
   "story.picos-fachada.long": {
-   "t": "Sono conci di granito tagliati a punta di diamante e coprono tutto il muro. Cerca poi le grandi pietre che formano l'arco della porta e, sulla facciata, lo stemma dei De la Hoz, la famiglia proprietaria. La casa è tra quelle fortificate della città e aveva una vicina importante: la porta di San Martín, uno degli ingressi delle mura. La porta non esiste più. La ricorda una targa vicina.",
-   "o": "0eb4a281"
+   "t": "Cerca la pietra che chiude l’arco nel punto più alto. Porta lo stemma della famiglia de la Hoz. Ora guarda sopra i cinque balconi e ritroverai lo stesso disegno. La famiglia ha scritto il suo nome nella pietra sei volte. Quanti stemmi avevi notato passando?",
+   "o": "f50fa1ea"
   },
   "story.picos-mote.title": {
-   "t": "Il soprannome da coprire",
-   "o": "1f9dbd63"
+   "t": "Chi ha dato il nome alla casa?",
+   "o": "d977f38a"
   },
   "story.picos-mote.short": {
-   "t": "Dicono che le punte siano nate per cancellare un nome. Questa casa la chiamavano quella dell'ebreo, o quella del boia.",
-   "o": "a4b428f1"
+   "t": "Si racconta che Juan de la Hoz volesse cambiare il soprannome della sua casa. Invece di mettere un’insegna, la ricoprì di punte.",
+   "o": "303cdb49"
   },
   "story.picos-mote.long": {
-   "t": "Il racconto dice che Juan de la Hoz, il proprietario, era stufo del soprannome e fece riempire la facciata di punte perché si parlasse d'altro. Se è andata così, ci è riuscito: oggi tutti la conoscono come Casa de los Picos, la casa delle punte. Prendila come tradizione. La riporta il portale turistico di Castiglia e León, ma non abbiamo trovato un documento dell'epoca che la confermi.",
-   "o": "22da5583"
+   "t": "A seconda della versione, la chiamavano «casa dell’ebreo» o «casa del boia». Sono nomi tramandati dalla leggenda. Quel che sappiamo è che la facciata fu rifatta intorno al 1500, quando Juan de la Hoz acquistò la casa. Guarda la curva della strada. Qui la casa faceva angolo con la porta di San Martín, da cui si entrava in città.",
+   "o": "61bac740"
   },
   "story.picos-patio.title": {
-   "t": "Se la porta è aperta",
-   "o": "d4515f4d"
+   "t": "Una città sulle piastrelle",
+   "o": "3d5b90ba"
   },
   "story.picos-patio.short": {
-   "t": "Affacciati se c'è una mostra. Dietro tutta quella pietra appuntita c'è una scuola d'arte.",
-   "o": "5b606ff0"
+   "t": "La Casa de los Picos ospita una scuola d’arte. Se c’è una mostra aperta al pubblico, cerca le piastrelle di Talavera nell’androne.",
+   "o": "3d41255b"
   },
   "story.picos-patio.long": {
-   "t": "L'atrio e il cortile fanno da sala espositiva, insieme o separati. Guarda le piastrelle di Talavera: raffigurano edifici di Segovia, e puoi giocare a riconoscere quelli già visti e quelli che mancano. È una scuola, quindi si entra solo se c'è una mostra aperta. Non darlo per scontato.",
-   "o": "7603dd96"
+   "t": "Sulle piastrelle dell’androne e del cortile sono raffigurati alcuni edifici di Segovia. Scegline uno e osserva il profilo del tetto, le finestre o una torre. Quando torni in strada, prova a riconoscerlo a grandezza naturale.",
+   "o": "0e3a2632"
   },
   "story.martin-galeria.title": {
    "t": "Tredici aperture da guardare con calma",
    "o": "d400621d"
   },
   "story.martin-galeria.short": {
-   "t": "Prima di cercare la porta, segui gli archi. Una galleria abbraccia la chiesa su tre lati.",
-   "o": "189c84a3"
+   "t": "Conta gli archi della galleria sud. Sono tredici. Ora guarda le colonne che li sostengono. Vedi che sono a coppie?",
+   "o": "97c4e5e7"
   },
   "story.martin-galeria.long": {
-   "t": "La chiesa è del XII secolo. Mettiti sul lato sud e conta le aperture: sono tredici, su colonne doppie. Avvicinati ai capitelli. Vedrai animali in coppia, piante e scene dei Vangeli accanto ad altre per niente religiose. Poi fai il giro fino a nord. Lì gli archi si vedono ancora, ma sono murati, perché quel lato fu chiuso per ricavarne cappelle e stanze. Lo stesso portico ti mostra com'era e che cosa ne fecero.",
-   "o": "b87ce278"
+   "t": "Dove finiscono le colonne comincia un piccolo bestiario. Cerca due uccelli che si danno le spalle ma rivolgono il becco l’uno verso l’altro. Nell’Ottocento fu ricostruita parte di questa galleria. Sappiamo persino dove erano stati rimossi due archi per far posto a una scala. Le incisioni di José María Avrial mostrano la galleria prima dei lavori.",
+   "o": "ec95690d"
   },
   "story.martin-figuras.title": {
-   "t": "Quattro che fanno da colonna",
-   "o": "f944c044"
+   "t": "Un libro, un rotolo e delle tavole",
+   "o": "e7d10a55"
   },
   "story.martin-figuras.short": {
-   "t": "Vai al portale ovest. Dove ti aspetteresti colonne ci sono quattro figure in piedi.",
-   "o": "ddf66f81"
+   "t": "Cerca il grande portale a ovest. Su ciascun lato due figure di pietra fanno da colonne. Guarda le mani.",
+   "o": "a6d850b4"
   },
   "story.martin-figuras.long": {
-   "t": "Chi sono? Il governo regionale parla di profeti. Il pieghevole comunale è incerto tra profeti e apostoli. Sopra si aprono cinque grandi archi concentrici con disegni geometrici. Vale la pena fermarsi, perché una scultura così sporgente è rara nel romanico di Segovia, che di solito dedicava la fatica a cornicioni e capitelli. Gira poi intorno alla chiesa fino all'abside e cerca san Martino, incastonato in quella centrale, che benedice.",
-   "o": "9d9db8be"
+   "t": "Una figura regge un rotolo con entrambe le mani. Un’altra indica un libro aperto. Quella con la corona mostra delle tavole con l’indice. Sarà Mosè? È una delle ipotesi. C’è chi ha visto in queste figure dei profeti o degli apostoli. Puoi distinguere ciò che ognuna tiene in mano e continuare a chiederti chi siano.",
+   "o": "ff172f47"
   },
   "story.corpus-dos-vidas.title": {
-   "t": "Due religioni, un edificio",
-   "o": "d70dbe69"
+   "t": "La sinagoga che faceva da punto di riferimento",
+   "o": "c90582a5"
   },
   "story.corpus-dos-vidas.short": {
-   "t": "Cerca l'arco gotico di Plaza del Corpus. Dietro c'è una chiesa che prima era la sinagoga maggiore di Segovia.",
-   "o": "b459ebbb"
+   "t": "In plaza del Corpus cerca l’arco gotico in pietra calcarea. Conduce all’attuale chiesa del Corpus Christi, un tempo Sinagoga Maggiore di Segovia.",
+   "o": "89adbc7d"
   },
   "story.corpus-dos-vidas.long": {
-   "t": "La prima carta che la cita è del 1373. Nel 1419 un altro documento chiama già chiesa nuova ciò che c'era in quel luogo. La comunità ebraica perse l'edificio all'inizio del XV secolo, decenni prima dell'espulsione del 1492. Se entri, guarda gli archi a ferro di cavallo e i pilastri a otto lati che separano le tre navate. Sono la traccia della sua prima vita e ricordano Santa María la Blanca, a Toledo.",
-   "o": "9bc092cd"
+   "t": "Immagina di dover spiegare dove si trova una casa di fronte. È così che la Sinagoga Maggiore compare per la prima volta nei conti della cattedrale, nel 1372-1373. In quelli del 1419-1420 il riferimento è ormai l’«eglesia nueva», la chiesa nuova. Tra le due annotazioni la comunità ebraica di Segovia fu privata della sua sinagoga. La data esatta dell’esproprio è sconosciuta.",
+   "o": "d652545e"
   },
   "story.corpus-dibujos.title": {
    "t": "Quello che salvò un disegnatore",
    "o": "d929b102"
   },
   "story.corpus-dibujos.short": {
-   "t": "Alza lo sguardo verso i capitelli a forma di pigna. Sembrano medievali, ma sono del 2004.",
-   "o": "cb9f8d93"
+   "t": "Se entri, conta i lati di un pilastro. Sono otto. Più in alto, proprio dove iniziano gli archi a ferro di cavallo, cerca i motivi vegetali sui capitelli.",
+   "o": "d1ef8d02"
   },
   "story.corpus-dibujos.long": {
-   "t": "Nella notte tra il 2 e il 3 agosto 1899 il convento bruciò. Il fuoco si portò via il soffitto di legno e gli stucchi dell'antica sinagoga, e dei capitelli originali restano sei piccoli frammenti. Come si è saputo rifarli? José María Avrial aveva disegnato l'interno prima dell'incendio, e i suoi disegni fecero da guida. Percorri la sala con questa domanda in testa: che cosa ha resistito e che cosa è stato rifatto.",
-   "o": "2ded4dac"
+   "t": "Come si ricostruisce una scultura in gesso dopo un incendio? Il fuoco del 1899 danneggiò l’antica sinagoga. I primi lavori terminarono nel 1903, ma i grandi capitelli dovettero aspettare ancora un secolo. Le repliche che vedi furono realizzate nel 2004 seguendo i disegni di José María Avrial, lo stesso artista che raffigurò la galleria di San Martín.",
+   "o": "0d6b6a13"
   },
   "story.corpus-barrio.title": {
    "t": "Un quartiere con forno e ospedale",
    "o": "8b647ecd"
   },
   "story.corpus-barrio.short": {
-   "t": "Entra in Calle Judería Vieja. Era la via principale di un quartiere che si organizzava da sé.",
-   "o": "3a9f4904"
+   "t": "Cerca la targa di Calle Judería Vieja. Per quanto oggi ti sembri stretta, questa era la via principale del quartiere ebraico.",
+   "o": "1ac39736"
   },
   "story.corpus-barrio.long": {
-   "t": "I documenti parlano di due scuole religiose, un ospedale, due macellerie, un forno e dei bagni. Nel tempo ci furono cinque sinagoghe, ma mai tutte insieme. Il cimitero era fuori dalle mura, dall'altra parte della valle del Clamores. Molti di quegli edifici sono scomparsi, quindi guarda il tracciato: strade strette che si torcono. Qui visse Abraham Seneor, finanziere dei Re Cattolici. La sua casa è oggi il Centro didattico della Judería.",
-   "o": "14a48258"
+   "t": "Dove si cuoceva il pane? Dove studiavano i bambini? I documenti parlano di un forno, due scuole religiose e persino un ospedale. Di molti edifici si sono perse le tracce. Della strada rimane il tracciato. Se prosegui per la Judería Vieja, troverai la casa di Abraham Seneor, oggi Centro didattico del quartiere ebraico.",
+   "o": "f8c4d32e"
   },
   "story.catedral-segunda.title": {
    "t": "La cattedrale che cambiò posto",
    "o": "53468e06"
   },
   "story.catedral-segunda.short": {
-   "t": "Questa cattedrale è la seconda. La precedente era di fronte all'Alcázar, e una guerra decise il trasloco.",
-   "o": "428020c0"
+   "t": "Dalla Plaza Mayor, osserva la curva dell’abside della cattedrale. Proprio lì le monache di Santa Chiara avevano il loro convento.",
+   "o": "43699fd6"
   },
   "story.catedral-segunda.long": {
-   "t": "Nella guerra delle Comunità la vecchia chiesa servì da difesa e fu danneggiata. Carlo I volle allontanare la chiesa dal castello, e nel 1525 si posò qui la prima pietra. Si scelse il gotico quando in Europa dominava già il Rinascimento. Da Plaza Mayor vedi l'abside con i suoi pinnacoli. È la parte più tarda: i lavori iniziarono dal lato opposto e la crociera fu chiusa solo nel 1685.",
-   "o": "27953b8e"
+   "t": "La vecchia cattedrale sorgeva dove oggi si trovano i giardini dell’Alcázar. Durante la rivolta dei Comuneros fu usata come postazione difensiva e subì dei danni. Carlo I ordinò di costruire la nuova cattedrale lontano dal castello. L’8 giugno 1525 fu posata la prima pietra all’estremità opposta dell’edificio. Mentre i muri crescevano, gli abitanti di Segovia continuavano ad andare a messa nella chiesa del convento. Con l’avanzare dei lavori, la chiesa fu demolita.",
+   "o": "f01bb70e"
   },
   "story.catedral-torre.title": {
    "t": "La guglia che manca",
    "o": "39c803c3"
   },
   "story.catedral-torre.short": {
-   "t": "Guarda come finisce la torre: in una cupola, non in una guglia. La guglia bruciò nel 1614.",
-   "o": "2d16c0eb"
+   "t": "Cerca le campane e continua a salire con lo sguardo fino alla cupola. Al suo posto immagina una guglia di legno alta 25 metri.",
+   "o": "b294e786"
   },
   "story.catedral-torre.long": {
-   "t": "Era di legno di pino di Valsaín, rivestita di piombo. Il 18 settembre cadde un fulmine e, secondo lo storico Diego de Colmenares, il metallo colò fuso per tre ore. Con la guglia la torre arrivava a 108 metri. Oggi gliene danno 88. Pedro de Brizuela disegnò il corpo a otto lati e la cupola che la sostituiscono. Un'ultima cosa per guardare in su con altri occhi: lì visse un campanaro fino a metà del XX secolo.",
-   "o": "e1896482"
+   "t": "Era di pino di Valsaín, rivestita di piombo. Il 18 settembre 1614 la colpì un fulmine. Il cronista Diego de Colmenares racconta che il piombo fuso colò per tre ore. E le campane, proprio lì sotto? Rimasero quasi intatte. Quando si ricostruì la torre, Pedro de Brizuela disegnò la parte che vedi oggi in cima, a otto lati e coperta da una cupola emisferica.",
+   "o": "43b468c5"
   },
   "story.catedral-claustro.title": {
-   "t": "Un chiostro di seconda mano",
-   "o": "de99da5f"
+   "t": "Il trasloco cominciò dal tetto",
+   "o": "3f4b0795"
   },
   "story.catedral-claustro.short": {
-   "t": "Dentro c'è un chiostro più vecchio della cattedrale che lo circonda. Arrivò da un altro posto, pietra dopo pietra.",
-   "o": "3b0155cf"
+   "t": "Nel giugno del 1524 si cominciò a smontare il chiostro della vecchia cattedrale. Mancava ancora un anno alla posa della prima pietra di questa.",
+   "o": "08be010d"
   },
   "story.catedral-claustro.long": {
-   "t": "Lo disegnò Juan Guas nel XV secolo per la cattedrale precedente, quella accanto all'Alcázar. Quando si dovette ricominciare, riusare ciò che serviva costava meno. Il coro fece lo stesso viaggio. È di noce e conserva i seggi di Enrico IV e di Giovanna del Portogallo. Se entri, confronta le due età dell'edificio: prima il chiostro, poi le navate. L'antico sta dentro il nuovo.",
-   "o": "7ffd824f"
+   "t": "Il chiostro di Juan Guas arrivò qui pietra per pietra dalla vecchia cattedrale. Il portale pagato da Isabella la Cattolica per poco non rimase dov’era. Se entri, cerca i grappoli d’uva scolpiti tra le foglie. Passa nel chiostro e voltati. Da questo lato, nelle scene della vita della Vergine, quali parti delle figure sono sfuggite all’imbiancatura? I volti e le mani.",
+   "o": "784a0611"
   },
   "story.alcazar-fuego.title": {
    "t": "Il castello che perse i tetti",
    "o": "bcb89f7f"
   },
   "story.alcazar-fuego.short": {
-   "t": "Alza lo sguardo verso i tetti. Quelli che c'erano qui bruciarono il 6 marzo 1862.",
-   "o": "cd0f63e1"
+   "t": "Segui con lo sguardo il profilo dei tetti. Il 6 marzo 1862 bruciarono le coperture dell’Alcázar. All’epoca qui studiavano i cadetti di artiglieria.",
+   "o": "4ab6a4a9"
   },
   "story.alcazar-fuego.long": {
-   "t": "Il fuoco distrusse anche gli interni e gran parte di ciò che conservavano l'archivio e la biblioteca. Allora qui non c'era più una corte, c'erano cadetti: il Collegio di Artiglieria si insediò nel 1764. Prima l'edificio fu fortezza, residenza di re e prigione di Stato. Ora abbassa lo sguardo sulla roccia. È nella punta dove si uniscono le valli dell'Eresma e del Clamores, e per questo l'insieme ricorda la prua di una nave.",
-   "o": "10958bca"
+   "t": "Andò perduta buona parte dell’archivio e della biblioteca. Come scoprire che aspetto avevano le sale? Ti ricordi di José María Avrial, l’artista che disegnò l’antica sinagoga? Era passato anche di qui. Il suo taccuino di schizzi aiutò a ricostruire le sale dell’Alcázar. Nei disegni si concesse un trucco da scenografo. Rimpicciolì le persone per far sembrare enormi i saloni.",
+   "o": "ce34e32a"
   },
   "story.alcazar-quimica.title": {
-   "t": "Chimica per artiglieri",
-   "o": "2cc9d1ea"
+   "t": "Il vescovo a lezione di chimica",
+   "o": "3a389789"
   },
   "story.alcazar-quimica.short": {
-   "t": "Di fronte alla biglietteria c'è la Casa de la Química, la casa della chimica. Qui i futuri ufficiali di artiglieria imparavano le scienze.",
-   "o": "096c4111"
+   "t": "Di fronte alle biglietterie, cerca uno stemma sopra il frontone triangolare della porta. È quello di Carlo III. Hai trovato la Casa de la Química.",
+   "o": "dc8c098c"
   },
   "story.alcazar-quimica.long": {
-   "t": "Il laboratorio fu inaugurato nel febbraio 1792. Lo dirigeva il francese Louis Proust, che chiese tanti mezzi che nella lezione di apertura lo presentò come il migliore d'Europa. Al Collegio interessava soprattutto la metallurgia. In questo laboratorio Proust fece ricerca e diede forma definitiva alla sua legge delle proporzioni definite. Prima di attraversare il ponte, dalle un'occhiata: è una casa discreta accanto a un castello che si prende tutte le foto.",
-   "o": "2859e575"
+   "t": "Nel febbraio del 1792 cominciarono qui le lezioni di Louis Proust. I cadetti di artiglieria studiavano il comportamento dei metalli e chiunque poteva assistere alle lezioni. Si riunivano più di duecento persone, tra cui il vescovo e il primo magistrato della città. Guarda di nuovo l’edificio e immagina la folla all’uscita dalle lezioni. Succedeva a mezzogiorno, tre volte alla settimana.",
+   "o": "8e772164"
   },
   "story.alcazar-isabel.title": {
-   "t": "La mattina in cui Isabella partì da qui",
-   "o": "ca1ec4fb"
+   "t": "Uscì principessa e tornò regina",
+   "o": "2cd9b393"
   },
   "story.alcazar-isabel.short": {
-   "t": "Il 13 dicembre 1474 Isabella uscì da questo castello per essere proclamata regina di Castiglia.",
-   "o": "08303cd2"
+   "t": "Isabella partì da qui il 13 dicembre 1474. Fu proclamata regina di Castiglia accanto al portale dell’antica chiesa di San Miguel.",
+   "o": "cec0a1b8"
   },
   "story.alcazar-isabel.long": {
-   "t": "La cerimonia fu nella chiesa di San Miguel, nell'attuale Plaza Mayor. Se vieni dalla piazza, hai appena unito quei due punti in senso contrario. Nessuna fonte ci dice per quali strade passò, quindi non prendere la tua passeggiata per la sua. Quello che puoi confrontare è la distanza tra i due luoghi: il castello sulla punta della roccia e la piazza in mezzo alla città. Dentro, un dipinto di Carlos Muñoz de Pablos ricorda la scena.",
-   "o": "12ec506d"
+   "t": "Se vieni dalla piazza, hai unito i due punti in senso inverso. Immagina San Miguel qualche metro più verso il centro della piazza. Quella chiesa crollò nel 1532. Se entri nell’Alcázar, cerca la scena della proclamazione nella Sala de la Galera. Guarda da dove viene la luce che illumina i personaggi. Carlos Muñoz de Pablos l’ha dipinta come se entrasse dalle finestre della sala.",
+   "o": "ef7981e8"
   },
   "story.letras.title": {
-   "t": "I buchi del diavolo",
-   "o": "5891f65d"
+   "t": "Come leggere lettere che non ci sono più",
+   "o": "ed69b1ca"
   },
   "story.letras.short": {
-   "t": "La leggenda vede impronte del diavolo nei buchi della pietra. Guarda quelli della fascia che separa le due file di archi.",
-   "o": "2757ad79"
+   "t": "Cerca la fascia di pietra tra le due file di archi, sopra l’Azoguejo. Un tempo c’era un’iscrizione. Delle lettere sono rimasti i fori.",
+   "o": "4d16c79d"
   },
   "story.letras.long": {
-   "t": "Lì c'era l'iscrizione del monumento. I buchi reggevano lettere di metallo, probabilmente di bronzo dorato, andate perdute. Gli specialisti hanno usato la loro posizione per provare a leggere il testo. La lettura riportata dal pieghevole ufficiale nomina due magistrati locali, Mummio Mummiano e Fabio Tauro, che avrebbero riparato la conduttura per ordine di Traiano. Se ripararono, prima c'era già qualcosa. Per questo la data esatta dell'Acquedotto resta aperta, tra la fine del I secolo e l'inizio del II.",
-   "o": "0ea7ff8b"
+   "t": "Ogni lettera era fissata alla pietra con piccoli perni. Le lettere, probabilmente di bronzo dorato, sono scomparse. Ma la posizione e l’inclinazione dei fori danno indizi sulla loro forma. Una delle letture proposte cita due magistrati, Mummio Mummiano e Fabio Tauro. Per ordine di Traiano avrebbero riparato la condotta. Riparato. Da quanto tempo era già in uso?",
+   "o": "ba3b3fd9"
   }
  }
 }
