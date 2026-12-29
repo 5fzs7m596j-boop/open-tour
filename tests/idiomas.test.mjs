@@ -518,7 +518,7 @@ test('cada portada tiene dirección propia, enlaces recíprocos y cuatro paseos 
   const langs = ['es', ...foreign]
   const prefix = lang => lang === 'es' ? '' : lang + '/'
   const sitemap = read('sitemap.xml')
-  assert.equal(sitemap.match(/<loc>/g).length, langs.length + guideCities.length + 2 + Object.keys(stonePages).length + 1)
+  assert.equal(sitemap.match(/<loc>/g).length, langs.length + guideCities.length + 2 + Object.keys(stonePages).length + 2)
   const titles = new Set()
   for (const lang of langs) {
     const dir = prefix(lang), page = read(dir + 'index.html')

@@ -14,6 +14,8 @@ Para una excursión desde Madrid, consulta [cómo llegar al Acueducto y volver d
 
 [¿Por qué hay agujeros en el Acueducto de Segovia?](https://5fzs7m596j-boop.github.io/open-tour/segovia/agujeros-acueducto/) Prueba a encajar dos letras en las mismas marcas. También [en inglés](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/aqueduct-holes/) y [en francés](https://5fzs7m596j-boop.github.io/open-tour/fr/segovia/trous-aqueduc/).
 
+[Segovia con niños](https://5fzs7m596j-boop.github.io/open-tour/segovia/con-ninos/) propone ocho pistas para descubrir una palabra secreta entre el Acueducto y el Alcázar. Jugad en el móvil o imprimid la hoja sin soluciones. Cada pista abre el plano y las historias de esa parada.
+
 **Planos para llevar** · [Segovia a pie (PDF)](https://5fzs7m596j-boop.github.io/open-tour/segovia/plano-segovia.pdf) · [Segovia walking map (PDF)](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/segovia-walking-map.pdf) · [Ségovie à pied (PDF)](https://5fzs7m596j-boop.github.io/open-tour/fr/segovia/plan-segovie.pdf)
 
 **Para tu aplicación de mapas** · [GPX](https://5fzs7m596j-boop.github.io/open-tour/segovia/segovia-acueducto-alcazar.gpx) · [KML](https://5fzs7m596j-boop.github.io/open-tour/segovia/segovia-acueducto-alcazar.kml) · [GPX in English](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/segovia-aqueduct-alcazar.gpx) · [KML in English](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/segovia-aqueduct-alcazar.kml) · [GPX en français](https://5fzs7m596j-boop.github.io/open-tour/fr/segovia/segovie-aqueduc-alcazar.gpx) · [KML en français](https://5fzs7m596j-boop.github.io/open-tour/fr/segovia/segovie-aqueduc-alcazar.kml)
