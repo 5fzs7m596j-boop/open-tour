@@ -5,7 +5,13 @@ const ROUTER='https://routing.openstreetmap.de/routed-foot/route/v1/foot/'
 const FAR=20000,ARRIVED=25
 let routingTo=null
 let watching=null,here=null,trail=null,wantRoute=false,routeOk=false,routing=0,lastAsk=0,strays=0,following=false,arrivedAt='',awake=null,wantGo=false
-const goal=()=>{const id=view==='walk'?state.selected:selected||state.selected;return data&&!data.meta.fictional&&w.stops[id]?.place.point?{id,point:place(id).point,name:place(id).name}:null}
+function goal(){
+ const id=view==='walk'?state.selected:selected||state.selected
+ if(!data||data.meta.fictional||!w.stops[id]?.place.point)return null
+ const {point}=walkingPlace(id)
+ // Editing a walk can switch between an outdoor waypoint and the monument with the same id.
+ return {id,point,name:place(id).name,target:id+'@'+point.join(',')}
+}
 const outside=x=>`https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;destination=${x.point[1]},${x.point[0]}`
 function stopWalking(){
  if(watching!==null)navigator.geolocation?.clearWatch(watching)
@@ -55,9 +61,9 @@ function moved(p){
 function walkBar(){
  const box=$('nav'),spot=goal()
  if(watching===null||!here||!spot||view==='context'){box.hidden=true;document.body.classList.remove('walking');return}
- if((trail&&trail.id!==spot.id)||(routingTo&&routingTo!==spot.id)){dropTrail();if(wantRoute)askRoute()}
+ if((trail&&trail.target!==spot.target)||(routingTo&&routingTo!==spot.target)){dropTrail();if(wantRoute)askRoute()}
  const direct=metersBetween(here.point,spot.point),far=direct>=FAR,arrived=here.accuracy<=60&&direct<=Math.max(ARRIVED,Math.min(40,here.accuracy))
- if(arrived&&arrivedAt!==spot.id){arrivedAt=spot.id;navigator.vibrate?.(200);message(t('Has llegado a {0}',spot.name))}
+ if(arrived&&arrivedAt!==spot.target){arrivedAt=spot.target;navigator.vibrate?.(200);message(t('Has llegado a {0}',spot.name))}
  if(!arrived&&direct>80)arrivedAt=''
  const f=trail&&!arrived&&!far&&here.accuracy<=60?follow(trail,here.point):null
  const title=arrived?t('Has llegado'):f?(f.ahead>15?t('En {0}',sayMeters(f.ahead)):t('Ahora'))+': '+f.next.text:spot.name
@@ -75,12 +81,12 @@ function routePrompt(){
  dialog(t('Ruta a pie'),`<p>${t('Para trazar la ruta, tu posición y el destino se envían a routing.openstreetmap.de, un servicio de la asociación FOSSGIS. Tu petición queda en su registro. También se cargan las calles de OpenStreetMap.')}</p><p>${t('Es una ruta automática. Puede tener escaleras o cortes: manda lo que veas en la calle.')}</p>${btn('routeyes',t('Trazar la ruta'),'','primary full')}<p><a class="way" target="_blank" rel="noreferrer noopener" href="${outside(spot)}">${t('Prefiero Google Maps ↗')}</a></p>`)
 }
 async function askRoute(){
- const spot=goal();if(!routeOk||!spot||!here||routingTo===spot.id||metersBetween(here.point,spot.point)>=FAR)return
- wantRoute=true;routingTo=spot.id
+ const spot=goal();if(!routeOk||!spot||!here||routingTo===spot.target||metersBetween(here.point,spot.point)>=FAR)return
+ wantRoute=true;routingTo=spot.target
  const wait=1100-(Date.now()-lastAsk),turn=++routing
  if(wait>0)await new Promise(r=>setTimeout(r,wait))
  if(turn!==routing||!here)return
- if(goal()?.id!==spot.id||metersBetween(here.point,spot.point)>=FAR){routingTo=null;walkBar();return}
+ if(goal()?.target!==spot.target||metersBetween(here.point,spot.point)>=FAR){routingTo=null;walkBar();return}
  lastAsk=Date.now();walkBar()
  const five=p=>p.map(x=>x.toFixed(5)).join(',')
  try{
@@ -88,8 +94,8 @@ async function askRoute(){
    if(!reply.ok)throw Error(reply.status)
    const found=readRoute(await reply.json(),t)
    if(turn!==routing)return
-   if(goal()?.id!==spot.id){routingTo=null;walkBar();return}
-   trail={...found,id:spot.id};strays=0;following=true;map?.showTrail?.(found.line);map?.showMe?.(here,true)
+   if(goal()?.target!==spot.target){routingTo=null;walkBar();return}
+   trail={...found,target:spot.target};strays=0;following=true;map?.showTrail?.(found.line);map?.showMe?.(here,true)
    if(!awake)navigator.wakeLock?.request('screen').then(x=>{if(trail)awake=x;else x.release()},()=>{})
  }catch{
    if(turn!==routing)return

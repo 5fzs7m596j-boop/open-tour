@@ -19,6 +19,12 @@ main{height:calc(100dvh - 78px - var(--beta-h));display:grid;grid-template-colum
 .street-guide li{display:grid;grid-template-columns:3em 1fr;padding:8px;font-size:15px;line-height:1.45}
 .street-guide li:nth-child(odd){background:#f0f6f3;border-radius:8px}.street-guide b{color:#17614b}
 #walk .street-guide p{font-size:15px;margin:8px 0}
+.return-guide{padding-bottom:6px;overflow-wrap:anywhere}
+.return-guide summary::after{display:none}
+.return-guide svg{display:block;width:100%;margin:8px 0 2px;border-radius:12px}
+.return-guide li{grid-template-columns:30px 1fr;gap:7px}
+.return-guide li b{display:grid;place-items:center;align-self:start;border-radius:50%;height:28px;width:28px;background:#114f40;color:white}
+.return-guide small{display:block;line-height:1.45}
 #walk,#explore{max-width:580px;margin:auto}
 #controls{position:absolute;right:16px;top:16px;display:grid;background:white;border-radius:21px;box-shadow:0 3px 14px #153d3e21}
 #controls button{font-size:23px;width:46px;height:46px;padding:0;border-radius:18px}

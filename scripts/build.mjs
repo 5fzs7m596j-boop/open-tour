@@ -45,7 +45,10 @@ const parts = [
 ]
 const track = JSON.parse(read('scripts/segovia-track.json'))
 const water = JSON.parse(read('scripts/segovia-agua.json'))
-const paths = {full:track.lonLat, water:water.lonLat, postigo:track.stops.postigo.point}
+const back = JSON.parse(read('scripts/segovia-return.json'))
+const indexes = Object.fromEntries(Object.entries(track.stops).map(([id,stop])=>[id,stop.point]))
+const paths = {full:track.lonLat, water:water.lonLat, postigo:indexes.postigo, indexes,
+  back:back.lonLat, square:back.stops.mayor.point}
 let source = joinModules(parts).replace('/*SEGOVIA_PATHS*/null', () => JSON.stringify(paths))
 source = source.replace('/*PUBLIC*/false', 'true').replace('/*INBOX*/false', 'true').replace("/*ISSUES*/''", "''").replace('/*QR*/', '""')
 

@@ -88,7 +88,9 @@ li::marker{font-weight:600;color:#914021}
 #sin-red .start{margin:0;justify-self:start}
 @media(max-width:800px){#sin-red{grid-template-columns:1fr}}
 .tracks{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:4%;border-radius:16px;background:#e5eee7;padding:clamp(18px,3vw,30px)}
-.tracks h3{margin:0 0 10px;text-wrap:balance}
+.castle-gate{grid-column:1/-1;max-width:72ch}
+.castle-gate p+p{margin-top:12px}
+.castle-gate h3,.tracks h3{margin:0 0 10px;text-wrap:balance}
 .tracks p{font-size:1rem}
 .downloads{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .downloads a{display:flex;align-items:center;justify-content:space-between;gap:14px;font-weight:600;min-height:48px;color:#184992;border:1px solid #184992;border-radius:10px;background:white;padding:10px 14px;text-decoration:none}

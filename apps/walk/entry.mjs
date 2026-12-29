@@ -187,7 +187,7 @@ function artwork(id){
 }
 // Opens the reader's own map application. Straight to the reference point, never a checked route.
 function wayTo(id){
- const p=!data.meta.fictional&&place(id).point
+ const p=!data.meta.fictional&&walkingPlace(id).point
  return p?`<div class="line way-line">${btn('goto',t('Llévame ahí'),id)}<a class="way" target="_blank" rel="noreferrer noopener" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;destination=${p[1]},${p[0]}">${t('Cómo llegar con Google Maps ↗')}</a></div>`:''
 }
 const contact={name:'',mail:''}

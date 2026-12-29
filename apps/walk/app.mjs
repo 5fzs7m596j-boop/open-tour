@@ -74,6 +74,11 @@ const memory=new Map(),expired=sweep(storage,Date.now())
 let streets=readStreets(storage)==='si',asked=false
 let w,state,saved,previous,view='walk',map,selected,timer,focusBack,guideSession
 const place=id=>w.stops[id].place
+const walkingReference=()=>pub&&typeof segoviaReference==='function'?segoviaReference(data.meta,w,state.order):null
+function walkingPlace(id,ref=walkingReference()){
+ const p=place(id),point=ref&&Object.hasOwn(ref.pins,id)?ref.pins[id]:null
+ return point?{...p,point}:p
+}
 const nameOf=id=>esc(place(id).name)
 const done=id=>state.visited.includes(id)
 const skipped=id=>state.skipped.includes(id)
@@ -166,7 +171,7 @@ function render(reset=false){
  const {selected:id,order}=state,st={...w.stops[id],story:readingFor(id)},n=order.indexOf(id)+1
  const seen=order.filter(done).length,omitted=order.filter(skipped).length
  
- const ref=pub&&view==='walk'&&typeof segoviaReference==='function'?segoviaReference(data.meta,w,order):null
+ const ref=walkingReference()
  const planned=order.map(k=>w.stops[k])
  let markers=planned
  if(view==='walk'){
@@ -179,7 +184,7 @@ function render(reset=false){
   <div class="line"><span>${t('{0} de {1} vistas',seen,order.length)}${omitted?', '+t('{0} omitidas',omitted):''}</span><span>${t('{0} min de visita',minutes)}</span></div>
  <div class="progress">${order.map(k=>`<i class="${done(k)?'v':skipped(k)?'s':k===id?'here':''}"></i>`).join('')}</div>
  ${earlier?earlierStops(pending,id,controls.review):''}
- ${!pending.length?`<div class="guest" id="${seen?'finished':'allSkipped'}" tabindex="-1"><strong>${seen?t('Paseo terminado'):controls.empty}</strong><p>${t('{0} de {1} vistas',seen,order.length)}</p>${previous&&pub?btn('undo',t('Deshacer'),'','link full'):''}${pub&&seen?`<div id="rating" role="status" data-clarity-mask="true">${ratingBox()}</div>${btn('sharewalk',ratingWords()[8],'','primary full')}${btn('feedback',t('Cuéntanos qué tal'),'','link full')}`:''}${btn('reset',t('Empezar de nuevo'),'','ghost full')}</div>`:''}
+ ${!pending.length?`<div class="guest" id="${seen?'finished':'allSkipped'}" tabindex="-1"><strong>${seen?t('Paseo terminado'):controls.empty}</strong><p>${t('{0} de {1} vistas',seen,order.length)}</p>${ref&&id===order.at(-1)?returnGuide(ref,LANG):''}${previous&&pub?btn('undo',t('Deshacer'),'','link full'):''}${pub&&seen?`<div id="rating" role="status" data-clarity-mask="true">${ratingBox()}</div>${btn('sharewalk',ratingWords()[8],'','primary full')}${btn('feedback',t('Cuéntanos qué tal'),'','link full')}`:''}${btn('reset',t('Empezar de nuevo'),'','ghost full')}</div>`:''}
  <div class="art">${artwork(id)}</div>
  <div class="eyebrow">${t('Parada {0} de {1}, {2} min',n,order.length,st.dwellMin)}</div>
  <h1 class="plate" tabindex="-1">${nameOf(id)}</h1>
@@ -189,6 +194,7 @@ function render(reset=false){
  ${accessNote(id)}
  <div class="line">${btn('detail',t('Leer más y fuentes →'),id,'link')}${account?btn('plan',t('Personalizar'),'','link'):''}</div>
  ${ref?streetGuide(ref,LANG):''}
+ ${ref&&pending.length&&id===order.at(-1)?returnGuide(ref,LANG):''}
  ${wayTo(id)}
   <div class="actions">${controls.visit}</div>
  <div class="line">${pending.includes(id)?btn('skip',t('Omitir'),id,'link'):'<span>'+label(id)+'</span>'}${previous&&(!pub||pending.length)?btn('undo',t('Deshacer'),'','link'):''}${btn('timeline',t('Cronología'),'','link')}</div>
@@ -208,7 +214,8 @@ function render(reset=false){
  `<div class="item ${selected===x.id?'chosen':''}"><div class="thumb">${artwork(x.id)}</div>${btn('poi',nameOf(x.id)+'<small>'+x.dwellMin+' min · '+(order.includes(x.id)?(w.owner==='visitor'?t('En el paseo'):t('En mi plan')):t('Fuera del paseo'))+'</small>',x.id,'description')}${wantButton(x.id)}${togglePlace(x.id)}</div>`).join('')||'<p>'+t('No hay coincidencias. Prueba otro tema o periodo.')+'</p>')
  }
  if(view!=='context'){
-    if(map)map.draw(markers,view==='walk'?id:selected,state,reset,ref?.line)
+    if(ref)markers=markers.map(stop=>({...stop,place:walkingPlace(stop.id,ref)}))
+    if(map)map.draw(markers,view==='walk'?id:selected,state,reset,view==='walk'?ref?.line:null)
     else $('map').innerHTML='<div class="fallback"><strong>'+t('Mapa no disponible')+'</strong><p>'+t('Elige un lugar de la lista.')+'</p>'+markers.map(k=>btn(view==='walk'?'select':'poi',nameOf(k.id),k.id,'ghost')).join(' ')+'</div>'
  }
  if(typeof refreshWalkCopy==='function')refreshWalkCopy()
