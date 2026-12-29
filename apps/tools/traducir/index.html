@@ -7,11 +7,12 @@
 <h1>Traduce a tu idioma</h1>
 <p>El borrador se queda en este navegador. Al enviarlo entra en el buzón para revisión.</p>
 <label>Ciudad <select id="pack"><option>segovia</option><option>salzburgo</option><option>madrid</option><option>munich</option><option value="interfaz">Interfaz</option></select></label>
-<label>Idioma <input id="lang"></label>
+<label>Idioma <input id="lang" placeholder="en, fr, pt-BR…" maxlength="35" spellcheck="false" autocapitalize="off" required></label>
 <button id="start">Cargar</button>
+<p id="storage" role="status"></p>
 <div id="list" data-clarity-mask="true"></div>
 <label><input type="checkbox" id="ok"> El texto es mío y permito que se revise.</label>
-<button id="go">Enviar</button>
-<p id="status"></p>
+<button id="go" disabled>Enviar</button>
+<p id="status" role="status"></p>
 </main>
 <script src="/traducir/app.js"></script>
