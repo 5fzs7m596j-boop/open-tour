@@ -543,6 +543,38 @@ function serviceWorker() {
   return {get, send, net, stores, calls}
 }
 
+test('Reintentar conserva la parada enlazada y descarta intentos de otra pantalla', async () => {
+  const entry = read('apps/walk/entry.mjs')
+  const hash = '#/segovia/paseo-alcazar/picos'
+  const opened = [], ui = {startPage:{}, retryCity:{}}
+  let requests = 0
+  const context = vm.createContext({
+    location:{hash}, atlas:[{meta:{key:'segovia'},translations:{}}], pub:true, BASE:'/', LANG:'es',
+    document:{body:{classList:{add(){},contains:()=>true}}}, navigator:{}, AbortSignal,
+    $: id => ui[id], btn:()=>'', esc:x=>x, cityFor:()=> 'Segovia', t:x=>x,
+    closeModal(){}, resolveLocale:()=> 'es-ES', pendingIntent:null, view:'walk',
+    state:{order:['azoguejo','postigo','picos'],selected:'azoguejo'},
+    changeDestination:(key,id)=>opened.push([key,id]), action:(op,id)=>opened.push([op,id]),
+    homePage:()=>opened.push('home'), tours:()=>opened.push('city'),
+    fetch: async () => ++requests === 1 ? {ok:false,status:503} : {
+      ok:true, json:async()=>({locale:'es-ES',collections:[{id:'paseo-alcazar'}]})
+    }
+  })
+  vm.runInContext([
+    entry.slice(entry.indexOf('let wanted='),entry.indexOf('function homePage(')),
+    entry.slice(entry.indexOf('let restoring='),entry.indexOf('function focusMark(')),
+    'openAddress()'
+  ].join('\n'),context)
+  await sleep(0)
+  assert.match(ui.startPage.innerHTML,/id="retryCity"[^>]*>Reintentar<\/button>/)
+  const retry = ui.retryCity.onclick
+  await retry()
+  assert.deepEqual(opened,[['segovia','paseo-alcazar'],['select','picos']])
+  assert.equal(context.location.hash,hash)
+  await retry()
+  assert.equal(requests,2)
+})
+
 test('el QR guarda el catálogo aunque el primer arranque termine antes de recibir la ciudad', async () => {
   for (const locale of ['es-ES','de']) {
     let finish, opened = false
