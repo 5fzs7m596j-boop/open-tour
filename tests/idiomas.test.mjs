@@ -25,6 +25,25 @@ function built(name) {
   return app.slice(from, from + 1 + next)
 }
 
+test('la portada de GitHub Pages lleva a paseos del catálogo y conserva el idioma', () => {
+  const html = read('index.html')
+  const guide = 'https://freeselftour.webs-en-revision.workers.dev/'
+  const links = [...html.matchAll(/href="([^"]+)"/g)].map(m => m[1])
+  for (const lang of ['', ...foreign.map(lang => lang + '/')]) {
+    assert.ok(links.includes(guide + lang + '#/segovia/agua'), lang)
+  }
+  const cities = new Set()
+  for (const url of links.filter(u => u.startsWith(guide) && u.includes('#/'))) {
+    const [,city,id] = new URL(url).hash.split('/')
+    const {collections} = JSON.parse(read('content/pilots/' + city + '/es-ES/routes.json'))
+    assert.ok(collections.some(walk => walk.id === id), url)
+    cities.add(city)
+  }
+  assert.equal(cities.size, 4)
+  for (const [,path] of html.matchAll(/src="([^"]+)"/g)) assert.ok(read(path).length, path)
+  assert.doesNotMatch(html, /<script|<iframe|<form/i)
+})
+
 test('el diálogo de cuenta sale traducido en los 6 idiomas', () => {
   const form = built('accountForm')
   const render = (lang, mode, invite) => {
