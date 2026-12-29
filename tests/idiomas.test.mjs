@@ -44,13 +44,45 @@ test('la portada de GitHub Pages lleva a paseos del catálogo y conserva el idio
   assert.doesNotMatch(html, /<script|<iframe|<form/i)
 })
 
+const guideCities = ['segovia', 'madrid', 'salzburgo', 'munich']
+
+test('las guías de ciudad permiten elegir todos los paseos con sus paradas y tiempos reales del catálogo', () => {
+  const home = read('index.html')
+  const titles = new Set()
+  for (const city of guideCities) {
+    const url = 'https://5fzs7m596j-boop.github.io/open-tour/' + city + '/'
+    assert.ok(home.includes('href="' + city + '/"'), city)
+    const page = read(city + '/index.html')
+    assert.ok(read('sitemap.xml').includes('<loc>' + url + '</loc>'))
+    assert.ok(page.includes('<link rel="canonical" href="' + url + '">'))
+    assert.equal(page.match(/<h1>/g)?.length, 1)
+    assert.doesNotMatch(page, /noindex|<iframe|<form|<script src/i)
+    titles.add(page.match(/<title>(.+?)<\/title>/)[1])
+    const path = 'content/pilots/' + city + '/es-ES/'
+    const {collections} = JSON.parse(read(path + 'routes.json'))
+    const {places} = JSON.parse(read(path + 'places.json'))
+    const walks = [...page.matchAll(/<article id="([^"]+)">([\s\S]*?)<\/article>/g)]
+    assert.equal(walks.length, collections.length)
+    for (const {id, title, placeIds} of collections) {
+      const [, , card] = walks.find(m => m[1] === id)
+      const stops = placeIds.map(key => places.find(p => p.id === key))
+      assert.deepEqual([...card.matchAll(/<li>(.*?)<\/li>/g)].map(m => m[1]), stops.map(s => escape(s.name)))
+      assert.ok(card.includes(stops.reduce((sum, p) => sum + p.dwellMin, 0) + ' min en paradas'))
+      assert.ok(card.includes(escape(title)))
+      assert.ok(card.includes('href="https://freeselftour.webs-en-revision.workers.dev/#/' + city + '/' + id + '"'))
+      assert.ok(page.includes('href="#' + id + '"'))
+    }
+  }
+  assert.equal(titles.size, guideCities.length)
+})
+
 test('cada portada tiene dirección propia, enlaces recíprocos y cuatro paseos en su idioma', () => {
   const site = 'https://5fzs7m596j-boop.github.io/open-tour/'
   const app = 'https://freeselftour.webs-en-revision.workers.dev/'
   const langs = ['es', ...foreign]
   const prefix = lang => lang === 'es' ? '' : lang + '/'
   const sitemap = read('sitemap.xml')
-  assert.equal(sitemap.match(/<loc>/g).length, langs.length)
+  assert.equal(sitemap.match(/<loc>/g).length, langs.length + guideCities.length)
   const titles = new Set()
   for (const lang of langs) {
     const dir = prefix(lang), page = read(dir + 'index.html')

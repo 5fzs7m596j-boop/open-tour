@@ -4,6 +4,8 @@ Paseos a pie gratuitos por ciudades, con historias, leyendas y sus fuentes. Se a
 
 **[Probar El viaje del agua en Segovia](https://freeselftour.webs-en-revision.workers.dev/#/segovia/agua)** · [Ver las cuatro ciudades](https://freeselftour.webs-en-revision.workers.dev/)
 
+Compara los 13 paseos por duración, paradas y punto de partida en las guías de [Segovia](https://5fzs7m596j-boop.github.io/open-tour/segovia/), [Madrid](https://5fzs7m596j-boop.github.io/open-tour/madrid/), [Salzburgo](https://5fzs7m596j-boop.github.io/open-tour/salzburgo/) y [Múnich](https://5fzs7m596j-boop.github.io/open-tour/munich/).
+
 ¿Por dónde sigue el agua cuando desaparecen los arcos del Acueducto? Empieza en el Azoguejo, sube por las escaleras del Postigo del Consuelo y termina en la Plaza Mayor. Son tres paradas y unos 21 minutos de visita, más los desplazamientos. El recorrido está en beta y falta comprobarlo a pie.
 
 Abre el enlace con conexión y espera a que se cargue la guía. Si pierdes cobertura, puedes seguir leyendo las paradas en la misma pestaña. Las calles y el cálculo de rutas necesitan red. Puedes avanzar sin activar la ubicación y, al terminar, indicar si harías otro paseo así.
