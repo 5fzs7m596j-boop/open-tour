@@ -48,7 +48,10 @@ const guideCities = ['segovia', 'madrid', 'salzburgo', 'munich']
 
 function checkGuideScripts(page, calendarPath) {
   const expected = ['<script type="application/ld+json">']
-  if (calendarPath) expected.push('<script type="module" src="' + calendarPath + '">')
+  if (calendarPath) {
+    expected.push('<script type="module" src="' + calendarPath + '">')
+    expected.push('<script type="module" src="' + calendarPath.replace('guardar.js','tiempo.js') + '">')
+  }
   assert.deepEqual(page.match(/<script\b[^>]*>/gi), expected)
   assert.doesNotMatch(page, /noindex|<iframe|<form|\son\w+=/i)
 }

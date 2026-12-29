@@ -96,3 +96,5 @@ h1,h2,.start,.places h3{overflow-wrap:anywhere}
  header:has(.translations){height:auto;min-height:80px;flex-wrap:wrap;gap:0 12px;padding-top:10px}
  .translations{gap:12px;margin-left:auto}
 }
+.pace-link{display:block;width:fit-content;margin:6px auto 0;padding:11px 0;font-size:1rem;text-align:center}
+.pace-link+.meet{margin-top:0}
