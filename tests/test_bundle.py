@@ -33,10 +33,17 @@ class Bundle(unittest.TestCase):
         self.assertNotIn('Ana',json.dumps(public(e)));self.assertIn('Ana',json.dumps(e))
     def test_content_cannot_rewrite_the_page(self):
         """Un texto que contenga una marca del compilador se queda como texto."""
-        import shutil, subprocess
+        import re, shutil, subprocess
         root=Path(self.home)
         for d in ('apps','packages','scripts','contracts','fixtures','content','vendor'): shutil.copytree(root/d,d)
         file=Path('fixtures/atlas/bruma/es-ES/places.json');doc=json.loads(file.read_text());mark='/*QR*/ /*APP*/ /*CSS*/ </script> $&'
         doc['places'][0]['name']=mark;file.write_text(json.dumps(doc))
         subprocess.run([sys.executable,'-B','scripts/build.py'],check=True,capture_output=True)
-        self.assertIn(json.dumps(mark).replace('<','\\u003c'),Path('demo/index.html').read_text())
+        page=Path('demo/index.html').read_text()
+        self.assertIn(json.dumps(mark).replace('<','\\u003c'),page)
+        self.assertNotIn('/*CATALOG*/',page)
+        self.assertNotRegex(page,r'<link [^>]+href="/')
+        # The policy authorizes exactly the scripts with the final embedded catalogue.
+        template,n=re.subn(r"script-src [^;]+;", "script-src /*SCRIPT-HASHES*/;",page)
+        self.assertEqual(n,1)
+        self.assertEqual(seal(template),page)

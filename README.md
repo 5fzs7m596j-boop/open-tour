@@ -32,6 +32,12 @@ La aplicación corre en **Cloudflare Workers** con **Static Assets** y **D1**. E
 
 El paseo preparado, el mapa, las visitas de la sesión y la lista local **Quiero ir** funcionan sin registro. Quien quiera personalizar un itinerario, o tener sus favoritos y planes en varios dispositivos, puede crear una cuenta.
 
+## Probar la demo privada sin servidor
+
+Ejecuta `python3 scripts/build.py` y abre `demo/index.html` en el navegador. El archivo incluye los relatos, los puntos del mapa y ejemplos ficticios para pruebas. Por ejemplo, abre El viaje del agua en Segovia y marca las tres paradas sin conexión. Las cuentas son simuladas. El trazado verde de Segovia y la sincronización pertenecen al lector web. No publiques esta demo.
+
+Para comprobar el empaquetado usa `python3 -m unittest discover -s tests -p test_bundle.py`.
+
 ## Verlo en local
 
 Hace falta Node 22.
