@@ -54,9 +54,17 @@ out geom;
 
 Ejecutar `node scripts/segovia-map.mjs extracto.json > apps/site/img/segovia-centro.svg`. El conversor proyecta las vías en Mercator y descarta accesos restringidos al dibujar las calles. Si cambia el área, ajustar también las esquinas de la imagen en `packages/maps/geo.mjs`. Revisar allí los rótulos, la referencia a la arquería en el conversor y la atribución visible en todos los tamaños. Probar los tres paseos, ampliar el mapa, activar y quitar las calles, cortar la red y cambiar de ciudad.
 
+## De la estación al Azoguejo
+
+Las seis portadas sitúan la primera parada con el punto del catálogo. La [guía de Segovia](https://5fzs7m596j-boop.github.io/open-tour/segovia/#llegar) y su [versión inglesa](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/#llegar) enlazan las fichas del operador. Revisar de nuevo ante cambios de líneas. Avanza identifica la parada 117 como Centro y el plano de la 12 como Av. Acueducto, distinta de Acueducto 3 (017). Retirar la nota de Nochevieja de ambas guías después del 31 de diciembre de 2026.
+
 ## Separar pruebas y uso externo
 
 En [Workers Observability](https://developers.cloudflare.com/workers/observability/query-builder/) consultar solo agregados. Contar solicitudes de documento al host de la guía con método GET, respuesta 200 y ruta de portada de uno de los seis idiomas. Comparar el total con el subconjunto cuyo agente contiene HeadlessChrome. Excluir las pruebas automatizadas y las franjas de comprobación manual. No exportar registros individuales. Los fragmentos como `#/segovia/agua` solo se conocen en el navegador. Una carga de documento no acredita el inicio de un paseo, y una valoración voluntaria tampoco demuestra una visita física.
+
+Los botones principales de las seis portadas y de las dos guías de Segovia usan `?via=portada` y `?via=guia` respectivamente. El enlace al Azoguejo en las instrucciones de transporte utiliza `?via=llegada`. Son constantes públicas sin identificadores. No se añade código de analítica ni se envía la página de procedencia. El resto de los enlaces y los QR conservan su dirección anterior.
+
+Para comparar esos botones, filtrar los recuentos anteriores por `$workers.event.request.url` con cada valor literal de `?via=` y excluir las pruebas. No sumar recargas como personas. Quien copie la dirección de la barra puede arrastrar la etiqueta y quien utilice «Compartir» recibirá el enlace limpio. Para contrastar la búsqueda orgánica, consultar las impresiones y los clics en Search Console por separado.
 
 ## Pendiente en la aplicación
 
