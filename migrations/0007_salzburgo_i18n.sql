@@ -4,6 +4,8 @@
 -- En una base nueva las migraciones se aplican antes del seed y la ciudad aún no existe: en ese caso no inserta nada
 -- (evita el error de clave ajena) y es el seed quien carga estas mismas traducciones.
 -- https://www.salzburg.info/en/travel-info/infos/festung-hohensalzburg_az_7955
+UPDATE cities SET revision=revision+1, updated_at=strftime('%Y-%m-%dT%H:%M:%SZ','now')
+WHERE id='salzburgo' AND EXISTS (SELECT 1 FROM pois WHERE id='salzburgo:hohensalzburg' AND access_note='Terraza y patio accesibles en funicular. Interiores no accesibles. Funicular cerrado del 11/01 al 14/03/2027.' AND access_source_id='salzburgo:festung-turismo');
 UPDATE pois SET access_note='Del 11 de enero al 14 de marzo de 2027 el funicular estará cerrado y solo se podrá subir a pie. Cuando funciona, permite llegar a la terraza y al patio. No todos los interiores son accesibles.', access_checked_on='2026-12-29', revision=revision+1, updated_at=CURRENT_TIMESTAMP
 WHERE id='salzburgo:hohensalzburg' AND access_note='Terraza y patio accesibles en funicular. Interiores no accesibles. Funicular cerrado del 11/01 al 14/03/2027.' AND access_source_id='salzburgo:festung-turismo';
 
