@@ -123,48 +123,56 @@
       "point": 0,
       "es": "Mira las juntas del Acueducto. ¿Cómo encajan los bloques de granito sin argamasa?",
       "en": "Look at the joints. How do the granite blocks fit together without mortar?",
+      "fr": "Observez les joints. Comment les blocs de granit tiennent-ils sans mortier ?",
       "source": "https://www.turismodesegovia.com/es/paseo-del-acueducto-al-alcazar"
     },
     "postigo": {
       "point": 10,
       "es": "Sigue los arcos. ¿Dónde alcanza el terreno la altura del canal?",
       "en": "Where does the ground meet the channel? Follow the arches until they disappear.",
+      "fr": "Suivez les arches du regard. À quel endroit le sol atteint-il le niveau du canal ?",
       "source": "https://www.turismodesegovia.com/es/paseo-del-acueducto-soterrado"
     },
     "picos": {
       "point": 21,
       "es": "Busca el escudo sobre el arco. ¿Cuántas veces se repite sobre los balcones?",
       "en": "Spot the crest above the arch. How often does it appear above the balconies?",
+      "fr": "Repérez le blason au sommet de l’arc. Combien en comptez-vous au-dessus des balcons ?",
       "source": "https://www.turismodesegovia.com/sites/default/files/Media/Files/2022-10/POR%20LOS%20PATIOS%20DE%20LA%20CIUDAD.pdf#page=4"
     },
     "san-martin": {
       "point": 28,
       "es": "En la portada oeste, ¿qué figura señala con el dedo un libro abierto?",
       "en": "Which figure on the west portal is pointing to an open book?",
+      "fr": "Au portail ouest, cherchez le personnage qui montre du doigt un livre ouvert.",
       "source": "https://www.romanicodigital.com/sites/default/files/pdfs/files/segovia_SEGOVIA_II.pdf#page=46"
     },
     "corpus": {
       "point": 45,
       "es": "Localiza el arco gótico de piedra caliza que da paso a la antigua sinagoga.",
       "en": "Find the Gothic limestone arch leading to the former synagogue.",
+      "fr": "Cherchez l’arc gothique en pierre calcaire qui mène à l’ancienne synagogue.",
       "source": "https://turismodesegovia.com/fr/node/6798"
     },
     "mayor": {
       "point": 55,
       "es": "Traza con la mirada la diagonal del agua entre Cronista Lecea y Marqués del Arco.",
       "en": "Trace the channel’s diagonal path from Cronista Lecea to Marqués del Arco.",
+      "fr": "Suivez la diagonale du canal souterrain, de Cronista Lecea à Marqués del Arco.",
       "source": "https://www.turismodesegovia.com/es/paseo-del-acueducto-soterrado"
     },
     "catedral": {
       "point": 69,
       "es": "Mira por encima de las campanas. ¿Cuántos lados tiene la torre justo bajo la cúpula?",
       "en": "Look above the bells. How many sides does the tower have just below the dome?",
+      "fr": "Levez les yeux au-dessus des cloches. Combien de côtés a la tour juste sous la coupole ?",
       "source": "https://catedralsegovia.es/el-rayo-que-cambio-el-skyline-de-segovia/"
     },
     "alcazar": {
       "point": 115,
       "es": "Frente a las taquillas, busca el escudo de Carlos III sobre el frontón triangular.",
       "en": "Opposite the ticket office, spot Charles III’s coat of arms above the triangular pediment.",
+      "fr": "Face aux guichets, repérez les armoiries de Charles III au-dessus du fronton triangulaire.",
       "source": "https://www.alcazardesegovia.com/wp-content/uploads/2021/03/la-plazuela-del-alcazar-y-la-casa-de-la-quimica.-publicacion-digital.pdf"
     }
   }

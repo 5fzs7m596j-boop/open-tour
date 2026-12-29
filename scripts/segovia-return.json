@@ -101,17 +101,20 @@
     "alcazar": {
       "point": 0,
       "es": "Sal de los jardines por la plaza de la Reina Victoria Eugenia. Busca la plazuela de Juan Guas y toma Daoíz hacia la plaza de la Merced. Sigue por Marqués del Arco hasta la Plaza Mayor.",
-      "en": "Leave the gardens via Plaza de la Reina Victoria Eugenia. Look for Plazuela de Juan Guas and follow Daoíz to Plaza de la Merced. Take Marqués del Arco to Plaza Mayor."
+      "en": "Leave the gardens via Plaza de la Reina Victoria Eugenia. Look for Plazuela de Juan Guas and follow Daoíz to Plaza de la Merced. Take Marqués del Arco to Plaza Mayor.",
+      "fr": "Sortez des jardins par la Plaza de la Reina Victoria Eugenia. À la Plazuela de Juan Guas, prenez Daoíz jusqu’à la Plaza de la Merced. Suivez Marqués del Arco jusqu’à la Plaza Mayor."
     },
     "mayor": {
       "point": 55,
       "es": "Deja la Catedral a tu espalda. Sal por Isabel la Católica hacia la plaza del Corpus. Baja por Juan Bravo y Cervantes hasta los arcos.",
-      "en": "With the cathedral behind you, take Isabel la Católica towards Plaza del Corpus. Walk down Juan Bravo and Cervantes to the arches."
+      "en": "With the cathedral behind you, take Isabel la Católica towards Plaza del Corpus. Walk down Juan Bravo and Cervantes to the arches.",
+      "fr": "Dos à la cathédrale, prenez la rue Isabel la Católica vers la Plaza del Corpus. Descendez par Juan Bravo puis Cervantes jusqu’aux arches."
     },
     "azoguejo": {
       "point": 93,
       "es": "Para el tren, pasa bajo los arcos y busca Acueducto 3, línea 11 hacia Estación AVE. Para el autobús a Madrid, sigue la avenida del Acueducto hacia el hotel Los Arcos.",
-      "en": "For the train, go under the arches to Acueducto 3 and take bus 11 to Estación AVE. For coaches to Madrid, follow Avenida del Acueducto towards Hotel Los Arcos."
+      "en": "For the train, go under the arches to Acueducto 3 and take bus 11 to Estación AVE. For coaches to Madrid, follow Avenida del Acueducto towards Hotel Los Arcos.",
+      "fr": "Pour le train, passez sous les arches et prenez le bus 11 à Acueducto 3 en direction d’Estación AVE. Pour les autocars vers Madrid, suivez l’Avenida del Acueducto vers l’hôtel Los Arcos."
     }
   }
 }

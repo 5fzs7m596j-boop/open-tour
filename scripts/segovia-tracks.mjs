@@ -8,37 +8,58 @@ const outward = json('scripts/segovia-track.json')
 const back = json('scripts/segovia-return.json')
 const base = 'content/pilots/segovia/'
 const {places} = json(base + 'es-ES/places.json')
-const {strings} = json(base + 'i18n/en.json')
 const outwardIds = json(base + 'es-ES/routes.json').collections.find(c => c.id === 'paseo-alcazar').placeIds
 const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const stem = {es:'segovia/segovia-acueducto-alcazar', en:'en/segovia/segovia-aqueduct-alcazar'}
-const returnStem = {es:'segovia/segovia-alcazar-acueducto', en:'en/segovia/segovia-alcazar-aqueduct'}
+const stem = {es:'segovia/segovia-acueducto-alcazar', en:'en/segovia/segovia-aqueduct-alcazar', fr:'fr/segovia/segovie-aqueduc-alcazar'}
+const returnStem = {es:'segovia/segovia-alcazar-acueducto', en:'en/segovia/segovia-alcazar-aqueduct', fr:'fr/segovia/segovie-alcazar-aqueduc'}
 const doc = '<?xml version="1.0" encoding="UTF-8"?>'
+
+const copy = {
+  es: {
+    title: 'Segovia · Del Acueducto al Alcázar',
+    open: 'Abrir parada en Freeselftour',
+    note: 'Paseo orientativo de 1,5 km, pendiente de comprobar a pie. Hay escaleras tras la primera parada. Los jardines del Alcázar tienen horario.',
+    back: {
+      title: 'Segovia · Vuelta a pie del Alcázar al Acueducto',
+      open: 'Regreso y autobuses',
+      note: 'Vuelta orientativa de 1,3 km por la Calle Real. Hay pendientes y adoquines. Falta comprobarla a pie.'
+    }
+  },
+  en: {
+    title: 'Segovia · Aqueduct to Alcázar',
+    open: 'Open stop in Freeselftour',
+    note: 'Approximate 1.5 km walk, not yet checked on foot. Stairs after stop 1. The Alcázar gardens have opening hours.',
+    back: {
+      title: 'Segovia · Walk back from the Alcázar to the aqueduct',
+      open: 'Return directions and buses',
+      note: 'Approximate 1.3 km route via Calle Real. Slopes and cobbles. Not yet checked on foot.'
+    }
+  },
+  fr: {
+    title: 'Ségovie · De l’aqueduc à l’Alcázar',
+    open: 'Ouvrir l’étape dans Freeselftour',
+    note: 'Itinéraire indicatif de 1,5 km, à vérifier sur place. Escaliers après la première étape. Vérifiez les horaires des jardins de l’Alcázar.',
+    back: {
+      title: 'Ségovie · Retour à pied de l’Alcázar à l’aqueduc',
+      open: 'Itinéraire de retour et bus',
+      note: 'Retour par la Calle Real, environ 1,3 km. Pentes et pavés. Itinéraire à vérifier sur place.'
+    }
+  }
+}
 
 export function render(lang,format,returning=false) {
   const {lonLat,stops,attribution} = returning ? back : outward
   const ids = returning ? Object.keys(stops) : outwardIds
-  const en = lang === 'en'
-  const root = en ? 'en/' : ''
+  const root = lang === 'es' ? '' : lang + '/'
+  const strings = root ? json(base + 'i18n/' + lang + '.json').strings : null
   const guide = 'https://5fzs7m596j-boop.github.io/open-tour/' + root + 'segovia/' + (returning ? '#volver' : '#plano')
   const walk = 'https://freeselftour.webs-en-revision.workers.dev/' + root + '?via=' + format + '#/segovia/paseo-alcazar/'
-  const title = returning
-    ? (en ? 'Segovia · Walk back from the Alcázar to the aqueduct' : 'Segovia · Vuelta a pie del Alcázar al Acueducto')
-    : en ? 'Segovia · Aqueduct to Alcázar' : 'Segovia · Del Acueducto al Alcázar'
-  const open = returning
-    ? (en ? 'Return directions and buses' : 'Regreso y autobuses')
-    : en ? 'Open stop in Freeselftour' : 'Abrir parada en Freeselftour'
-  const note = returning
-    ? (en ? 'Approximate 1.3 km route via Calle Real. Slopes and cobbles. Not yet checked on foot.'
-      : 'Vuelta orientativa de 1,3 km por la Calle Real. Hay pendientes y adoquines. Falta comprobarla a pie.')
-    : en
-    ? 'Approximate 1.5 km walk, not yet checked on foot. Stairs after stop 1. The Alcázar gardens have opening hours.'
-    : 'Paseo orientativo de 1,5 km, pendiente de comprobar a pie. Hay escaleras tras la primera parada. Los jardines del Alcázar tienen horario.'
+  const {title,open,note} = returning ? copy[lang].back : copy[lang]
   const desc = escape(note + ' ' + attribution)
   const markers = ids.map((id,i) => {
     const stop = stops[id]
     const [lon,lat] = lonLat[stop.point]
-    const name = en ? strings['place.' + id + '.name'].t : places.find(p => p.id === id).name
+    const name = strings ? strings['place.' + id + '.name'].t : places.find(p => p.id === id).name
     const label = escape(String(i+1).padStart(2,'0') + ' · ' + name)
     const prompt = escape(stop[lang])
     const url = escape(returning ? guide : walk + id)

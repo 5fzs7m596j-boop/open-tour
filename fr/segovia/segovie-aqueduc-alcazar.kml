@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document>
+<name>Ségovie · De l’aqueduc à l’Alcázar</name><description>Itinéraire indicatif de 1,5 km, à vérifier sur place. Escaliers après la première étape. Vérifiez les horaires des jardins de l’Alcázar. © OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright</description>
+<Style id="walk"><LineStyle><color>ff9e4e1d</color><width>4</width></LineStyle></Style>
+<Placemark><name>01 · Plaza del Azoguejo</name><description>Observez les joints. Comment les blocs de granit tiennent-ils sans mortier ?&lt;br/&gt;&lt;a href=&quot;https://freeselftour.webs-en-revision.workers.dev/fr/?via=kml#/segovia/paseo-alcazar/azoguejo&quot;&gt;Ouvrir l’étape dans Freeselftour&lt;/a&gt;</description><Point><coordinates>-4.1180732,40.9478416</coordinates></Point></Placemark>
+<Placemark><name>02 · Postigo del Consuelo</name><description>Suivez les arches du regard. À quel endroit le sol atteint-il le niveau du canal ?&lt;br/&gt;&lt;a href=&quot;https://freeselftour.webs-en-revision.workers.dev/fr/?via=kml#/segovia/paseo-alcazar/postigo&quot;&gt;Ouvrir l’étape dans Freeselftour&lt;/a&gt;</description><Point><coordinates>-4.1183465,40.9485115</coordinates></Point></Placemark>
+<Placemark><name>03 · Casa de los Picos</name><description>Repérez le blason au sommet de l’arc. Combien en comptez-vous au-dessus des balcons ?&lt;br/&gt;&lt;a href=&quot;https://freeselftour.webs-en-revision.workers.dev/fr/?via=kml#/segovia/paseo-alcazar/picos&quot;&gt;Ouvrir l’étape dans Freeselftour&lt;/a&gt;</description><Point><coordinates>-4.1207352,40.948033</coordinates></Point></Placemark>
+<Placemark><name>04 · Église San Martín</name><description>Au portail ouest, cherchez le personnage qui montre du doigt un livre ouvert.&lt;br/&gt;&lt;a href=&quot;https://freeselftour.webs-en-revision.workers.dev/fr/?via=kml#/segovia/paseo-alcazar/san-martin&quot;&gt;Ouvrir l’étape dans Freeselftour&lt;/a&gt;</description><Point><coordinates>-4.122042,40.9488211</coordinates></Point></Placemark>
+<Placemark><name>05 · Ancienne Grande Synagogue, église du Corpus Christi</name><description>Cherchez l’arc gothique en pierre calcaire qui mène à l’ancienne synagogue.&lt;br/&gt;&lt;a href=&quot;https://freeselftour.webs-en-revision.workers.dev/fr/?via=kml#/segovia/paseo-alcazar/corpus&quot;&gt;Ouvrir l’étape dans Freeselftour&lt;/a&gt;</description><Point><coordinates>-4.1237334,40.9494129</coordinates></Point></Placemark>
+<Placemark><name>06 · Plaza Mayor</name><description>Suivez la diagonale du canal souterrain, de Cronista Lecea à Marqués del Arco.&lt;br/&gt;&lt;a href=&quot;https://freeselftour.webs-en-revision.workers.dev/fr/?via=kml#/segovia/paseo-alcazar/mayor&quot;&gt;Ouvrir l’étape dans Freeselftour&lt;/a&gt;</description><Point><coordinates>-4.1239503,40.9500531</coordinates></Point></Placemark>
+<Placemark><name>07 · Cathédrale de Ségovie</name><description>Levez les yeux au-dessus des cloches. Combien de côtés a la tour juste sous la coupole ?&lt;br/&gt;&lt;a href=&quot;https://freeselftour.webs-en-revision.workers.dev/fr/?via=kml#/segovia/paseo-alcazar/catedral&quot;&gt;Ouvrir l’étape dans Freeselftour&lt;/a&gt;</description><Point><coordinates>-4.1251088,40.9502922</coordinates></Point></Placemark>
+<Placemark><name>08 · Alcázar de Ségovie</name><description>Face aux guichets, repérez les armoiries de Charles III au-dessus du fronton triangulaire.&lt;br/&gt;&lt;a href=&quot;https://freeselftour.webs-en-revision.workers.dev/fr/?via=kml#/segovia/paseo-alcazar/alcazar&quot;&gt;Ouvrir l’étape dans Freeselftour&lt;/a&gt;</description><Point><coordinates>-4.1313378,40.9523049</coordinates></Point></Placemark>
+<Placemark><name>Ségovie · De l’aqueduc à l’Alcázar</name><description>Itinéraire indicatif de 1,5 km, à vérifier sur place. Escaliers après la première étape. Vérifiez les horaires des jardins de l’Alcázar. © OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright</description><styleUrl>#walk</styleUrl>
+<LineString><tessellate>1</tessellate><coordinates>
+-4.1180732,40.9478416
+-4.1180801,40.9480875
+-4.1182133,40.9482665
+-4.1183375,40.9484368
+-4.118288,40.9484608
+-4.1183042,40.9484812
+-4.1184888,40.9484065
+-4.1184997,40.9484196
+-4.1183341,40.9484985
+-4.1183448,40.9485098
+-4.1183465,40.9485115
+-4.1183656,40.9485307
+-4.1183842,40.9485517
+-4.118594,40.9488133
+-4.1190654,40.9486777
+-4.119182,40.9486366
+-4.1193863,40.948563
+-4.1194328,40.9485463
+-4.1199498,40.9483601
+-4.1203863,40.9482062
+-4.1205507,40.9481307
+-4.1207352,40.948033
+-4.1210614,40.9481834
+-4.1214984,40.9484468
+-4.1216012,40.9485194
+-4.1216754,40.9485757
+-4.1217683,40.9486443
+-4.1217777,40.9486504
+-4.122042,40.9488211
+-4.1221329,40.9488594
+-4.1222791,40.9489209
+-4.1224097,40.9489806
+-4.12255,40.9490586
+-4.1226578,40.9490942
+-4.1227902,40.9491275
+-4.1228534,40.9491433
+-4.1228646,40.9491462
+-4.1229657,40.9491712
+-4.1233728,40.9492738
+-4.1234835,40.9493176
+-4.1235292,40.9493417
+-4.1235668,40.9493701
+-4.1236143,40.9493899
+-4.1236996,40.9494228
+-4.1237236,40.9494306
+-4.1237334,40.9494129
+-4.1237236,40.9494306
+-4.1236996,40.9494228
+-4.1236143,40.9493899
+-4.1235668,40.9493701
+-4.123697,40.9495512
+-4.1239925,40.9499121
+-4.1240235,40.9499528
+-4.124031,40.9499657
+-4.1240566,40.9500246
+-4.1239503,40.9500531
+-4.1240566,40.9500246
+-4.1241078,40.9500231
+-4.1241449,40.9500235
+-4.1242211,40.9500312
+-4.1243106,40.9500446
+-4.1243497,40.9500544
+-4.1244159,40.9500751
+-4.1245346,40.9501421
+-4.1245805,40.9501681
+-4.1247174,40.9502405
+-4.1247926,40.9502776
+-4.1249928,40.9503834
+-4.1250333,40.9503516
+-4.1251088,40.9502922
+-4.1250333,40.9503516
+-4.1249928,40.9503834
+-4.1256445,40.9507278
+-4.1257535,40.9507854
+-4.1258102,40.9508173
+-4.126052,40.950946
+-4.1262088,40.9510126
+-4.1266136,40.9511624
+-4.1268948,40.9512613
+-4.1269066,40.9512654
+-4.1269777,40.9512872
+-4.1270772,40.9513136
+-4.1272737,40.9513639
+-4.1273124,40.9513738
+-4.1275434,40.9514328
+-4.1276105,40.9514499
+-4.1277016,40.951496
+-4.1277308,40.9515107
+-4.1278418,40.9515753
+-4.1279926,40.9516509
+-4.1282084,40.9518031
+-4.12823,40.9518183
+-4.1286773,40.9520093
+-4.1289193,40.9521142
+-4.1294687,40.9523092
+-4.1297606,40.9523948
+-4.1299759,40.9524769
+-4.1300835,40.9524868
+-4.1300879,40.9524687
+-4.1300916,40.9524496
+-4.1300923,40.9524273
+-4.130091,40.9523986
+-4.1301845,40.9523952
+-4.1302115,40.9523923
+-4.1303728,40.9523476
+-4.1304438,40.952335
+-4.1304584,40.9523665
+-4.1304769,40.9523943
+-4.1304876,40.9524039
+-4.1304993,40.9524115
+-4.1305255,40.9524182
+-4.1305516,40.9524211
+-4.1306267,40.9524141
+-4.1308554,40.9523737
+-4.1311026,40.9523393
+-4.1313378,40.9523049
+</coordinates></LineString></Placemark></Document></kml>
