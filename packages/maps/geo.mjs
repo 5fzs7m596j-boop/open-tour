@@ -12,7 +12,9 @@ function segoviaPlan(map,paint){
    it:['Mappa indicativa','La mappa online non è disponibile. Puoi usare la pianta locale.'],
    pt:['Mapa indicativo','O mapa online não está disponível. O mapa local continua visível.']
  })[LANG]||[]
- const image=L.imageOverlay('/img/segovia-centro.svg',[[40.9457,-4.1353],[40.95465,-4.1158]],
+ const url='/img/segovia-centro.svg'
+ const workers=navigator.serviceWorker,first=workers&&!workers.controller
+ const image=L.imageOverlay(url,[[40.9457,-4.1353],[40.95465,-4.1158]],
    {pane:'tilePane',className:'town-plan',interactive:false,alt:'',zIndex:0})
  // Centre each street name on the street itself, or leave it out if a pin needs the space.
  const roads=[
@@ -59,6 +61,8 @@ function segoviaPlan(map,paint){
  }
  function update(value){
    if(disposed)return
+   // The map can be in flight during both the initial resource scan and worker activation.
+   if(first&&value)workers.ready.then(reg=>reg.active?.postMessage({type:'keep',urls:[url]})).catch(()=>{})
    ready=value;paint()
  }
  return {start(){image.on('load',()=>update(true)).on('error',()=>update(false)).addTo(map)},

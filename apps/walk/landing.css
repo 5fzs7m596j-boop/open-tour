@@ -38,6 +38,8 @@ summary{cursor:pointer;min-height:40px;line-height:2.6}
 #credit:not([hidden])+.caption{bottom:32px}
 #map.coordinateGrid .leaflet-control-scale{margin:0 0 10px 12px}
 .mapbadge b{max-width:165px;text-align:center;white-space:normal;width:max-content}
+#walkCopy{color:#1e6b52;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none}
+#walkCopy:empty{display:none}
 #walk .guest svg{width:100%}
 #walk .lenses{clear:both}
 @media(max-width:800px){
