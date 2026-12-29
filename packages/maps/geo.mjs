@@ -104,7 +104,8 @@ export function pilotMap(root,select,notify,onDrag){
  }
  function stopTiles(fail=false){
    clearTimeout(timeout)
-   if(tiles){tiles.off();map.removeLayer(tiles);tiles=null}
+   // Leaflet removes its map listeners during the layer's remove event.
+   if(tiles){map.removeLayer(tiles);tiles.off();tiles=null}
    loaded=false;$('base').textContent=t('Ver calles');$('caption').textContent=t('Posiciones aproximadas')
    if(fail)notify(t('Sin fondo de calles. Siguen disponibles los puntos y la lista.'))
  }
@@ -121,11 +122,12 @@ export function pilotMap(root,select,notify,onDrag){
    timeout=setTimeout(()=>{if(!loaded&&!good&&tiles===active)stopTiles(true)},12000)
    active.addTo(map)
  }
+ function disableTiles(){resume=false;stopTiles()}
  const offline=()=>{if(tiles){resume=true;stopTiles(true)}}
  const online=()=>{if(resume&&!tiles){resume=false;enableTiles()}}
  window.addEventListener('offline',offline);window.addEventListener('online',online)
  const observer=new ResizeObserver(fit);observer.observe(root)
- return {fit(){tracking=false;onDrag?.();fit()},draw,showMe,showTrail,online:()=>!!tiles,enableTiles,zoom:n=>map.setZoom(map.getZoom()+n,{animate:false}),dispose(){
+ return {fit(){tracking=false;onDrag?.();fit()},draw,showMe,showTrail,online:()=>!!tiles,enableTiles,disableTiles,zoom:n=>map.setZoom(map.getZoom()+n,{animate:false}),dispose(){
    observer.disconnect();window.removeEventListener('offline',offline);window.removeEventListener('online',online);stopTiles();map.remove();root.classList.remove('coordinateGrid');cred.hidden=true
  }}
 }
