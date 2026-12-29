@@ -21,13 +21,15 @@ export function checkContribution(d) {
   const base = {tipo: d.tipo, idioma, idiomaEscrito: one('idiomaEscrito', 60), ciudad: one('ciudad', 63), firma: one('firma', 60)}
   if (base.ciudad && !KEY.test(base.ciudad)) bad('Ciudad no válida')
   if (d.tipo === 'historia') {
-    const r = {...base, lugar: one('lugar', 63), donde: one('donde', 120), titulo: one('titulo', 90, 1), texto: one('texto', 1500, 10), fuente: one('fuente', 400)}
+    const categoria = d.categoria ?? 'historia'
+    if (!['historia', 'consejo', 'correccion'].includes(categoria)) bad('Categoría no válida')
+    const r = {...base, categoria, lugar: one('lugar', 63), donde: one('donde', 120), titulo: one('titulo', 90, 1), texto: one('texto', 1500, 10), fuente: one('fuente', 400)}
     if (r.lugar && !KEY.test(r.lugar)) bad('Lugar no válido')
     if (!r.ciudad && !r.donde) bad('Falta el lugar')
     if (r.fuente) {
       let u
       try { u = new URL(r.fuente) } catch { bad('Enlace no válido') }
-      if (u.protocol !== 'https:' || u.username) bad('Enlace no válido')
+      if (u.protocol !== 'https:' || u.username || u.password || u.href.length > 400) bad('Enlace no válido')
       r.fuente = u.href
     }
     return r
@@ -56,12 +58,11 @@ export async function receiveContribution(env, request) {
   const ip = request.headers.get('CF-Connecting-IP') || request.headers.get('X-Forwarded-For') || ''
   const salt = env.OT_MODERAR || env.OT_ADMIN_TOKEN || env.OT_SESSION_SECRET || 'local'
   const who = (await sha256Hex(salt + day + ip)).slice(0, 32)
-  const current = await env.DB.prepare('SELECT n FROM contribution_limits WHERE who = ? AND day = ?').bind(who, day).first()
-  if ((current?.n || 0) >= PER_DAY) return fail('Límite diario', 429)
-  await env.DB.prepare(
+  const allowed = await env.DB.prepare(
     `INSERT INTO contribution_limits (who, day, n) VALUES (?, ?, 1)
-     ON CONFLICT(who, day) DO UPDATE SET n = n + 1`
-  ).bind(who, day).run()
+     ON CONFLICT(who, day) DO UPDATE SET n = n + 1 WHERE n < ? RETURNING n`
+  ).bind(who, day, PER_DAY).first()
+  if (!allowed) return fail('Límite diario', 429)
   const id = nowIso().replace(/\D/g, '').slice(0, 14) + '-' + crypto.randomUUID().slice(0, 8)
   await env.DB.prepare(
     `INSERT INTO contributions (id,kind,status,city_id,poi_origin_id,locale,locale_written,title,body,source_url,signature,place_text,payload_json,created_on)
@@ -99,38 +100,40 @@ export async function moderate(env, request) {
   const body = await readJson(request)
   const id = body.id
   if (!/^\d{14}-[0-9a-f]{8}$/.test(id || '')) return fail('No existe', 404)
-  if (body.accion === 'retirar') {
-    await env.DB.prepare(`UPDATE contributions SET status = 'withdrawn', decided_at = ? WHERE id = ? AND status = 'published'`).bind(nowIso(), id).run()
-    return json({ok: true}, 200, {'Cache-Control': 'no-store'})
-  }
   const row = await env.DB.prepare('SELECT * FROM contributions WHERE id = ?').bind(id).first()
   if (!row) return fail('No existe', 404)
-  if (body.accion === 'rechazar') {
-    await env.DB.prepare(`UPDATE contributions SET status = 'rejected', decided_at = ? WHERE id = ?`).bind(nowIso(), id).run()
-    return json({ok: true}, 200, {'Cache-Control': 'no-store'})
-  }
+  // Two reviewers may have the same card open. Only the first decision applies.
+  const result = change => change.meta.changes === 1
+    ? json({ok: true}, 200, {'Cache-Control': 'no-store'})
+    : fail('Esta aportación ha cambiado. Actualiza la lista.', 409)
+  const move = async (from, to) => result(await env.DB.prepare(
+    'UPDATE contributions SET status = ?, decided_at = ? WHERE id = ? AND status = ?'
+  ).bind(to, nowIso(), id, from).run())
+  if (body.accion === 'retirar') return move('published', 'withdrawn')
+  if (body.accion === 'rechazar') return move('pending', 'rejected')
   if (body.accion === 'traida') {
-    await env.DB.prepare(`UPDATE contributions SET status = 'published', decided_at = ? WHERE id = ?`).bind(nowIso(), id).run()
-    return json({ok: true}, 200, {'Cache-Control': 'no-store'})
+    if (row.kind !== 'traduccion') return fail('Solo para traducciones', 400)
+    return move('accepted', 'published')
   }
   if (body.accion !== 'aceptar') return fail('Acción no válida', 400)
-  if (row.kind === 'traduccion') {
-    await env.DB.prepare(`UPDATE contributions SET status = 'accepted', decided_at = ? WHERE id = ?`).bind(nowIso(), id).run()
-    return json({ok: true}, 200, {'Cache-Control': 'no-store'})
-  }
+  if (row.kind === 'traduccion') return move('pending', 'accepted')
   const cambios = body.cambios || {}
-  const ciudad = body.ciudad || row.city_id
-  const lugar = body.lugar || row.poi_origin_id
-  if (!KEY.test(ciudad || '') || !KEY.test(lugar || '')) return fail('Elige ciudad y lugar antes de publicar', 400)
-  await env.DB.prepare(
-    `UPDATE contributions SET status = 'published', city_id = ?, poi_origin_id = ?, title = ?, body = ?, source_url = ?, signature = ?, decided_at = ? WHERE id = ?`
-  ).bind(
-    ciudad, lugar,
-    typeof cambios.titulo === 'string' ? cambios.titulo : row.title,
-    typeof cambios.texto === 'string' ? cambios.texto : row.body,
-    typeof cambios.fuente === 'string' ? cambios.fuente : row.source_url,
-    typeof cambios.firma === 'string' ? cambios.firma : row.signature,
-    nowIso(), id
-  ).run()
-  return json({ok: true}, 200, {'Cache-Control': 'no-store'})
+  const ciudad = body.ciudad ?? row.city_id
+  const lugar = body.lugar ?? row.poi_origin_id
+  if (typeof ciudad !== 'string' || typeof lugar !== 'string' || !KEY.test(ciudad) || !KEY.test(lugar))
+    return fail('Elige ciudad y lugar antes de publicar', 400)
+  const approved = checkContribution({
+    tipo:'historia', acepta:true, ciudad, lugar, idioma:row.locale,
+    titulo:cambios.titulo ?? row.title, texto:cambios.texto ?? row.body,
+    fuente:cambios.fuente ?? row.source_url, firma:cambios.firma ?? row.signature
+  })
+  const place = await env.DB.prepare(
+    `SELECT p.id FROM pois p JOIN cities c ON c.id=p.city_id WHERE c.id=? AND p.origin_id=?
+     AND c.status='published' AND p.status='published'`
+  ).bind(ciudad, lugar).first()
+  if (!place) return fail('Elige una parada publicada de esa ciudad', 400)
+  return result(await env.DB.prepare(
+    `UPDATE contributions SET status = 'published', city_id = ?, poi_origin_id = ?, title = ?, body = ?, source_url = ?, signature = ?, decided_at = ?
+     WHERE id = ? AND status = 'pending'`
+  ).bind(ciudad, lugar, approved.titulo, approved.texto, approved.fuente, approved.firma, nowIso(), id).run())
 }

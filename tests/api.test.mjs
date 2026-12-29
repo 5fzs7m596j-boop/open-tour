@@ -195,6 +195,36 @@ test('public API, auth, personal tours, admin and moderation', async t => {
   const publicas = await (await fetch(base + '/api/aportes?ciudad=segovia')).json()
   assert.ok(publicas.historias.some(x => x.id === aporteId))
 
+  const moderateNote = (id,extra) => fetch(base+'/api/moderar',{
+    method:'POST',headers:{Authorization:'Bearer '+admin,'Content-Type':'application/json'},
+    body:JSON.stringify({id,accion:'aceptar',...extra})
+  })
+  const note = {tipo:'historia',categoria:'consejo',donde:'Segovia, Postigo',idioma:'es',acepta:true,
+    titulo:'Las escaleras',texto:'Una observación de prueba desde la portada.',fuente:'https://example.org/'}
+  const postNote = data => fetch(base+'/api/aportar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+  const inbox = async () => (await (await fetch(base+'/api/moderar',{headers:{Authorization:'Bearer '+admin}})).json()).pendientes
+  const publishedNotes = async () => (await (await fetch(base+'/api/aportes?ciudad=segovia')).json()).historias
+  const entry = await postNote(note)
+  assert.equal(entry.status,201)
+  const {id:noteId} = await entry.json()
+  assert.equal((await inbox()).find(x=>x.id===noteId).categoria,'consejo')
+  const location = {ciudad:'segovia',lugar:'postigo'}
+  for(const invalid of [{},{...location,lugar:'no-existe'},{...location,cambios:{fuente:'https://:clave@example.org'}},
+    {...location,cambios:{texto:'x'}},{accion:'traida'}]){
+    assert.equal((await moderateNote(noteId,invalid)).status,400)
+    assert.ok(!(await publishedNotes()).some(x=>x.id===noteId))
+  }
+  const acceptNote = await moderateNote(noteId,{...location,cambios:{titulo:'Escaleras del Postigo',firma:''}})
+  assert.equal(acceptNote.status,200)
+  const visible = (await publishedNotes()).find(x=>x.id===noteId)
+  assert.equal(visible.lugar,'postigo')
+  assert.equal(visible.titulo,'Escaleras del Postigo')
+  assert.ok(!('donde' in visible))
+  assert.equal((await moderateNote(noteId,location)).status,409)
+  assert.equal((await moderateNote(noteId,{accion:'retirar'})).status,200)
+  assert.ok(!(await publishedNotes()).some(x=>x.id===noteId))
+  assert.equal((await moderateNote(noteId,location)).status,409)
+
   const home = await fetch(base + '/')
   assert.equal(home.status, 200)
   assert.match(await home.text(), /Freeselftour/)

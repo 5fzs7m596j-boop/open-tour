@@ -212,7 +212,7 @@ function render(reset=false){
  <div class="line">${pending.includes(id)?btn('skip',t('Omitir'),id,'link'):'<span>'+label(id)+'</span>'}${previous&&(!pub||pending.length)?btn('undo',t('Deshacer'),'','link'):''}${btn('timeline',t('Cronología'),'','link')}</div>
  ${earlier?'':legNote(id,next)}
  ${earlier?'':controls.preview}
- ${pub?btn('contribute',t('¿Sabes algo de este sitio? Cuéntalo'),id,'link full'):''}${btn('presets',t('Cambiar de paseo'),'','link full')}`
+ ${pub?btn('contribute',contributionWords()[0],id,'ghost full'):''}${btn('presets',t('Cambiar de paseo'),'','link full')}`
  }else{
  const args=[$('query').value,$('topic').value,$('period').value]
  const general=view==='context'

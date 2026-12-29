@@ -2,3 +2,23 @@ body{font:16px/1.45 Barlow,system-ui,sans-serif;max-width:820px;margin:auto;padd
 article{border:1px solid #d5dbd8;border-radius:10px;padding:12px;margin:12px 0}
 textarea,input,select,button{font:inherit}
 button{background:#1d4e9e;color:#fff;border:0;border-radius:8px;padding:8px 12px;margin-right:6px}
+article{padding:clamp(14px,3vw,26px);overflow-wrap:anywhere}
+article p{white-space:pre-wrap}
+h1,h2{line-height:1.15}
+h2{margin:8px 0}
+small{font-size:.92em;color:#435768}
+details{padding:12px;background:#f1f5fb;border-radius:8px}
+summary{cursor:pointer;color:#153e80;font-weight:600}
+label{display:block;font-weight:600;min-width:0}
+details label{margin-top:10px}
+input,textarea,select{box-sizing:border-box;display:block;width:100%;margin-top:5px;border:1px solid #6a7982;border-radius:6px;background:white;color:inherit;font-weight:400;padding:10px}
+textarea{min-height:8em;resize:vertical}
+.access,.targets{display:grid;align-items:end;gap:12px;margin:18px 0}
+.access{grid-template-columns:1fr auto}
+.targets{grid-template-columns:1fr 1fr}
+button{cursor:pointer;min-height:44px}
+button.secondary{color:#1d4e9e;background:#eef3fb}
+button:disabled{background:#e5e9ec;color:#53616a;cursor:default}
+:focus-visible{outline:3px solid #9a5706;outline-offset:3px}
+article [role=status]{font-weight:600;color:#85350f}
+@media(max-width:520px){.access,.targets{grid-template-columns:1fr}button{width:100%;margin:4px 0}}

@@ -159,7 +159,8 @@ Después, si la lista de espera ya tenía correos de antes del cifrado, ábrela 
 - `/cuenta/` crea la cuenta, entra, sale y lista los favoritos. Con sesión, los favoritos se fusionan una vez con los del navegador y después solo viajan los cambios; los planes personalizados se guardan en la cuenta. Sin conexión o con la sesión caducada quedan en `localStorage` y suben al volver.
 - Cada relato de las páginas de lugar muestra sus fuentes.
 - Las fotos de Wikimedia Commons se piden a 500 px en móvil y 960 px en pantallas anchas.
-- `/moderar/` revisa historias y traducciones enviadas por cualquiera.
+- En el lector, «Añadir o corregir información» permite enviar sin cuenta una historia, un consejo práctico o una corrección. La parada se toma del paseo. Desde la portada se puede escribir el lugar. Para corregir un dato, indica cuál es, la versión correcta y cómo comprobarla. Evita información personal y añade una fuente si la conoces.
+- `/moderar/` permite contrastar la fuente, revisar el texto y la firma y elegir una ciudad y una parada del catálogo publicado. Si la información es temporal, comprueba la fecha con la entidad responsable. Descarta los anuncios, los duplicados y los datos sin verificar. Una historia aprobada aparece en «Leer más y fuentes» de la parada. Para corregir el relato principal hay que editarlo en `/admin`. Las traducciones aceptadas mantienen su revisión editorial aparte.
 - `/admin` crea, edita, publica, archiva, consulta el historial y muestra la lista de espera.
 - La guía, `/cuenta/`, `/traducir/` y las páginas para buscadores responden en el idioma de la dirección (`/de/cuenta/`, por ejemplo). `/admin` y `/moderar/` están en español.
 - `/llms.txt` y `/sitemap.xml` usan `OT_SITE` y, si está vacío, la dirección desde la que se piden.
