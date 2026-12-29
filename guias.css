@@ -69,3 +69,15 @@ li::marker{font-weight:600;color:#914021}
 @media(max-width:850px){.comparison{grid-template-columns:1fr;gap:22px}}
 @media(max-width:480px){.comparison label{padding:5px 3px;gap:4px;font-size:.95rem}.comparison label:not(:first-of-type)::before{width:16px}}
 @media(max-width:320px){.comparison fieldset{gap:4px}.overlay span{font-size:13px}}
+
+.bus-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px;max-width:76ch}
+.bus-options>div{border:1px solid #d6ddd4;background:#fff;border-radius:14px;padding:4px 18px 18px}
+.bus-options h4{margin:8px 0;font:600 1.4rem/1.2 Condensed,sans-serif}
+.bus-options h4 a{color:inherit;text-decoration-thickness:1px}
+.bus-options p{font-size:1rem}
+.bus{display:inline-flex;align-items:center;gap:10px;padding:10px 0;font-size:1rem;font-weight:600}
+.bus b{background:#1d4e9e;color:white;min-width:40px;padding:5px 8px;text-align:center;border-radius:7px;font:600 1.45rem/1.1 Condensed,sans-serif}
+.bus-options>div+div .bus b{background:#894020}
+.arrival .start{width:fit-content;max-width:100%}
+.arrival .holiday{font-size:1rem}
+@media(max-width:640px){.bus-options{grid-template-columns:1fr;gap:10px}}

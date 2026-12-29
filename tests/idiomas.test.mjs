@@ -110,6 +110,45 @@ test('Segovia desde Madrid enlaza las dos guías y abre cada parada en inglés',
   }
 })
 
+test('las seis portadas sitúan el Azoguejo y distinguen la avenida de los arcos antes de abrir la aplicación', () => {
+  const {places} = JSON.parse(read('content/pilots/segovia/es-ES/places.json'))
+  const [lon,lat] = places.find(p => p.id === 'azoguejo').point
+  const pin = 'https://www.openstreetmap.org/?mlat=' + lat + '&amp;mlon=' + lon + '#map=18/' + lat + '/' + lon
+  for (const lang of ['es', ...foreign]) {
+    const dir = lang === 'es' ? '' : lang + '/'
+    const home = read(dir + 'index.html')
+    const meet = home.match(/<section class="hero"[^>]*>[\s\S]*?<details class="meet">([\s\S]*?)<\/details>/)?.[1]
+    assert.ok(meet, lang)
+    assert.match(meet, /<summary>[^<]+<\/summary>/)
+    assert.ok(meet.includes('href="' + pin + '"') && meet.includes('Plaza del Azoguejo'))
+    assert.ok(meet.includes('Segovia-Guiomar') && meet.includes('Acueducto 3') && meet.includes('Av. Acueducto'))
+    assert.ok(meet.includes('busStop=145') && meet.includes('busStop=17"'))
+    assert.match(meet, /11[\s\S]*?Acueducto 3[\s\S]*?12[\s\S]*?Av\. Acueducto/)
+    const guide = ['es','en'].includes(lang) ? 'segovia/' : '../en/segovia/'
+    assert.ok(meet.includes('href="' + guide + '#llegar"'))
+    assert.ok(home.includes('<meta name="referrer" content="no-referrer">'))
+  }
+})
+
+test('la guía identifica cada parada de Avanza y abre el inicio del paseo en su idioma', () => {
+  for (const dir of ['', 'en/']) {
+    const page = read(dir + 'segovia/index.html')
+    const arrival = page.match(/<section [^>]*id="llegar"[^>]*>([\s\S]*?)<\/section>/)?.[1]
+    assert.ok(arrival)
+    assert.ok(page.includes('class="start" href="https://freeselftour.webs-en-revision.workers.dev/' + dir + '?via=guia#/segovia/agua"'))
+    assert.ok(page.includes('<meta name="referrer" content="no-referrer">'))
+    for (const [id,label] of [[145,'Estación AVE'],[17,'Acueducto 3'],[117,'Centro'],[104,'Alcázar'],[19,'Loba Capitolina']]) {
+      const href = 'https://segovia.avanzagrupo.com/web/segovia/detalleparada?busStop=' + id
+      assert.ok(arrival.includes('href="' + href + '"'), href)
+      assert.ok(arrival.includes(label) && arrival.includes(String(id).padStart(3, '0')), label)
+    }
+    for (const line of ['010','011','012']) assert.ok(arrival.includes('/1566434/' + line + '.pdf'))
+    assert.ok(arrival.includes('https://segovia.avanzagrupo.com/avisos'))
+    assert.ok(arrival.includes('San Millán') && arrival.includes('Ezequiel González'))
+    assert.ok(arrival.includes('https://freeselftour.webs-en-revision.workers.dev/' + dir + '?via=llegada#/segovia/agua/azoguejo'))
+  }
+})
+
 test('el plano de Segovia se puede guardar en cada idioma y conserva la ruta larga', () => {
   const {collections} = JSON.parse(read('content/pilots/segovia/es-ES/routes.json'))
   const route = collections.find(x => x.id === 'paseo-alcazar')
@@ -196,7 +235,7 @@ test('cada portada tiene dirección propia, enlaces recíprocos y cuatro paseos 
     }
     const title = page.match(/<title>(.+?)<\/title>/)[1]
     titles.add(title)
-    assert.ok(page.includes('class="start" href="' + app + dir + '#/segovia/agua"'))
+    assert.ok(page.includes('class="start" href="' + app + dir + '?via=portada#/segovia/agua"'))
     assert.doesNotMatch(page, /<script|<iframe|<form|noindex/i)
     for (const [,path] of page.matchAll(/src="([^"]+)"/g)) assert.ok(read(dir + path).length, path)
     assert.match(read(dir + 'segovia-qr.svg'), /<svg /)

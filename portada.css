@@ -83,3 +83,9 @@ h1,h2,.start,.places h3{overflow-wrap:anywhere}
 .stop{font-weight:600;gap:6px;font-size:1rem}
 .about{margin:-6px 0 22px;max-width:65ch;color:#465b54}
 @media(min-width:801px){.trail .stop{margin-top:4px}}
+
+.meet{margin-top:12px;border-top:1px solid #d6ddd4;overflow-wrap:anywhere}
+.meet summary{line-height:1.35;padding:12px 0}
+.meet p+p{margin-top:10px}
+.meet>a{display:inline-block;font-weight:600;padding:12px 0}
+.meet strong{font-weight:600}
