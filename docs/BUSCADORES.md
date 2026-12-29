@@ -30,6 +30,14 @@ El plano usa datos de © [OpenStreetMap contributors](https://www.openstreetmap.
 
 Cuando cambien las paradas, los accesos o la URL de la guía, revisar ambos PDF, sus enlaces y las dos vistas previas. Imprimir en A4, leer los códigos QR y comparar todas las paradas con el paseo cargado. Mantener la atribución junto a la imagen y dentro del PDF.
 
+## El canal y las ocho paradas
+
+En las guías de Segovia en [español](https://5fzs7m596j-boop.github.io/open-tour/segovia/#acueducto-soterrado) e [inglés](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/#acueducto-soterrado), las capas usan el mismo plano del centro. La línea continua es una aproximación cartográfica a la [Madre del Agua](https://www.openstreetmap.org/way/1357728552). La discontinua une las ocho paradas del PDF pasando por Juan Bravo. Ambas proceden de datos de © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) bajo ODbL. La guía de tres paradas acaba en la Plaza Mayor.
+
+Para regenerar las dos capas, ejecutar `node scripts/segovia-layers.mjs plano/fst22-osm.json plano/fst22route.json` desde la raíz con los datos del plano imprimible. El primer archivo es el extracto de vías con geometría. El segundo contiene los siete tramos en metros respecto a 40,95° N y 4,13° O. Revisar la coincidencia del fondo, los rótulos y las líneas en móvil. El filtro y los enlaces funcionan sin JavaScript.
+
+Contrastar el [inventario de placas](https://www.turismodesegovia.com/sites/default/files/Media/Files/2025-02/2016%20El%20Acueducto%20soterrado-cuadriptico%20ESP_0.pdf#page=2) con el [plano municipal de 2025](https://www.turismodesegovia.com/sites/default/files/Media/Files/2026-01/2025_Acueducto_Pentad%C3%ADptico.pdf#page=1) y las [catas de 2023](https://segovia.es/area/obras-servicios-e-infraestructuras-municipales/actualidad/noticias/comienzan-las-obras-de-2). Pendiente de comprobación en la calle. Anotar marcas visibles y desvíos sin dar por supuesto que una placa indica la posición exacta del canal.
+
 ## Plano interactivo de Segovia
 
 El mapa de la aplicación carga `/img/segovia-centro.svg` desde el propio sitio al abrir Segovia. Es un plano esquemático del centro, con el norte arriba. Los números representan paradas, los escalones llevan trazo discontinuo y la línea ocre representa la arquería. No traza una ruta transitable. Las capas externas se solicitan solo si el lector las activa. Al perder la conexión, el plano ya cargado y los marcadores siguen visibles.
