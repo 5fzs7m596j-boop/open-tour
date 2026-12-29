@@ -74,3 +74,12 @@ h1,h2,.start,.places h3{overflow-wrap:anywhere}
 .cities div{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:12px}
 .cities a{display:block;font-weight:600;padding:10px 0}
 .cities span{font-weight:400}
+.trail{margin-top:36px}
+.trail ol{margin:22px 0 16px;align-items:start}
+.trail li{min-width:0;gap:10px;border-top:1px solid #d6ddd4;padding-top:16px;overflow-wrap:anywhere}
+.trail summary{line-height:1.45;padding:7px 0 10px}
+.trail details p{color:#172c2a;margin:2px 0 8px}
+.trail small a,.stop{display:inline-flex;min-height:44px;align-items:center}
+.stop{font-weight:600;gap:6px;font-size:1rem}
+.about{margin:-6px 0 22px;max-width:65ch;color:#465b54}
+@media(min-width:801px){.trail .stop{margin-top:4px}}

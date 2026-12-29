@@ -167,6 +167,33 @@ test('cada portada tiene dirección propia, enlaces recíprocos y cuatro paseos 
   assert.equal(titles.size, langs.length)
 })
 
+test('las tres pistas del agua abren su parada real en cada idioma y citan las fuentes', () => {
+  const {collections} = JSON.parse(read('content/pilots/segovia/es-ES/routes.json'))
+  const {placeIds} = collections.find(route => route.id === 'agua')
+  const questions = new Set()
+  for (const lang of ['es', ...foreign]) {
+    const prefix = lang === 'es' ? '' : lang + '/'
+    const page = read(prefix + 'index.html')
+    const start = 'https://freeselftour.webs-en-revision.workers.dev/' + prefix + '#/segovia/agua/'
+    const list = page.match(/<h2 id="water">[^<]+<\/h2>\s*<ol[^>]*>([\s\S]*?)<\/ol>/)
+    assert.ok(list, lang + ' · paseo a pie')
+    const stops = [...list[1].matchAll(/<li>([\s\S]*?)<\/li>/g)]
+    assert.equal(stops.length, placeIds.length)
+    for (const [i, [,stop]] of stops.entries()) {
+      const match = stop.match(/<details>\s*<summary>([^<]+)<\/summary>\s*<p>([^<]+)<\/p>/)
+      assert.ok(match && match[2].length > 100, lang + ' ' + placeIds[i])
+      questions.add(match[1])
+      assert.match(stop, /href="https:\/\/www\.(turismodesegovia\.com|jcyl\.es)\//)
+      assert.ok(stop.includes('href="' + start + placeIds[i] + '"'))
+    }
+    assert.ok(page.includes('href="segovia/#plano"') || (page.includes('href="../segovia/#plano"') && page.includes('href="../en/segovia/#plano"')))
+    assert.match(page, /property="og:site_name" content="Freeselftour"/)
+    assert.match(page, /property="og:image:alt" content="[^"]+"/)
+  }
+  assert.equal(questions.size, placeIds.length * (foreign.length + 1))
+  assert.match(read('index.html'), /name="google-site-verification" content="[^"]+"/)
+})
+
 test('el diálogo de cuenta sale traducido en los 6 idiomas', () => {
   const form = built('accountForm')
   const render = (lang, mode, invite) => {
