@@ -30,6 +30,22 @@ El plano usa datos de © [OpenStreetMap contributors](https://www.openstreetmap.
 
 Cuando cambien las paradas, los accesos o la URL de la guía, revisar ambos PDF, sus enlaces y las dos vistas previas. Imprimir en A4, leer los códigos QR y comparar todas las paradas con el paseo cargado. Mantener la atribución junto a la imagen y dentro del PDF.
 
+## Plano interactivo de Segovia
+
+El mapa de la aplicación carga `/img/segovia-centro.svg` desde el propio sitio al abrir Segovia. Es un plano esquemático del centro, con el norte arriba. Los números representan paradas, los escalones llevan trazo discontinuo y la línea ocre representa la arquería. No traza una ruta transitable. Las capas externas se solicitan solo si el lector las activa. Al perder la conexión, el plano ya cargado y los marcadores siguen visibles.
+
+Datos del 28 de diciembre de 2026 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), disponibles bajo [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Para reproducir el plano, guardar como `extracto.json` el resultado completo de esta consulta en [Overpass Turbo](https://overpass-turbo.eu/). Conservar las etiquetas de acceso. Una consulta nueva cambiará los datos.
+
+```overpass
+[out:json][timeout:35][bbox:40.9457,-4.1353,40.95465,-4.1158];
+(way[highway];way[waterway];way[natural=water];way[leisure~"park|garden"];
+ way[landuse~"grass|forest|meadow"];way[natural~"wood|scrub"];
+ way[historic];way[building~"church|cathedral|castle|religious"];);
+out geom;
+```
+
+Ejecutar `node scripts/segovia-map.mjs extracto.json > apps/site/img/segovia-centro.svg`. El conversor proyecta las vías en Mercator y descarta accesos restringidos al dibujar las calles. Si cambia el área, ajustar también las esquinas de la imagen en `packages/maps/geo.mjs`. Revisar allí los rótulos, la referencia a la arquería en el conversor y la atribución visible en todos los tamaños. Probar los tres paseos, ampliar el mapa, activar y quitar las calles, cortar la red y cambiar de ciudad.
+
 ## Separar pruebas y uso externo
 
 En [Workers Observability](https://developers.cloudflare.com/workers/observability/query-builder/) consultar solo agregados. Contar solicitudes de documento al host de la guía con método GET, respuesta 200 y ruta de portada de uno de los seis idiomas. Comparar el total con el subconjunto cuyo agente contiene HeadlessChrome. Excluir las pruebas automatizadas y las franjas de comprobación manual. No exportar registros individuales. Los fragmentos como `#/segovia/agua` solo se conocen en el navegador. Una carga de documento no acredita el inicio de un paseo, y una valoración voluntaria tampoco demuestra una visita física.

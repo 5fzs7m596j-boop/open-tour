@@ -2,6 +2,68 @@
 export function streetsAllowed(place){
  return place.protocol==='https:'||place.protocol==='http:'&&['localhost','127.0.0.1'].includes(place.hostname)
 }
+// The same-origin drawing is a reference, never a walking route or a request for live tiles.
+function segoviaPlan(map,paint){
+ const [caption,offline]=({
+   es:['Plano orientativo','Sin fondo de calles en línea. El plano local sigue disponible.'],
+   en:['Sketch map','Online streets are unavailable. The local map is still here.'],
+   de:['Übersichtsplan','Die Online-Karte ist nicht verfügbar. Der Stadtplan bleibt sichtbar.'],
+   fr:['Plan indicatif','Le fond de carte en ligne est indisponible. Le plan local reste visible.'],
+   it:['Mappa indicativa','La mappa online non è disponibile. Puoi usare la pianta locale.'],
+   pt:['Mapa indicativo','O mapa online não está disponível. O mapa local continua visível.']
+ })[LANG]||[]
+ const image=L.imageOverlay('/img/segovia-centro.svg',[[40.9457,-4.1353],[40.95465,-4.1158]],
+   {pane:'tilePane',className:'town-plan',interactive:false,alt:'',zIndex:0})
+ // Centre each street name on the street itself, or leave it out if a pin needs the space.
+ const roads=[
+   ['Juan Bravo',40.94818,-4.12106,14.4],
+   ['Daoíz',40.95182,-4.12823,14.4],
+   ['Marqués del Arco',40.95073,-4.12564,15.2],
+   ['Cervantes',40.94789,-4.11954,15.4],
+   ['Obispo Gandásegui',40.94855,-4.11943,16],
+   ['Trinidad',40.95118,-4.12275,15.4],
+   ['Paseo del Salón',40.94845,-4.12269,15.6],
+   ['Judería Vieja',40.94952,-4.12429,16],
+   ['Isabel la Católica',40.9498,-4.12389,16.6],
+   ['Escaleras de Santa Columba',40.94838,-4.11824,17.4]
+ ].map(([name,lat,lon,minZoom])=>({name,lat,lon,minZoom}))
+ let ready=false,visible=false,disposed=false
+ function show(online){
+   visible=ready&&!online
+   if(image.getElement())image.getElement().hidden=!visible
+   for(const road of roads)if(road.label)road.label.hidden=true
+   return visible?caption:null
+ }
+ function labels(boxes,width,height){
+   if(!visible||!width||!height)return
+   for(const road of roads){
+     const {name,lat,lon,minZoom}=road
+     if(road.label)road.label.hidden=true
+     if(map.getZoom()<minZoom)continue
+     const {x,y}=map.latLngToContainerPoint([lat,lon])
+     if(x<0||y<0||x>width||y>height)continue
+     if(!road.label){
+       const label=road.label=L.DomUtil.create('span','street-name leaflet-zoom-hide',map.getPane('overlayPane'))
+       label.textContent=name;label.setAttribute('aria-hidden','true')
+     }
+     const label=road.label
+     label.hidden=false
+     const dx=label.offsetWidth/2+4,dy=label.offsetHeight/2+3
+     if(x-dx<5||x+dx>width-62||y-dy<63||y+dy>height-72||
+        boxes.some(([l,t,r,b])=>x-dx<r&&x+dx>l&&y-dy<b&&y+dy>t)){
+       label.hidden=true;continue
+     }
+     L.DomUtil.setPosition(label,map.latLngToLayerPoint([lat,lon]))
+     boxes.push([x-dx,y-dy,x+dx,y+dy])
+   }
+ }
+ function update(value){
+   if(disposed)return
+   ready=value;paint()
+ }
+ return {start(){image.on('load',()=>update(true)).on('error',()=>update(false)).addTo(map)},
+   show,labels,offline:()=>visible?offline:null,dispose(){disposed=true}}
+}
 export function pilotMap(root,select,notify,onDrag){
  const map=L.map(root,{zoomControl:false,scrollWheelZoom:false,attributionControl:false,zoomSnap:.1,minZoom:10,maxZoom:18})
  const [west,south,east,north]=data.meta.bbox
@@ -15,11 +77,24 @@ export function pilotMap(root,select,notify,onDrag){
  const cred=$('credit')
  cred.hidden=false
  cred.innerHTML='<a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a target="_blank" rel="noopener" href="https://www.wikidata.org/wiki/Wikidata:Licensing">Wikidata</a>'
+ const plan=data.meta.key==='segovia'&&pub&&streetsAllowed(location)?segoviaPlan(map,paintBase):null
+ function paintBase(){
+   const label=plan?.show(loaded)
+   $('caption').textContent=tiles&&!loaded?t('Cargando…'):label||t('Posiciones aproximadas')
+   if(plan)spacePins()
+ }
+ paintBase()
+ plan?.start()
+ function padding(){
+   return plan&&root.offsetWidth<510&&root.offsetHeight>=295
+     ? {paddingTopLeft:[42,82],paddingBottomRight:[84,91]}
+     : {paddingTopLeft:[53,93],paddingBottomRight:[99,104]}
+ }
  function fit(){
    if(!root.offsetWidth||!root.offsetHeight)return
    map.invalidateSize(false)
    if(tracking&&dot){map.panTo(dot.getLatLng(),{animate:false});return}
-   map.fitBounds(items.length?items.map(x=>xy(x.place)):bounds,{paddingTopLeft:[53,93],paddingBottomRight:[99,104],maxZoom:17,animate:false})
+   map.fitBounds(items.length?items.map(x=>xy(x.place)):bounds,{...padding(),maxZoom:17,animate:false})
  }
  function draw(stops,current,s,reset){
    items=stops;layer.clearLayers()
@@ -36,24 +111,27 @@ export function pilotMap(root,select,notify,onDrag){
      const label=document.createElement('b');label.textContent=p.name;el.append(label)
      if(id===current)el.setAttribute('aria-current','location')
      if(id===current&&!tracking){
-       map.panInside(xy(p),{paddingTopLeft:[53,93],paddingBottomRight:[99,104],animate:false})
+       map.panInside(xy(p),{...padding(),animate:false})
      }
    }
    spacePins()
  }
  // Fan out crowded targets only. The dots retain their geographic position.
  function spacePins(){
-   const used=[],gap=layer.getLayers().length>5?46:53
-   for(const pin of layer.getLayers()){
+   const used=[],gap=plan||layer.getLayers().length>5?46:53
+   const pins=layer.getLayers()
+   // Reserve the selected stop's true position before moving neighbouring badges.
+   if(plan)pins.sort((a,b)=>b.options.zIndexOffset-a.options.zIndexOffset)
+   for(const pin of pins){
      const el=pin.getElement(),p=map.latLngToContainerPoint(pin.getLatLng())
      let x=0,y=0
-     for(let i=0;i<48&&used.some(q=>Math.abs(q.x-p.x-x)<gap&&Math.abs(q.y-p.y-y)<gap);i++){
-       const a=Math.PI*(i%8)/4,rad=(gap+3)*(1+Math.floor(i/8))
+     for(let i=0;i<(plan?144:48)&&used.some(q=>Math.abs(q.x-p.x-x)<gap&&Math.abs(q.y-p.y-y)<gap);i++){
+       const a=Math.PI*(i%8)/4,rad=(plan?8:gap+3)*(1+Math.floor(i/8))
        x=Math.round(Math.cos(a)*rad);y=Math.round(Math.sin(a)*rad)
-       if(p.x+x<25||p.x+x>root.offsetWidth-78||p.y+y<77||p.y+y>root.offsetHeight-89)x=y=0
+       if(p.x+x<25||p.x+x>root.offsetWidth-78||p.y+y<77||p.y+y>root.offsetHeight-(plan?81:89))x=y=0
      }
      used.push({x:p.x+x,y:p.y+y,el})
-     el.classList.toggle('offset',!!(x||y))
+     el.classList.toggle('offset',Math.hypot(x,y)>18)
      el.style.translate=x+'px '+y+'px'
      el.style.setProperty('--dx',-x+'px');el.style.setProperty('--dy',-y+'px')
      el.style.setProperty('--length',Math.hypot(x,y)+'px')
@@ -77,6 +155,7 @@ export function pilotMap(root,select,notify,onDrag){
      }
      label.hidden=!placed
    }
+   plan?.labels(boxes,root.offsetWidth,root.offsetHeight)
  }
  map.on('moveend',spacePins)
  // The walker. Never drawn unless the reader asked for it.
@@ -106,8 +185,8 @@ export function pilotMap(root,select,notify,onDrag){
    clearTimeout(timeout)
    // Leaflet removes its map listeners during the layer's remove event.
    if(tiles){map.removeLayer(tiles);tiles.off();tiles=null}
-   loaded=false;$('base').textContent=t('Ver calles');$('caption').textContent=t('Posiciones aproximadas')
-   if(fail)notify(t('Sin fondo de calles. Siguen disponibles los puntos y la lista.'))
+   loaded=false;$('base').textContent=t('Ver calles');paintBase()
+   if(fail)notify(plan?.offline()||t('Sin fondo de calles. Siguen disponibles los puntos y la lista.'))
  }
  function enableTiles(){
    if(tiles)return stopTiles()
@@ -118,7 +197,7 @@ export function pilotMap(root,select,notify,onDrag){
    // One lost tile is normal on a phone. Give up only when nothing arrives.
    active.on('tileload',()=>{good++})
    active.on('tileerror',()=>{bad++;setTimeout(()=>{if(tiles===active&&!good&&bad>=3)stopTiles(true)},0)})
-   active.on('load',()=>{if(tiles!==active)return;if(!good){setTimeout(()=>{if(tiles===active)stopTiles(true)},0);return}clearTimeout(timeout);loaded=true;$('caption').textContent=t('Posiciones aproximadas')})
+   active.on('load',()=>{if(tiles!==active)return;if(!good){setTimeout(()=>{if(tiles===active)stopTiles(true)},0);return}clearTimeout(timeout);loaded=true;paintBase()})
    timeout=setTimeout(()=>{if(!loaded&&!good&&tiles===active)stopTiles(true)},12000)
    active.addTo(map)
  }
@@ -128,6 +207,6 @@ export function pilotMap(root,select,notify,onDrag){
  window.addEventListener('offline',offline);window.addEventListener('online',online)
  const observer=new ResizeObserver(fit);observer.observe(root)
  return {fit(){tracking=false;onDrag?.();fit()},draw,showMe,showTrail,online:()=>!!tiles,enableTiles,disableTiles,zoom:n=>map.setZoom(map.getZoom()+n,{animate:false}),dispose(){
-   observer.disconnect();window.removeEventListener('offline',offline);window.removeEventListener('online',online);stopTiles();map.remove();root.classList.remove('coordinateGrid');cred.hidden=true
+   observer.disconnect();window.removeEventListener('offline',offline);window.removeEventListener('online',online);stopTiles();plan?.dispose();map.remove();root.classList.remove('coordinateGrid');cred.hidden=true
  }}
 }

@@ -123,7 +123,9 @@ function action(type,id,order){
  if(view==='walk'&&['visit','skip','select'].includes(type)){
    const target=(type!=='select'&&($('finished')||$('allSkipped')))||$('walk').querySelector('h1')
    target.focus({preventScroll:true})
-   target.scrollIntoView({block:'center'})
+   // A link to a specific stop should reveal the map controls as well as the story.
+   if(type==='select'&&restoring)window.scrollTo(0,0)
+   else target.scrollIntoView({block:'center'})
  }
 }
 function tab(mode){

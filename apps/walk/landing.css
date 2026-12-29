@@ -29,6 +29,9 @@ summary{cursor:pointer;min-height:40px;line-height:2.6}
 .source{overflow-wrap:anywhere;font-size:14px;border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
 .source a,.source p{font-size:14px;color:#1d4e9e}
 .coordinateGrid{background-color:#e9eceb!important;background-image:linear-gradient(90deg,#7a8c851f 1px,transparent 1px),linear-gradient(#7a8c851f 1px,transparent 1px),linear-gradient(150deg,#e4e9e7,#eff1f0)!important;background-size:42px 42px,42px 42px,cover!important}
+.town-plan,.street-name{pointer-events:none}
+.town-plan[hidden],.street-name[hidden]{display:none!important}
+.street-name{position:absolute;translate:-50% -50%;width:max-content;white-space:nowrap;color:#544a3e;font:600 12px/1.3 Barlow,system-ui,sans-serif;text-shadow:0 0 2px #fff,0 1px 2px #fff,1px 0 2px #fff,-1px 0 2px #fff}
 #base{position:absolute;left:180px;top:16px;background:white;border-radius:24px;box-shadow:0 3px 12px #153d3e17;font-size:14px}
 #credit{position:absolute;bottom:0;right:0;padding:4px 8px;background:#fffffff2;font-size:12px;z-index:1}
 #credit a{color:#1d4e9e}
