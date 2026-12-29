@@ -118,7 +118,36 @@ test('la comparación sin JavaScript parte del trazado peatonal de cada paseo y 
   }
 })
 
-test('la Calle Real evita el Postigo y conecta la guía con Picos y San Martín en cada idioma', () => {
+test('hacia Guiomar se distinguen la última salida y la llegada al AVE según el día',()=>{
+  // Avanza, página 2, columna «Ida: Hacia Estación Ave», consultada el 29/12/2026.
+  const times=[
+    ['21:45','21:59','21:30','21:42'],
+    ['21:20','21:34','21:20','21:32'],
+    ['21:40','21:54','21:40','21:52']
+  ]
+  for(const dir of locales){
+    const page=read(dir+'segovia/index.html')
+    const entry=page.split('id="llegar"')[1].split('id="volver"')[0]
+    assert.ok(entry.includes('href="#guiomar"'),dir+' acceso desde la llegada')
+    const block=page.split('id="guiomar"')[1]?.split('</table>')[0]
+    assert.ok(block?.includes('Segovia-Guiomar')&&block.includes('Acueducto 3')&&block.includes('Centro'))
+    for(const n of [11,12])assert.ok(block.includes('/1566434/0'+n+'.pdf#page=2'))
+    assert.equal((block.match(/scope="col"/g)||[]).length,3)
+    const days=block.split('<tbody>')[1].split('<tr>').slice(1)
+    assert.equal(days.length,3)
+    for(const [i,row] of days.entries()){
+      assert.ok(row.includes('scope="row"'))
+      const matches=[...row.matchAll(/<time datetime="(\d\d:\d\d)">(\d\d:\d\d)<\/time>/g)]
+      assert.deepEqual(matches.map(m=>m[1]),times[i])
+      assert.deepEqual(matches.map(m=>m[2]),times[i])
+    }
+    assert.doesNotMatch(block,/22:25|22:02/)
+    const notice=page.split('class="detail holiday"')[1]?.split('</p>')[0]
+    if(notice)assert.ok(notice.includes('Alcázar')&&notice.includes('2026')&&notice.includes('href="#volver"'))
+  }
+})
+
+test('la Calle Real evita el Postigo y conecta la guía con Picos, San Martín y Plaza Mayor en cada idioma', () => {
   const blockOf = page => page.split('id="calle-real"')[1]?.split('</section>')[0]
   for(const [index,dir] of locales.entries()){
     const page = read(dir+'segovia/index.html')
@@ -129,7 +158,7 @@ test('la Calle Real evita el Postigo y conecta la guía con Picos y San Martín 
       assert.ok(street.includes(text),text)
     }
     assert.ok(street.includes(['sin comprobar a pie','not checked on foot','à vérifier sur place'][index]))
-    for(const spot of ['picos','san-martin']){
+    for(const spot of ['picos','san-martin','mayor']){
       assert.ok(street.includes('href="'+worker+dir+'?via=calle#/segovia/paseo-alcazar/'+spot+'"'),dir+spot)
     }
     assert.ok(!street.includes('/postigo"'))

@@ -134,6 +134,12 @@ Datos del 28 de diciembre de 2026 de © [OpenStreetMap contributors](https://www
 out geom;
 ```
 
+## Últimos autobuses hacia Segovia-Guiomar
+
+En `#guiomar`, los horarios de cada día se leen en la segunda página de los PDF de Avanza para las líneas [11](https://segovia.avanzagrupo.com/documents/1496625/1566434/011.pdf#page=2) y [12](https://segovia.avanzagrupo.com/documents/1496625/1566434/012.pdf#page=2). Revisados el 29 de diciembre de 2026. Seguir las columnas «Hacia Estación Ave». Las columnas de vuelta llevan al centro. La hora de fin de servicio tampoco indica cuándo pasa la línea 10 por el Alcázar.
+
+En cada revisión de transporte, comprobar la última salida de cada línea para los tres tipos de día y sus llegadas previstas. Si cambia un dato, actualizar las tres guías, su fecha de revisión y `tests/segovia-tiempo.test.mjs`. Si no se puede verificar el horario, dejar los enlaces oficiales y quitar las horas. El aviso de Nochevieja es independiente de la tabla.
+
 ## Separar pruebas y uso externo
 
 En [Workers Observability](https://developers.cloudflare.com/workers/observability/query-builder/) consultar solo agregados. Contar solicitudes de documento al host de la guía con método GET, respuesta 200 y ruta de portada de uno de los seis idiomas. Comparar el total con el subconjunto cuyo agente contiene HeadlessChrome. Excluir las pruebas automatizadas y las franjas de comprobación manual. No exportar registros individuales. Los fragmentos como `#/segovia/agua` solo se conocen en el navegador. Una carga de documento no acredita el inicio de un paseo, y una valoración voluntaria tampoco demuestra una visita física.
