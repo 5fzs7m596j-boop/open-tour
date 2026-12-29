@@ -110,6 +110,33 @@ test('Segovia desde Madrid enlaza las dos guías y abre cada parada en inglés',
   }
 })
 
+test('el plano de Segovia se puede guardar en cada idioma y conserva la ruta larga', () => {
+  const {collections} = JSON.parse(read('content/pilots/segovia/es-ES/routes.json'))
+  const route = collections.find(x => x.id === 'paseo-alcazar')
+  assert.deepEqual(route.placeIds, ['azoguejo','postigo','picos','san-martin','corpus','mayor','catedral','alcazar'],
+    'si cambian las paradas, revisar el trazado y las pistas impresas')
+  for (const [prefix, file] of [['','plano-segovia.pdf'],['en/','segovia-walking-map.pdf']]) {
+    const dir = prefix + 'segovia/'
+    const page = read(dir + 'index.html')
+    const home = read(prefix + 'index.html')
+    assert.ok(home.includes('href="segovia/#plano"'))
+    assert.ok(page.includes('href="#plano"'))
+    const block = page.match(/<section [^>]*id="plano"[^>]*>([\s\S]+?)<\/section>/)?.[1]
+    assert.ok(block && block.includes('href="' + file + '" download'))
+    assert.ok(block.includes('href="#paseo-alcazar"'))
+    assert.ok(block.includes('https://www.openstreetmap.org/copyright'))
+    assert.ok(readFileSync(join(root, dir, 'mapa.webp')).length > 1000)
+    const pdf = readFileSync(join(root, dir, file))
+    assert.ok(pdf.length < 500000)
+    const raw = pdf.toString('latin1')
+    assert.ok(raw.startsWith('%PDF-') && raw.trimEnd().endsWith('%%EOF'))
+    assert.equal(raw.match(/\/Type\s*\/Page\b/g)?.length, 1)
+    assert.ok(raw.includes('https://freeselftour.webs-en-revision.workers.dev/' + prefix + '#/segovia/' + route.id))
+    assert.ok(raw.includes('https://www.openstreetmap.org/copyright'))
+    assert.doesNotMatch(raw, /\/(?:JavaScript|Launch|EmbeddedFile)\b/)
+  }
+})
+
 test('cada portada tiene dirección propia, enlaces recíprocos y cuatro paseos en su idioma', () => {
   const site = 'https://5fzs7m596j-boop.github.io/open-tour/'
   const app = 'https://freeselftour.webs-en-revision.workers.dev/'

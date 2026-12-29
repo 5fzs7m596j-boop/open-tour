@@ -16,16 +16,28 @@ Ningún cambio técnico garantiza la primera página. Esto deja la web en condic
 
 ## Páginas públicas de Freeselftour
 
-La [portada](https://5fzs7m596j-boop.github.io/open-tour/) en seis idiomas y las cuatro guías de ciudad en español se publican desde la raíz de `main` en GitHub Pages. El [mapa del sitio](https://5fzs7m596j-boop.github.io/open-tour/sitemap.xml) incluye las direcciones canónicas. Los enlaces a cada paseo abren la beta de Cloudflare, que conserva `noindex` mientras no tenga dominio definitivo.
+La [portada](https://5fzs7m596j-boop.github.io/open-tour/) en seis idiomas, las cuatro guías de ciudad en español y la de Segovia en inglés se publican desde la raíz de `main` en GitHub Pages. El [mapa del sitio](https://5fzs7m596j-boop.github.io/open-tour/sitemap.xml) incluye las direcciones canónicas. Los enlaces a cada paseo abren la beta de Cloudflare, que conserva `noindex` mientras no tenga dominio definitivo.
 
 Al cambiar un paseo, contrasta la guía con el catálogo activo. Ejecuta `npm test` para comprobar los nombres, el orden y los minutos de visita frente a los archivos del repositorio. Revisa también los avisos temporales, en especial las [obras del funicular de Salzburgo](https://www.salzburg.info/en/travel-info/infos/festung-hohensalzburg_az_7955) en invierno de 2027.
 
 Tras comprobar el despliegue, se puede solicitar el rastreo de las páginas nuevas o modificadas con [IndexNow](https://www.indexnow.org/documentation). El archivo de verificación es público. Indica como `keyLocation` la dirección `https://5fzs7m596j-boop.github.io/open-tour/a8798b88e49449ca946cda1d49723b87.txt`. Su ámbito se limita a `/open-tour/`. Incluye solo las URL canónicas afectadas, sin fragmentos, parámetros ni datos de visitantes. Una respuesta 200 o 202 acredita la recepción de la solicitud. Para saber si hay visitas desde buscadores hacen falta datos de tráfico.
 
+## El plano de Segovia
+
+La [guía española](https://5fzs7m596j-boop.github.io/open-tour/segovia/#plano) y la [inglesa](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/#plano) incluyen una vista previa y un PDF de una hoja. Las portadas enlazan la sección y el PDF abre el paseo largo en el mismo idioma. Mantener los nombres de archivo para que sigan funcionando los enlaces guardados.
+
+El plano usa datos de © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) bajo ODbL, consultados por Overpass con fecha de datos 28 de diciembre de 2026. La distancia estimada suma los segmentos del trazado peatonal entre ocho referencias exteriores, unos 1.510 m. Las posiciones del plano orientan hacia la calle y pueden diferir del centro del monumento en el catálogo. Las indicaciones del [paseo municipal](https://www.turismodesegovia.com/es/paseo-del-acueducto-al-alcazar) sirven de referencia. El plano no verifica accesibilidad ni horarios de los jardines.
+
+Cuando cambien las paradas, los accesos o la URL de la guía, revisar ambos PDF, sus enlaces y las dos vistas previas. Imprimir en A4, leer los códigos QR y comparar todas las paradas con el paseo cargado. Mantener la atribución junto a la imagen y dentro del PDF.
+
+## Separar pruebas y uso externo
+
+En [Workers Observability](https://developers.cloudflare.com/workers/observability/query-builder/) consultar solo agregados. Contar solicitudes de documento al host de la guía con método GET, respuesta 200 y ruta de portada de uno de los seis idiomas. Comparar el total con el subconjunto cuyo agente contiene HeadlessChrome. Excluir las pruebas automatizadas y las franjas de comprobación manual. No exportar registros individuales. Los fragmentos como `#/segovia/agua` solo se conocen en el navegador. Una carga de documento no acredita el inicio de un paseo, y una valoración voluntaria tampoco demuestra una visita física.
+
 ## Pendiente en la aplicación
 
 1. Dominio propio y `site` configurado en la aplicación de Cloudflare. Antes de indexarla, revisar los enlaces y consolidar las páginas equivalentes con GitHub Pages.
-2. Alta en Google Search Console y Bing Webmaster Tools, y envío del sitemap. Bing alimenta a varios asistentes.
+2. Comprobar el último rastreo del sitemap en Google Search Console y las impresiones por consulta. Revisar la cobertura de Bing antes de repetir solicitudes de IndexNow.
 3. Comprobar los paseos en la calle, con fotos propias. Es lo que más distingue a esta web de otras mil guías.
 4. Mantener enlaces entre las guías, el catálogo y el README del proyecto.
 5. Mirar cada mes en Search Console qué búsquedas traen visitas y ampliar esas páginas.
