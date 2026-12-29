@@ -179,16 +179,16 @@
    "o": "a80780af"
   },
   "story.espacio.title": {
-   "t": "Two streets and a line",
-   "o": "4f3ce17f"
+   "t": "From the clock to the balcony",
+   "o": "6226a045"
   },
   "story.espacio.short": {
-   "t": "From where you’re standing, look for two street names around the square. Can you spot Cronista Lecea and Marqués del Arco?",
-   "o": "5e2452a2"
+   "t": "Find the town hall clock between the two towers. Let your eyes drop to the balcony and follow it from end to end. How much of the façade does it span?",
+   "o": "067c892f"
   },
   "story.espacio.long": {
-   "t": "Trace a line with your eyes between the two street entrances. Now watch how people move across the square. Is anyone following the water’s diagonal without knowing it?",
-   "o": "10c18405"
+   "t": "Before the council had a permanent home here, it met in the forecourt of the old church of San Miguel. Pedro de Brizuela built this town hall in the early 17th century. Notice the contrast between the granite façade and the slate roofs of the two towers.",
+   "o": "1106c696"
   },
   "story.ciudad.title": {
    "t": "The city beneath your feet",
@@ -211,8 +211,8 @@
    "o": "81e26553"
   },
   "story.romana.long": {
-   "t": "The channel measured about 25 by 30 centimetres. Up to thirty litres of water could flow through that opening every second. Look again at the height of the arches. All that granite to carry a ribbon of water that would fit between your hands.",
-   "o": "a3b56efe"
+   "t": "That’s roughly how wide the granite channel along the top of the arches is. According to Segovia Tourism, it could carry 20 to 30 litres of water per second. Was the Roman channel just as wide? In 1973, high above Plaza de Día Sanz, archaeologists found several channels built one on top of another. They couldn’t date any of them to Roman times with certainty.",
+   "o": "f6150ce0"
   },
   "story.picos-fachada.title": {
    "t": "A wall with an edge",
@@ -243,12 +243,12 @@
    "o": "3d5b90ba"
   },
   "story.picos-patio.short": {
-   "t": "The Casa de los Picos is home to an art school. If an exhibition is open to the public, look for the tiles from Talavera in the entrance hall.",
-   "o": "3d41255b"
+   "t": "The art school in the Casa de los Picos is not open to tourists. Tiles from Talavera in the entrance hall and courtyard depict buildings in Segovia.",
+   "o": "cadffb2d"
   },
   "story.picos-patio.long": {
-   "t": "The tiles in the entrance hall and courtyard show buildings in Segovia. Pick one and study the roofline, the windows or a tower. Back on the street, see if you can recognise it at full size.",
-   "o": "0e3a2632"
+   "t": "From Calle Juan Bravo, imagine painting the Casa de los Picos on a single tile. Pick one detail that would make the house instantly recognisable. How would you paint the points using just two colours? Look at which faces of the granite are in shadow.",
+   "o": "05aff2b7"
   },
   "story.martin-galeria.title": {
    "t": "Thirteen openings to look at slowly",
@@ -279,12 +279,12 @@
    "o": "c90582a5"
   },
   "story.corpus-dos-vidas.short": {
-   "t": "Look for the Gothic limestone arch on Plaza del Corpus. It leads to the church of Corpus Christi, once Segovia’s main synagogue.",
-   "o": "89adbc7d"
+   "t": "Look for the Gothic limestone arch at 7 Plaza del Corpus. It leads into the courtyard of the present church of Corpus Christi. The building was once Segovia’s main synagogue.",
+   "o": "b6125f5c"
   },
   "story.corpus-dos-vidas.long": {
-   "t": "Imagine giving directions to a house across the street. That’s how the main synagogue first appears in the cathedral accounts for 1372-1373. In the accounts for 1419-1420, the landmark is now the “eglesia nueva”, the new church. Between those two entries, Segovia’s Jewish community was stripped of its synagogue. The exact date of the expropriation is unknown.",
-   "o": "d652545e"
+   "t": "How would you give directions to a house without a number? The cathedral accounts for 1372-1373 used the main synagogue as a landmark to identify a house. In 1419-1420 the same house was listed opposite the “eglesia nueva”, the new church. The Jewish community had been stripped of its synagogue. The exact date of the expropriation is unknown. The first surviving record to name the church Corpus Christi dates from 25 November 1421.",
+   "o": "1c9c2835"
   },
   "story.corpus-dibujos.title": {
    "t": "What a draughtsman saved",
@@ -363,12 +363,12 @@
    "o": "3a389789"
   },
   "story.alcazar-quimica.short": {
-   "t": "Opposite the ticket office, look for a coat of arms above the triangle over the doorway. It belongs to Charles III. You’ve found the Casa de la Química.",
-   "o": "dc8c098c"
+   "t": "Find the building that houses the Alcázar ticket office. Look above the triangular pediment over the main door for the coat of arms of Charles III. This is the Casa de la Química.",
+   "o": "3bf68b16"
   },
   "story.alcazar-quimica.long": {
-   "t": "Louis Proust began teaching here in February 1792. Artillery cadets studied how metals behave, and anyone could attend the lectures. More than two hundred people gathered here, including the bishop and the city’s chief magistrate. Look at the building again and imagine everyone coming out after class. That happened at noon, three times a week.",
-   "o": "8e772164"
+   "t": "Louis Proust began teaching here on 1 February 1792. Anyone curious about chemistry could join the artillery cadets. More than two hundred people attended, including the bishop and the city’s chief magistrate. Classes ran from ten to noon, three days a week. Picture that doorway at midday.",
+   "o": "0f77a8b6"
   },
   "story.alcazar-isabel.title": {
    "t": "She left a princess and returned a queen",
@@ -391,8 +391,8 @@
    "o": "4d16c79d"
   },
   "story.letras.long": {
-   "t": "Small pins held each letter to the stone. The letters, probably made of gilded bronze, are gone. But the position and angle of the holes give clues to their shape. One proposed reading names two magistrates, Mummius Mummianus and Fabius Taurus. They may have repaired the water supply channel on Trajan’s orders. Repaired it. How long had it already been in use?",
-   "o": "ba3b3fd9"
+   "t": "Small pins held the metal letters in place. Can you read the inscription from the holes alone? In 1992, Géza Alföldy suggested that it commemorated a repair in AD 98. But in the fill of a foundation trench, archaeologists found a coin of Trajan minted between AD 112 and 116. The dates don’t add up. The wording remains a mystery.",
+   "o": "d483630e"
   }
  }
 }

@@ -179,16 +179,16 @@
    "o": "a80780af"
   },
   "story.espacio.title": {
-   "t": "Due vie e una linea",
-   "o": "4f3ce17f"
+   "t": "Dall’orologio al balcone",
+   "o": "6226a045"
   },
   "story.espacio.short": {
-   "t": "Da dove ti trovi, cerca i nomi di due vie ai margini della piazza. Riesci a trovare Cronista Lecea e Marqués del Arco?",
-   "o": "5e2452a2"
+   "t": "Cerca l’orologio del municipio tra le due torri. Abbassa lo sguardo fino al balcone e seguilo da un capo all’altro. Quanta parte della facciata occupa?",
+   "o": "067c892f"
   },
   "story.espacio.long": {
-   "t": "Unisci con lo sguardo i punti in cui le due vie sboccano sulla piazza. Ora osserva come si muovono i passanti. C’è qualcuno che segue, senza saperlo, la diagonale dell’acqua?",
-   "o": "10c18405"
+   "t": "Prima di avere qui una sede stabile, il consiglio cittadino si riuniva sul sagrato dell’antica chiesa di San Miguel. Pedro de Brizuela costruì questo municipio all’inizio del Seicento. Osserva il contrasto tra il granito della facciata e l’ardesia dei tetti delle due torri.",
+   "o": "1106c696"
   },
   "story.ciudad.title": {
    "t": "La città sotto i piedi",
@@ -211,8 +211,8 @@
    "o": "81e26553"
   },
   "story.romana.long": {
-   "t": "Il canale misurava circa 25 per 30 centimetri. Da quell’apertura potevano passare fino a trenta litri d’acqua al secondo. Guarda di nuovo quanto sono alti gli archi. Tutto quel granito per sostenere un filo d’acqua che starebbe tra le tue mani.",
-   "o": "a3b56efe"
+   "t": "È all’incirca la larghezza del canale di granito che corre sopra gli archi. Secondo Turismo de Segovia vi potevano scorrere tra 20 e 30 litri d’acqua al secondo. Il canale romano era altrettanto largo? Nel 1973, sopra la Plaza de Día Sanz, gli archeologi hanno trovato diversi canali sovrapposti. Non hanno potuto attribuirne nessuno con certezza all’epoca romana.",
+   "o": "f6150ce0"
   },
   "story.picos-fachada.title": {
    "t": "Una parete con le punte",
@@ -243,12 +243,12 @@
    "o": "3d5b90ba"
   },
   "story.picos-patio.short": {
-   "t": "La Casa de los Picos ospita una scuola d’arte. Se c’è una mostra aperta al pubblico, cerca le piastrelle di Talavera nell’androne.",
-   "o": "3d41255b"
+   "t": "Questa scuola d’arte è chiusa alle visite turistiche. Nell’androne e nel cortile, le piastrelle di Talavera raffigurano edifici di Segovia.",
+   "o": "cadffb2d"
   },
   "story.picos-patio.long": {
-   "t": "Sulle piastrelle dell’androne e del cortile sono raffigurati alcuni edifici di Segovia. Scegline uno e osserva il profilo del tetto, le finestre o una torre. Quando torni in strada, prova a riconoscerlo a grandezza naturale.",
-   "o": "0e3a2632"
+   "t": "Da calle Juan Bravo, immagina di dover dipingere la Casa de los Picos su una sola piastrella. Scegli un dettaglio che la renda riconoscibile. Come dipingeresti le punte con due soli colori? Osserva quali facce delle pietre di granito restano in ombra.",
+   "o": "05aff2b7"
   },
   "story.martin-galeria.title": {
    "t": "Tredici aperture da guardare con calma",
@@ -279,12 +279,12 @@
    "o": "c90582a5"
   },
   "story.corpus-dos-vidas.short": {
-   "t": "In plaza del Corpus cerca l’arco gotico in pietra calcarea. Conduce all’attuale chiesa del Corpus Christi, un tempo Sinagoga Maggiore di Segovia.",
-   "o": "89adbc7d"
+   "t": "Al numero 7 di plaza del Corpus cerca l’arco gotico in pietra calcarea. Si apre sul cortile dell’attuale chiesa del Corpus Christi. L’edificio era un tempo la Sinagoga Maggiore di Segovia.",
+   "o": "b6125f5c"
   },
   "story.corpus-dos-vidas.long": {
-   "t": "Immagina di dover spiegare dove si trova una casa di fronte. È così che la Sinagoga Maggiore compare per la prima volta nei conti della cattedrale, nel 1372-1373. In quelli del 1419-1420 il riferimento è ormai l’«eglesia nueva», la chiesa nuova. Tra le due annotazioni la comunità ebraica di Segovia fu privata della sua sinagoga. La data esatta dell’esproprio è sconosciuta.",
-   "o": "d652545e"
+   "t": "Come spiegheresti dove si trova una casa senza numero civico? Nei conti della cattedrale del 1372-1373 la Sinagoga Maggiore serviva da riferimento per localizzare una casa. In quelli del 1419-1420 la stessa casa si trovava di fronte all’«eglesia nueva», la chiesa nuova. La comunità ebraica era stata privata della sua sinagoga. La data esatta dell’esproprio è sconosciuta. Il primo documento noto che menziona la chiesa con il nome di Corpus Christi risale al 25 novembre 1421.",
+   "o": "1c9c2835"
   },
   "story.corpus-dibujos.title": {
    "t": "Quello che salvò un disegnatore",
@@ -363,12 +363,12 @@
    "o": "3a389789"
   },
   "story.alcazar-quimica.short": {
-   "t": "Di fronte alle biglietterie, cerca uno stemma sopra il frontone triangolare della porta. È quello di Carlo III. Hai trovato la Casa de la Química.",
-   "o": "dc8c098c"
+   "t": "Cerca l’edificio che ospita la biglietteria dell’Alcázar. Sopra il frontone triangolare dell’ingresso principale vedrai lo stemma di Carlo III. Sei davanti alla Casa de la Química.",
+   "o": "3bf68b16"
   },
   "story.alcazar-quimica.long": {
-   "t": "Nel febbraio del 1792 cominciarono qui le lezioni di Louis Proust. I cadetti di artiglieria studiavano il comportamento dei metalli e chiunque poteva assistere alle lezioni. Si riunivano più di duecento persone, tra cui il vescovo e il primo magistrato della città. Guarda di nuovo l’edificio e immagina la folla all’uscita dalle lezioni. Succedeva a mezzogiorno, tre volte alla settimana.",
-   "o": "8e772164"
+   "t": "Il 1º febbraio 1792 Louis Proust cominciò a insegnare qui. Chiunque volesse imparare la chimica poteva unirsi ai cadetti di artiglieria. Alle lezioni assistevano più di duecento persone, tra cui il vescovo e il primo magistrato della città. Si faceva lezione dalle dieci a mezzogiorno, tre giorni alla settimana. Immagina la folla a quella porta a mezzogiorno.",
+   "o": "0f77a8b6"
   },
   "story.alcazar-isabel.title": {
    "t": "Uscì principessa e tornò regina",
@@ -391,8 +391,8 @@
    "o": "4d16c79d"
   },
   "story.letras.long": {
-   "t": "Ogni lettera era fissata alla pietra con piccoli perni. Le lettere, probabilmente di bronzo dorato, sono scomparse. Ma la posizione e l’inclinazione dei fori danno indizi sulla loro forma. Una delle letture proposte cita due magistrati, Mummio Mummiano e Fabio Tauro. Per ordine di Traiano avrebbero riparato la condotta. Riparato. Da quanto tempo era già in uso?",
-   "o": "ba3b3fd9"
+   "t": "Piccoli perni tenevano ferme le lettere di metallo. Bastano i fori per decifrare l’iscrizione? Nel 1992 Géza Alföldy ipotizzò che ricordasse una riparazione dell’anno 98 d.C. Ma nel riempimento di una fossa di fondazione gli archeologi trovarono una moneta di Traiano coniata tra il 112 e il 116 d.C. Le date non tornano. Il testo resta un enigma.",
+   "o": "d483630e"
   }
  }
 }

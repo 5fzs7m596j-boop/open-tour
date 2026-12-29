@@ -155,7 +155,8 @@
       "short": "Bajo la Plaza Mayor, el canal cruzaba en diagonal. Aquí el agua que había pasado por encima del Azoguejo se repartía entre los vecinos.",
       "long": "El canal llegaba por la calle de Cronista Lecea y seguía por la de Marqués del Arco hacia la plaza de la Merced. Parte del agua se desviaba aquí por conductos más pequeños. Podía acabar en una iglesia, en el aljibe de una casa o en una fuente pública. Imagina el último tramo del viaje, de la fuente a casa, en el cántaro de la aguadora.",
       "sourceIds": [
-        "agua"
+        "agua",
+        "folleto"
       ],
       "placeIds": [
         "mayor"
@@ -174,15 +175,16 @@
     },
     {
       "id": "espacio",
-      "title": "Dos calles y una línea",
+      "title": "Del reloj al balcón",
       "topic": "Arquitectura",
       "period": "Lectura urbana",
       "year": null,
       "kind": "observation",
-      "short": "Desde donde estás, busca dos nombres en los bordes de la plaza. Cronista Lecea y Marqués del Arco.",
-      "long": "Une con la mirada las dos bocacalles. Ahora fíjate en cómo se mueve la gente por la plaza. ¿Hay alguien que siga, sin saberlo, la diagonal del agua?",
+      "short": "Busca el reloj del Ayuntamiento entre las dos torres. Baja la vista hasta el balcón y recórrelo de punta a punta. ¿Cuánto ocupa de la fachada?",
+      "long": "Antes de tener aquí una sede fija, el concejo se reunía en el atrio de la antigua iglesia de San Miguel. A principios del siglo XVII, Pedro de Brizuela levantó este Ayuntamiento. Fíjate en el contraste entre el granito de la fachada y la pizarra que cubre los tejados de las dos torres.",
       "sourceIds": [
-        "agua"
+        "plano-urbano",
+        "plaza-reloj"
       ],
       "placeIds": [
         "mayor"
@@ -231,14 +233,14 @@
       "id": "romana",
       "title": "De los arcos al canal",
       "topic": "Historia",
-      "period": "Época romana",
+      "period": "Lectura urbana",
       "year": null,
       "kind": "history",
       "short": "¿Cuánto espacio necesitaba el agua allá arriba? Separa las manos unos treinta centímetros.",
-      "long": "El canal medía unos 25 por 30 centímetros. Por ese hueco podían pasar hasta treinta litros de agua por segundo. Mira otra vez la altura de los arcos. Todo ese granito para sostener un hilo de agua que cabría entre tus manos.",
+      "long": "Esa es la anchura aproximada del canal de granito que corona los arcos. Según Turismo de Segovia, por él podían pasar entre 20 y 30 litros por segundo. ¿Medía lo mismo el canal romano? En 1973, sobre la plaza de Día Sanz, los arqueólogos encontraron varios canales superpuestos. No pudieron atribuir con certeza ninguno de ellos a los romanos.",
       "sourceIds": [
         "agua",
-        "folleto"
+        "acueducto-canales"
       ],
       "placeIds": [
         "azoguejo",
@@ -323,13 +325,14 @@
       "period": "Actualidad",
       "year": null,
       "kind": "observation",
-      "short": "La Casa de los Picos alberga una escuela de arte. Si hay una exposición abierta al público, busca en el zaguán los azulejos de Talavera.",
-      "long": "En los azulejos del zaguán y del patio aparecen edificios de Segovia. Elige uno y fíjate en el perfil del tejado, en las ventanas o en una torre. Cuando vuelvas a la calle, prueba a reconocerlo a tamaño real.",
+      "short": "La escuela de arte de la Casa de los Picos está cerrada a las visitas turísticas. En el zaguán y el patio, los azulejos de Talavera muestran edificios de Segovia.",
+      "long": "Desde Juan Bravo, imagina que tienes que pintar la Casa de los Picos en un solo azulejo. Elige un detalle que permita reconocerla. ¿Cómo dibujarías las puntas con solo dos colores? Mira qué caras del granito quedan a la sombra.",
       "sourceIds": [
         "paseo",
         "easd",
         "spain-picos",
-        "jcyl-picos"
+        "jcyl-picos",
+        "picos-escuela"
       ],
       "placeIds": [
         "picos"
@@ -411,8 +414,8 @@
       "period": "Edad Media y Moderna",
       "year": 1373,
       "kind": "history",
-      "short": "Busca en la plaza del Corpus el arco gótico de piedra caliza. Da paso a la actual iglesia del Corpus Christi, que fue la Sinagoga Mayor de Segovia.",
-      "long": "Imagina que tienes que dar las señas de una casa de enfrente. Así aparece la Sinagoga Mayor por primera vez en las cuentas de la catedral, en 1372-1373. En las de 1419-1420, la referencia ya es la «eglesia nueva». Entre ambos apuntes, la comunidad judía de Segovia fue despojada de su sinagoga. Se desconoce la fecha exacta de la expropiación.",
+      "short": "En la plaza del Corpus, 7, busca el arco gótico de piedra caliza. Da paso al patio de la actual iglesia del Corpus Christi. El templo fue la Sinagoga Mayor de Segovia.",
+      "long": "Si una casa no tuviera número, ¿cómo dirías dónde está? En las cuentas de la catedral de 1372-1373, la Sinagoga Mayor servía de referencia para localizar una vivienda. En las de 1419-1420, la misma casa ya estaba frente a la «eglesia nueva». A la comunidad judía le habían expropiado su sinagoga. Se desconoce la fecha exacta. La primera mención documentada de la iglesia con el nombre de Corpus Christi es del 25 de noviembre de 1421.",
       "sourceIds": [
         "sinagogas",
         "corpus-ficha",
@@ -615,10 +618,10 @@
       "period": "Siglo XVIII",
       "year": 1792,
       "kind": "history",
-      "short": "Frente a las taquillas, busca un escudo sobre el triángulo de la puerta. Son las armas de Carlos III. Has encontrado la Casa de la Química.",
-      "long": "En febrero de 1792 empezaron aquí las clases de Louis Proust. Los cadetes de Artillería estudiaban cómo se comportan los metales y cualquiera podía acudir a las lecciones. Se juntaban más de doscientas personas, entre ellas el obispo y el corregidor. Vuelve a mirar la casa e imagina la salida de clase. Era a mediodía, tres veces por semana.",
+      "short": "Busca el edificio de las taquillas del Alcázar. Sobre el frontón triangular de la puerta principal verás el escudo de Carlos III. Estás ante la Casa de la Química.",
+      "long": "El 1 de febrero de 1792, Louis Proust empezó a dar clase aquí. A los cadetes de Artillería se sumaba quien quisiera aprender química. Había más de doscientas personas, entre ellas el obispo y el corregidor. Las clases duraban de diez a doce, tres días por semana. Imagina esa puerta a mediodía.",
       "sourceIds": [
-        "alcazar-web",
+        "casa-quimica",
         "proust"
       ],
       "placeIds": [
@@ -646,10 +649,9 @@
       "short": "Isabel salió de aquí el 13 de diciembre de 1474. La proclamaron reina de Castilla junto a la puerta de la antigua iglesia de San Miguel.",
       "long": "Si vienes de la plaza, has unido los dos puntos en sentido contrario. Imagina San Miguel unos metros más hacia el centro de la plaza. Aquella iglesia se derrumbó en 1532. Si entras en el Alcázar, busca la proclamación en la sala de la Galera. Mira de dónde viene la luz que ilumina a los personajes. Carlos Muñoz de Pablos la pintó como si entrara por las ventanas de la sala.",
       "sourceIds": [
-        "alcazar-web",
-        "cat-historia",
-        "paseo",
+        "isabel-regreso",
         "san-miguel",
+        "galera-mural",
         "galera"
       ],
       "placeIds": [
@@ -675,11 +677,10 @@
       "year": null,
       "kind": "history",
       "short": "Busca la franja de piedra entre las dos filas de arcos, sobre el Azoguejo. Ahí hubo una inscripción. De las letras quedaron los agujeros.",
-      "long": "Cada letra se sujetaba a la piedra con pequeñas patillas. Las letras, probablemente de bronce dorado, desaparecieron. Pero la posición y la inclinación de los agujeros dan pistas sobre su forma. Una de las lecturas propuestas menciona a dos magistrados, Mummio Mummiano y Fabio Tauro. Por orden de Trajano habrían reparado la conducción. Reparado. ¿Cuánto tiempo llevaría ya en uso?",
+      "long": "Las letras de metal se sujetaban con pequeñas patillas. ¿Bastan los agujeros para leer lo que decían? En 1992, Géza Alföldy propuso que la inscripción recordaba una reparación en el año 98. Pero en el relleno de los cimientos apareció una moneda de Trajano acuñada entre el 112 y el 116. Las fechas no encajan. El texto sigue siendo un enigma.",
       "sourceIds": [
-        "diablo",
-        "jcyl-acueducto",
-        "folleto"
+        "acueducto-cartela",
+        "acueducto-moneda"
       ],
       "placeIds": [
         "azoguejo"
@@ -840,8 +841,8 @@
     },
     {
       "id": "picos-patios",
-      "title": "Turismo de Segovia · Por los patios de la ciudad, p. 4",
-      "url": "https://www.turismodesegovia.com/sites/default/files/Media/Files/2022-10/POR%20LOS%20PATIOS%20DE%20LA%20CIUDAD.pdf#page=4",
+      "title": "Turismo de Segovia · Por los patios de la ciudad, p. 3 del PDF",
+      "url": "https://www.turismodesegovia.com/sites/default/files/Media/Files/2022-10/POR%20LOS%20PATIOS%20DE%20LA%20CIUDAD.pdf#page=3",
       "date": "2026-12-29"
     },
     {
@@ -864,8 +865,8 @@
     },
     {
       "id": "corpus-arco",
-      "title": "Turismo de Segovia · Acceso al antiguo convento del Corpus",
-      "url": "https://turismodesegovia.com/fr/node/6798",
+      "title": "Bonifacio Bartolomé Herrero · Entrada al patio de Corpus Christi, figura 2, p. 205 (CSIC, 2012)",
+      "url": "https://sefarad.revistas.csic.es/index.php/sefarad/article/download/655/758/0#page=15",
       "date": "2026-12-29"
     },
     {
@@ -902,6 +903,54 @@
       "id": "galera",
       "title": "Patronato del Alcázar · Carlos Muñoz de Pablos y sus pinturas",
       "url": "https://www.alcazardesegovia.com/notas-de-prensa/carlos-munoz-de-pablos-muestra-su-obra-en-el-alcazar.html",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "acueducto-canales",
+      "title": "Alonso Zamora Canellada · El Acueducto de Segovia, 1995 (PDF, pp. 8, 57 y 68)",
+      "url": "https://realacademiadesanquirce.es/wp-content/uploads/2023/03/LIBRO_01_EL_ACUEDUCTO_DE_SEGOVIA_001.pdf#page=57",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "acueducto-cartela",
+      "title": "Turismo de Segovia · La cartela del Acueducto",
+      "url": "https://www.turismodesegovia.com/es/acueducto/noticias/la-cartela-del-acueducto",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "acueducto-moneda",
+      "title": "Turismo de Segovia · El sestercio de Trajano y la fecha de las arcadas",
+      "url": "https://www.turismodesegovia.com/es/acueducto/noticias/cambia-la-edad-del-acueducto-de-segovia",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "plano-urbano",
+      "title": "Turismo de Segovia · Plano de Segovia, Ayuntamiento y Casa de la Química",
+      "url": "https://www.turismodesegovia.com/es/plano-de-segovia",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "plaza-reloj",
+      "title": "Turismo de Segovia · Del Acueducto al Alcázar, p. 6 del PDF",
+      "url": "https://www.turismodesegovia.com/sites/default/files/Media/Files/2022-10/DEL%20ACUEDUCTO%20AL%20ALCAZAR.pdf#page=6",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "casa-quimica",
+      "title": "Turismo de Segovia · Casa de la Química y taquillas del Alcázar",
+      "url": "https://www.turismodesegovia.com/es/arquitectura-civil/instituciones/casa-de-la-quimica",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "isabel-regreso",
+      "title": "Patronato del Alcázar · La proclamación de Isabel y su vuelta al Alcázar",
+      "url": "https://www.alcazardesegovia.com/notas-de-prensa/alcazar-de-segovia-titulo-real-felipe-vi.html",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "galera-mural",
+      "title": "Patronato del Alcázar · El mural de Carlos Muñoz de Pablos en la sala de la Galera",
+      "url": "https://www.alcazardesegovia.com/news/visita-del-general-presidente-del-patronato-a-la-catedral-de-segovia.html",
       "date": "2026-12-29"
     }
   ]

@@ -138,21 +138,21 @@
       "es": "Busca el escudo sobre el arco. ¿Cuántas veces se repite sobre los balcones?",
       "en": "Spot the crest above the arch. How often does it appear above the balconies?",
       "fr": "Repérez le blason au sommet de l’arc. Combien en comptez-vous au-dessus des balcons ?",
-      "source": "https://www.turismodesegovia.com/sites/default/files/Media/Files/2022-10/POR%20LOS%20PATIOS%20DE%20LA%20CIUDAD.pdf#page=4"
+      "source": "https://www.turismodesegovia.com/sites/default/files/Media/Files/2022-10/POR%20LOS%20PATIOS%20DE%20LA%20CIUDAD.pdf#page=3"
     },
     "san-martin": {
       "point": 28,
       "es": "En la portada oeste, ¿qué figura señala con el dedo un libro abierto?",
       "en": "Which figure on the west portal is pointing to an open book?",
       "fr": "Au portail ouest, cherchez le personnage qui montre du doigt un livre ouvert.",
-      "source": "https://www.romanicodigital.com/sites/default/files/pdfs/files/segovia_SEGOVIA_II.pdf#page=46"
+      "source": "https://www.romanicodigital.com/sites/default/files/pdfs/files/segovia_SEGOVIA_II.pdf#page=49"
     },
     "corpus": {
       "point": 45,
-      "es": "Localiza el arco gótico de piedra caliza que da paso a la antigua sinagoga.",
-      "en": "Find the Gothic limestone arch leading to the former synagogue.",
-      "fr": "Cherchez l’arc gothique en pierre calcaire qui mène à l’ancienne synagogue.",
-      "source": "https://turismodesegovia.com/fr/node/6798"
+      "es": "En el número 7 de la plaza del Corpus, busca el arco gótico de piedra caliza que da paso al patio de la iglesia.",
+      "en": "At 7 Plaza del Corpus, find the Gothic limestone arch leading into the church courtyard.",
+      "fr": "Au 7 de la plaza del Corpus, cherchez l’arc gothique en pierre calcaire qui mène à la cour de l’église.",
+      "source": "https://sefarad.revistas.csic.es/index.php/sefarad/article/download/655/758/0#page=15"
     },
     "mayor": {
       "point": 55,
@@ -163,17 +163,17 @@
     },
     "catedral": {
       "point": 69,
-      "es": "Mira por encima de las campanas. ¿Cuántos lados tiene la torre justo bajo la cúpula?",
-      "en": "Look above the bells. How many sides does the tower have just below the dome?",
-      "fr": "Levez les yeux au-dessus des cloches. Combien de côtés a la tour juste sous la coupole ?",
+      "es": "Por encima de las campanas, ¿dónde deja la torre de ser cuadrada?",
+      "en": "Look above the bells. Where does the tower stop being square?",
+      "fr": "Au-dessus des cloches, où la tour cesse-t-elle d’être carrée ?",
       "source": "https://catedralsegovia.es/el-rayo-que-cambio-el-skyline-de-segovia/"
     },
     "alcazar": {
       "point": 115,
-      "es": "Frente a las taquillas, busca el escudo de Carlos III sobre el frontón triangular.",
-      "en": "Opposite the ticket office, spot Charles III’s coat of arms above the triangular pediment.",
-      "fr": "Face aux guichets, repérez les armoiries de Charles III au-dessus du fronton triangulaire.",
-      "source": "https://www.alcazardesegovia.com/wp-content/uploads/2021/03/la-plazuela-del-alcazar-y-la-casa-de-la-quimica.-publicacion-digital.pdf"
+      "es": "Las taquillas están en la Casa de la Química. Busca el escudo de Carlos III sobre el frontón triangular.",
+      "en": "The ticket office is in the Casa de la Química. Look for Charles III’s coat of arms above the triangular pediment.",
+      "fr": "Les guichets se trouvent dans la Casa de la Química. Repérez les armoiries de Charles III au-dessus du fronton triangulaire.",
+      "source": "https://www.alcazardesegovia.com/wp-content/uploads/2021/03/la-plazuela-del-alcazar-y-la-casa-de-la-quimica.-publicacion-digital.pdf#page=69"
     }
   }
 }
