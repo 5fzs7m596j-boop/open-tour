@@ -6,6 +6,8 @@ Paseos a pie gratuitos por ciudades, con historias, leyendas y sus fuentes. Se a
 
 Compara los 13 paseos por duración, paradas y punto de partida en las guías de [Segovia](https://5fzs7m596j-boop.github.io/open-tour/segovia/), [Madrid](https://5fzs7m596j-boop.github.io/open-tour/madrid/), [Salzburgo](https://5fzs7m596j-boop.github.io/open-tour/salzburgo/) y [Múnich](https://5fzs7m596j-boop.github.io/open-tour/munich/).
 
+[¿Cuánto se tarda del Acueducto al Alcázar?](https://5fzs7m596j-boop.github.io/open-tour/segovia/#elegir) A un ritmo de 3 km/h, calcula 1 h 35 min con las ocho paradas o 2 h 05 min si vuelves a pie al Azoguejo. Elige tu ritmo para comparar los tres paseos. Son estimaciones para exteriores, pendientes de comprobación en la calle.
+
 Para una excursión desde Madrid, consulta [cómo llegar al Acueducto y volver desde el Alcázar](https://5fzs7m596j-boop.github.io/open-tour/segovia/#llegar), la [guía de Segovia en inglés](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/) o la [guía en francés](https://5fzs7m596j-boop.github.io/open-tour/fr/segovia/).
 
 [¿Por qué hay agujeros en el Acueducto de Segovia?](https://5fzs7m596j-boop.github.io/open-tour/segovia/agujeros-acueducto/) Prueba a encajar dos letras en las mismas marcas. También [en inglés](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/aqueduct-holes/) y [en francés](https://5fzs7m596j-boop.github.io/open-tour/fr/segovia/trous-aqueduc/).

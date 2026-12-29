@@ -117,3 +117,36 @@ li::marker{font-weight:600;color:#914021}
 .return .end::after{left:auto;right:5.85cqw;height:4cqw}
 .return .downloads a{font-size:1rem}
 @media(max-width:850px){.return{grid-template-columns:1fr;gap:18px}}
+
+#pace{padding:0;border:0;margin:20px 0 0;min-width:0}
+#pace legend,.estimates-title{padding:0;font-weight:600}
+#pace div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;position:relative}
+#pace input{position:absolute;width:1px;height:1px;clip-path:inset(50%);margin:0}
+#pace label{background:white;border:1px solid #bdc9c4;border-radius:10px;display:grid;place-items:center;min-height:44px;padding:7px 14px;cursor:pointer;font-size:1rem;font-weight:600}
+#pace input:checked+label{background:#172c2a;color:white;text-decoration:underline;text-underline-offset:4px}
+#pace input:focus-visible+label{outline:3px solid #b9481e;outline-offset:2px}
+.estimates-title{margin:22px 0 10px}
+.choices.estimates,.destinations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 14px}
+.choices.estimates a,.destinations a{display:block;position:relative;padding:16px;background:white;border:1px solid #d6ddd4;border-radius:14px;text-decoration:none}
+.choices.estimates a:hover,.destinations a:hover{border-color:currentColor;background:#f4f8ff}
+.estimates a b,.destinations a{font:600 1.48rem/1.15 Condensed,sans-serif}
+.estimates b,.estimates strong{display:block;padding-right:24px}
+.estimates strong{color:#172c2a;font-weight:600;font-size:1rem;margin-top:6px}
+.estimates a div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 6px;font-size:1rem;color:#172c2a}
+.estimates a div:first-of-type{margin:12px 0 6px;padding-top:10px;border-top:1px solid #d6ddd4}
+.estimates time{color:#172c2a;font-size:1.13rem;font-weight:600}
+.estimates a div small{font-variant-numeric:tabular-nums;white-space:nowrap}
+.estimates a span,.destinations span{position:absolute;top:11px;right:14px;font:600 1.45rem Barlow,sans-serif}
+#elegir .ways{font-size:1rem;margin-bottom:8px}
+#elegir small{max-width:84ch}
+#elegir p+p{margin-top:10px}
+.destinations a{padding-right:44px}
+.destinations small{font:400 1rem/1.4 Barlow,sans-serif;margin-top:6px}
+.arrival .back:has(+.destinations){margin-top:0}
+@media(max-width:980px){
+ .choices.estimates,.destinations{grid-template-columns:1fr;gap:9px}
+ .choices.estimates a{padding:12px 14px}
+ .estimates a div:first-of-type{margin:8px 0 3px;padding-top:6px}
+ .estimates strong{margin-top:4px}
+}
+@media(max-width:380px){#pace label{padding:7px 10px}}

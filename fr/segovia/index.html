@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visiter Ségovie en un jour depuis Madrid | 3 balades à pied</title>
-<meta name="description" content="Préparez votre journée à Ségovie depuis Madrid. Choisissez parmi trois balades gratuites et téléchargez le plan de l’aqueduc à l’Alcázar en PDF, GPX ou KML.">
+<meta name="description" content="De l’aqueduc de Ségovie à l’Alcázar à pied. Comparez les durées de trois balades avec ou sans retour, téléchargez le plan et préparez le trajet depuis Madrid.">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://5fzs7m596j-boop.github.io/open-tour/fr/segovia/">
 <link rel="alternate" hreflang="es" href="https://5fzs7m596j-boop.github.io/open-tour/segovia/">
@@ -14,7 +14,7 @@
 <link rel="alternate" type="application/pdf" href="https://5fzs7m596j-boop.github.io/open-tour/fr/segovia/plan-segovie.pdf">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Visiter Ségovie en un jour depuis Madrid">
-<meta property="og:description" content="Préparez votre journée à Ségovie depuis Madrid. Choisissez parmi trois balades gratuites et téléchargez le plan de l’aqueduc à l’Alcázar en PDF, GPX ou KML.">
+<meta property="og:description" content="De l’aqueduc de Ségovie à l’Alcázar à pied. Comparez les durées de trois balades avec ou sans retour, téléchargez le plan et préparez le trajet depuis Madrid.">
 <meta property="og:url" content="https://5fzs7m596j-boop.github.io/open-tour/fr/segovia/">
 <meta property="og:image" content="https://5fzs7m596j-boop.github.io/open-tour/apps/site/img/arches.jpg">
 <link rel="icon" href="../../apps/site/simbolo.svg">
@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="../../guias.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Freeselftour","item":"https://5fzs7m596j-boop.github.io/open-tour/fr/"},{"@type":"ListItem","position":2,"name":"Ségovie à pied","item":"https://5fzs7m596j-boop.github.io/open-tour/fr/segovia/"}]}</script>
 <script type="module" src="../../segovia/guardar.js"></script>
+<script type="module" src="../../segovia/tiempo.js"></script>
 </head>
 <body>
 <header>
@@ -37,19 +38,53 @@
 <p>Sur la Plaza del Azoguejo, suivez du regard le bord supérieur de l’aqueduc. Il semble horizontal. Alors, comment l’eau avançait-elle ? Montez les marches du Postigo pour suivre sa trace.</p>
 <a class="start" href="https://freeselftour.webs-en-revision.workers.dev/fr/?via=guia#/segovia/agua">Commencer la balade en trois étapes <span aria-hidden="true">→</span></a>
 <small class="free">Gratuit · Sans inscription · Escaliers sur les trois parcours</small>
-<div class="jumps"><a href="#elegir">Comparer les balades</a><a href="#plano">Plan et GPS</a><a href="#acueducto-soterrado">Plaques de bronze</a><a href="#llegar">Aller et retour</a></div>
+<div class="jumps"><a href="#elegir">Distances et durées</a><a href="#plano">Plan et GPS</a><a href="#acueducto-soterrado">Plaques de bronze</a><a href="#llegar">Aller et retour</a></div>
 </div>
 <figure><img class="cover" src="../../apps/site/img/arches.jpg" alt="" fetchpriority="high"></figure>
 </section>
 <section id="elegir">
-<h2>Jusqu’où voulez-vous aller ?</h2>
-<p>Les durées indiquées correspondent au temps passé à chaque étape. Ajoutez le temps de marche, les visites à l’intérieur des monuments et le trajet de retour à Madrid.</p>
-<div class="choices">
-<a href="#huellas"><strong>Des traces dans la pierre</strong><span>2 étapes · 14 min</span><span aria-hidden="true">↓</span></a>
-<a href="#agua"><strong>Le voyage de l'eau</strong><span>3 étapes · 21 min</span><span aria-hidden="true">↓</span></a>
-<a href="#paseo-alcazar"><strong>De l'eau au rocher</strong><span>8 étapes · 65 min</span><span aria-hidden="true">↓</span></a>
+<h2>Combien de temps à pied de l’aqueduc à l’Alcázar ?</h2>
+<p id="time-answer" aria-live="polite" aria-atomic="true">À <b id="rate">3 km/h</b>, comptez environ <time id="walking" datetime="PT30M">30 min</time> de marche en passant par le Postigo et la Casa de los Picos. Avec les huit étapes, prévoyez <time id="total" datetime="PT95M">1 h 35 min</time> pour rejoindre les jardins de l’Alcázar.</p>
+<fieldset id="pace" hidden>
+<legend>Votre vitesse moyenne de marche</legend>
+<div>
+<input type="radio" id="pace2" name="pace" value="2"><label for="pace2">2 km/h</label>
+<input type="radio" id="pace3" name="pace" value="3" checked><label for="pace3">3 km/h</label>
+<input type="radio" id="pace4" name="pace" value="4"><label for="pace4">4 km/h</label>
 </div>
-<small>Ces guides sont en version bêta. Nous n’avons pas encore vérifié les parcours à pied. Les éventuels droits d’entrée dans les monuments sont à régler séparément.</small>
+</fieldset>
+<p class="estimates-title">Depuis la Plaza del Azoguejo · Marche et pauses</p>
+<div class="choices estimates">
+<a href="#huellas" data-stops="14">
+<b>Postigo del Consuelo</b>
+<strong>Des traces dans la pierre</strong>
+<small>2 étapes · 14 min de visite</small>
+<div>Aller simple <small><time data-meters="120" datetime="PT20M">20 min</time> · 120 m</small></div>
+<div>Aller-retour <small><time data-meters="230" datetime="PT25M">25 min</time> · 230 m</small></div>
+<span aria-hidden="true">↓</span>
+</a>
+<a href="#agua" data-stops="21">
+<b>Plaza Mayor</b>
+<strong>Le voyage de l'eau</strong>
+<small>3 étapes · 21 min de visite</small>
+<div>Aller simple <small><time data-meters="700" datetime="PT35M">35 min</time> · 700 m</small></div>
+<div>Aller-retour <small><time data-meters="1300" datetime="PT50M">50 min</time> · 1,3 km</small></div>
+<span aria-hidden="true">↓</span>
+</a>
+<a href="#paseo-alcazar" data-stops="65">
+<b>Alcázar de Segovia</b>
+<strong>De l'eau au rocher</strong>
+<small>8 étapes · 65 min de visite</small>
+<div>Aller simple <small><time data-meters="1500" datetime="PT95M">1 h 35 min</time> · 1,5 km</small></div>
+<div>Aller-retour <small><time data-meters="2800" datetime="PT125M">2 h 05 min</time> · 2,8 km</small></div>
+<span aria-hidden="true">↓</span>
+</a>
+</div>
+<p class="ways">Depuis le Postigo, redescendez par les mêmes escaliers. Depuis la Plaza Mayor ou l’Alcázar, revenez par la <a href="#volver">Calle Real</a>. Chaque étape est comptée une seule fois.</p>
+<small>Durées indicatives. L’aller et le retour sont chacun arrondis aux 5 minutes supérieures. Prévoyez une marge pour les escaliers et les pentes. Visites intérieures et transports en plus. Parcours à vérifier sur place. © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL</small>
+<h3>Deux heures pour faire l’aller-retour ?</h3>
+<p>À ce rythme, comptez <time id="castle-back" datetime="PT125M">2 h 05 min</time> pour les huit étapes et le retour à la Plaza del Azoguejo. Pour garder une marge, <a href="#agua">suivez les plaques de bronze jusqu’à la Plaza Mayor</a> et revenez par la Calle Real. Comptez <time id="water-back" datetime="PT50M">50 min</time> en tout.</p>
+<p>Pour une visite libre de l’<a href="https://www.alcazardesegovia.com/" hreflang="es">Alcázar</a>, ajoutez 40 à 45 minutes pour le palais et le musée, hors file d’attente et montée à la tour.</p>
 </section>
 <article id="huellas">
 <div>
@@ -223,7 +258,14 @@
 </div>
 <h3>En autocar depuis Madrid Moncloa</h3>
 <p>Depuis la <a href="https://www.miteco.gob.es/es/ceneam/quienes-somos/transporte.html" hreflang="es">gare routière de Ségovie</a>, sur le Paseo de Ezequiel González, prenez l’Avenida del Acueducto en direction des arches. Sur votre gauche, repérez l’église <a href="https://www.turismodesegovia.com/es/paseo-por-el-romanico" hreflang="es">San Millán</a>. Elle possède quatre absides arrondies. Combien en voyez-vous d’ici ?</p>
-<a class="start" href="https://freeselftour.webs-en-revision.workers.dev/fr/?via=llegada#/segovia/agua/azoguejo">Ouvrir la première étape sur la Plaza del Azoguejo <span aria-hidden="true">→</span></a>
+<h3>Vous êtes sur la Plaza del Azoguejo. Jusqu’où souhaitez-vous aller ?</h3>
+<p>Choisissez votre destination pour ouvrir la première étape.</p>
+<a class="back" href="#elegir">Comparer les durées et les distances ↑</a>
+<div class="destinations">
+<a href="https://freeselftour.webs-en-revision.workers.dev/fr/?via=llegada#/segovia/huellas/azoguejo">Postigo del Consuelo<small>Des traces dans la pierre · 2 étapes</small><span aria-hidden="true">→</span></a>
+<a href="https://freeselftour.webs-en-revision.workers.dev/fr/?via=llegada#/segovia/agua/azoguejo">Plaza Mayor<small>Le voyage de l'eau · 3 étapes</small><span aria-hidden="true">→</span></a>
+<a href="https://freeselftour.webs-en-revision.workers.dev/fr/?via=llegada#/segovia/paseo-alcazar/azoguejo">Alcázar de Segovia<small>De l'eau au rocher · 8 étapes</small><span aria-hidden="true">→</span></a>
+</div>
 <h3 id="volver">Comment revenir de l’Alcázar à l’aqueduc ?</h3>
 <div class="return">
 <div>

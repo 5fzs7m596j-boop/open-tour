@@ -30,6 +30,22 @@ La lectura del Azoguejo en [español](https://5fzs7m596j-boop.github.io/open-tou
 
 El dibujo en SVG es un ejemplo de dos letras que admiten los mismos anclajes. Conservar su carácter hipotético y la explicación en texto. Al revisar la pieza, distinguir las muescas de izado de los orificios de la inscripción y contrastar la propuesta de lectura con la evidencia de las cimentaciones. Las tres fuentes municipales están enlazadas junto a cada observación.
 
+## Tiempo de ida y vuelta en Segovia
+
+El comparador de [español](https://5fzs7m596j-boop.github.io/open-tour/segovia/#elegir), [inglés](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/#elegir) y [francés](https://5fzs7m596j-boop.github.io/open-tour/fr/segovia/#elegir) funciona a 3 km/h sin JavaScript. Con el módulo local `segovia/tiempo.js` se puede cambiar el ritmo a 2 o 4 km/h. El ritmo es una hipótesis de planificación. No se registra ni se envía al abrir el paseo.
+
+| Final | Ida | Ida y vuelta al Azoguejo | Minutos en paradas | Total a 3 km/h, con vuelta |
+| --- | ---: | ---: | ---: | ---: |
+| Postigo del Consuelo | 120 m | 230 m | 14 | 25 min |
+| Plaza Mayor | 700 m | 1,3 km | 21 | 50 min |
+| Jardines del Alcázar | 1,5 km | 2,8 km | 65 | 2 h 05 min |
+
+Distancias sobre la red peatonal de © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, del 28 de diciembre de 2026. Para Huellas se usa el primer tramo del plano y la bajada por las mismas escaleras. Para El viaje del agua, los 54 puntos de `scripts/segovia-agua.json` recorren las calles del [paseo soterrado](https://www.turismodesegovia.com/es/paseo-del-acueducto-soterrado) desde el Postigo por Conde Gazzola, Domingo de Soto, Ildefonso Rodríguez, Colón y Cronista Lecea. La ida comparte los primeros 11 puntos con el plano y termina en la misma referencia de la Plaza Mayor. La vuelta une esa referencia con el punto de índice 55 de `scripts/segovia-return.json` por la vía 807569378, unos 9,5 m, y sigue por la Calle Real. El trayecto largo utiliza la ida y la vuelta completas de los archivos GPS. Las líneas sobre el canal histórico no se usan para medir distancias.
+
+El cálculo usa las distancias aproximadas que se muestran. La ida suma los minutos de visita del catálogo al tiempo de marcha. El regreso suma solo la marcha adicional. Cada trayecto se redondea hacia arriba a múltiplos de cinco minutos. No hay un cronometraje de campo ni se añaden tiempos a las etapas de la aplicación. El [Alcázar](https://www.alcazardesegovia.com/) estima otros 40 a 45 minutos para la visita por libre al Palacio y al Museo, sin la torre ni esperas.
+
+Al cambiar el recorrido, revisar las ocho referencias, las escaleras y los dos accesos a la Plaza Mayor. Ejecutar `node --test tests/segovia-tiempo.test.mjs` y comprobar los tres ritmos en móvil. Desde las instrucciones de transporte, cada destino debe abrir el Azoguejo dentro del paseo elegido, en el idioma de la guía.
+
 ## Guardar un paseo para otro día
 
 En las guías de Segovia en [español](https://5fzs7m596j-boop.github.io/open-tour/segovia/#guardar-agua), [inglés](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/#guardar-agua) y [francés](https://5fzs7m596j-boop.github.io/open-tour/fr/segovia/#guardar-agua), cada ruta se puede abrir en el teléfono con un QR o desde un enlace para guardar en favoritos. El QR reproduce el botón de inicio de esa ruta. Estos accesos funcionan con JavaScript desactivado y sin cuenta. Los lugares visitados solo se conservan en la pestaña del paseo.
@@ -90,7 +106,7 @@ Las seis portadas sitúan la primera parada con el punto del catálogo. La [guí
 
 En [Workers Observability](https://developers.cloudflare.com/workers/observability/query-builder/) consultar solo agregados. Contar solicitudes de documento al host de la guía con método GET, respuesta 200 y ruta de portada de uno de los seis idiomas. Comparar el total con el subconjunto cuyo agente contiene HeadlessChrome. Excluir las pruebas automatizadas y las franjas de comprobación manual. No exportar registros individuales. Los fragmentos como `#/segovia/agua` solo se conocen en el navegador. Una carga de documento no acredita el inicio de un paseo, y una valoración voluntaria tampoco demuestra una visita física.
 
-Los botones principales de las seis portadas y de las tres guías de Segovia usan `?via=portada` y `?via=guia` respectivamente. El enlace al Azoguejo en las instrucciones de transporte utiliza `?via=llegada`. El juego de las letras usa `?via=piedras`. El enlace del calendario usa `?via=agenda` y solo permite observar aperturas del paseo. La descarga y la importación quedan fuera del recuento. Son constantes públicas sin identificadores. No se añade código de analítica ni se envía la página de procedencia. El resto de los enlaces y los QR conservan su dirección anterior.
+Los botones principales de las seis portadas y de las tres guías de Segovia usan `?via=portada` y `?via=guia` respectivamente. Los tres enlaces al Azoguejo en las instrucciones de transporte utilizan `?via=llegada`. El juego de las letras usa `?via=piedras`. El enlace del calendario usa `?via=agenda` y solo permite observar aperturas del paseo. La descarga y la importación quedan fuera del recuento. Son constantes públicas sin identificadores. No se añade código de analítica ni se envía la página de procedencia. El resto de los enlaces y los QR conservan su dirección anterior.
 
 Para comparar esos botones, filtrar los recuentos anteriores por `$workers.event.request.url` con cada valor literal de `?via=` y excluir las pruebas. No sumar recargas como personas. Quien copie la dirección de la barra puede arrastrar la etiqueta y quien utilice «Compartir» recibirá el enlace limpio. Para contrastar la búsqueda orgánica, consultar las impresiones y los clics en Search Console por separado.
 

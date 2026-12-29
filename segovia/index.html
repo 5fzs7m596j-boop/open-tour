@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Segovia en un día desde Madrid, 3 rutas a pie | Freeselftour</title>
-<meta name="description" content="Cómo llegar a Segovia desde Madrid, tres rutas desde el Acueducto y un mapa de las placas de bronce. Descarga la ruta al Alcázar en PDF, GPX o KML.">
+<meta name="description" content="Del Acueducto al Alcázar de Segovia a pie. Compara los tiempos de ida y vuelta de tres paseos, descarga el plano y consulta cómo llegar desde Madrid.">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://5fzs7m596j-boop.github.io/open-tour/segovia/">
 <link rel="alternate" hreflang="es" href="https://5fzs7m596j-boop.github.io/open-tour/segovia/">
@@ -14,7 +14,7 @@
 <link rel="alternate" type="application/pdf" href="https://5fzs7m596j-boop.github.io/open-tour/segovia/plano-segovia.pdf">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Tres paseos por Segovia desde el Acueducto">
-<meta property="og:description" content="Cómo llegar a Segovia desde Madrid, tres rutas desde el Acueducto y un mapa de las placas de bronce. Descarga la ruta al Alcázar en PDF, GPX o KML.">
+<meta property="og:description" content="Del Acueducto al Alcázar de Segovia a pie. Compara los tiempos de ida y vuelta de tres paseos, descarga el plano y consulta cómo llegar desde Madrid.">
 <meta property="og:url" content="https://5fzs7m596j-boop.github.io/open-tour/segovia/">
 <meta property="og:image" content="https://5fzs7m596j-boop.github.io/open-tour/apps/site/img/arches.jpg">
 <link rel="icon" href="../apps/site/simbolo.svg">
@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="../guias.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Freeselftour","item":"https://5fzs7m596j-boop.github.io/open-tour/"},{"@type":"ListItem","position":2,"name":"Segovia a pie","item":"https://5fzs7m596j-boop.github.io/open-tour/segovia/"}]}</script>
 <script type="module" src="../segovia/guardar.js"></script>
+<script type="module" src="../segovia/tiempo.js"></script>
 </head>
 <body>
 <header>
@@ -39,19 +40,53 @@
 <p>En el Azoguejo, mira el borde superior del Acueducto. Parece horizontal. ¿Cómo avanzaba el agua? Sube las escaleras del Postigo del Consuelo para seguir su pista.</p>
 <a class="start" href="https://freeselftour.webs-en-revision.workers.dev/?via=guia#/segovia/agua">Empezar El viaje del agua <span aria-hidden="true">→</span></a>
 <small class="free">Gratis · Sin registro · Hay escaleras</small>
-<div class="jumps"><a href="#elegir">Comparar paseos</a><a href="#plano">Plano y GPS</a><a href="#acueducto-soterrado">Placas de bronce</a><a href="#llegar">Cómo llegar y volver</a></div>
+<div class="jumps"><a href="#elegir">Distancias y tiempos</a><a href="#plano">Plano y GPS</a><a href="#acueducto-soterrado">Placas de bronce</a><a href="#llegar">Cómo llegar y volver</a></div>
 </div>
 <figure><img class="cover" src="../apps/site/img/arches.jpg" alt="" fetchpriority="high"></figure>
 </section>
 <section id="elegir">
-<h2>Elige tu paseo por Segovia</h2>
-<p>Los minutos suman el tiempo previsto en las paradas. Añade los desplazamientos y las visitas al interior de los edificios.</p>
-<div class="choices">
-<a href="#huellas"><strong>Huellas en la piedra</strong><span>2 paradas · 14 min</span><span aria-hidden="true">↓</span></a>
-<a href="#agua"><strong>El viaje del agua</strong><span>3 paradas · 21 min</span><span aria-hidden="true">↓</span></a>
-<a href="#paseo-alcazar"><strong>Del agua a la roca</strong><span>8 paradas · 65 min</span><span aria-hidden="true">↓</span></a>
+<h2>¿Cuánto se tarda del Acueducto al Alcázar?</h2>
+<p id="time-answer" aria-live="polite" aria-atomic="true">A <b id="rate">3 km/h</b> son unos <time id="walking" datetime="PT30M">30 min</time> a pie por el Postigo y la Casa de los Picos. Con las ocho paradas, calcula <time id="total" datetime="PT95M">1 h 35 min</time> hasta los jardines del Alcázar.</p>
+<fieldset id="pace" hidden>
+<legend>Tu ritmo medio al caminar</legend>
+<div>
+<input type="radio" id="pace2" name="pace" value="2"><label for="pace2">2 km/h</label>
+<input type="radio" id="pace3" name="pace" value="3" checked><label for="pace3">3 km/h</label>
+<input type="radio" id="pace4" name="pace" value="4"><label for="pace4">4 km/h</label>
 </div>
-<small>Guías en beta, pendientes de comprobación a pie. Las entradas a monumentos se pagan aparte cuando corresponda.</small>
+</fieldset>
+<p class="estimates-title">Desde el Azoguejo · Paseo y paradas</p>
+<div class="choices estimates">
+<a href="#huellas" data-stops="14">
+<b>Postigo del Consuelo</b>
+<strong>Huellas en la piedra</strong>
+<small>2 paradas · 14 min de visita</small>
+<div>Solo ida <small><time data-meters="120" datetime="PT20M">20 min</time> · 120 m</small></div>
+<div>Ida y vuelta <small><time data-meters="230" datetime="PT25M">25 min</time> · 230 m</small></div>
+<span aria-hidden="true">↓</span>
+</a>
+<a href="#agua" data-stops="21">
+<b>Plaza Mayor</b>
+<strong>El viaje del agua</strong>
+<small>3 paradas · 21 min de visita</small>
+<div>Solo ida <small><time data-meters="700" datetime="PT35M">35 min</time> · 700 m</small></div>
+<div>Ida y vuelta <small><time data-meters="1300" datetime="PT50M">50 min</time> · 1,3 km</small></div>
+<span aria-hidden="true">↓</span>
+</a>
+<a href="#paseo-alcazar" data-stops="65">
+<b>Alcázar de Segovia</b>
+<strong>Del agua a la roca</strong>
+<small>8 paradas · 65 min de visita</small>
+<div>Solo ida <small><time data-meters="1500" datetime="PT95M">1 h 35 min</time> · 1,5 km</small></div>
+<div>Ida y vuelta <small><time data-meters="2800" datetime="PT125M">2 h 05 min</time> · 2,8 km</small></div>
+<span aria-hidden="true">↓</span>
+</a>
+</div>
+<p class="ways">La vuelta baja por las mismas escaleras desde el Postigo o por la <a href="#volver">Calle Real</a> desde la Plaza Mayor y el Alcázar. Las paradas cuentan una sola vez.</p>
+<small>Redondeamos la ida y el regreso por separado en bloques de 5 minutos, siempre hacia arriba. Deja margen para escaleras y cuestas. No incluyen interiores ni transporte. Trazados pendientes de comprobar a pie. © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL</small>
+<h3>¿Tienes dos horas para ir y volver?</h3>
+<p>A ese ritmo, las ocho paradas con vuelta al Azoguejo suman unas <time id="castle-back" datetime="PT125M">2 h 05 min</time>. Para ir con margen, <a href="#agua">sigue las placas hasta la Plaza Mayor</a> y vuelve por la Calle Real. Calcula <time id="water-back" datetime="PT50M">50 min</time> en total.</p>
+<p>Si entras al <a href="https://www.alcazardesegovia.com/">Alcázar</a>, añade unos 40 a 45 minutos para ver el Palacio y el Museo por libre, sin contar la torre ni las colas.</p>
 </section>
 <article id="huellas">
 <div>
@@ -225,7 +260,14 @@
 </div>
 <h3>Si vienes en autobús desde Moncloa</h3>
 <p>Desde la <a href="https://www.miteco.gob.es/es/ceneam/quienes-somos/transporte.html">estación de autobuses de Segovia</a>, en el paseo de Ezequiel González, sigue la avenida del Acueducto hacia los arcos. A tu izquierda verás la iglesia de <a href="https://www.turismodesegovia.com/es/paseo-por-el-romanico">San Millán</a>. Tiene cuatro ábsides semicirculares. ¿Cuántos distingues desde aquí?</p>
-<a class="start" href="https://freeselftour.webs-en-revision.workers.dev/?via=llegada#/segovia/agua/azoguejo">Abrir la primera parada en el Azoguejo <span aria-hidden="true">→</span></a>
+<h3>Ya en el Azoguejo, ¿hasta dónde quieres ir?</h3>
+<p>Abre la primera parada del paseo que elijas.</p>
+<a class="back" href="#elegir">Comparar tiempos y distancias ↑</a>
+<div class="destinations">
+<a href="https://freeselftour.webs-en-revision.workers.dev/?via=llegada#/segovia/huellas/azoguejo">Postigo del Consuelo<small>Huellas en la piedra · 2 paradas</small><span aria-hidden="true">→</span></a>
+<a href="https://freeselftour.webs-en-revision.workers.dev/?via=llegada#/segovia/agua/azoguejo">Plaza Mayor<small>El viaje del agua · 3 paradas</small><span aria-hidden="true">→</span></a>
+<a href="https://freeselftour.webs-en-revision.workers.dev/?via=llegada#/segovia/paseo-alcazar/azoguejo">Alcázar de Segovia<small>Del agua a la roca · 8 paradas</small><span aria-hidden="true">→</span></a>
+</div>
 <h3 id="volver">Cómo volver del Alcázar al Acueducto de Segovia</h3>
 <div class="return">
 <div>
