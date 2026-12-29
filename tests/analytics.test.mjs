@@ -165,6 +165,95 @@ test('una posición imprecisa no confirma llegada y un punto lejano no se recent
   assert.equal(phone.pins.at(-1), null)
 })
 
+test('un enlace directo muestra el mapa entero y el avance normal centra la lectura', () => {
+  const calls = []
+  const heading = {
+    focus: opts => { if (opts.preventScroll) calls.push('focus') },
+    scrollIntoView: () => calls.push('read')
+  }
+  const context = vm.createContext({
+    view:'walk', state:{}, w:{}, watching:null, restoring:true, previous:null,
+    reduce: state => state, persist(){}, render(){}, window:{scrollTo: (x,y) => calls.push([x,y])},
+    $: id => id === 'walk' ? {querySelector: () => heading} : null
+  })
+  const code = read('apps/walk/app.mjs').match(/function action\(type,id,order\)\{[\s\S]*?\n\}/)[0]
+  vm.runInContext(code + "\naction('select','postigo'); restoring=false; action('visit','postigo')", context)
+  assert.deepEqual(calls, ['focus',[0,0],'focus','read'])
+})
+
+test('el plano local de Segovia respeta el consentimiento y vuelve sin red', () => {
+  const events = {}, images = [], requested = [], messages = []
+  const ui = {caption:{},base:{},credit:{}}
+  const map = {setMaxBounds(){}, setView(){}, on(){}, removeLayer(){}, remove(){}, getZoom(){return 15}}
+  const layer = () => ({addTo(){return this}, getLayers(){return []}})
+  const fake = () => ({
+    ...layer(), on(event, fn){this[event]=fn;return this}, off(){},
+    getElement(){return this.img}, img:{}, remove(){}
+  })
+  const sandbox = vm.createContext({
+    window:{addEventListener(key,fn){events[key]=fn},removeEventListener(key){delete events[key]}},
+    location:{protocol:'https:'}, navigator:{onLine:true}, document:{},
+    L:{map:()=>map,latLngBounds:()=>({pad(){},getCenter(){}}),layerGroup:layer,control:{scale:layer},
+      imageOverlay(url,bounds,opts){const img={...fake(),url,bounds,opts};images.push(img);return img},
+      tileLayer(url){const tiles={...fake(),url};requested.push(tiles);return tiles}},
+    $:id=>ui[id], t:s=>s, LANG:'es', pub:true, setTimeout(fn,ms){if(ms===0)fn()}, clearTimeout,
+    ResizeObserver:class {observe(){} disconnect(){}},
+    data:{meta:{key:'segovia',bbox:[-4.14,40.94,-4.11,40.96]}},
+    root:{classList:{add(){},remove(){}},offsetWidth:0}, notify:msg=>messages.push(msg)
+  })
+  const run = script => vm.runInContext(script,sandbox)
+  run(read('packages/maps/geo.mjs').replace(/^export /gm,'')+'\nlet api=pilotMap(root,null,notify)')
+  assert.equal(images.length,1)
+  const image = images[0]
+  assert.equal(image.url,'/img/segovia-centro.svg')
+  assert.equal(image.opts.interactive,false)
+  const [[south,west],[north,east]] = image.bounds
+  const {places} = JSON.parse(read('content/pilots/segovia/es-ES/places.json'))
+  for (const {id,point:[lon,lat]} of places) {
+    assert.ok(lon>west && lon<east && lat>south && lat<north,id)
+  }
+  image.load()
+  assert.match(ui.caption.textContent,/Plano/)
+  assert.match(ui.credit.innerHTML,/openstreetmap\.org\/copyright/)
+  assert.equal(requested.length,0)
+  run('api.enableTiles()')
+  requested[0].tileload()
+  requested[0].load()
+  assert.equal(image.img.hidden,true)
+  requested[0].loading?.() // zoom sin pérdida de red, fallan todas las teselas nuevas
+  requested[0].load()
+  assert.equal(image.img.hidden,false)
+  assert.equal(run('api.online()'),false)
+  run('api.enableTiles()')
+  requested[1].loading?.()
+  requested[1].tileload()
+  requested[1].load()
+  assert.equal(image.img.hidden,true)
+  events.offline()
+  assert.equal(image.img.hidden,false)
+  assert.match(messages.at(-1),/plano/i)
+  run('api.disableTiles()')
+  events.online()
+  assert.equal(requested.length,2)
+  run("api.dispose(); data.meta.key='madrid'; api=pilotMap(root,null,notify)")
+  assert.equal(images.length,1)
+  assert.equal(ui.caption.textContent,'Posiciones aproximadas')
+  run("api.dispose(); data.meta.key='segovia'; api=pilotMap(root,null,notify)")
+  images[1].error()
+  assert.equal(ui.caption.textContent,'Posiciones aproximadas')
+  assert.equal(requested.length,2)
+})
+
+test('la cartografía de Segovia se sirve en origen sin código ni recursos externos', () => {
+  const xml = read('public/img/segovia-centro.svg')
+  assert.equal(xml,read('apps/site/img/segovia-centro.svg'))
+  assert.match(xml,/OpenStreetMap contributors/)
+  assert.match(xml,/ODbL/)
+  assert.doesNotMatch(xml,/<(?:script|image|foreignObject|style)\b|href=|url\(|\son\w+=/i)
+  assert.ok(xml.length < 95000)
+  for(const lang of langs) assert.ok(read('public'+homeOf(lang)+'index.html').includes('/img/segovia-centro.svg'))
+})
+
 test('desactivar las calles sin cobertura cancela su carga al recuperar conexión', () => {
   const events = {}, calls = []
   const leaflet = {setMaxBounds() {}, setView() {}, on() {}}
