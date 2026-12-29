@@ -288,7 +288,8 @@ test('Segovia desde Madrid enlaza las tres guías y abre las paradas en el idiom
       assert.deepEqual([...card.matchAll(/<li>(.*?)<\/li>/g)].map(m => m[1]), placeIds.map(k => escape(strings['place.' + k + '.name'].t)))
       assert.ok(card.includes(escape(strings['walk.' + id + '.title'].t)))
       assert.ok(card.includes(placeIds.reduce((sum,k) => sum + places.find(p => p.id === k).dwellMin,0) + (lang === 'fr' ? ' min de visite, hors marche' : ' min at the stops')))
-      assert.ok(card.includes('href="https://freeselftour.webs-en-revision.workers.dev/' + prefix + '#/segovia/' + id + '"'))
+      const via = id === 'paseo-alcazar' ? 'alcazar' : id
+      assert.ok(card.includes('href="https://freeselftour.webs-en-revision.workers.dev/' + prefix + '?via=itinerario-' + via + '#/segovia/' + id + '"'))
     }
   }
 })

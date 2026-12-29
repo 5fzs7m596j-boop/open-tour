@@ -46,7 +46,7 @@ function fakePage() {
 test('/moderar/ pinta las aportaciones como texto y conserva publicar y descartar', async () => {
   const evil = '<img src=x onerror="alert(1)"><script>alert(2)</script>'
   const pendientes = [
-    {id: 'uno', fecha: evil, ciudad: evil, lugar: evil, titulo: evil, texto: evil, tipo: 'historia'},
+    {id: 'uno', fecha: evil, ciudad: 'segovia', lugar: 'azoguejo', titulo: evil, texto: evil, tipo: 'historia', fuente: evil, firma: evil, idiomaEscrito: evil},
     {id: 'dos', fecha: '2026-12-27', ciudad: 'segovia', donde: evil, tipo: evil}
   ]
   const calls = []
@@ -55,6 +55,8 @@ test('/moderar/ pinta las aportaciones como texto y conserva publicar y descarta
     document,
     sessionStorage: {getItem: () => null, setItem() {}},
     fetch: async (url, opt) => {
+      if (url === '/api/v1/cities') return {ok:true, json:async()=>({cities:[{id:'segovia',name:evil}]})}
+      if (url === '/api/v1/cities/segovia') return {ok:true, json:async()=>({places:[{id:'azoguejo',name:evil}]})}
       calls.push({url, method: opt.method, body: opt.body && JSON.parse(opt.body)})
       return {ok: true, json: async () => opt.method === 'GET' ? {pendientes} : {ok: true}}
     }
@@ -63,15 +65,15 @@ test('/moderar/ pinta las aportaciones como texto y conserva publicar y descarta
   assert.equal(document.getElementById('status').textContent, '2 por revisar')
   const [first, second] = document.getElementById('list').children
   const shown = box => box.children.map(c => [c.tag, c.textContent])
-  assert.deepEqual(shown(first), [
-    ['p', `${evil} · ${evil} · ${evil}`], ['h2', evil], ['p', evil], ['button', 'Publicar'], ['button', 'Descartar']
+  assert.deepEqual(shown(first).slice(0, 5), [
+    ['small', `Historia · ${evil} · ${evil} · segovia · azoguejo`], ['h2', evil], ['p', evil], ['p', 'Fuente · '+evil], ['p', 'Firma · '+evil]
   ])
-  assert.deepEqual(shown(second).slice(0, 3), [['p', `2026-12-27 · segovia · ${evil}`], ['h2', evil], ['p', '']])
-
-  await first.children[3].onclick()
-  await second.children[4].onclick()
+  assert.equal(first.children.find(c=>c.tag==='div').textContent,'CiudadElige la ciudad'+evil+'ParadaElige la parada'+evil)
+  assert.equal(second.children[0].textContent,`Historia · 2026-12-27 · segovia · ${evil}`)
+  await press(first,'Publicar')
+  await press(second,'Descartar')
   assert.deepEqual(calls.slice(1).map(c => c.body), [
-    {id: 'uno', accion: 'aceptar', ciudad: evil, lugar: evil},
+    {id: 'uno', accion: 'aceptar', ciudad: 'segovia', lugar: 'azoguejo'},
     {id: 'dos', accion: 'rechazar'}
   ])
   assert.ok(first.removed && second.removed)

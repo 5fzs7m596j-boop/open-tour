@@ -58,7 +58,7 @@ function homePage(){
  const m=e.meta
  return btn('destination',`<div class="print">${postcard(m.art)}</div><div class="info"><h2 class="plate">${esc(cityFor(e))}</h2><p>${esc(brief(e).description)}</p><small>${t('{0} paseos en {1}',brief(e).tours,esc(brief(e).country))}${foreign(e)?'<br>'+t('Textos en español por ahora'):''}</small></div>`,m.key,'dest')
  }).join('')}</div>
- <div class="foot">${pub?`<span>${t('Gratis, sin registro y sin anuncios. Los textos citan sus fuentes, pero el recorrido no se ha comprobado en la calle.')}</span><div class="line">${btn('contribute',t('Añade una historia'),'','link')}<a class="way" href="${BASE+langPath()}traducir/">${t('Traduce a tu idioma')}</a>${btn('feedback',t('Cuéntanos qué tal'),'','link')}${btn('privacy',t('Privacidad'),'','link')}</div>`:`<span>Ilustraciones originales · Accesos y recorridos pendientes de comprobar en calle.</span>
+ <div class="foot">${pub?`<span>${t('Gratis, sin registro y sin anuncios. Los textos citan sus fuentes, pero el recorrido no se ha comprobado en la calle.')}</span><div class="line">${btn('contribute',contributionWords()[0],'','link')}<a class="way" href="${BASE+langPath()}traducir/">${t('Traduce a tu idioma')}</a>${btn('feedback',t('Cuéntanos qué tal'),'','link')}${btn('privacy',t('Privacidad'),'','link')}</div>`:`<span>Ilustraciones originales · Accesos y recorridos pendientes de comprobar en calle.</span>
  <details><summary>Laboratorio de destinos ficticios</summary>${atlas.filter(x=>x.meta.fictional).map(e=>btn('destination',esc(cityFor(e)),e.meta.key)).join(' ')}</details>`}</div>`
  if($('findCity'))$('findCity').oninput=findCity
  window.scrollTo(0,0);land()
@@ -237,7 +237,7 @@ function publicOptions(){
  <label for="langHere">${t('Idioma')}</label>${languageMenu('langHere')}
  <label for="streetsPref">${t('Calles de OpenStreetMap')}</label>${streetsMenu()}
  <a class="way" href="${BASE+langPath()}cuenta/">${t('Mi cuenta y favoritos')}</a>
- ${btn('contribute',t('Añade una historia'),view==='walk'?state.selected:'','primary full')}<a class="way" href="${BASE+langPath()}traducir/">${t('Traduce a tu idioma')}</a>
+ ${btn('contribute',contributionWords()[0],view==='walk'?state.selected:'','primary full')}<a class="way" href="${BASE+langPath()}traducir/">${t('Traduce a tu idioma')}</a>
  ${data&&!document.body.classList.contains('landing')?btn('sharewalk',ratingWords()[8],'','ghost full'):''}
  ${btn('feedback',t('Cuéntanos qué tal'),'','ghost full')}${btn('privacy',t('Privacidad y aviso'),'','ghost full')}
  <h3>${t('Créditos')}</h3><p>Wikidata (CC0), Wikipedia (CC BY-SA 4.0), © OpenStreetMap contributors (ODbL), routing.openstreetmap.de, Leaflet 1.9.4, Barlow (OFL).</p><details><summary>Leaflet</summary><pre style="white-space:pre-wrap">${esc(license)}</pre></details>`)
