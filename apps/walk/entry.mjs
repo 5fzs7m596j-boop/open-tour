@@ -25,7 +25,9 @@ async function fetchCity(entry,then){
    if(first)workers.ready.then(reg=>reg.active?.postMessage({type:'keep',urls:[url]})).catch(()=>{})
  }catch{
    if(turn!==wanted)return
-   $('startPage').innerHTML=`<div class="intro"><h1>${t('No se ha podido abrir {0}',esc(cityFor(entry)))}</h1><p>${t('Comprueba la conexión y vuelve a intentarlo.')}</p><div class="line">${btn('destination',t('Reintentar'),entry.meta.key,'primary')}${btn('home',t('← Ciudades'),'','link')}</div></div>`
+   $('startPage').innerHTML=`<div class="intro"><h1>${t('No se ha podido abrir {0}',esc(cityFor(entry)))}</h1><p>${t('Comprueba la conexión y vuelve a intentarlo.')}</p><div class="line"><button id="retryCity" class="primary">${t('Reintentar')}</button>${btn('home',t('← Ciudades'),'','link')}</div></div>`
+   // Retry the same walk or city, only while this error is still current.
+   $('retryCity').onclick=()=>{if(turn===wanted)return fetchCity(entry,then)}
    return
  }
  if(turn===wanted)then()
