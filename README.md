@@ -6,6 +6,8 @@ Paseos a pie gratuitos por ciudades, con historias, leyendas y sus fuentes. Se a
 
 Compara los 13 paseos por duración, paradas y punto de partida en las guías de [Segovia](https://5fzs7m596j-boop.github.io/open-tour/segovia/), [Madrid](https://5fzs7m596j-boop.github.io/open-tour/madrid/), [Salzburgo](https://5fzs7m596j-boop.github.io/open-tour/salzburgo/) y [Múnich](https://5fzs7m596j-boop.github.io/open-tour/munich/).
 
+Para una excursión desde Madrid, consulta [cómo llegar al Acueducto y volver desde el Alcázar](https://5fzs7m596j-boop.github.io/open-tour/segovia/#llegar) o la [guía de Segovia en inglés](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/).
+
 ¿Por dónde sigue el agua cuando desaparecen los arcos del Acueducto? Empieza en el Azoguejo, sube por las escaleras del Postigo del Consuelo y termina en la Plaza Mayor. Son tres paradas y unos 21 minutos de visita, más los desplazamientos. El recorrido está en beta y falta comprobarlo a pie.
 
 Abre el enlace con conexión y espera a que se cargue la guía. Si pierdes cobertura, puedes seguir leyendo las paradas en la misma pestaña. Las calles y el cálculo de rutas necesitan red. Puedes avanzar sin activar la ubicación y, al terminar, indicar si harías otro paseo así.
@@ -142,6 +144,8 @@ Después, si la lista de espera ya tenía correos de antes del cifrado, ábrela 
 ### Del enlace a la última parada
 
 Las fichas de paseo abren su recorrido con el idioma de la página. Las de lugar lo sitúan en el paseo más largo que lo incluye. Por ejemplo, `/segovia/paseos/agua/` lleva a `/#/segovia/agua`. Desde el menú o al terminar se puede compartir el paseo preparado. El enlace omite el progreso, la ubicación y el plan personal.
+
+En el arranque, la consulta de sesión espera un máximo de cuatro segundos antes de continuar como visitante. En cada parada se puede marcar la visita o consultar la siguiente sin marcar. Al llegar al final, la vista previa permite revisar las pendientes. Si se omiten todas, el resumen permite volver a empezar.
 
 Tras marcar al menos una visita y resolver todas las paradas, se ofrece una pregunta opcional. Al pulsar una respuesta se llama a `POST /api/v1/feedback` sin cookies. Requiere la migración `0010_walk_feedback.sql` y la clave de sesión para el límite de intentos. El resto del paseo funciona sin enviar nada a ese endpoint.
 

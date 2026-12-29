@@ -120,8 +120,8 @@ function action(type,id,order){
    if(watching!==null&&(type==='visit'||type==='skip')&&!progress(w,state).pending.length)stopWalking()
  }
  persist();render(type==='edit'||type==='reset'||type==='undo')
- if(view==='walk'&&(type==='visit'||type==='skip')){
-   const target=$('finished')||$('walk').querySelector('h1')
+ if(view==='walk'&&['visit','skip','select'].includes(type)){
+   const target=(type!=='select'&&($('finished')||$('allSkipped')))||$('walk').querySelector('h1')
    target.focus({preventScroll:true})
    target.scrollIntoView({block:'center'})
  }
@@ -139,6 +139,24 @@ function selectPin(id){
  if(view==='walk')action('select',id)
  else{selected=id;render();detail(id)}
 }
+// Preview never records a stop. At the end, offer the list instead of looping back.
+function walkControls(order,id,next,pending){
+ const words={
+   es:['Marcar visita y avanzar','Ver sin marcar la visita','Revisar paradas pendientes','Has omitido todas las paradas'],
+   en:['Mark as visited and continue','Preview without marking a visit','Review remaining stops','You skipped every stop'],
+   de:['Als besucht markieren und weiter','Ansehen, ohne den Besuch zu markieren','Offene Stationen ansehen','Du hast alle Stationen übersprungen'],
+   fr:['Marquer la visite et continuer','Aperçu sans valider la visite','Revoir les étapes restantes','Tu as passé toutes les étapes'],
+   it:['Segna la visita e prosegui','Anteprima senza segnare la visita','Rivedi le tappe rimanenti','Hai saltato tutte le tappe'],
+   pt:['Marcar visita e avançar','Ver sem marcar a visita','Rever paragens pendentes','Saltaste todas as paragens']
+ }
+ const [advance,peek,review,empty]=words[LANG]||words.es
+ const ahead=next&&order.indexOf(next)>order.indexOf(id)
+ const visit=pending?btn('visit',(ahead?advance:t('Marcar visita'))+'　✓',id,'primary'):btn('restore',t('Recuperar parada'),id,'primary')
+ let preview=''
+ if(ahead)preview=btn('select','<small>'+peek+'</small><strong>'+nameOf(next)+'　→</strong>',next,'next')
+ else if(next)preview=btn('list',review,'','next')
+ return {visit,preview,empty}
+}
 function render(reset=false){
  const focused=focusMark()
  const {pending,next,minutes}=progress(w,state)
@@ -148,13 +166,14 @@ function render(reset=false){
  const planned=order.map(k=>w.stops[k])
  let markers=planned
  if(view==='walk'){
+ const controls=walkControls(order,id,next,pending.includes(id))
  navigate(where(),true)
  $('live').textContent=st.place.name+'. '+t('{0} de {1} vistas',seen,order.length)
  $('walk').innerHTML=`<div class="eyebrow">${esc(city)}${pub?'':' · '+(data.meta.fictional?'Ficción':draft())+' · '+(w.owner==='visitor'?'Tour libre':'Simulación · '+profileName(account))}</div>
  ${btn('tours',esc(w.route.title)+'<span>⌄</span>','','change')}
   <div class="line"><span>${t('{0} de {1} vistas',seen,order.length)}${omitted?', '+t('{0} omitidas',omitted):''}</span><span>${t('{0} min de visita',minutes)}</span></div>
  <div class="progress">${order.map(k=>`<i class="${done(k)?'v':skipped(k)?'s':k===id?'here':''}"></i>`).join('')}</div>
- ${!pending.length?`<div class="guest" id="finished" tabindex="-1"><strong>${t('Paseo terminado')}</strong><p>${t('{0} de {1} vistas',seen,order.length)}</p>${pub?`<div id="rating" role="status" data-clarity-mask="true">${ratingBox()}</div>${btn('sharewalk',ratingWords()[8],'','primary full')}${btn('feedback',t('Cuéntanos qué tal'),'','link full')}`:''}${btn('reset',t('Empezar de nuevo'),'','ghost full')}</div>`:''}
+ ${!pending.length?`<div class="guest" id="${seen?'finished':'allSkipped'}" tabindex="-1"><strong>${seen?t('Paseo terminado'):controls.empty}</strong><p>${t('{0} de {1} vistas',seen,order.length)}</p>${pub&&seen?`<div id="rating" role="status" data-clarity-mask="true">${ratingBox()}</div>${btn('sharewalk',ratingWords()[8],'','primary full')}${btn('feedback',t('Cuéntanos qué tal'),'','link full')}`:''}${btn('reset',t('Empezar de nuevo'),'','ghost full')}</div>`:''}
  <div class="art">${artwork(id)}</div>
  <div class="eyebrow">${t('Parada {0} de {1}, {2} min',n,order.length,st.dwellMin)}</div>
  <h1 class="plate" tabindex="-1">${nameOf(id)}</h1>
@@ -163,10 +182,10 @@ function render(reset=false){
  <p dir="auto" lang="${esc(st.story.locale)}">${esc(st.story.short)}</p>
  ${accessNote(id)}
  <div class="line">${btn('detail',t('Leer más y fuentes →'),id,'link')}${account?btn('plan',t('Personalizar'),'','link'):''}</div>${wayTo(id)}
-  <div class="actions">${done(id)||skipped(id)?btn('restore',t('Recuperar parada'),id,'primary'):btn('visit',t('Marcar visita')+'　✓',id,'primary')}</div>
+  <div class="actions">${controls.visit}</div>
  <div class="line">${pending.includes(id)?btn('skip',t('Omitir'),id,'link'):'<span>'+label(id)+'</span>'}${previous?btn('undo',t('Deshacer'),'','link'):''}${btn('timeline',t('Cronología'),'','link')}</div>
  ${legNote(id,next)}
- ${next?btn('select','<small>'+t('Siguiente parada')+'</small><strong>'+nameOf(next)+'　→</strong>',next,'next'):''}
+ ${controls.preview}
  ${pub?btn('contribute',t('¿Sabes algo de este sitio? Cuéntalo'),id,'link full'):''}${btn('presets',t('Cambiar de paseo'),'','link full')}`
  }else{
  const args=[$('query').value,$('topic').value,$('period').value]
