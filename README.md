@@ -1,6 +1,12 @@
-# Open Tour
+# Freeselftour (Open Tour)
 
 Paseos a pie gratuitos por ciudades, con historias, leyendas y sus fuentes. Se abren en el móvil. Hoy: Segovia, Salzburgo, Madrid y Múnich. La web está en español, inglés, francés, alemán, italiano y portugués.
+
+**[Probar El viaje del agua en Segovia](https://freeselftour.webs-en-revision.workers.dev/#/segovia/agua)** · [Ver las cuatro ciudades](https://freeselftour.webs-en-revision.workers.dev/)
+
+¿Por dónde sigue el agua cuando desaparecen los arcos del Acueducto? Empieza en el Azoguejo, sube por las escaleras del Postigo del Consuelo y termina en la Plaza Mayor. Son tres paradas y unos 21 minutos de visita, más los desplazamientos. El recorrido está en beta y falta comprobarlo a pie.
+
+Abre el enlace con conexión y espera a que se cargue la guía. Si pierdes cobertura, puedes seguir leyendo las paradas en la misma pestaña. Las calles y el cálculo de rutas necesitan red. Puedes avanzar sin activar la ubicación y, al terminar, indicar si harías otro paseo así.
 
 La aplicación corre en **Cloudflare Workers** con **Static Assets** y **D1**. El contenido editorial (ciudades, lugares, tours, relatos, traducciones, fuentes, fotos y el buzón) vive en D1. No hace falta un pull request para corregir un texto: se edita en `/admin`.
 

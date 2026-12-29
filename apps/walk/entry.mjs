@@ -12,11 +12,17 @@ async function fetchCity(entry,then){
  closeModal();document.body.classList.add('landing')
  $('startPage').innerHTML=`<div class="intro" role="status"><h1>${t('Abriendo {0}…',esc(cityFor(entry)))}</h1></div>`
  try{
-   const reply=await fetch(BASE+'api/v1/cities/'+encodeURIComponent(entry.meta.key)+'?locale='+encodeURIComponent(locale),{signal:AbortSignal.timeout?.(20000)})
+   const url=BASE+'api/v1/cities/'+encodeURIComponent(entry.meta.key)+'?locale='+encodeURIComponent(locale)
+   // A direct link can start this request before the worker takes control and
+   // finish after keepOffline has already scanned the page's resources.
+   const workers=pub&&navigator.serviceWorker
+   const first=workers&&!workers.controller
+   const reply=await fetch(url,{signal:AbortSignal.timeout?.(20000)})
    if(!reply.ok)throw Error(reply.status)
    const catalog=await reply.json()
    entry.translations={...entry.translations,[locale]:catalog,[catalog.locale]:catalog}
    if(catalog.meta)entry.meta={...entry.meta,...catalog.meta,key:entry.meta.key}
+   if(first)workers.ready.then(reg=>reg.active?.postMessage({type:'keep',urls:[url]})).catch(()=>{})
  }catch{
    if(turn!==wanted)return
    $('startPage').innerHTML=`<div class="intro"><h1>${t('No se ha podido abrir {0}',esc(cityFor(entry)))}</h1><p>${t('Comprueba la conexión y vuelve a intentarlo.')}</p><div class="line">${btn('destination',t('Reintentar'),entry.meta.key,'primary')}${btn('home',t('← Ciudades'),'','link')}</div></div>`
