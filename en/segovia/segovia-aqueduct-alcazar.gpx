@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Freeselftour" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Segovia · Aqueduct to Alcázar</name><desc>Approximate 1.5 km walk, not yet checked on foot. Stairs after stop 1. The Alcázar gardens have opening hours. © OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright</desc><link href="https://5fzs7m596j-boop.github.io/open-tour/en/segovia/#plano"/></metadata>
+<wpt lat="40.9478416" lon="-4.1180732"><name>01 · Plaza del Azoguejo</name><desc>Look at the joints. How do the granite blocks fit together without mortar?</desc><link href="https://freeselftour.webs-en-revision.workers.dev/en/?via=gpx#/segovia/paseo-alcazar/azoguejo"><text>Open stop in Freeselftour</text></link></wpt>
+<wpt lat="40.9485115" lon="-4.1183465"><name>02 · Postigo del Consuelo</name><desc>Where does the ground meet the channel? Follow the arches until they disappear.</desc><link href="https://freeselftour.webs-en-revision.workers.dev/en/?via=gpx#/segovia/paseo-alcazar/postigo"><text>Open stop in Freeselftour</text></link></wpt>
+<wpt lat="40.948033" lon="-4.1207352"><name>03 · Casa de los Picos</name><desc>Spot the crest above the arch. How often does it appear above the balconies?</desc><link href="https://freeselftour.webs-en-revision.workers.dev/en/?via=gpx#/segovia/paseo-alcazar/picos"><text>Open stop in Freeselftour</text></link></wpt>
+<wpt lat="40.9488211" lon="-4.122042"><name>04 · Church of San Martín</name><desc>Which figure on the west portal is pointing to an open book?</desc><link href="https://freeselftour.webs-en-revision.workers.dev/en/?via=gpx#/segovia/paseo-alcazar/san-martin"><text>Open stop in Freeselftour</text></link></wpt>
+<wpt lat="40.9494129" lon="-4.1237334"><name>05 · Former Main Synagogue, church of Corpus Christi</name><desc>Find the Gothic limestone arch leading to the former synagogue.</desc><link href="https://freeselftour.webs-en-revision.workers.dev/en/?via=gpx#/segovia/paseo-alcazar/corpus"><text>Open stop in Freeselftour</text></link></wpt>
+<wpt lat="40.9500531" lon="-4.1239503"><name>06 · Plaza Mayor</name><desc>Trace the channel’s diagonal path from Cronista Lecea to Marqués del Arco.</desc><link href="https://freeselftour.webs-en-revision.workers.dev/en/?via=gpx#/segovia/paseo-alcazar/mayor"><text>Open stop in Freeselftour</text></link></wpt>
+<wpt lat="40.9502922" lon="-4.1251088"><name>07 · Segovia Cathedral</name><desc>Look above the bells. How many sides does the tower have just below the dome?</desc><link href="https://freeselftour.webs-en-revision.workers.dev/en/?via=gpx#/segovia/paseo-alcazar/catedral"><text>Open stop in Freeselftour</text></link></wpt>
+<wpt lat="40.9523049" lon="-4.1313378"><name>08 · Alcázar of Segovia</name><desc>Opposite the ticket office, spot Charles III’s coat of arms above the triangular pediment.</desc><link href="https://freeselftour.webs-en-revision.workers.dev/en/?via=gpx#/segovia/paseo-alcazar/alcazar"><text>Open stop in Freeselftour</text></link></wpt>
+<trk><name>Segovia · Aqueduct to Alcázar</name><desc>Approximate 1.5 km walk, not yet checked on foot. Stairs after stop 1. The Alcázar gardens have opening hours. © OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright</desc><trkseg>
+<trkpt lat="40.9478416" lon="-4.1180732"/>
+<trkpt lat="40.9480875" lon="-4.1180801"/>
+<trkpt lat="40.9482665" lon="-4.1182133"/>
+<trkpt lat="40.9484368" lon="-4.1183375"/>
+<trkpt lat="40.9484608" lon="-4.118288"/>
+<trkpt lat="40.9484812" lon="-4.1183042"/>
+<trkpt lat="40.9484065" lon="-4.1184888"/>
+<trkpt lat="40.9484196" lon="-4.1184997"/>
+<trkpt lat="40.9484985" lon="-4.1183341"/>
+<trkpt lat="40.9485098" lon="-4.1183448"/>
+<trkpt lat="40.9485115" lon="-4.1183465"/>
+<trkpt lat="40.9485307" lon="-4.1183656"/>
+<trkpt lat="40.9485517" lon="-4.1183842"/>
+<trkpt lat="40.9488133" lon="-4.118594"/>
+<trkpt lat="40.9486777" lon="-4.1190654"/>
+<trkpt lat="40.9486366" lon="-4.119182"/>
+<trkpt lat="40.948563" lon="-4.1193863"/>
+<trkpt lat="40.9485463" lon="-4.1194328"/>
+<trkpt lat="40.9483601" lon="-4.1199498"/>
+<trkpt lat="40.9482062" lon="-4.1203863"/>
+<trkpt lat="40.9481307" lon="-4.1205507"/>
+<trkpt lat="40.948033" lon="-4.1207352"/>
+<trkpt lat="40.9481834" lon="-4.1210614"/>
+<trkpt lat="40.9484468" lon="-4.1214984"/>
+<trkpt lat="40.9485194" lon="-4.1216012"/>
+<trkpt lat="40.9485757" lon="-4.1216754"/>
+<trkpt lat="40.9486443" lon="-4.1217683"/>
+<trkpt lat="40.9486504" lon="-4.1217777"/>
+<trkpt lat="40.9488211" lon="-4.122042"/>
+<trkpt lat="40.9488594" lon="-4.1221329"/>
+<trkpt lat="40.9489209" lon="-4.1222791"/>
+<trkpt lat="40.9489806" lon="-4.1224097"/>
+<trkpt lat="40.9490586" lon="-4.12255"/>
+<trkpt lat="40.9490942" lon="-4.1226578"/>
+<trkpt lat="40.9491275" lon="-4.1227902"/>
+<trkpt lat="40.9491433" lon="-4.1228534"/>
+<trkpt lat="40.9491462" lon="-4.1228646"/>
+<trkpt lat="40.9491712" lon="-4.1229657"/>
+<trkpt lat="40.9492738" lon="-4.1233728"/>
+<trkpt lat="40.9493176" lon="-4.1234835"/>
+<trkpt lat="40.9493417" lon="-4.1235292"/>
+<trkpt lat="40.9493701" lon="-4.1235668"/>
+<trkpt lat="40.9493899" lon="-4.1236143"/>
+<trkpt lat="40.9494228" lon="-4.1236996"/>
+<trkpt lat="40.9494306" lon="-4.1237236"/>
+<trkpt lat="40.9494129" lon="-4.1237334"/>
+<trkpt lat="40.9494306" lon="-4.1237236"/>
+<trkpt lat="40.9494228" lon="-4.1236996"/>
+<trkpt lat="40.9493899" lon="-4.1236143"/>
+<trkpt lat="40.9493701" lon="-4.1235668"/>
+<trkpt lat="40.9495512" lon="-4.123697"/>
+<trkpt lat="40.9499121" lon="-4.1239925"/>
+<trkpt lat="40.9499528" lon="-4.1240235"/>
+<trkpt lat="40.9499657" lon="-4.124031"/>
+<trkpt lat="40.9500246" lon="-4.1240566"/>
+<trkpt lat="40.9500531" lon="-4.1239503"/>
+<trkpt lat="40.9500246" lon="-4.1240566"/>
+<trkpt lat="40.9500231" lon="-4.1241078"/>
+<trkpt lat="40.9500235" lon="-4.1241449"/>
+<trkpt lat="40.9500312" lon="-4.1242211"/>
+<trkpt lat="40.9500446" lon="-4.1243106"/>
+<trkpt lat="40.9500544" lon="-4.1243497"/>
+<trkpt lat="40.9500751" lon="-4.1244159"/>
+<trkpt lat="40.9501421" lon="-4.1245346"/>
+<trkpt lat="40.9501681" lon="-4.1245805"/>
+<trkpt lat="40.9502405" lon="-4.1247174"/>
+<trkpt lat="40.9502776" lon="-4.1247926"/>
+<trkpt lat="40.9503834" lon="-4.1249928"/>
+<trkpt lat="40.9503516" lon="-4.1250333"/>
+<trkpt lat="40.9502922" lon="-4.1251088"/>
+<trkpt lat="40.9503516" lon="-4.1250333"/>
+<trkpt lat="40.9503834" lon="-4.1249928"/>
+<trkpt lat="40.9507278" lon="-4.1256445"/>
+<trkpt lat="40.9507854" lon="-4.1257535"/>
+<trkpt lat="40.9508173" lon="-4.1258102"/>
+<trkpt lat="40.950946" lon="-4.126052"/>
+<trkpt lat="40.9510126" lon="-4.1262088"/>
+<trkpt lat="40.9511624" lon="-4.1266136"/>
+<trkpt lat="40.9512613" lon="-4.1268948"/>
+<trkpt lat="40.9512654" lon="-4.1269066"/>
+<trkpt lat="40.9512872" lon="-4.1269777"/>
+<trkpt lat="40.9513136" lon="-4.1270772"/>
+<trkpt lat="40.9513639" lon="-4.1272737"/>
+<trkpt lat="40.9513738" lon="-4.1273124"/>
+<trkpt lat="40.9514328" lon="-4.1275434"/>
+<trkpt lat="40.9514499" lon="-4.1276105"/>
+<trkpt lat="40.951496" lon="-4.1277016"/>
+<trkpt lat="40.9515107" lon="-4.1277308"/>
+<trkpt lat="40.9515753" lon="-4.1278418"/>
+<trkpt lat="40.9516509" lon="-4.1279926"/>
+<trkpt lat="40.9518031" lon="-4.1282084"/>
+<trkpt lat="40.9518183" lon="-4.12823"/>
+<trkpt lat="40.9520093" lon="-4.1286773"/>
+<trkpt lat="40.9521142" lon="-4.1289193"/>
+<trkpt lat="40.9523092" lon="-4.1294687"/>
+<trkpt lat="40.9523948" lon="-4.1297606"/>
+<trkpt lat="40.9524769" lon="-4.1299759"/>
+<trkpt lat="40.9524868" lon="-4.1300835"/>
+<trkpt lat="40.9524687" lon="-4.1300879"/>
+<trkpt lat="40.9524496" lon="-4.1300916"/>
+<trkpt lat="40.9524273" lon="-4.1300923"/>
+<trkpt lat="40.9523986" lon="-4.130091"/>
+<trkpt lat="40.9523952" lon="-4.1301845"/>
+<trkpt lat="40.9523923" lon="-4.1302115"/>
+<trkpt lat="40.9523476" lon="-4.1303728"/>
+<trkpt lat="40.952335" lon="-4.1304438"/>
+<trkpt lat="40.9523665" lon="-4.1304584"/>
+<trkpt lat="40.9523943" lon="-4.1304769"/>
+<trkpt lat="40.9524039" lon="-4.1304876"/>
+<trkpt lat="40.9524115" lon="-4.1304993"/>
+<trkpt lat="40.9524182" lon="-4.1305255"/>
+<trkpt lat="40.9524211" lon="-4.1305516"/>
+<trkpt lat="40.9524141" lon="-4.1306267"/>
+<trkpt lat="40.9523737" lon="-4.1308554"/>
+<trkpt lat="40.9523393" lon="-4.1311026"/>
+<trkpt lat="40.9523049" lon="-4.1313378"/>
+</trkseg></trk></gpx>

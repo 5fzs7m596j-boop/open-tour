@@ -10,6 +10,10 @@ Para una excursión desde Madrid, consulta [cómo llegar al Acueducto y volver d
 
 **Planos para llevar** · [Segovia a pie (PDF)](https://5fzs7m596j-boop.github.io/open-tour/segovia/plano-segovia.pdf) · [Segovia walking map (PDF)](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/segovia-walking-map.pdf)
 
+**Para tu aplicación de mapas** · [GPX](https://5fzs7m596j-boop.github.io/open-tour/segovia/segovia-acueducto-alcazar.gpx) · [KML](https://5fzs7m596j-boop.github.io/open-tour/segovia/segovia-acueducto-alcazar.kml) · [GPX in English](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/segovia-aqueduct-alcazar.gpx) · [KML in English](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/segovia-aqueduct-alcazar.kml)
+
+Elige un archivo, ábrelo con una [aplicación compatible](https://organicmaps.app/es/faq/bookmarks/c%C3%B3mo-puedo-importar-los-marcadores/) y descarga el mapa de la zona antes de salir. Los ocho marcadores llevan pistas. Los enlaces a los relatos completos necesitan conexión la primera vez. El paseo termina en los [jardines del Alcázar](https://www.alcazardesegovia.com/), sujetos a horario.
+
 El recorrido largo va del Acueducto al Alcázar. La hoja incluye ocho pistas, nombres de calles y un QR para abrir el paseo. Hay escaleras. El trazado es orientativo y falta verificarlo a pie. Datos del mapa © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
 
 ¿Por dónde sigue el agua cuando desaparecen los arcos del Acueducto? Empieza en el Azoguejo, sube por las escaleras del Postigo del Consuelo y termina en la Plaza Mayor. Son tres paradas y unos 21 minutos de visita, más los desplazamientos. El recorrido está en beta y falta comprobarlo a pie.

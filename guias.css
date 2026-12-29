@@ -31,7 +31,7 @@ li::marker{font-weight:600;color:#914021}
 .arrival{padding-bottom:18px}
 .arrival h3{margin-top:24px}
 .back{margin-top:8px}
-.map-sheet{display:grid;grid-template-columns:38% 1fr;gap:4%;align-items:center;border-top:1px solid #d6ddd4;padding:clamp(26px,4vw,48px) 0}
+.map-sheet{display:grid;grid-template-columns:38% 1fr;gap:24px 4%;align-items:center;border-top:1px solid #d6ddd4;padding:clamp(26px,4vw,48px) 0}
 .map-sheet p+p{margin-top:12px;color:#465b54;font-size:1rem}
 .map-sheet img{display:block;width:100%;height:auto;border-radius:12px}
 .map-sheet small{margin-top:8px;font-size:.88rem}
@@ -81,3 +81,12 @@ li::marker{font-weight:600;color:#914021}
 .arrival .start{width:fit-content;max-width:100%}
 .arrival .holiday{font-size:1rem}
 @media(max-width:640px){.bus-options{grid-template-columns:1fr;gap:10px}}
+
+.tracks{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:4%;border-radius:16px;background:#e5eee7;padding:clamp(18px,3vw,30px)}
+.tracks h3{margin:0 0 10px;text-wrap:balance}
+.tracks p{font-size:1rem}
+.downloads{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.downloads a{display:flex;align-items:center;justify-content:space-between;gap:14px;font-weight:600;min-height:48px;color:#184992;border:1px solid #184992;border-radius:10px;background:white;padding:10px 14px;text-decoration:none}
+.downloads a:hover{color:white;background:#184992}
+@media(max-width:800px){.tracks{grid-template-columns:1fr;gap:20px}}
+@media(max-width:450px){.downloads a{flex:1 1 100%}}

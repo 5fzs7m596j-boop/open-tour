@@ -176,6 +176,50 @@ test('el plano de Segovia se puede guardar en cada idioma y conserva la ruta lar
   }
 })
 
+test('el GPX y el KML de Segovia conservan las ocho pistas y el recorrido del plano', async () => {
+  const {collections} = JSON.parse(read('content/pilots/segovia/es-ES/routes.json'))
+  const ids = collections.find(x => x.id === 'paseo-alcazar').placeIds
+  const line = read('segovia/paseo.svg').match(/<path id="line" d="M([^"]+)"/)[1]
+  const mercator = lat => Math.asinh(Math.tan(lat * Math.PI / 180))
+  const top = mercator(40.95465)
+  const project = ([lon,lat]) => [Math.round(1644 * (lon + 4.1353) / .0195),
+    Math.round(996 * (top - mercator(lat)) / (top - mercator(40.9457)))].join(',')
+  for (const [lang,dir,stem] of [['es','segovia/','segovia-acueducto-alcazar'],['en','en/segovia/','segovia-aqueduct-alcazar']]) {
+    const page = read(dir + 'index.html')
+    const block = page.match(/<section [^>]*id="plano"[^>]*>([\s\S]+?)<\/section>/)[1]
+    assert.ok(block.includes('organicmaps.app/') && block.includes('alcazardesegovia.com/'))
+    for (const ext of ['gpx','kml']) {
+      const file = stem + '.' + ext
+      assert.ok(block.includes('href="' + file + '" download'))
+      const xml = read(dir + file)
+      assert.ok(xml.includes('OpenStreetMap contributors') && xml.includes('ODbL'))
+      assert.doesNotMatch(xml, /<!DOCTYPE|<!ENTITY|<script|<NetworkLink|<time>|<ele>|<when>|<Icon>/i)
+      const stops = ext === 'gpx' ? [...xml.matchAll(/<wpt lat="([^"]+)" lon="([^"]+)">([\s\S]*?)<\/wpt>/g)].map(m=>[[+m[2],+m[1]],m[3]]) :
+        [...xml.matchAll(/<Placemark>([^]*?)<Point><coordinates>([^<]+)<\/coordinates><\/Point><\/Placemark>/g)].map(m=>[m[2].split(',').map(Number),m[1]])
+      const path = ext === 'gpx' ? [...xml.matchAll(/<trkpt lat="([^"]+)" lon="([^"]+)"\/>/g)].map(m=>[+m[2],+m[1]]) :
+        xml.match(/<LineString>[^]*?<coordinates>([^<]+)<\/coordinates>/)[1].trim().split(/\s+/).map(v=>v.split(',').map(Number))
+      assert.equal(path.length,116)
+      // The SVG joins seven legs, including both copies of each shared endpoint.
+      const joints = new Set([10,21,28,45,55,69])
+      const projected = path.map(project).flatMap((point,i) => joints.has(i) ? [point,point] : [point])
+      assert.equal(projected.join(' '),line)
+      assert.equal(stops.length,ids.length)
+      let previous = -1
+      for (const [i,[point,body]] of stops.entries()) {
+        const pos = path.findIndex((p,j) => j > previous && p.join() === point.join())
+        assert.ok(pos > previous)
+        previous = pos
+        const url = 'https://freeselftour.webs-en-revision.workers.dev/' + (lang === 'es' ? '' : 'en/') + '?via=' + ext + '#/segovia/paseo-alcazar/' + ids[i]
+        assert.ok(body.includes(url))
+        assert.ok(body.includes('<name>' + String(i+1).padStart(2,'0') + ' · '))
+      }
+      assert.equal(previous, path.length-1)
+      const {render} = await import('../scripts/segovia-tracks.mjs')
+      assert.equal(render(lang,ext),xml,'regenerar con node scripts/segovia-tracks.mjs')
+    }
+  }
+})
+
 test('el mapa del canal distingue las placas del paseo turístico y permite volver a la guía', () => {
   for (const prefix of ['', 'en/']) {
     const page = read(prefix + 'segovia/index.html')

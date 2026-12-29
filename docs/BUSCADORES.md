@@ -30,6 +30,14 @@ El plano usa datos de © [OpenStreetMap contributors](https://www.openstreetmap.
 
 Cuando cambien las paradas, los accesos o la URL de la guía, revisar ambos PDF, sus enlaces y las dos vistas previas. Imprimir en A4, leer los códigos QR y comparar todas las paradas con el paseo cargado. Mantener la atribución junto a la imagen y dentro del PDF.
 
+## Descargas para aplicaciones de mapas
+
+Cada idioma ofrece un GPX 1.1 y un KML 2.2. Una línea de 116 puntos une ocho referencias de calle en el orden del PDF. Es el recorrido del Acueducto al Alcázar, con escaleras entre los puntos 1 y 2 y un final en los jardines. La línea es orientativa y sigue pendiente de comprobación a pie. El receptor decide cómo representar las pistas y los enlaces.
+
+La geometría de `scripts/segovia-track.json` procede del mismo trazado que el PDF, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), disponible bajo [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Se han unido los siete tramos de `fst22route.json` conservando una sola copia de cada extremo compartido. Las parejas son longitud y latitud en WGS84. Los índices de paradas empiezan en cero. Las pistas y sus fuentes corresponden a `fst22tips.json` del kit del plano. No mover las referencias al centro de los edificios.
+
+Al editar, mantener la correspondencia con el plano y el catálogo, ejecutar `node scripts/segovia-tracks.mjs` y `npm test`. Validar con los esquemas de [GPX](https://www.topografix.com/GPX/1/1/gpx.xsd) y [KML](https://schemas.opengis.net/kml/2.2.0/ogckml22.xsd). Importar los archivos descargados, comprobar el orden de los marcadores y abrir el primer y último relato en cada idioma. Los valores fijos `?via=gpx` y `?via=kml` permiten distinguir aperturas de los relatos si el lector conserva el enlace. No cuentan descargas ni confirman visitas.
+
 ## El canal y las ocho paradas
 
 En las guías de Segovia en [español](https://5fzs7m596j-boop.github.io/open-tour/segovia/#acueducto-soterrado) e [inglés](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/#acueducto-soterrado), las capas usan el mismo plano del centro. La línea continua es una aproximación cartográfica a la [Madre del Agua](https://www.openstreetmap.org/way/1357728552). La discontinua une las ocho paradas del PDF pasando por Juan Bravo. Ambas proceden de datos de © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) bajo ODbL. La guía de tres paradas acaba en la Plaza Mayor.
