@@ -1,8 +1,10 @@
 # Freeselftour (Open Tour)
 
-Paseos a pie gratuitos por ciudades, con historias, leyendas y sus fuentes. Se abren en el móvil. Hoy: Segovia, Salzburgo, Madrid y Múnich. La web está en español, inglés, francés, alemán, italiano y portugués.
+[Freeselftour](https://5fzs7m596j-boop.github.io/open-tour/) ofrece paseos a pie gratuitos con mapa, relatos y fuentes en Segovia, Madrid, Salzburgo y Múnich. Abre la guía en el móvil, sin cuenta, sin instalar nada y sin necesidad de activar el GPS. Puedes leerla en español, inglés, francés, alemán, italiano y portugués.
 
-**[Probar El viaje del agua en Segovia](https://freeselftour.webs-en-revision.workers.dev/#/segovia/agua)** · [Ver las cuatro ciudades](https://freeselftour.webs-en-revision.workers.dev/)
+**[Empezar El viaje del agua en el Azoguejo](https://freeselftour.webs-en-revision.workers.dev/?via=repo#/segovia/agua/azoguejo)** · [Cómo llegar desde Segovia-Guiomar](https://5fzs7m596j-boop.github.io/open-tour/segovia/#llegar) · [Ver las cuatro ciudades](https://freeselftour.webs-en-revision.workers.dev/)
+
+En Segovia, busca la plaza del Azoguejo al pie del Acueducto. Desde allí hasta la Plaza Mayor son unos 700 m, con escaleras en el Postigo. Calcula 35 min de ida a 3 km/h, unos 14 min a pie y 21 min en las tres paradas.
 
 Compara los 13 paseos por duración, paradas y punto de partida en las guías de [Segovia](https://5fzs7m596j-boop.github.io/open-tour/segovia/), [Madrid](https://5fzs7m596j-boop.github.io/open-tour/madrid/), [Salzburgo](https://5fzs7m596j-boop.github.io/open-tour/salzburgo/) y [Múnich](https://5fzs7m596j-boop.github.io/open-tour/munich/).
 

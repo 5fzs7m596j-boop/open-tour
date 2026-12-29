@@ -1,18 +1,21 @@
 // Usage: node scripts/segovia-map.mjs extract.json > apps/site/img/segovia-centro.svg
+//        node scripts/segovia-map.mjs extract.json --llegada > segovia/llegada.svg
 // OpenStreetMap ways, via Overpass out geom. See docs/BUSCADORES.md for the bounds and licence.
 // Render only geographic coordinates. Never embed raw tags, links or user metadata.
 import {readFileSync} from 'node:fs'
 
 const ways = JSON.parse(readFileSync(process.argv[2], 'utf8')).elements
-const west = -4.1353, east = -4.1158, south = 40.9457, north = 40.95465
-const width = 1644, height = 996
+const arrival = process.argv[3] === '--llegada'
+const [west,east,south,north,width,height] = arrival
+  ? [-4.1225,-4.1152,40.94315,40.9498,615,740]
+  : [-4.1353,-4.1158,40.9457,40.95465,1644,996]
 const mercator = lat => Math.asinh(Math.tan(lat * Math.PI / 180))
 const top = mercator(north), span = top - mercator(south)
 function point({lat, lon}) {
   if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 85) throw Error('Coordenadas inválidas')
   return [Math.round(width * (lon - west) / (east - west)), Math.round(height * (top - mercator(lat)) / span)]
 }
-const layers = {parks:[], water:[], river:[], plazas:[], buildings:[], lanes:[], roads:[], foot:[], steps:[], bridge:[]}
+const layers = {parks:[], water:[], river:[], plazas:[], buildings:[], lanes:[], roads:[], foot:[], steps:[], bridge:[], avenue:[]}
 function category(t, closed, id) {
   if (closed && id === 503134835) return 'bridge'
   if (closed && (['grass','meadow','forest'].includes(t.landuse) || ['wood','scrub'].includes(t.natural) ||
@@ -46,12 +49,15 @@ for (const {id,geometry,tags} of ways) {
     p.every(([,y]) => y < 0) || p.every(([,y]) => y > height)) continue
   const closed = p.length > 3 && p[0].join() === p.at(-1).join()
   const key = category(tags, closed, id)
+  if (arrival && key === 'lanes' && tags.name === 'Avenida del Acueducto' && id !== 364224022) {
+    layers.avenue.push(path(p))
+  }
   if (key) layers[key].push(path(p) + (closed ? 'Z' : ''))
 }
 
 const svg = [
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" fill="none" stroke-linecap="round" stroke-linejoin="round">`,
-  '<title>Segovia · Plano orientativo del centro</title>',
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="${arrival ? 'xMidYMid meet' : 'none'}" fill="none" stroke-linecap="round" stroke-linejoin="round">`,
+  arrival ? '<title>Segovia · Azoguejo</title>' : '<title>Segovia · Plano orientativo del centro</title>',
   '<desc>© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright</desc>',
   '<rect width="100%" height="100%" fill="#e9e4da"/>'
 ]
@@ -70,4 +76,32 @@ draw('roads', 'stroke="#fffefb" stroke-width="11"')
 draw('foot', 'stroke="#fffdf6" stroke-width="3.3"')
 draw('steps', 'stroke="#a08e76" stroke-dasharray="1 2" stroke-width="3.5" stroke-linecap="butt"')
 draw('bridge', 'fill="#be7a4e" stroke="#ae673b" stroke-width="1.6"')
+if (arrival) {
+  // Resaltar la avenida, sin inventar un itinerario desde el andén.
+  draw('avenue','stroke="#19816f" stroke-opacity=".62" stroke-width="9"')
+  // La ficha de Avanza y el nodo 3239511096 difieren unos 52 m. Mostrar el área.
+  svg.push(`<g font-family="Arial, sans-serif" font-weight="bold" font-size="29" text-anchor="middle" fill="#172c2a">
+<path d="M47 64V22l-10 21 10-5 10 5-10-21" stroke="#172c2a" stroke-width="4"/>
+<text x="47" y="95">N</text>
+<ellipse cx="478" cy="149" rx="54" ry="33" fill="#1d4e9e" fill-opacity=".2" stroke="#184992" stroke-width="5" stroke-dasharray="8 8"/>
+<path d="M478 115V87" stroke="#184992" stroke-width="5"/>
+<rect x="320" y="31" width="275" height="58" rx="12" fill="#184992"/>
+<text x="457" y="70" fill="white">11 · Acueducto 3</text>
+<path d="M289 217H368" stroke="#114f40" stroke-width="5"/>
+<circle cx="368" cy="217" r="13" fill="#114f40" stroke="white" stroke-width="5"/>
+<rect x="92" y="188" width="202" height="58" rx="12" fill="#114f40"/>
+<text x="193" y="227" fill="white" font-size="33">Azoguejo</text>
+<g transform="translate(314 420) rotate(-63)">
+<rect x="-152" y="-25" width="304" height="49" rx="10" fill="#fffefb" fill-opacity=".96"/>
+<text y="10">Av. del Acueducto</text>
+</g>
+<path d="M150 641V678" stroke="#184992" stroke-width="5"/>
+<circle cx="150" cy="641" r="13" fill="#184992" stroke="white" stroke-width="5"/>
+<rect x="40" y="666" width="220" height="56" rx="12" fill="#184992"/>
+<text x="150" y="704" fill="white">12 · Centro</text>
+<rect x="433" y="633" width="154" height="89" rx="12" fill="#fffefb"/>
+<text x="510" y="674">100 m</text>
+<path d="M460 688v10h100v-10" stroke="#172c2a" stroke-width="5"/>
+</g>`)
+}
 console.log(svg.join('\n') + '\n</svg>')
