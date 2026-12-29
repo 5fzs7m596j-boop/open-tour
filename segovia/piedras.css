@@ -21,7 +21,16 @@ fieldset small{margin-top:12px}
 section+section{margin-top:34px;padding-top:30px;border-top:1px solid #d6ddd4}
 section p+p{margin-top:14px}
 .next{padding:clamp(18px,3vw,32px);border:0;background:#e5eee7;border-radius:16px}
-.next a{display:inline-block;min-height:44px;padding-top:12px;font-weight:600}
+.next>a:not(.start){display:inline-block;min-height:44px;padding-top:12px;font-weight:600}
+.climb .start{margin-top:16px}
+.climb .tag span{white-space:nowrap}
+.climb small a{display:flex;align-items:center;min-height:44px;width:fit-content;padding:6px 0}
+.climb>a:last-child{display:flex;align-items:center;gap:12px;width:fit-content}
+.climb figure{min-height:0;margin:12px 0 18px;aspect-ratio:auto}
+.climb img{display:block;width:100%;height:auto;border-radius:12px}
+.climb figcaption{display:block;position:static;width:auto;padding:8px 0 0;background:none;color:#364f46;font-weight:400}
+.climb h3{margin:0 0 10px}
+.climb{overflow-wrap:anywhere}
 @media(max-width:840px){
  .lead{grid-template-columns:1fr}
  fieldset{margin:auto;max-width:500px}

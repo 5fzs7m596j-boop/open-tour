@@ -196,6 +196,44 @@ test('los agujeros del Acueducto se explican con fuentes, letras de ejemplo y ac
   }
 })
 
+test('desde las marcas de la piedra se sigue al Postigo y a las placas, sin cambiar de paseo', () => {
+  const hints = {es:/palanca de hierro/,en:/iron (?:lever|bar)/,fr:/levier en fer/}
+  for (const [lang,dir] of Object.entries(stonePages)) {
+    const page = read(dir + 'index.html')
+    const prefix = lang === 'es' ? '' : lang + '/'
+    const next = page.split('id="postigo"')[1]?.split('</section>')[0]
+    assert.ok(next, lang + ' · final del relato')
+    assert.match(page.split('class="story"')[1].split('</section>')[0],hints[lang])
+    assert.match(next,/Santa Columba[\s\S]*Travesía del Mirador[\s\S]*Obispo Gandásegui[\s\S]*Conde Gazzola[\s\S]*Adolfo Suárez[\s\S]*Domingo de Soto[\s\S]*Reina Doña Juana[\s\S]*Cronista Ildefonso Rodríguez/)
+    assert.ok(next.includes('href="https://freeselftour.webs-en-revision.workers.dev/'+prefix+'?via=postigo#/segovia/agua/postigo"'))
+    assert.ok(next.includes('src="'+(prefix?'../../../':'../../')+'segovia/postigo.svg"'))
+    for (const target of ['../#acueducto-soterrado','../#calle-real','https://www.openstreetmap.org/copyright','ESP_0.pdf#page=2']) assert.ok(next.includes(target),target)
+    assert.ok(!next.includes('/paseo-alcazar/'))
+    for (const id of ['calle-real','acueducto-soterrado']) assert.ok(read(prefix+'segovia/index.html').includes('id="'+id+'"'))
+  }
+})
+
+test('el plano de las marcas sigue el paseo del agua desde el Azoguejo hasta Reina Doña Juana', () => {
+  const svg = read('segovia/postigo.svg')
+  assert.doesNotMatch(svg,/<script|<image|<foreignObject|href=|\son\w+=/i)
+  const {lonLat,attribution} = JSON.parse(read('scripts/segovia-agua.json'))
+  const end = lonLat.findIndex(([lon,lat]) => lon === -4.1203551 && lat === 40.9495898)
+  const postigo = JSON.parse(read('scripts/segovia-track.json')).stops.postigo.point
+  assert.ok(postigo>0 && end>postigo)
+  const project = lat => Math.asinh(Math.tan(lat * Math.PI / 180))
+  const points = lonLat.slice(0,end+1).map(([lon,lat])=>[
+    Math.round(720 * (lon + 4.1214) / .00428),
+    Math.round(570 * (project(40.95005)-project(lat)) / (project(40.95005)-project(40.94749)))
+  ])
+  assert.ok(svg.includes(attribution))
+  assert.ok(svg.includes('d="M'+points.join(' ')+'"'))
+  for (const i of [0,postigo,21,end]) {
+    const [x,y] = points[i]
+    assert.ok(svg.includes('cx="'+x+'" cy="'+y+'"'))
+  }
+  for(const name of ['Azoguejo','Postigo','Adolfo Suárez','Reina Doña Juana'])assert.ok(svg.includes(name))
+})
+
 test('Ségovie en francés mantiene transporte, mapa, calendario y vuelta en el idioma de la visita', async () => {
   const page = read('fr/segovia/index.html')
   const base = 'https://5fzs7m596j-boop.github.io/open-tour/'

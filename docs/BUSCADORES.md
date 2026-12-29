@@ -26,9 +26,15 @@ La [guía de Ségovie](https://5fzs7m596j-boop.github.io/open-tour/fr/segovia/) 
 
 ## Las marcas del Acueducto
 
-La lectura del Azoguejo en [español](https://5fzs7m596j-boop.github.io/open-tour/segovia/agujeros-acueducto/), [inglés](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/aqueduct-holes/) y [francés](https://5fzs7m596j-boop.github.io/open-tour/fr/segovia/trous-aqueduc/) enlaza con la primera parada de El viaje del agua. Las tres páginas tienen enlaces recíprocos y completan las quince URL del sitemap.
+La lectura del Azoguejo en [español](https://5fzs7m596j-boop.github.io/open-tour/segovia/agujeros-acueducto/), [inglés](https://5fzs7m596j-boop.github.io/open-tour/en/segovia/aqueduct-holes/) y [francés](https://5fzs7m596j-boop.github.io/open-tour/fr/segovia/trous-aqueduc/) enlaza al principio con la primera parada de El viaje del agua y al final con la segunda. Las tres páginas tienen enlaces recíprocos. El enlace del Postigo abre el plano sin marcar el Azoguejo como visitado. El juego de las letras usa `?via=piedras` para el Azoguejo y `?via=postigo` para la parada siguiente. Son dos etiquetas fijas que permiten comparar las aperturas sin identificar a los visitantes.
 
 El dibujo en SVG es un ejemplo de dos letras que admiten los mismos anclajes. Conservar su carácter hipotético y la explicación en texto. Al revisar la pieza, distinguir las muescas de izado de los orificios de la inscripción y contrastar la propuesta de lectura con la evidencia de las cimentaciones. Las tres fuentes municipales están enlazadas junto a cada observación.
+
+[Turismo de Segovia](https://www.turismodesegovia.com/es/acueducto/como-se-hizo) distingue los dos huecos de las tenazas de las hendiduras de ajuste en la arista del bloque. En la calle no se puede atribuir cada muesca con certeza.
+
+El plano del Postigo muestra unos 350 m de `scripts/segovia-agua.json` hasta la plaza de la Reina Doña Juana. Los dos círculos sin número corresponden a las plazas del [inventario de 2016, placas 1 y 3](https://www.turismodesegovia.com/sites/default/files/Media/Files/2025-02/2016%20El%20Acueducto%20soterrado-cuadriptico%20ESP_0.pdf#page=2). Falta verificar las placas a pie. El [paseo municipal](https://www.turismodesegovia.com/es/paseos/barrio-de-los-caballeros) describe las calles en sentido inverso y recoge los dos nombres de la plaza de Adolfo Suárez, antes del Seminario.
+
+Con el extracto de OpenStreetMap del plano imprimible, ejecutar `node scripts/segovia-map.mjs plano/fst22-osm.json --postigo > segovia/postigo.svg`. Revisar el giro de las escaleras y las cuatro etiquetas a tamaño de móvil. Mantener el crédito de OpenStreetMap y el enlace a la licencia ODbL.
 
 ## Casa de los Picos
 
