@@ -59,3 +59,12 @@ test('una respuesta tardía no tapa una nueva aportación',async()=>{
  await pending
  assert.equal(ui.length,1)
 })
+
+test('el filtro invisible no hereda los márgenes interiores ni la altura de los campos táctiles',()=>{
+ const css=readFileSync(new URL('../apps/walk/marca.css', import.meta.url),'utf8')
+ const rule=css.match(/#stTrap\s*\{([^}]+)\}/)?.[1]||''
+ assert.match(rule,/padding:\s*0\b/)
+ assert.match(rule,/min-height:\s*0\b/)
+ assert.match(rule,/inset-inline-start:\s*0\b/)
+ assert.match(source, /id="stTrap" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true"/)
+})

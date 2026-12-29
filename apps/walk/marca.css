@@ -28,3 +28,6 @@ dialog input.full,#stKind,#stWhere,#langHere,#streetsPref{border:1px solid #7684
 #stKind{cursor:pointer;background:white}
 #stHint{display:block;line-height:1.35}
 #stStatus:not(:empty){border-left:3px solid currentColor;padding-left:10px}
+
+/* Keep the off-screen spam filter inside the dialog on narrow screens. */
+#stTrap{padding:0;min-height:0;inset-inline-start:0}
