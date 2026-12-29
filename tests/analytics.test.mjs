@@ -103,6 +103,90 @@ test('pedir la ubicación detiene Clarity antes de dibujar la posición', () => 
   assert.equal(window.OT_LOCATED, true)
 })
 
+// Synthetic positions only. Keep the route request pending until the test changes stops.
+function walkingPhone() {
+  const calls = [], stops = [], dialogs = [], pins = []
+  const boxes = {nav: {contains: () => false}, loc: {setAttribute() {}}, notice: {}}
+  const position = name => ({point: [name === 'a' ? 1 : 2, 0], name})
+  const context = vm.createContext({
+    window: {isSecureContext: true}, document: {addEventListener() {}, body: {classList: {remove() {}, toggle() {}}}},
+    navigator: {geolocation: {watchPosition: () => 1, clearWatch: id => stops.push(id)}},
+    view: 'walk', data: {meta: {}}, state: {selected: 'a'}, w: {stops: {a: {place: position('a')}, b: {place: position('b')}}},
+    place: position, map: {showMe: pin => pins.push(pin)}, $: id => boxes[id],
+    dialog: title => dialogs.push(title), dlg: {open: false}, message() {}, t: s => s, esc: s => s,
+    done: () => false, btn: (_, text) => text, sayMeters: String, metersBetween: ([x], [y]) => Math.abs(x-y)*1000,
+    fetch: url => {calls.push(url); return new Promise(() => {})}, AbortSignal,
+    setTimeout: fn => fn()
+  })
+  const run = script => vm.runInContext(script, context)
+  run(read('apps/walk/nav.mjs').replace(/^import .*$/gm, '') + '\nlocate()')
+  const move = (longitude=0, accuracy=10) => run(`moved({coords:{longitude:${longitude}, latitude:0, accuracy:${accuracy}}})`)
+  return {run, move, calls, stops, dialogs, pins, boxes}
+}
+
+test('parar borra la autorización de rutas aunque se vuelva a activar el GPS', () => {
+  const phone = walkingPhone()
+  phone.move()
+  phone.run('routeOk=true; stopWalking(); locate()')
+  phone.move()
+  phone.run('routePrompt()')
+  assert.deepEqual(phone.dialogs, ['Ruta a pie'])
+  assert.equal(phone.calls.length, 0)
+})
+
+test('un cambio de parada durante el cálculo pide solo el nuevo destino y descarta el anterior', async () => {
+  const phone = walkingPhone()
+  phone.move()
+  phone.run("routeOk=true; askRoute(); state.selected='b'; walkBar(); walkBar()")
+  await sleep(0)
+  assert.equal(phone.calls.length, 2)
+  assert.match(phone.calls[1], /;2\.00000,0\.00000\?/)
+})
+
+test('sin permiso o señal deja de escuchar y borra la posición anterior', () => {
+  for (const code of [1,2,3]) {
+    const phone = walkingPhone()
+    if (code !== 3) phone.move()
+    phone.run(`lost({code:${code}})`)
+    assert.deepEqual(phone.stops, [1])
+    assert.equal(phone.pins.at(-1), null)
+    assert.equal(phone.boxes.nav.hidden, true)
+    assert.equal(phone.calls.length, 0)
+  }
+})
+
+test('una posición imprecisa no confirma llegada y un punto lejano no se recentra', () => {
+  const phone = walkingPhone()
+  phone.move(1, 200)
+  assert.doesNotMatch(phone.boxes.nav.innerHTML, /Has llegado/)
+  assert.match(phone.boxes.nav.innerHTML, /señal poco precisa/)
+  phone.move(30)
+  phone.run('locate()')
+  assert.equal(phone.pins.at(-1), null)
+})
+
+test('desactivar las calles sin cobertura cancela su carga al recuperar conexión', () => {
+  const events = {}, calls = []
+  const leaflet = {setMaxBounds() {}, setView() {}, on() {}}
+  const context = vm.createContext({
+    window: {addEventListener: (key, fn) => {events[key] = fn}},
+    document: {}, location: {protocol:'https:'}, navigator: {onLine: false},
+    L: {map: () => leaflet, latLngBounds: () => ({pad() {}, getCenter() {}}),
+      control: {scale: () => ({addTo() {}})}, layerGroup: () => ({addTo() {}}),
+      tileLayer: url => {calls.push(url); return {on() {}, addTo() {}}}},
+    data: {meta: {bbox: [0,0,1,1]}}, ResizeObserver: class {observe() {}},
+    $: () => ({}), t: s => s, clearTimeout, setTimeout() {}, writeStreets() {}, storage: {}
+  })
+  const choose = read('apps/walk/app.mjs').match(/function chooseStreets\(value\)\{[\s\S]*?\n\}/)[0]
+  vm.runInContext(read('packages/maps/geo.mjs').replace(/^export /gm, '') + '\n' + choose +
+    "\nlet asked,streets; const map=pilotMap({classList:{add(){}}},null,()=>{}); chooseStreets('si'); chooseStreets('no')", context)
+  context.navigator.onLine = true
+  events.online()
+  assert.equal(calls.length, 0)
+  vm.runInContext("chooseStreets('si')", context)
+  assert.equal(calls.length, 1)
+})
+
 test('0006 cambia el aviso de una base ya sembrada, se puede repetir y no pisa lo editado', () => {
   const file = name => read('migrations/' + name)
   const earlier = ['0001_init.sql', '0002_privacy_notice.sql', '0003_lighter_munich_photos.sql', '0004_ux_texts.sql', '0005_interface_texts.sql']

@@ -18,6 +18,7 @@ function readingFor(id){
  return data.contexts.find(x=>x.id===cached&&x.placeIds.includes(id))||w.stops[id].story
 }
 function changeDestination(key,preset){
+ if(watching!==null)stopWalking()
  closeModal();map?.dispose?.();map=null
  document.body.classList.remove('landing')
  $('startPage').innerHTML='';$('profileExit').hidden=true
@@ -65,7 +66,8 @@ $('base').onclick=()=>{
 function chooseStreets(value){
  writeStreets(storage,value);asked=false
  streets=value==='si'||value===''&&!!map?.online?.()
- if(map?.online&&(value==='si'&&!map.online()||value==='no'&&map.online()))map.enableTiles()
+ if(value==='si'&&!map?.online?.())map?.enableTiles?.()
+ if(!streets)map?.disableTiles?.()
 }
 const qr=/*QR*/
 const memory=new Map(),expired=sweep(storage,Date.now())
@@ -115,6 +117,7 @@ function action(type,id,order){
  else{
    if(type!=='select')previous=state
    state=reduce(w,state,{type,id,order})
+   if(watching!==null&&(type==='visit'||type==='skip')&&!progress(w,state).pending.length)stopWalking()
  }
  persist();render(type==='edit'||type==='reset'||type==='undo')
 }
@@ -322,7 +325,7 @@ function perform(op,id,b){
  case 'import':importForm();break
  case 'bring':bringPlan();break
  case 'tiles':closeModal();streets=true;writeStreets(storage,'si');map?.enableTiles();break
- case 'notiles':closeModal();streets=false;writeStreets(storage,'no');break
+ case 'notiles':closeModal();chooseStreets('no');break
  case 'lens':{
    const poi=b.dataset.place
    if(!data.contexts.some(x=>x.id===id&&x.placeIds.includes(poi)))return
@@ -370,7 +373,13 @@ function perform(op,id,b){
    saved=false;previous=null;state=start(w);memory.delete(w.key);closeModal();tab('walk');message(ok?'Plan restablecido':'No se pudo retirar la copia del navegador.');break}
  case 'adopt':adoptOlder();break
  case 'offline':case 'uninstall':cacheAction(op==='uninstall');break
- case 'goto':wantGo=!here;if(here)routePrompt();else locate();break
+ case 'goto':
+   closeModal()
+   if(view==='context')tab('browse')
+   if(view==='browse'&&selected!==id){selected=id;render()}
+   if(here)routePrompt()
+   else{wantGo=true;if(watching===null)locate()}
+   break
  case 'route':routePrompt();break
  case 'routeyes':routeOk=true;closeModal();if(!streets&&streetsAllowed(location)){streets=true;map?.enableTiles()}askRoute();break
  case 'steps':stepList();break
