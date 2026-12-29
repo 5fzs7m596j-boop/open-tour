@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paseo gratis por Segovia desde el Acueducto | Freeselftour</title>
+<meta name="description" content="Descubre Segovia a tu ritmo en tres paradas, del Acueducto a la Plaza Mayor. Guía gratuita con mapa y relatos en seis idiomas. Sin registro.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://5fzs7m596j-boop.github.io/open-tour/">
+<meta property="og:title" content="El viaje del agua por Segovia · Freeselftour">
+<meta property="og:description" content="Sigue el rastro del Acueducto hasta la Plaza Mayor. Tres paradas con mapa y relatos, gratis y sin registro.">
+<meta property="og:image" content="https://5fzs7m596j-boop.github.io/open-tour/apps/site/img/arches.jpg">
+<meta property="og:locale" content="es_ES">
+<meta property="og:type" content="website">
+<link rel="icon" href="apps/site/simbolo.svg">
+<style>
+@font-face{font-family:Barlow;src:url(vendor/fonts/barlow-400.woff2);font-display:swap}
+@font-face{font-family:Barlow;src:url(vendor/fonts/barlow-600.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:Condensed;src:url(vendor/fonts/barlow-condensed-600.woff2);font-weight:600;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f4;color:#172c2a;font:18px/1.45 Barlow,system-ui,sans-serif}
+header,main,footer{width:min(1120px,91%);margin:auto}
+header,footer,.row,.logo,.meta,.start,.places a{display:flex;align-items:center}
+header,footer,.row,.places a{justify-content:space-between}
+header{height:82px}
+a{color:#184992;text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid #b9481e;outline-offset:4px}
+.logo{font:600 1.65rem Condensed,sans-serif;gap:10px;color:inherit;text-decoration:none}
+details{position:relative;font-size:1rem}
+summary{cursor:pointer;min-height:44px;line-height:44px;color:#184992;font-weight:600}
+nav{position:absolute;z-index:2;right:0;min-width:170px;padding:8px;background:white;box-shadow:0 6px 24px #172c2a30;border-radius:12px}
+nav a{display:block;padding:11px 14px;text-decoration:none;border-radius:6px}
+nav a:hover{background:#edf3fa}
+.hero{display:grid;grid-template-columns:46% 54%;background:#fff;border-radius:24px;overflow:hidden;border:1px solid #dfdfd5}
+.intro{padding:clamp(24px,3.8vw,52px)}
+.tag{font-size:.84rem;letter-spacing:.13em;text-transform:uppercase;color:#914021;font-weight:600}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font:600 2.2rem/1.04 Condensed,Arial,sans-serif}
+h1{font-size:clamp(3.2rem,5.25vw,4.7rem);margin:14px 0 18px;letter-spacing:-.02em}
+.meta{gap:8px 18px;flex-wrap:wrap;margin:23px 0 8px;color:#172c2a;font-weight:600;font-size:1rem}
+small,footer{font-size:.95rem;color:#465b54}
+small{display:block}
+.start{justify-content:space-between;gap:18px;padding:15px 20px;background:#1d4e9e;border-radius:10px;color:white;font-weight:600;text-decoration:none;margin:23px 0 9px}
+.start:hover{background:#113870}
+.start span,.places span{font-size:1.55rem;line-height:1}
+.free{text-align:center}
+figure{position:relative;min-height:320px}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+figcaption{position:absolute;bottom:18px;right:18px;width:146px;padding:4px 4px 10px;background:white;border-radius:14px;text-align:center;font-size:.89rem;font-weight:600}
+figcaption img{width:100%;display:block}
+ol,.places{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+ol{list-style:none;padding:0;margin:35px 0 28px}
+li{display:grid;grid-template-columns:auto 1fr;gap:12px}
+li b{background:#e5eee7;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-weight:600}
+h3{font-size:1.46rem;margin:4px 0 7px}
+li p,.places p{font-size:1rem;color:#465b54}
+.row{margin:40px 0 20px;gap:12px;flex-wrap:wrap}
+.places a{display:block;text-decoration:none;color:inherit}
+.places img{border-radius:14px;width:100%;aspect-ratio:2.4;object-fit:cover;display:block}
+.places h3{display:flex;justify-content:space-between;margin-top:12px}
+.places a:hover h3{color:#184992;text-decoration:underline}
+footer{padding:24px 0 38px;margin-top:38px;border-top:1px solid #d6ddd4;flex-wrap:wrap;gap:14px}
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr}
+ figure{grid-row:1;min-height:0;aspect-ratio:2.5}
+ figcaption{display:none}
+ header{height:68px}
+ h1{font-size:clamp(2.6rem,9vw,3.5rem);margin:6px 0 10px}
+ .intro{padding:22px}
+ .meta{margin:15px 0 5px}
+ .start{margin:17px 0 6px}
+ ol{grid-template-columns:1fr;gap:20px;margin-top:25px}
+ .places{gap:16px}
+}
+@media(max-width:600px){
+ body{font-size:17px}
+ .logo{font-size:1.4rem;gap:6px}
+ .logo img{width:32px;height:32px}
+ .places{grid-template-columns:1fr;gap:24px}
+ .places img{aspect-ratio:2.8}
+ .row{margin-top:32px}
+ .row a{padding:8px 0}
+ h2{font-size:1.85rem}
+}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="https://freeselftour.webs-en-revision.workers.dev/"><img src="apps/site/simbolo.svg" alt="" width="40" height="40">Freeselftour</a>
+<details><summary>6 idiomas</summary>
+<nav aria-label="Abrir el paseo en otro idioma">
+<a lang="es" hreflang="es" href="https://freeselftour.webs-en-revision.workers.dev/#/segovia/agua">Español</a>
+<a lang="en" hreflang="en" href="https://freeselftour.webs-en-revision.workers.dev/en/#/segovia/agua">English</a>
+<a lang="de" hreflang="de" href="https://freeselftour.webs-en-revision.workers.dev/de/#/segovia/agua">Deutsch</a>
+<a lang="fr" hreflang="fr" href="https://freeselftour.webs-en-revision.workers.dev/fr/#/segovia/agua">Français</a>
+<a lang="it" hreflang="it" href="https://freeselftour.webs-en-revision.workers.dev/it/#/segovia/agua">Italiano</a>
+<a lang="pt" hreflang="pt" href="https://freeselftour.webs-en-revision.workers.dev/pt/#/segovia/agua">Português</a>
+</nav></details>
+</header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div class="intro">
+<p class="tag">Segovia · Paseo a pie</p>
+<h1 id="title">El viaje del agua</h1>
+<p>¿Por dónde sigue el agua cuando se acaban los arcos del Acueducto? Sigue su rastro desde el Azoguejo hasta la Plaza Mayor.</p>
+<div class="meta"><span>3 paradas</span><span>21 min de visita + caminata</span></div>
+<small>La subida al Postigo tiene escaleras.</small>
+<a class="start" href="https://freeselftour.webs-en-revision.workers.dev/#/segovia/agua">Empezar el paseo <span aria-hidden="true">→</span></a>
+<small class="free">Gratis · Sin registro · Sin instalar nada</small>
+</div>
+<figure>
+<img class="cover" src="apps/site/img/arches.jpg" alt="Ilustración del Acueducto de Segovia al atardecer" fetchpriority="high">
+<figcaption><img src="segovia-qr.svg" alt="QR para abrir El viaje del agua en el móvil">Abrir en el móvil</figcaption>
+</figure>
+</section>
+<ol aria-label="Paradas del paseo">
+<li><b aria-hidden="true">1</b><div><h3>Plaza del Azoguejo</h3><p>Mira arriba. Sobre la hilera más alta de arcos viajaba el agua.</p></div></li>
+<li><b aria-hidden="true">2</b><div><h3>Postigo del Consuelo</h3><p>Aquí el canal se esconde bajo la ciudad. Busca su huella en el suelo.</p></div></li>
+<li><b aria-hidden="true">3</b><div><h3>Plaza Mayor</h3><p>¿Ves alguna placa de bronce con el símbolo del Acueducto?</p></div></li>
+</ol>
+<small>Guía en beta. El recorrido aún está pendiente de comprobación a pie. <a href="https://www.turismodesegovia.com/es/paseo-del-acueducto-soterrado">Historia del canal en Turismo de Segovia</a></small>
+<section aria-labelledby="more">
+<div class="row"><h2 id="more">Más paseos a tu ritmo</h2><a href="https://freeselftour.webs-en-revision.workers.dev/">Ver los 13 paseos</a></div>
+<div class="places">
+<a href="https://freeselftour.webs-en-revision.workers.dev/#/madrid/austrias"><img src="apps/site/img/madrid.jpg" alt="" loading="lazy"><h3>Madrid <span aria-hidden="true">↗</span></h3><p>El Madrid más viejo</p></a>
+<a href="https://freeselftour.webs-en-revision.workers.dev/#/salzburgo/miradas"><img src="apps/site/img/alps.jpg" alt="" loading="lazy"><h3>Salzburgo <span aria-hidden="true">↗</span></h3><p>La ciudad como escenario</p></a>
+<a href="https://freeselftour.webs-en-revision.workers.dev/#/munich/mercado"><img src="apps/site/img/munich.jpg" alt="" loading="lazy"><h3>Múnich <span aria-hidden="true">↗</span></h3><p>Fe, mercado y campanas</p></a>
+</div>
+</section>
+</main>
+<footer><span>Freeselftour · Paseos autoguiados</span><a href="https://github.com/5fzs7m596j-boop/open-tour#readme">Proyecto y código</a></footer>
+</body>
+</html>
