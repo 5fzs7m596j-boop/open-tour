@@ -344,7 +344,7 @@ function perform(op,id,b){
    if(op==='custom'){perform('plan');if(pendingIntent)pendingIntent.fromTours=true}
    if(op==='overview')tab('context')
    if(op==='all')tab('browse')
-   if(pub&&op==='begin'&&!streets&&!asked&&!readStreets(storage)&&streetsAllowed(location)){asked=true;$('base').click()}
+   if(pub&&op==='begin'&&!walkingReference()&&!streets&&!asked&&!readStreets(storage)&&streetsAllowed(location)){asked=true;$('base').click()}
    break
  case 'rate':rateWalk(id);break
  case 'sharewalk':shareWalk();break

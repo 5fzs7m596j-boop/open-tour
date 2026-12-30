@@ -19,6 +19,43 @@ const model=id=>{
   return {route,preset:route.placeIds,legs:new Map(),stops:Object.fromEntries(places.map(place=>[place.id,{place}]))}
 }
 
+test('Antes de empezar, el tiempo de ida incluye las paradas y coincide con la guía a 3 km/h',async()=>{
+  const {segoviaPreview}=await import('../apps/walk/segovia.mjs')
+  const {estimate}=await import('../segovia/tiempo.js')
+  const guide=readFileSync('segovia/index.html','utf8')
+  for(const {id} of collections){
+    const w=model(id)
+    const card=guide.split('href="#'+id+'" data-stops="')[1].split('</a>')[0]
+    const meters=Number(card.match(/data-meters="(\d+)"/)[1])
+    const minutes=estimate(meters,parseInt(card),3)
+    const labels=new Set()
+    for(const lang of ['es','fr','de','it','en','pt']){
+      const info=segoviaPreview(meta,w,lang,paths)
+      assert.equal(info.meters,meters)
+      assert.equal(info.minutes,minutes)
+      assert.match(info.stairs,/Postigo/)
+      assert.match(info.pace,/3 km\/h/)
+      labels.add(info.more)
+    }
+    assert.equal(labels.size,6)
+    assert.equal(segoviaPreview({key:'madrid'},w,'es',paths),null)
+    assert.equal(segoviaPreview(meta,{...w,preset:w.preset.slice(1)},'es',paths),null)
+    assert.equal(segoviaPreview(meta,{...w,legs:new Map([['a>b',{}]])},'es',paths),null)
+  }
+})
+
+test('El plano incluido deja leer al empezar y conserva la pregunta para paseos sin plano',()=>{
+  const app=readFileSync('apps/walk/app.mjs','utf8')
+  const line=app.split('\n').find(s=>s.includes("asked=true;$('base').click()"))
+  assert.ok(line)
+  for(const sketch of [null,{id:'agua'}]){
+    const ctx={op:'begin',pub:true,asked:false,streets:false,storage:{},location:{},
+      walkingReference:()=>sketch,readStreets:()=>'',streetsAllowed:()=>true,$:()=>({click(){ctx.clicked=true}})}
+    vm.runInNewContext(line,ctx)
+    assert.equal(!!ctx.clicked,!sketch)
+  }
+})
+
 test('El plano reproduce los recorridos originales y distingue la bifurcación del Postigo',()=>{
   const short=paths.full.slice(0,paths.postigo+1)
   assert.deepEqual(short,paths.water.slice(0,short.length))

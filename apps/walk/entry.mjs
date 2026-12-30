@@ -86,20 +86,29 @@ function tours(key){
  const d=destination(atlas,key,LANG)
  navigate(key)
  const m=d.meta,cityName=d.destinations.find(x=>x.id===key).name
+ const previews=d.collections.map(r=>pub&&m.key==='segovia'&&typeof segoviaPreview==='function'
+   ?segoviaPreview(m,catalog(d,r.id),LANG):null)
  document.body.classList.add('landing')
  $('profileExit').hidden=!account
  $('profileExit').textContent=account?signedAs(window.OT_USER):''
  document.title=brandName()+' · '+cityName
  $('startPage').innerHTML=`<div class="toursTop">${btn('home',t('← Ciudades'),'','link')}<span class="tag">${m.fictional?'Ficción':t('Sin comprobar en la calle')}</span></div>
  <div class="tourhead"><div><div class="eyebrow">${esc(brief(chosen).country||m.country)}</div><h1 class="plate">${esc(cityName)}</h1><p>${pub?t('Elige un paseo y empieza cuando quieras.'):'Elige un tour o adapta una copia a tu ritmo.'}</p>${pub&&foreign(chosen)?`<p>${t('Textos en español por ahora')}. <a class="way" href="${BASE+langPath()}traducir/">${t('Traduce a tu idioma')}</a></p>`:''}</div>${m.art?postcard(m.art):''}</div>
- <div class="destinations">${d.collections.map(r=>{
+ <div class="destinations">${d.collections.map((r,i)=>{
  const stops=r.placeIds.map(k=>d.places.find(p=>p.id===k))
+ const info=previews[i]
+ const access=stops.filter(x=>x.access).map(x=>`<p class="access"><strong>${esc(x.name)}.</strong> ${esc(x.access.note)}</p>`).join('')
+ const list=`<small>${stops.map(x=>esc(x.name)).join(' · ')}</small>`
+ const actions=`<div class="actions">${btn('begin',t('Empezar'),r.id,'primary')}${btn('custom',t('Personalizar'),r.id)}</div>`
  return `<article class="tour"><div class="eyebrow">${esc(r.focus||t('Paseo'))}</div><h2>${esc(r.title)}</h2>
+ ${info?`<div class="duration">≈ ${info.minutes} min · ${info.meters} m · ${info.stairs}</div>
+ <small>${info.pace}<br>${esc(stops[0].name)} → ${esc(stops.at(-1).name)}</small>
+ ${actions}<p>${esc(r.tip)}</p>
+ <details><summary>${info.more} (${stops.length})</summary>${list}${access}</details>`:`
  <div class="duration">${t('{0} lugares, unos {1} min de visita',stops.length,stops.reduce((n,x)=>n+x.dwellMin,0))}${walkingMinutes(d,r.placeIds)===null?'':' + '+t('{0} min a pie',walkingMinutes(d,r.placeIds))}</div>
- <p>${esc(r.tip)}</p>${stops.filter(x=>x.access).map(x=>`<p class="access"><strong>${esc(x.name)}.</strong> ${esc(x.access.note)}</p>`).join('')}<small>${stops.map(x=>esc(x.name)).join(' · ')}</small>
- <div class="actions">${btn('begin',t('Empezar'),r.id,'primary')}${btn('custom',t('Personalizar'),r.id)}</div></article>`
+ <p>${esc(r.tip)}</p>${access}${list}${actions}`}</article>`
  }).join('')}</div>
- <div class="foot"><small>${t('La duración no cuenta lo que tardes en andar. El orden es orientativo.')}</small>
+ <div class="foot">${previews.some(Boolean)?'':`<small>${t('La duración no cuenta lo que tardes en andar. El orden es orientativo.')}</small>`}
  <div class="line">${btn('overview',t('Historias de la ciudad'),'','link')}${btn('all',t('Ver lugares'),'','link')}</div></div>`
  $('startPage').dataset.key=key;window.scrollTo(0,0);land()
 }
