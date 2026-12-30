@@ -31,6 +31,25 @@ export function segoviaReference(meta,w,order,paths=segoviaPaths){
  return {id,line,rows,pins,back,square:id==='paseo-alcazar'?paths.square:0}
 }
 
+// One-way distances and five-minute rounding match the printed route choices.
+const previewCopy={
+ es:['Ida a 3 km/h con paradas','Escaleras hasta el Postigo','Paradas y accesibilidad'],
+ en:['One way at 3 km/h, including stops','Steps up to the Postigo','Stops and accessibility'],
+ fr:['Aller à 3 km/h, pauses comprises','Escaliers pour monter au Postigo','Étapes et accessibilité'],
+ de:['Hinweg mit 3 km/h und Pausen','Treppen hinauf zum Postigo','Stationen und Barrierefreiheit'],
+ it:['Andata a 3 km/h, soste comprese','Scale per salire al Postigo','Tappe e accessibilità'],
+ pt:['Ida a 3 km/h com paragens','Escadas até ao Postigo','Paragens e acessibilidade']
+}
+export function segoviaPreview(meta,w,lang,paths=segoviaPaths){
+ const ref=segoviaReference(meta,w,w.preset,paths)
+ if(!ref)return null
+ const meters={huellas:120,agua:700,'paseo-alcazar':1500}[ref.id]
+ const dwell=w.preset.reduce((n,id)=>n+w.stops[id].place.dwellMin,0)
+ const minutes=5*Math.ceil((dwell+meters*60/3000)/5)
+ const [pace,stairs,more]=previewCopy[lang]||previewCopy.es
+ return {meters,minutes,pace,stairs,more}
+}
+
 const segoviaCopy={
  es:['Calles del paseo sin GPS','Trazado orientativo, sin comprobar a pie. Sigue las señales de la calle.','En la plaza de Adolfo Suárez, mira al suelo donde empieza Domingo de Soto. Busca una placa de bronce.','El trazo termina en los jardines del Alcázar. Consulta su horario antes de salir.'],
  en:['Streets along the walk · No GPS','Approximate route, not checked on foot. Follow local signs.','In Plaza de Adolfo Suárez, look for a bronze plaque in the pavement where Domingo de Soto begins.','The line ends at the Alcázar gardens. Check their opening hours before you set off.'],

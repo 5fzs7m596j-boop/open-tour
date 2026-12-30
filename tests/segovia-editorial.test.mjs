@@ -7,6 +7,14 @@ const {collections} = JSON.parse(read('content/pilots/segovia/es-ES/routes.json'
 const tourism = 'https://www.turismodesegovia.com/'
 const worker = 'https://freeselftour.webs-en-revision.workers.dev/'
 
+test('La primera pregunta ofrece la horquilla de caudal con su fuente en las seis portadas',()=>{
+  for(const dir of ['','en/','fr/','de/','it/','pt/']){
+    const first=read(dir+'index.html').split('id="azoguejo">')[1].split('</details>')[0]
+    assert.match(first,/<p>[^<]*20[^<]*30[^<]*<\/p>/)
+    assert.ok(first.includes(tourism+'es/paseo-del-acueducto-soterrado'))
+  }
+})
+
 test('los miradores de Segovia ofrecen dos vistas distintas y abren la parada correcta en cada idioma', () => {
   for (const dir of ['', 'en/', 'fr/']) {
     const page = read(dir + 'segovia/index.html')
