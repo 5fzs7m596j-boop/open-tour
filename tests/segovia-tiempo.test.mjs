@@ -36,6 +36,48 @@ test('las seis portadas distinguen caminar y visitar, y permiten empezar al baja
   assert.ok(read('README.md').includes(worker+'?via=repo#/segovia/agua/'+placeIds[0]))
 })
 
+test('desde Guiomar los tiempos de autobús corresponden al sentido Vuelta de Avanza',()=>{
+  for(const dir of [...locales,'de/','it/','pt/']){
+    const meet=read(dir+'index.html').split('<details class="meet">')[1].split('</details>')[0]
+    assert.match(meet,/<summary>[^<]*Guiomar[^<]*<\/summary>/)
+    assert.match(meet,/011\.pdf#page=2[^>]+>15 [Mm]in[\s\S]*012\.pdf#page=2[^>]+>12 [Mm]in/)
+  }
+  for(const dir of locales){
+    const entry=read(dir+'segovia/index.html').split('id="llegar"')[1].split('id="regional"')[0]
+    assert.match(entry,/VUELTA[\s\S]*Hacia Acueducto[\s\S]*Hacia Av\. Acueducto/)
+    const cards=entry.split('class="bus-options"')[1]
+    assert.match(cards,/011\.pdf[^"]*"[\s\S]*?15 min[\s\S]*?012\.pdf[^"]*"[\s\S]*?12 min/)
+  }
+})
+
+test('la guía enlaza la corrección del acceso con la primera parada en el idioma elegido',()=>{
+  const form=read('apps/walk/people.mjs')
+  const labels=['Añadir o corregir información','Add or correct information','Ajouter ou corriger une information']
+  for(const [i,dir] of locales.entries()){
+    const entry=read(dir+'segovia/index.html').split('id="desde-azoguejo"')[1].split('id="volver"')[0]
+    assert.ok(entry.includes('href="'+worker+dir+'?via=acceso#/segovia/agua/azoguejo"'))
+    assert.ok(form.includes(labels[i])&&entry.includes(labels[i]))
+  }
+})
+
+test('los avisos temporales del 11 se retiran juntos y se distinguen del inicio del 9 en enero',()=>{
+  const homes=[...locales,'de/','it/','pt/'].map(dir=>read(dir+'index.html'))
+  const guides=locales.map(dir=>read(dir+'segovia/index.html'))
+  if(![...homes,...guides].some(html=>html.includes('san-silvestre')||html.includes('class="detail holiday"')))return
+  for(const page of [...homes,...guides]){
+    const box=page.includes('class="meet"')?page.split('class="meet"')[1]:page.split('id="llegar"')[1]
+    const warning=box.split('busStop=145')[0].match(/<span data-nosnippet[^>]*>(.*?)<\/span>/)?.[1]
+    assert.match(warning,/31[^<]*2026/)
+    for(const word of ['16:30','20:00','Padre Claret','segovia.es/','san-silvestre'])assert.ok(warning.includes(word))
+  }
+  for(const page of guides){
+    const back=page.split('id="volver"')[1]
+    assert.match(back,/class="detail holiday"[\s\S]*?href="#san-silvestre"[\s\S]*?busStop=104/)
+    assert.match(page.split('id="guiomar"')[1],/href="#san-silvestre"/)
+    assert.match(page,/<p [^>]*data-until="2027-01-01"[^>]*>.*2027.*9.*<\/p>/)
+  }
+})
+
 test('desde Madrid se distingue la estación del regional de Guiomar en ambos sentidos', () => {
   for (const dir of locales) {
     const page = read(dir + 'segovia/index.html')
@@ -140,7 +182,7 @@ test('la comparación sin JavaScript parte del trazado peatonal de cada paseo y 
 })
 
 test('hacia Guiomar se distinguen la última salida y la llegada al AVE según el día',()=>{
-  // Avanza, página 2, columna «Ida: Hacia Estación Ave», consultada el 29/12/2026.
+  // Avanza, página 2, columna «Ida: Hacia Estación Ave», consultada el 31/12/2026.
   const times=[
     ['21:45','21:59','21:30','21:42'],
     ['21:20','21:34','21:20','21:32'],
