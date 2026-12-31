@@ -386,7 +386,7 @@ test('la vuelta a pie del Alcázar al Azoguejo sigue la Calle Real y es independ
   const {render} = await import('../scripts/segovia-tracks.mjs')
   for (const [lang,dir,stem] of [['es','segovia/','segovia-alcazar-acueducto'],['en','en/segovia/','segovia-alcazar-aqueduct'],['fr','fr/segovia/','segovie-alcazar-aqueduc']]) {
     const page = read(dir + 'index.html')
-    const block = page.split('id="volver"')[1].split('class="detail holiday"')[0]
+    const block = page.split('id="volver"')[1].split('id="guiomar"')[0]
     assert.ok(page.includes('href="#volver"') && block.includes('vuelta.svg'))
     assert.ok(block.includes('https://www.turismodesegovia.com/es/paseo-del-acueducto-al-alcazar'))
     assert.match(block,/Daoíz[\s\S]+Marqués del Arco[\s\S]+Plaza Mayor[\s\S]+Isabel la Católica[\s\S]+Corpus[\s\S]+Juan Bravo[\s\S]+Cervantes[\s\S]+Azoguejo/)
