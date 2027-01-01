@@ -60,21 +60,47 @@ test('la guía enlaza la corrección del acceso con la primera parada en el idio
   }
 })
 
-test('los avisos temporales del 11 se retiran juntos y se distinguen del inicio del 9 en enero',()=>{
+test('las nueve páginas retiran la San Silvestre y las tres guías mantienen sincronizado el aviso del 9',()=>{
   const homes=[...locales,'de/','it/','pt/'].map(dir=>read(dir+'index.html'))
   const guides=locales.map(dir=>read(dir+'segovia/index.html'))
-  if(![...homes,...guides].some(html=>html.includes('san-silvestre')||html.includes('class="detail holiday"')))return
   for(const page of [...homes,...guides]){
-    const box=page.includes('class="meet"')?page.split('class="meet"')[1]:page.split('id="llegar"')[1]
-    const warning=box.split('busStop=145')[0].match(/<span data-nosnippet[^>]*>(.*?)<\/span>/)?.[1]
-    assert.match(warning,/31[^<]*2026/)
-    for(const word of ['16:30','20:00','Padre Claret','segovia.es/','san-silvestre'])assert.ok(warning.includes(word))
+    assert.doesNotMatch(page,/san-silvestre|data-until="2026-12-31"/)
   }
+  const active=guides.some(page=>page.includes('data-until="2027-01-01"'))
   for(const page of guides){
-    const back=page.split('id="volver"')[1]
-    assert.match(back,/class="detail holiday"[\s\S]*?href="#san-silvestre"[\s\S]*?busStop=104/)
-    assert.match(page.split('id="guiomar"')[1],/href="#san-silvestre"/)
-    assert.match(page,/<p [^>]*data-until="2027-01-01"[^>]*>.*2027.*9.*<\/p>/)
+    const section=page.split('id="regional"')[1].split('<ul')[0]
+    if(active)assert.match(section,/<p [^>]*data-until="2027-01-01"[^>]*><span data-nosnippet>.*2027.*segovia\.es.*9.*<\/p>/)
+    else assert.doesNotMatch(section,/1(?:er)? (?:de enero de|January|janvier) 2027/)
+  }
+})
+
+test('la tarifa del autobús AVE y el pago se pueden comprobar antes de salir de Guiomar',()=>{
+  const fare='https://segovia.avanzagrupo.com/tarifas-y-titulos'
+  for(const dir of [...locales,'de/','it/','pt/']){
+    const meet=read(dir+'index.html').split('<details class="meet">')[1].split('</details>')[0]
+    assert.ok(meet.includes(fare))
+    assert.match(meet,/2[,.]25/)
+  }
+  for(const dir of locales){
+    const entry=read(dir+'segovia/index.html').split('id="billete-ave"')[1].split('id="regional"')[0]
+    assert.ok(entry.includes(fare)&&entry.includes('el-ayuntamiento-comienza-implantar-el-pago-con'))
+    assert.match(entry,/11[\s\S]*12[\s\S]*2[,.]25/)
+  }
+})
+
+test('la guía identifica el paseo antes de abrirlo y recoge pistas en su última parada',()=>{
+  const form=read('apps/walk/people.mjs')
+  const labels=['Consejo práctico','Practical tip','Conseil pratique']
+  const route=collections.find(r=>r.id==='agua')
+  for(const [i,dir] of locales.entries()){
+    const page=read(dir+'segovia/index.html')
+    const intro=page.split('<section class="hero">')[1].split('?via=guia')[0]
+    assert.match(intro,/Plaza Mayor/)
+    assert.match(intro,/700 m/)
+    assert.match(intro,/35 min/)
+    const clues=page.split('id="acueducto-soterrado"')[1].split('</section>')[0]
+    assert.ok(clues.includes('href="'+worker+dir+'?via=placa#/segovia/agua/'+route.placeIds.at(-1)+'"'))
+    assert.ok(form.includes(labels[i])&&clues.includes(labels[i]))
   }
 })
 
@@ -182,7 +208,7 @@ test('la comparación sin JavaScript parte del trazado peatonal de cada paseo y 
 })
 
 test('hacia Guiomar se distinguen la última salida y la llegada al AVE según el día',()=>{
-  // Avanza, página 2, columna «Ida: Hacia Estación Ave», consultada el 31/12/2026.
+  // Avanza, página 2, columna «Ida: Hacia Estación Ave», consultada el 01/01/2027.
   const times=[
     ['21:45','21:59','21:30','21:42'],
     ['21:20','21:34','21:20','21:32'],
@@ -205,8 +231,6 @@ test('hacia Guiomar se distinguen la última salida y la llegada al AVE según e
       assert.deepEqual(matches.map(m=>m[2]),times[i])
     }
     assert.doesNotMatch(block,/22:25|22:02/)
-    const notice=page.split('class="detail holiday"')[1]?.split('</p>')[0]
-    if(notice)assert.ok(notice.includes('Alcázar')&&notice.includes('2026')&&notice.includes('href="#volver"'))
   }
 })
 
