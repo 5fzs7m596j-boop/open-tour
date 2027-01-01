@@ -7,7 +7,7 @@ const json = file => JSON.parse(read(file))
 const {collections} = json('content/pilots/segovia/es-ES/routes.json')
 const {places} = json('content/pilots/segovia/es-ES/places.json')
 const locales = ['','en/','fr/']
-const worker = 'https://freeselftour.webs-en-revision.workers.dev/'
+const worker = 'https://tour.jorgemartinllorente.com/'
 
 test('las seis portadas distinguen caminar y visitar, y permiten empezar al bajar del autobús', async () => {
   const {estimate} = await import('../segovia/tiempo.js')

@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs'
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8')
 const {collections} = JSON.parse(read('content/pilots/segovia/es-ES/routes.json'))
 const tourism = 'https://www.turismodesegovia.com/'
-const worker = 'https://freeselftour.webs-en-revision.workers.dev/'
+const worker = 'https://tour.jorgemartinllorente.com/'
 
 test('La primera pregunta ofrece la horquilla de caudal con su fuente en las seis portadas',()=>{
   for(const dir of ['','en/','fr/','de/','it/','pt/']){

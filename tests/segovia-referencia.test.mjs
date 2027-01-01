@@ -157,7 +157,7 @@ test('El plano de la guía lleva a la copia local del lector y reproduce sus avi
     const page=readFileSync(dir+'segovia/index.html','utf8')
     const block=page.split('id="sin-red"')[1]?.split('</aside>')[0]
     assert.ok(block,'Faltan instrucciones sin conexión en '+(dir||'es'))
-    const href='https://freeselftour.webs-en-revision.workers.dev/'+dir+'?via=plano#/segovia/paseo-alcazar/azoguejo'
+    const href='https://tour.jorgemartinllorente.com/'+dir+'?via=plano#/segovia/paseo-alcazar/azoguejo'
     assert.ok(block.includes('href="'+href+'"'))
     assert.ok(block.includes('✓ '+confirmation)&&block.includes(menu))
     const shell=readFileSync('public/'+dir+'index.html','utf8')

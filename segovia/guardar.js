@@ -54,7 +54,7 @@ export function calendar({lang, day, id, title, stops}, now = new Date()) {
   end.setUTCDate(end.getUTCDate() + 1)
   const label = labels[lang]
   const prefix = lang === 'es' ? '' : lang + '/'
-  const url = 'https://freeselftour.webs-en-revision.workers.dev/' + prefix + '?via=agenda#/segovia/' + id + '/azoguejo'
+  const url = 'https://tour.jorgemartinllorente.com/' + prefix + '?via=agenda#/segovia/' + id + '/azoguejo'
   const travel = 'https://5fzs7m596j-boop.github.io/open-tour/' + prefix + 'segovia/#llegar'
   const notes = [
     label.open, url, '',

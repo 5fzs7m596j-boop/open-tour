@@ -16,7 +16,7 @@ for (const [lang, stops, stairs, oneWay, label] of [
   test('el paseo al Alcázar se abre en ' + lang + ' sin pasar por otro idioma', () => {
     const page = read(lang + '/index.html')
     const panel = page.match(/<section class="cities">([\s\S]*?)<\/section>/)[1]
-    const target = 'https://freeselftour.webs-en-revision.workers.dev/' + lang + '/?via=alcazar#/segovia/' + route.id
+    const target = 'https://tour.jorgemartinllorente.com/' + lang + '/?via=alcazar#/segovia/' + route.id
     const links = [...panel.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
     assert.equal(links[0][1], target)
     assert.ok(links[0][2].includes('Alcázar') && links[0][2].includes(label))

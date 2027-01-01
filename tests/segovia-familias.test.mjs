@@ -25,7 +25,7 @@ test('las ocho pistas funcionan en HTML, se imprimen sin soluciones y abren su p
   for (const [,id,html] of stops) {
     assert.match(html, /<details>\s*<summary>[^<]+<\/summary>/)
     assert.match(html, /<label><input type="radio"/)
-    assert.ok(html.includes('href="https://freeselftour.webs-en-revision.workers.dev/?via=reto-'+id+'#/segovia/paseo-alcazar/'+id+'"'))
+    assert.ok(html.includes('href="https://tour.jorgemartinllorente.com/?via=reto-'+id+'#/segovia/paseo-alcazar/'+id+'"'))
     assert.match(html, /href="https:\/\/(?!freeselftour)[^"]+"/)
   }
   for(const s of ['../#calle-real','../#volver','Juan Guas','Añadir o corregir información','sin comprobar a pie']) assert.ok(page.includes(s),s)
