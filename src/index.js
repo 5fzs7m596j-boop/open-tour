@@ -7,7 +7,7 @@ import {receiveRating} from './feedback.js'
 import {fail, json, sha256Hex} from './http.js'
 import {manifest, socialTags, TEXT} from './meta.js'
 import {handlePublicApi} from './public-api.js'
-import {handleSeo, llmsText, notFound, sitemap} from './seo.js'
+import {handleSeo, homeLinks, llmsText, notFound, sitemap} from './seo.js'
 
 const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]']
 const PUBLIC_READ = /^\/api\/(v1\/)?(config|i18n|cities|tours|export|aportes|openapi\.json)(\/|$)/
@@ -81,7 +81,7 @@ async function withHomeMeta(env, request, asset, lang) {
   const url = new URL(request.url)
   const cfg = siteConfig(env)
   const description = TEXT[lang].lead
-  const tags = `<meta name="description" content="${description}">` + socialTags({
+  const tags = homeLinks(cfg.site, lang) + `<meta name="description" content="${description}">` + socialTags({
     brand: cfg.brand, lang, title: cfg.brand, description, base: cfg.site || url.origin, path: lang === 'es' ? '/' : `/${lang}/`
   })
   const headers = new Headers(asset.headers)

@@ -845,7 +845,7 @@ test('el Worker sin OT_SITE: idiomas, llms.txt, sitemap, iconos y sin conexión'
   await run(['wrangler', 'd1', 'migrations', 'apply', 'open-tour', '--local', '--persist-to', state])
   await run(['wrangler', 'd1', 'execute', 'open-tour', '--local', '--persist-to', state, '--file', 'seed/seed.sql'])
   const dev = spawn('npx', ['wrangler', 'dev', '--local', '--infer-origin-from-routes=false', '--port', String(port), '--ip', '127.0.0.1', '--inspector-port', '9235',
-    '--persist-to', state], {cwd: root, stdio: 'ignore', detached: true})
+    '--persist-to', state, '--var', 'OT_SITE:'], {cwd: root, stdio: 'ignore', detached: true})
   t.after(() => {
     try { process.kill(-dev.pid, 'SIGTERM') } catch {}
     rmSync(state, {recursive: true, force: true, maxRetries: 5, retryDelay: 200})
@@ -974,7 +974,9 @@ test('el Worker sin OT_SITE: idiomas, llms.txt, sitemap, iconos y sin conexión'
     assert.equal(urls.length, 306)
     assert.equal(new Set(urls).size, 306)
     assert.ok(urls.every(u => u.startsWith(base + '/')))
-    assert.match(await page('/'), /<meta name="robots" content="noindex, nofollow">/)
+    const home = await page('/')
+    assert.match(home, /<meta name="robots" content="noindex, nofollow">/)
+    assert.doesNotMatch(home, /<link rel="canonical"/)
   })
 
   await t.test('iconos, manifiesto y metadatos para compartir, sin enlaces rotos', async () => {

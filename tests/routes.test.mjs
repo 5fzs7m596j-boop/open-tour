@@ -202,7 +202,6 @@ test('rutas públicas de las 4 ciudades en los 6 idiomas', async t => {
       assert.ok(url.startsWith(site + '/'), url)
       const path = url.slice(site.length)
       const body = await ok(path, 'el sitemap')
-      if (langs.some(lang => path === homeOf(lang))) continue
       assert.equal(canonical(body), url)
       const alternates = hreflang(body)
       assert.deepEqual(Object.keys(alternates).sort(), [...langs, 'x-default'].sort(), path)
@@ -211,6 +210,30 @@ test('rutas públicas de las 4 ciudades en los 6 idiomas', async t => {
         assert.ok(listed.has(other), `${path}: hreflang ${lang} ${other} no está en el sitemap`)
         assert.deepEqual(hreflang(await ok(other.slice(site.length), path)), alternates, `${path}: hreflang sin vuelta`)
       }
+    }
+  })
+
+  await t.test('los enlaces de entrada conservan una sola canónica por idioma', async () => {
+    for (const lang of langs) {
+      const path = homeOf(lang)
+      const body = await ok(path + '?via=guia', 'la guía')
+      assert.equal(canonical(body), site + path)
+      assert.equal(body.match(/rel="canonical"/g)?.length, 1)
+      assert.ok(!body.includes('?via=guia'))
+    }
+  })
+
+  await t.test('activar el dominio público conserva noindex en herramientas y API', async () => {
+    for (const path of ['/admin/', '/moderar/', '/cuenta/', '/fr/traducir/', '/en/cuenta/', '/api/v1/config', '/api/moderar', '/api/aportes?ciudad=segovia']) {
+      const res = await fetch(base + path)
+      assert.equal(res.headers.get('X-Robots-Tag'), 'noindex', path)
+      await res.body?.cancel()
+    }
+    for (const path of ['/', '/en/?via=guia', '/segovia/', '/segovia/paseos/el-viaje-del-agua/', '/sitemap.xml']) {
+      const res = await fetch(base + path)
+      assert.equal(res.status, 200, path)
+      assert.equal(res.headers.has('X-Robots-Tag'), false, path)
+      await res.body?.cancel()
     }
   })
 

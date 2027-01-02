@@ -54,10 +54,10 @@ npm run build
 npx wrangler d1 migrations apply open-tour --local
 npm run seed:generate
 npx wrangler d1 execute open-tour --local --file seed/seed.sql
-npx wrangler dev --local --port 8787 --infer-origin-from-routes=false
+npx wrangler dev --local --port 8787 --infer-origin-from-routes=false --var OT_SITE:
 ```
 
-La opción `--infer-origin-from-routes=false` hace que el servidor local conserve la dirección local en lugar de usar el dominio de producción.
+La opción `--infer-origin-from-routes=false` hace que el servidor local conserve la dirección local en lugar de usar el dominio de producción. La opción `--var OT_SITE:` deja la copia local fuera del índice.
 
 Abre http://127.0.0.1:8787
 
@@ -112,7 +112,7 @@ De `OT_SESSION_SECRET` sale también la clave que cifra los correos de la lista 
 | `OT_BRAND_NAME` | Nombre visible. Por defecto `Freeselftour`. |
 | `OT_NAME` | Responsable, en privacidad y pies de página. En el despliegue previsto: `Jorge Martín`. |
 | `OT_MAIL` | Correo de contacto. En el despliegue previsto: `jorge.martin.llorente@gmail.com`. |
-| `OT_SITE` | Dominio definitivo, con `https://` y sin barra final. Si está vacío, la web envía `X-Robots-Tag: noindex`. |
+| `OT_SITE` | Dominio definitivo, con `https://` y sin barra final. Con el valor vacío, toda la web lleva `noindex`. Las herramientas de administración, moderación, cuenta, traducción y la API lo conservan también en producción. |
 | `OT_BETA_INVITE_ONLY` | `true` exige invitación y deja abierta la lista de espera. `false` permite crear cuenta con correo y contraseña. |
 
 ### Analítica opcional
