@@ -53,7 +53,7 @@ export function render(lang,format,returning=false) {
   const root = lang === 'es' ? '' : lang + '/'
   const strings = root ? json(base + 'i18n/' + lang + '.json').strings : null
   const guide = 'https://5fzs7m596j-boop.github.io/open-tour/' + root + 'segovia/' + (returning ? '#volver' : '#plano')
-  const walk = 'https://freeselftour.webs-en-revision.workers.dev/' + root + '?via=' + format + '#/segovia/paseo-alcazar/'
+  const walk = 'https://tour.jorgemartinllorente.com/' + root + '?via=' + format + '#/segovia/paseo-alcazar/'
   const {title,open,note} = returning ? copy[lang].back : copy[lang]
   const desc = escape(note + ' ' + attribution)
   const markers = ids.map((id,i) => {

@@ -60,7 +60,7 @@ test('rutas públicas de las 4 ciudades en los 6 idiomas', async t => {
   const state = mkdtempSync(join(tmpdir(), 'ot-routes-'))
   await run(['wrangler', 'd1', 'migrations', 'apply', 'open-tour', '--local', '--persist-to', state])
   await run(['wrangler', 'd1', 'execute', 'open-tour', '--local', '--persist-to', state, '--file', 'seed/seed.sql'])
-  const dev = spawn('npx', ['wrangler', 'dev', '--local', '--port', String(port), '--ip', '127.0.0.1', '--inspector-port', '9232',
+  const dev = spawn('npx', ['wrangler', 'dev', '--local', '--infer-origin-from-routes=false', '--port', String(port), '--ip', '127.0.0.1', '--inspector-port', '9232',
     '--persist-to', state, '--var', `OT_SITE:${site}`, '--var', `OT_BRAND_NAME:${brand}`], {cwd: root, stdio: 'ignore', detached: true})
   t.after(() => {
     try { process.kill(-dev.pid, 'SIGTERM') } catch {}

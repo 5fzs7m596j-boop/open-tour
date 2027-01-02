@@ -37,7 +37,7 @@ test('public API, auth, personal tours, admin and moderation', async t => {
   const state = mkdtempSync(join(tmpdir(), 'ot-api-'))
   await run('npx', ['wrangler', 'd1', 'migrations', 'apply', 'open-tour', '--local', '--persist-to', state])
   await run('npx', ['wrangler', 'd1', 'execute', 'open-tour', '--local', '--persist-to', state, '--file', 'seed/seed.sql'])
-  const dev = spawn('npx', ['wrangler', 'dev', '--local', '--port', String(port), '--ip', '127.0.0.1',
+  const dev = spawn('npx', ['wrangler', 'dev', '--local', '--infer-origin-from-routes=false', '--port', String(port), '--ip', '127.0.0.1',
     '--inspector-port', '9231', '--persist-to', state, '--var', 'OT_ADMIN_TOKEN:' + admin,
     '--var', 'OT_SESSION_SECRET:' + session, '--var', 'OT_MODERAR:moderation-key-32chars!!!!'], {
     cwd: root,

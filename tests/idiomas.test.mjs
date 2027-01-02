@@ -27,7 +27,7 @@ function built(name) {
 
 test('la portada de GitHub Pages lleva a paseos del catálogo y conserva el idioma', () => {
   const html = read('index.html')
-  const guide = 'https://freeselftour.webs-en-revision.workers.dev/'
+  const guide = 'https://tour.jorgemartinllorente.com/'
   const links = [...html.matchAll(/href="([^"]+)"/g)].map(m => m[1])
   for (const lang of ['', ...foreign.map(lang => lang + '/')]) {
     assert.ok(links.includes(guide + lang + '#/segovia/agua'), lang)
@@ -79,7 +79,7 @@ test('las guías de ciudad permiten elegir todos los paseos con sus paradas y ti
       assert.deepEqual([...card.matchAll(/<li>(.*?)<\/li>/g)].map(m => m[1]), stops.map(s => escape(s.name)))
       assert.ok(card.includes(stops.reduce((sum, p) => sum + p.dwellMin, 0) + ' min en paradas'))
       assert.ok(card.includes(escape(title)))
-      assert.ok(card.includes('href="https://freeselftour.webs-en-revision.workers.dev/#/' + city + '/' + id + '"'))
+      assert.ok(card.includes('href="https://tour.jorgemartinllorente.com/#/' + city + '/' + id + '"'))
       assert.ok(page.includes('href="#' + id + '"'))
     }
   }
@@ -116,7 +116,7 @@ test('el calendario de Segovia conserva el día, idioma e inicio del paseo sin c
   const list = ics.replace(/\r\n /g, '').split('\r\n')
   for (const line of ['DTSTAMP:20261229T220107Z','DTSTART;VALUE=DATE:20261231','DTEND;VALUE=DATE:20270101',
       'TRANSP:TRANSPARENT','LOCATION:Plaza del Azoguejo\\, Segovia',
-      'URL:https://freeselftour.webs-en-revision.workers.dev/?via=agenda#/segovia/agua/azoguejo']) assert.ok(list.includes(line),line)
+      'URL:https://tour.jorgemartinllorente.com/?via=agenda#/segovia/agua/azoguejo']) assert.ok(list.includes(line),line)
   assert.ok(list.find(l=>l.startsWith('SUMMARY:')).includes('Agua\\, café\\; Ávila \\\\ ruta\\n'))
   assert.ok(list.find(l=>l.startsWith('DESCRIPTION:')).includes('Postigo del Consuelo'))
   const en = calendar({...base, lang:'en', day:'2028-02-29', id:'paseo-alcazar'}, now).replace(/\r\n /g, '')
@@ -143,8 +143,8 @@ test('La visita a los Picos distingue el recuento en la foto de las cifras de to
   assert.doesNotMatch(page,/noindex|<iframe|<script src|<form/i)
   const crumbs=JSON.parse(page.match(/<script type="application\/ld\+json">(.+)<\/script>/)[1])
   assert.deepEqual(crumbs.itemListElement.map(i=>i.item),[site,site+'segovia/',site+dir])
-  assert.ok(page.includes('href="https://freeselftour.webs-en-revision.workers.dev/?via=picos#/segovia/paseo-alcazar/picos"'))
-  assert.ok(page.includes('href="https://freeselftour.webs-en-revision.workers.dev/?via=picos#/segovia/paseo-alcazar/san-martin"'))
+  assert.ok(page.includes('href="https://tour.jorgemartinllorente.com/?via=picos#/segovia/paseo-alcazar/picos"'))
+  assert.ok(page.includes('href="https://tour.jorgemartinllorente.com/?via=picos#/segovia/paseo-alcazar/san-martin"'))
   for (const clue of ['606','617','24','eladelantado.com','turismodesegovia.com','spain.info','Bernard Gagnon','creativecommons.org/licenses/by-sa/3.0/','commons.wikimedia.org/wiki/File:Casa_de_los_Picos'])assert.ok(page.includes(clue),clue)
   for(const id of ['fachada','ampliar','contar']){
     assert.ok(page.includes('type="radio" name="vista" id="'+id+'"'))
@@ -186,7 +186,7 @@ test('los agujeros del Acueducto se explican con fuentes, letras de ejemplo y ac
     assert.deepEqual(crumbs.itemListElement.map(i => i.item), [site + prefix, site + prefix + 'segovia/', site + dir])
     assert.equal(page.match(/<h1>/g)?.length, 1)
     assert.doesNotMatch(page, /noindex|<iframe|<form|<script src/i)
-    assert.ok(page.includes('href="https://freeselftour.webs-en-revision.workers.dev/' + prefix + '?via=piedras#/segovia/agua/azoguejo"'))
+    assert.ok(page.includes('href="https://tour.jorgemartinllorente.com/' + prefix + '?via=piedras#/segovia/agua/azoguejo"'))
     assert.ok(page.includes('href="../#plano"') && page.includes('href="../#llegar"'))
     for (const source of sources) assert.ok(page.includes('href="https://www.turismodesegovia.com/es/acueducto/' + source + '"'))
     for (const id of ['holes', 'letter-h', 'letter-n']) {
@@ -205,7 +205,7 @@ test('desde las marcas de la piedra se sigue al Postigo y a las placas, sin camb
     assert.ok(next, lang + ' · final del relato')
     assert.match(page.split('class="story"')[1].split('</section>')[0],hints[lang])
     assert.match(next,/Santa Columba[\s\S]*Travesía del Mirador[\s\S]*Obispo Gandásegui[\s\S]*Conde Gazzola[\s\S]*Adolfo Suárez[\s\S]*Domingo de Soto[\s\S]*Reina Doña Juana[\s\S]*Cronista Ildefonso Rodríguez/)
-    assert.ok(next.includes('href="https://freeselftour.webs-en-revision.workers.dev/'+prefix+'?via=postigo#/segovia/agua/postigo"'))
+    assert.ok(next.includes('href="https://tour.jorgemartinllorente.com/'+prefix+'?via=postigo#/segovia/agua/postigo"'))
     assert.ok(next.includes('src="'+(prefix?'../../../':'../../')+'segovia/postigo.svg"'))
     for (const target of ['../#acueducto-soterrado','../#calle-real','https://www.openstreetmap.org/copyright','ESP_0.pdf#page=2']) assert.ok(next.includes(target),target)
     assert.ok(!next.includes('/paseo-alcazar/'))
@@ -289,7 +289,7 @@ test('Segovia desde Madrid enlaza las tres guías y abre las paradas en el idiom
       assert.ok(card.includes(escape(strings['walk.' + id + '.title'].t)))
       assert.ok(card.includes(placeIds.reduce((sum,k) => sum + places.find(p => p.id === k).dwellMin,0) + (lang === 'fr' ? ' min de visite, hors marche' : ' min at the stops')))
       const via = id === 'paseo-alcazar' ? 'alcazar' : id
-      assert.ok(card.includes('href="https://freeselftour.webs-en-revision.workers.dev/' + prefix + '?via=itinerario-' + via + '#/segovia/' + id + '"'))
+      assert.ok(card.includes('href="https://tour.jorgemartinllorente.com/' + prefix + '?via=itinerario-' + via + '#/segovia/' + id + '"'))
     }
   }
 })
@@ -319,7 +319,7 @@ test('la guía identifica cada parada de Avanza y abre el inicio del paseo en su
     const page = read(dir + 'segovia/index.html')
     const arrival = page.match(/<section [^>]*id="llegar"[^>]*>([\s\S]*?)<\/section>/)?.[1]
     assert.ok(arrival)
-    assert.ok(page.includes('class="start" href="https://freeselftour.webs-en-revision.workers.dev/' + dir + '?via=guia#/segovia/agua"'))
+    assert.ok(page.includes('class="start" href="https://tour.jorgemartinllorente.com/' + dir + '?via=guia#/segovia/agua"'))
     assert.ok(page.includes('<meta name="referrer" content="no-referrer">'))
     for (const [id,label] of [[145,'Estación AVE'],[17,'Acueducto 3'],[117,'Centro'],[104,'Alcázar'],[19,'Loba Capitolina']]) {
       const href = 'https://segovia.avanzagrupo.com/web/segovia/detalleparada?busStop=' + id
@@ -329,7 +329,7 @@ test('la guía identifica cada parada de Avanza y abre el inicio del paseo en su
     for (const line of ['010','011','012']) assert.ok(arrival.includes('/1566434/' + line + '.pdf'))
     assert.ok(arrival.includes('https://segovia.avanzagrupo.com/avisos'))
     assert.ok(arrival.includes('San Millán') && arrival.includes('Ezequiel González'))
-    assert.ok(arrival.includes('https://freeselftour.webs-en-revision.workers.dev/' + dir + '?via=llegada#/segovia/agua/azoguejo'))
+    assert.ok(arrival.includes('https://tour.jorgemartinllorente.com/' + dir + '?via=llegada#/segovia/agua/azoguejo'))
   }
 })
 
@@ -354,6 +354,7 @@ test('el plano de Segovia se puede guardar en cada idioma y conserva la ruta lar
     const raw = pdf.toString('latin1')
     assert.ok(raw.startsWith('%PDF-') && raw.trimEnd().endsWith('%%EOF'))
     assert.equal(raw.match(/\/Type\s*\/Page\b/g)?.length, 1)
+    // Los PDF imprimibles conservan la dirección anterior, que redirige al dominio nuevo.
     assert.ok(raw.includes('https://freeselftour.webs-en-revision.workers.dev/' + prefix + '#/segovia/' + route.id))
     assert.ok(raw.includes('https://www.openstreetmap.org/copyright'))
     assert.doesNotMatch(raw, /\/(?:JavaScript|Launch|EmbeddedFile)\b/)
@@ -439,7 +440,7 @@ test('el GPX y el KML de Segovia conservan las ocho pistas y el recorrido del pl
         const pos = path.findIndex((p,j) => j > previous && p.join() === point.join())
         assert.ok(pos > previous)
         previous = pos
-        const url = 'https://freeselftour.webs-en-revision.workers.dev/' + (lang === 'es' ? '' : lang + '/') + '?via=' + ext + '#/segovia/paseo-alcazar/' + ids[i]
+        const url = 'https://tour.jorgemartinllorente.com/' + (lang === 'es' ? '' : lang + '/') + '?via=' + ext + '#/segovia/paseo-alcazar/' + ids[i]
         assert.ok(body.includes(url))
         assert.ok(body.includes('<name>' + String(i+1).padStart(2,'0') + ' · '))
       }
@@ -466,7 +467,7 @@ test('el mapa del canal distingue las placas del paseo turístico y permite volv
     assert.match(section, /turismodesegovia\.com\/sites\/default\/files\/[^"]+pdf#page=2/)
     assert.match(section, /segovia\.es\/area\/obras-/)
     for (const place of ['postigo','mayor']) {
-      assert.ok(section.includes('href="https://freeselftour.webs-en-revision.workers.dev/' + prefix + '#/segovia/agua/' + place + '"'))
+      assert.ok(section.includes('href="https://tour.jorgemartinllorente.com/' + prefix + '#/segovia/agua/' + place + '"'))
     }
     assert.equal(section.match(/type="radio" name="layer"/g)?.length, 3)
     assert.equal(section.match(/ checked/g)?.length, 1)
@@ -489,7 +490,7 @@ test('el mapa del canal distingue las placas del paseo turístico y permite volv
 
 test('el selector de idioma distingue leer la portada de empezar el paseo en las seis lenguas', () => {
   const site = 'https://5fzs7m596j-boop.github.io/open-tour/'
-  const app = 'https://freeselftour.webs-en-revision.workers.dev/'
+  const app = 'https://tour.jorgemartinllorente.com/'
   const langs = ['es', ...foreign]
   const prefix = lang => lang === 'es' ? '' : lang + '/'
   for (const from of langs) {
@@ -514,7 +515,7 @@ test('el selector de idioma distingue leer la portada de empezar el paseo en las
 
 test('cada portada tiene dirección propia, enlaces recíprocos y cuatro paseos en su idioma', () => {
   const site = 'https://5fzs7m596j-boop.github.io/open-tour/'
-  const app = 'https://freeselftour.webs-en-revision.workers.dev/'
+  const app = 'https://tour.jorgemartinllorente.com/'
   const langs = ['es', ...foreign]
   const prefix = lang => lang === 'es' ? '' : lang + '/'
   const sitemap = read('sitemap.xml')
@@ -549,7 +550,7 @@ test('las tres pistas del agua abren su parada real en cada idioma y citan las f
   for (const lang of ['es', ...foreign]) {
     const prefix = lang === 'es' ? '' : lang + '/'
     const page = read(prefix + 'index.html')
-    const start = 'https://freeselftour.webs-en-revision.workers.dev/' + prefix + '#/segovia/agua/'
+    const start = 'https://tour.jorgemartinllorente.com/' + prefix + '#/segovia/agua/'
     const list = page.match(/<h2 id="water">[^<]+<\/h2>\s*<ol[^>]*>([\s\S]*?)<\/ol>/)
     assert.ok(list, lang + ' · paseo a pie')
     const stops = [...list[1].matchAll(/<li>([\s\S]*?)<\/li>/g)]
@@ -843,7 +844,7 @@ test('el Worker sin OT_SITE: idiomas, llms.txt, sitemap, iconos y sin conexión'
   const state = mkdtempSync(join(tmpdir(), 'ot-idiomas-'))
   await run(['wrangler', 'd1', 'migrations', 'apply', 'open-tour', '--local', '--persist-to', state])
   await run(['wrangler', 'd1', 'execute', 'open-tour', '--local', '--persist-to', state, '--file', 'seed/seed.sql'])
-  const dev = spawn('npx', ['wrangler', 'dev', '--local', '--port', String(port), '--ip', '127.0.0.1', '--inspector-port', '9235',
+  const dev = spawn('npx', ['wrangler', 'dev', '--local', '--infer-origin-from-routes=false', '--port', String(port), '--ip', '127.0.0.1', '--inspector-port', '9235',
     '--persist-to', state], {cwd: root, stdio: 'ignore', detached: true})
   t.after(() => {
     try { process.kill(-dev.pid, 'SIGTERM') } catch {}

@@ -1,10 +1,12 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "freeselftour",
+  "account_id": "deb5e62c50e866e4cedac1063a0e68a0",
   "main": "src/index.js",
   "compatibility_date": "2026-12-27",
   "compatibility_flags": ["nodejs_compat"],
-  "workers_dev": true,
+  "workers_dev": false,
+  "routes": [{ "pattern": "tour.jorgemartinllorente.com", "custom_domain": true }],
   "observability": {
     "enabled": true,
     "traces": { "enabled": true }
@@ -20,7 +22,7 @@
     {
       "binding": "DB",
       "database_name": "open-tour",
-      "database_id": "978380bd-41c7-4943-8365-49cc2a6556ea",
+      "database_id": "eaade5f6-f30f-4874-9d44-806e07e727ee",
       "migrations_dir": "migrations"
     }
   ],

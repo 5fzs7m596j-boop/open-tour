@@ -8,7 +8,7 @@
     "db:migrate:local": "wrangler d1 migrations apply open-tour --local",
     "db:seed:local": "wrangler d1 execute open-tour --local --file seed/seed.sql",
     "db:reset:local": "rm -rf .wrangler/state && npm run db:migrate:local && npm run seed:generate && npm run db:seed:local",
-    "dev": "npm run build && wrangler dev --local --port 8787",
+    "dev": "npm run build && wrangler dev --local --port 8787 --infer-origin-from-routes=false",
     "test": "npm run build && node --test --test-concurrency=1 tests/unit.test.mjs tests/schema.test.mjs tests/api.test.mjs tests/routes.test.mjs tests/security.test.mjs tests/ux.test.mjs tests/idiomas.test.mjs tests/segovia-tiempo.test.mjs tests/segovia-referencia.test.mjs tests/segovia-picos-migracion.test.mjs tests/analytics.test.mjs tests/segovia-editorial.test.mjs tests/segovia-familias.test.mjs tests/segovia-fuentes.test.mjs tests/segovia-editorial-migracion.test.mjs tests/portadas-alcazar.test.mjs tests/aportes-lector.test.mjs tests/moderacion-panel.test.mjs",
     "deploy": "npm run build && wrangler deploy"
   },

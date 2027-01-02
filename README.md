@@ -2,7 +2,7 @@
 
 [Freeselftour](https://5fzs7m596j-boop.github.io/open-tour/) ofrece paseos a pie gratuitos con mapa, relatos y fuentes en Segovia, Madrid, Salzburgo y Múnich. Abre la guía en el móvil, sin cuenta, sin instalar nada y sin necesidad de activar el GPS. Puedes leerla en español, inglés, francés, alemán, italiano y portugués.
 
-**[Empezar El viaje del agua en el Azoguejo](https://freeselftour.webs-en-revision.workers.dev/?via=repo#/segovia/agua/azoguejo)** · [Cómo llegar desde Segovia-Guiomar](https://5fzs7m596j-boop.github.io/open-tour/segovia/#llegar) · [Ver las cuatro ciudades](https://freeselftour.webs-en-revision.workers.dev/)
+**[Empezar El viaje del agua en el Azoguejo](https://tour.jorgemartinllorente.com/?via=repo#/segovia/agua/azoguejo)** · [Cómo llegar desde Segovia-Guiomar](https://5fzs7m596j-boop.github.io/open-tour/segovia/#llegar) · [Ver las cuatro ciudades](https://tour.jorgemartinllorente.com/)
 
 En Segovia, busca la plaza del Azoguejo al pie del Acueducto. Desde allí hasta la Plaza Mayor son unos 700 m, con escaleras en el Postigo. Calcula 35 min de ida a 3 km/h, unos 14 min a pie y 21 min en las tres paradas.
 
@@ -54,14 +54,20 @@ npm run build
 npx wrangler d1 migrations apply open-tour --local
 npm run seed:generate
 npx wrangler d1 execute open-tour --local --file seed/seed.sql
-npx wrangler dev --local --port 8787
+npx wrangler dev --local --port 8787 --infer-origin-from-routes=false
 ```
+
+La opción `--infer-origin-from-routes=false` hace que el servidor local conserve la dirección local en lugar de usar el dominio de producción.
 
 Abre http://127.0.0.1:8787
 
 `.dev.vars` no se sube al repositorio. En local, Wrangler lee de ahí `OT_ADMIN_TOKEN`, `OT_SESSION_SECRET` y `OT_MODERAR`.
 
 ## Publicar en una cuenta personal de Cloudflare
+
+Desde el 31 de diciembre de 2026, producción está en la cuenta de Cloudflare `deb5e62c50e866e4cedac1063a0e68a0`, con la base D1 `open-tour` (`eaade5f6-f30f-4874-9d44-806e07e727ee`). La web se sirve en el dominio propio [tour.jorgemartinllorente.com](https://tour.jorgemartinllorente.com) y `workers.dev` está desactivado en esa cuenta. Ambos identificadores ya están en `wrangler.jsonc`: para actualizar producción, sigue el apartado de actualización del final de esta sección, sin crear otra base ni volver a cargar el seed.
+
+El Worker antiguo de la cuenta anterior, en `freeselftour.webs-en-revision.workers.dev`, es ahora una redirección 301 al dominio nuevo. **No vuelvas a desplegar ese Worker**: sobrescribiría la redirección y separaría los datos. Las notas para revertir el traslado se guardan fuera del repositorio. Los QR impresos y los PDF para imprimir conservan la dirección anterior y siguen funcionando gracias a esa redirección.
 
 1. Entra en Wrangler:
 
@@ -141,7 +147,7 @@ npx wrangler deploy
 
 La capa gratuita de Workers y D1 basta para empezar. No hace falta KV: el buzón también está en D1. El plan gratuito limita cada petición a 10 ms de CPU y las contraseñas usan PBKDF2 con 100000 iteraciones: comprueba el registro y el acceso tras desplegar y, si fallan con el error 1102, hace falta Workers Paid.
 
-Para actualizar un despliegue que ya existe, aplica las migraciones nuevas antes de desplegar:
+Para actualizar un despliegue que ya existe, comprueba con `npx wrangler whoami` que tienes acceso a la cuenta `deb5e62c50e866e4cedac1063a0e68a0` y aplica las migraciones nuevas antes de desplegar:
 
 ```sh
 npx wrangler d1 migrations apply open-tour --remote

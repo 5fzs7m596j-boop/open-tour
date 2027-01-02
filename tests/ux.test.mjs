@@ -295,7 +295,7 @@ test('cuentas, planes, fuentes y fotos en el Worker', async t => {
   await run(['wrangler', 'd1', 'execute', 'open-tour', '--local', '--persist-to', state, '--command',
     `INSERT INTO sources (id,city_id,origin_id,title,url) VALUES ('munich:mala','munich','mala','Fuente sin enlace','javascript:alert(1)');
      INSERT INTO story_sources (story_id,source_id) SELECT story_id, 'munich:mala' FROM story_pois WHERE poi_id = 'munich:marienplatz'`])
-  const dev = spawn('npx', ['wrangler', 'dev', '--local', '--port', String(port), '--ip', '127.0.0.1', '--inspector-port', '9234',
+  const dev = spawn('npx', ['wrangler', 'dev', '--local', '--infer-origin-from-routes=false', '--port', String(port), '--ip', '127.0.0.1', '--inspector-port', '9234',
     '--persist-to', state, '--var', 'OT_SESSION_SECRET:test-session-secret-32chars!'], {cwd: root, stdio: 'ignore', detached: true})
   t.after(() => {
     try { process.kill(-dev.pid, 'SIGTERM') } catch {}

@@ -387,7 +387,7 @@ test('el Worker en marcha', async t => {
   const sql = command => run(['wrangler', 'd1', 'execute', 'open-tour', '--local', '--persist-to', state, '--json', '--command', command])
   await sql(`INSERT INTO waitlist_requests (id, contact_hash, contact_encrypted, consent_version) VALUES ('antigua', 'hash-antiguo', 'antiguo@example.com', '1')`)
   const admin = 'test-admin-token-32chars!!'
-  const dev = spawn('npx', ['wrangler', 'dev', '--local', '--port', String(port), '--ip', '127.0.0.1', '--inspector-port', '9233',
+  const dev = spawn('npx', ['wrangler', 'dev', '--local', '--infer-origin-from-routes=false', '--port', String(port), '--ip', '127.0.0.1', '--inspector-port', '9233',
     '--persist-to', state, '--var', 'OT_SESSION_SECRET:test-session-secret-32chars!', '--var', 'OT_ADMIN_TOKEN:' + admin],
     {cwd: root, stdio: 'ignore', detached: true})
   t.after(() => {

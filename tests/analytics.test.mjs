@@ -365,7 +365,7 @@ function run(args) {
 }
 
 async function withDev(state, vars, check) {
-  const dev = spawn('npx', ['wrangler', 'dev', '--local', '--port', String(port), '--ip', '127.0.0.1', '--inspector-port', '9236',
+  const dev = spawn('npx', ['wrangler', 'dev', '--local', '--infer-origin-from-routes=false', '--port', String(port), '--ip', '127.0.0.1', '--inspector-port', '9236',
     '--persist-to', state, ...Object.entries(vars).flatMap(([name, value]) => ['--var', `${name}:${value}`])],
     {cwd: root, stdio: 'ignore', detached: true})
   const up = () => fetch(base + '/api/v1/config').then(r => r.ok, () => false)
