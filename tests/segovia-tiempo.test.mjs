@@ -60,17 +60,37 @@ test('la guía enlaza la corrección del acceso con la primera parada en el idio
   }
 })
 
-test('las nueve páginas retiran la San Silvestre y las tres guías mantienen sincronizado el aviso del 9',()=>{
-  const homes=[...locales,'de/','it/','pt/'].map(dir=>read(dir+'index.html'))
+test('se retiran los avisos caducados y los de Reyes tienen fuente, fecha y recorrido en los tres idiomas',()=>{
   const guides=locales.map(dir=>read(dir+'segovia/index.html'))
-  for(const page of [...homes,...guides]){
-    assert.doesNotMatch(page,/san-silvestre|data-until="2026-12-31"/)
+  for(const dir of [...locales,'de/','it/','pt/']){
+    assert.doesNotMatch(read(dir+'index.html'),/san-silvestre|data-until="(?:2026-12-31|2027-01-01)"/)
   }
-  const active=guides.some(page=>page.includes('data-until="2027-01-01"'))
   for(const page of guides){
-    const section=page.split('id="regional"')[1].split('<ul')[0]
-    if(active)assert.match(section,/<p [^>]*data-until="2027-01-01"[^>]*><span data-nosnippet>.*2027.*segovia\.es.*9.*<\/p>/)
-    else assert.doesNotMatch(section,/1(?:er)? (?:de enero de|January|janvier) 2027/)
+    assert.doesNotMatch(page,/san-silvestre|data-until="(?:2026-12-31|2027-01-01)"/)
+    const regional=page.split('id="regional"')[1].split('<ul')[0]
+    assert.doesNotMatch(regional,/1(?:er)? (?:de enero de|January|janvier) 2027/)
+  }
+  for(const [date,route] of [['2027-01-04',/Azoguejo.*Calle Real.*Plaza Mayor/],['2027-01-05',/Alcázar.*Plaza Mayor.*(?:Acueducto|[aA]queduct|aqueduc)/]]){
+    const tag='data-until="'+date+'"'
+    if(!guides.some(page=>page.includes(tag)))continue
+    for(const page of guides){
+      assert.equal(page.split(tag).length,2)
+      const notice=page.split(tag)[1].split('</p>')[0]
+      assert.match(notice,/data-nosnippet.*segovia\.es.*\.pdf#page=14/)
+      assert.ok(notice.includes(date+'T19:00'))
+      assert.match(notice,route)
+    }
+  }
+})
+
+test('la guía enlaza las paradas oficiales del regional según el sentido de viaje',()=>{
+  const stop='https://segovia.avanzagrupo.com/web/segovia/detalleparada?busStop='
+  for(const dir of locales){
+    const page=read(dir+'segovia/index.html')
+    const arrival=page.split('id="regional"')[1].split('id="desde-azoguejo"')[0]
+    const back=page.split('id="volver"')[1].split('id="guiomar"')[0]
+    for(const id of [123,19,21])assert.ok(arrival.includes(stop+id+'"'),dir+' ida '+id)
+    for(const id of [21,121])assert.ok(back.includes(stop+id+'"'),dir+' vuelta '+id)
   }
 })
 
@@ -208,7 +228,7 @@ test('la comparación sin JavaScript parte del trazado peatonal de cada paseo y 
 })
 
 test('hacia Guiomar se distinguen la última salida y la llegada al AVE según el día',()=>{
-  // Avanza, página 2, columna «Ida: Hacia Estación Ave», consultada el 01/01/2027.
+  // Avanza, página 2, columna «Ida: Hacia Estación Ave», consultada el 02/01/2027.
   const times=[
     ['21:45','21:59','21:30','21:42'],
     ['21:20','21:34','21:20','21:32'],

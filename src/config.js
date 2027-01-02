@@ -43,7 +43,9 @@ export function applySiteHeaders(response, env, request) {
   headers.set('X-Content-Type-Options', 'nosniff')
   headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
   headers.set('Permissions-Policy', 'geolocation=(self), camera=(), microphone=()')
-  if (!siteConfig(env).indexable) headers.set('X-Robots-Tag', 'noindex')
+  if (!siteConfig(env).indexable || TOOL_PATH.test(url.pathname) || url.pathname.startsWith('/api/')) {
+    headers.set('X-Robots-Tag', 'noindex')
+  }
   return new Response(response.body, {status: response.status, statusText: response.statusText, headers})
 }
 

@@ -30,7 +30,7 @@
     "OT_BRAND_NAME": "Freeselftour",
     "OT_NAME": "Jorge Martín",
     "OT_MAIL": "jorge.martin.llorente@gmail.com",
-    "OT_SITE": "",
+    "OT_SITE": "https://tour.jorgemartinllorente.com",
     "OT_BETA_INVITE_ONLY": "false"
     // Analítica opcional, vacía por defecto: sin valor no se inyecta nada. No escribas aquí valores reales
     // (el repositorio es público). Fíjalos con `npx wrangler secret put <NOMBRE>`. Declararlas en este

@@ -65,9 +65,18 @@ function alternateLinks(site, alternates) {
     + link('x-default', alternates.en || alternates.es)
 }
 
+function canonicalLinks(site, path, alternates) {
+  if (!site || !path) return ''
+  return `<link rel="canonical" href="${escapeHtml(site + path)}">` + alternateLinks(site, alternates)
+}
+
+export function homeLinks(site, lang) {
+  const paths = Object.fromEntries(LOCALES.map(locale => [locale, homePath(locale)]))
+  return canonicalLinks(site, homePath(lang), paths)
+}
+
 function page({cfg, lang, title, description, body, path, alternates, base, image, status = 200}) {
   const robots = cfg.indexable && status === 200 ? 'index,follow' : 'noindex,nofollow'
-  const canonical = cfg.site && path ? `<link rel="canonical" href="${escapeHtml(cfg.site + path)}">` : ''
   return html(`<!doctype html><html lang="${escapeHtml(lang)}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeHtml(title)}</title>
@@ -75,7 +84,7 @@ function page({cfg, lang, title, description, body, path, alternates, base, imag
 <meta name="robots" content="${robots}">
 ${iconLinks(lang)}
 ${base ? socialTags({brand: cfg.brand, lang, title, description, base, path, image}) : ''}
-${canonical}${alternateLinks(cfg.site, alternates)}
+${canonicalLinks(cfg.site, path, alternates)}
 <style>
 body{margin:0;background:#fff;color:#17211e;font:18px/1.55 Barlow,system-ui,sans-serif}
 header,main,footer{max-width:760px;margin:auto;padding:16px 20px}

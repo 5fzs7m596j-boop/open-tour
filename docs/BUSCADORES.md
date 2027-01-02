@@ -14,6 +14,12 @@ Ningún cambio técnico garantiza la primera página. Esto deja la web en condic
 
 `llms.txt` es una convención reciente. No está demostrado que mejore la posición en ningún asistente. Cuesta poco y sirve a los agentes.
 
+## Dos tipos de página
+
+En Pages se planifica la salida con horarios, planos y juegos. Las fichas del lector ofrecen los relatos, sus fuentes y el acceso al mapa. Cada una debe apuntar a su propia dirección canónica mientras responda a una necesidad distinta. Por ejemplo, la [guía de Segovia](https://5fzs7m596j-boop.github.io/open-tour/segovia/) ayuda a elegir el recorrido y la [ficha de El viaje del agua](https://tour.jorgemartinllorente.com/segovia/paseos/el-viaje-del-agua/) presenta sus paradas.
+
+El lector conserva seis portadas enlazadas entre sí por idioma. Una entrada como `/en/?via=guia#/segovia/agua` identifica la procedencia al abrir el mapa y declara `/en/` como canónica. La [redirección anterior](https://freeselftour.webs-en-revision.workers.dev/) sigue atendiendo los QR impresos. No atribuirle las visitas al dominio nuevo. No utilizar la clave de IndexNow de Pages fuera de su ruta.
+
 ## Páginas públicas de Freeselftour
 
 La [portada](https://5fzs7m596j-boop.github.io/open-tour/) en seis idiomas, las cuatro guías de ciudad en español, las de Segovia en inglés y francés, el juego del Acueducto en los tres idiomas, la visita a la Casa de los Picos y el juego familiar en español se publican desde la raíz de `main` en GitHub Pages. El [mapa del sitio](https://5fzs7m596j-boop.github.io/open-tour/sitemap.xml) incluye las direcciones canónicas. Los enlaces a cada paseo abren la beta de Cloudflare, que conserva `noindex` mientras no tenga dominio definitivo.
@@ -170,7 +176,7 @@ Para comparar esos botones, filtrar los recuentos anteriores por `$workers.event
 
 ## Pendiente en la aplicación
 
-1. La aplicación de Cloudflare ya se sirve en el dominio propio `tour.jorgemartinllorente.com`; falta configurar `OT_SITE` cuando se quiera permitir la indexación. Antes de indexarla, revisar los enlaces y consolidar las páginas equivalentes con GitHub Pages.
+1. Verificar el despliegue de `OT_SITE` en la cuenta que sirve `tour.jorgemartinllorente.com`. El valor del repositorio solo se aplica al desplegar el Worker. Comprobar que `/robots.txt` indica el sitemap del lector, que cada página del sitemap tiene una sola canónica sin parámetros y que las herramientas internas y la API conservan `noindex`. El acceso privado sigue dependiendo de la autenticación.
 2. Comprobar el último rastreo del sitemap en Google Search Console y las impresiones por consulta. Revisar la cobertura de Bing antes de repetir solicitudes de IndexNow.
 3. Comprobar los paseos en la calle, con fotos propias. Es lo que más distingue a esta web de otras mil guías.
 4. Mantener enlaces entre las guías, el catálogo y el README del proyecto.
